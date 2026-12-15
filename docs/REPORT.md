@@ -224,7 +224,7 @@ Caveat: the simulation counts tokens only. A stopped run could have been retried
 
 ![rebench stop rule](../results/fig_rebench_stop_rule.png)
 
-### Replication: SWE-bench Verified models run more than once
+### Replication 1: SWE-bench Verified models run more than once
 - **Data:** 8 model families, each run 2–3 times on mini-SWE-agent: Claude Haiku 4.5, Sonnet 4.5,
   Opus 4.5, Gemini 3 Flash, Gemini 3 Pro, GPT-5.2 (×3), GPT-5-mini, DeepSeek V3.2.
   - That's 17 attempts, 8,477 runs and 677 mixed (family, task) groups.
