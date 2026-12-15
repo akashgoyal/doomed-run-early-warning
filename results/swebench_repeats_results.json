@@ -1,0 +1,80 @@
+{
+ "dataset": {
+  "families": 8,
+  "attempts": 17,
+  "runs": 8477,
+  "groups": 4000,
+  "mixed_groups": 677,
+  "resolve_rate_by_attempt": {
+   "20250807_mini-v1.7.0_gpt-5-mini": 0.598,
+   "20250929_mini-v1.13.3_sonnet-4-5-20250929": 0.707,
+   "20251118_mini-v1.15.0_gemini-3-pro-preview-20251118": 0.742,
+   "20251124_mini-v1.16.0_claude-opus-4-5-20251101": 0.744,
+   "20251125_mini-v1.17.1_claude-haiku-4-5-20251001": 0.676,
+   "20251201_mini-v1.17.1_deepseek-v3.2-reasoner": 0.609,
+   "20251211_mini-v1.17.2_gpt-5.2-2025-12-11": 0.69,
+   "20251211_mini-v1.17.2_gpt-5.2-2025-12-11-high": 0.718,
+   "20251217_mini-v1.17.3_gemini-3-flash-preview": 0.468,
+   "20260217_mini-v2.0.0_claude-4-5-haiku-high": 0.67,
+   "20260217_mini-v2.0.0_claude-4-5-opus-high": 0.768,
+   "20260217_mini-v2.0.0_claude-4-5-sonnet-high": 0.715,
+   "20260217_mini-v2.0.0_deepseek-3-2-high": 0.7,
+   "20260217_mini-v2.0.0_gemini-3-flash-high": 0.761,
+   "20260217_mini-v2.0.0_gpt-5-2-high": 0.728,
+   "20260217_mini-v2.0.0_gpt-5-mini": 0.562,
+   "20260226_mini-v2.0.0_gemini-3-pro-high": 0.719
+  }
+ },
+ "same_family_same_task_auroc": {
+  "waste_rate": 0.6441558441558441,
+  "waste_pct_in_attempt": 0.5792207792207792,
+  "log_steps": 0.3922077922077922,
+  "rate_format_error": 0.612987012987013,
+  "rate_exact_repeat": 0.4974025974025974,
+  "rate_repeated_error": 0.4811688311688312,
+  "rate_redundant_view": 0.45584415584415583,
+  "rate_timeout": 0.561038961038961,
+  "rate_output_overflow": 0.4974025974025974,
+  "waste_pct_in_attempt_ci95": [
+   0.543894560917911,
+   0.6136671593669234
+  ]
+ },
+ "clogit_family_task_strata_attempt_fe": {
+  "waste_rate": {
+   "odds_ratio_per_sd": 1.981048850184183,
+   "p": 9.519960883605788e-07,
+   "n": 1447
+  },
+  "waste_rate_log1p": {
+   "odds_ratio_per_sd": 1.4089822498546716,
+   "p": 4.857957727413633e-05,
+   "n": 1447
+  },
+  "log_steps": {
+   "odds_ratio_per_sd": 0.7242662017920156,
+   "p": 0.009581434167397117,
+   "n": 1447
+  },
+  "rate_format_error": {
+   "odds_ratio_per_sd": 2.146796440398411,
+   "p": 7.825134920894409e-05,
+   "n": 1447
+  },
+  "rate_exact_repeat": {
+   "odds_ratio_per_sd": 0.9786153084237179,
+   "p": 0.7289865324979252,
+   "n": 1447
+  },
+  "rate_repeated_error": {
+   "odds_ratio_per_sd": 0.9769703712661229,
+   "p": 0.7432969792144524,
+   "n": 1447
+  },
+  "rate_redundant_view": {
+   "odds_ratio_per_sd": 0.9962179839469141,
+   "p": 0.9508406950820495,
+   "n": 1447
+  }
+ }
+}

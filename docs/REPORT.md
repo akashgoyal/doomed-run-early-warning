@@ -1,31 +1,45 @@
 # Wasted effort in coding-agent runs: how much, what it costs, and whether it signals failure
 
-*Status: first full pass (2026-12-15). All numbers come from `results/results.json`,
-`results/stop_rule_bootstrap.json` and `results/detector_audit.json`, produced by the scripts in `scripts/`.*
+*Status: second pass (2026-12-15), adding a same-model, same-task test on multi-attempt data. All
+numbers come from the JSON/CSV files in `results/`, produced by the scripts in `scripts/`.*
 
 ## Bottom line
 
-1. **Waste is common and costs real money, but it's not the main cost.** 9.4% of all agent actions
-   are wasted, and 78% of runs contain at least one. Wasted actions directly account for **7.5% of
-   spend ($530 of $6,918)**. Counting the extra context they leave behind for later calls raises the
-   upper bound to **25% ($1,667)**.
-2. **Waste is mostly a model property.** Stronger models waste less (model-level Spearman ρ = −0.45,
-   p = 0.006, 36 models). Format errors alone are 37% of all wasted actions. They range from 0% for
-   most Claude and v2 models to 25% of actions for GPT-5-nano.
-3. **Within a task, waste barely ranks runs once model strength is controlled.** Raw same-task AUROC
-   of a run's waste rate is 0.62 [0.61, 0.64]. Ranking each run's waste *within its own model* drops
-   it to 0.53. A conditional logit (strata = task, model fixed effects) still finds a statistically
-   clear effect: odds of failure ×1.18–1.52 per SD of waste depending on the transform, p < 1e-9. So
-   the effect is real but small. Early-warning classifiers that already know the model gain nothing
-   from waste features (same-task AUROC 0.767 vs 0.766 at k = 10 steps).
-4. **As a stop rule, waste beats a plain step cap only slightly.** "Stop after 15 wasted actions"
-   saves 14.3% of token-weighted compute and stops 1.6% of eventually-resolved runs (test tasks). At
-   matched loss, that's **+2.1 points of compute saved vs a step cap at 2% resolved-runs lost (95% CI
-   +0.1 to +3.9)**. The gain is marginal and the interval only just excludes zero.
+1. **Waste is common and costs real money, but it's not the main cost.** Measured on two datasets:
+   - SWE-bench Verified: 9.4% of agent actions are wasted. They directly cost **7.5% of spend ($530
+     of $6,918)**, with an upper bound of 25%.
+   - SWE-rebench: 7.9% of actions wasted, **4.9% of spend directly ($600 of $12,250)**, with an upper
+     bound of 10%.
+   - Three-quarters of runs contain some waste.
+2. **Waste is mostly a model trait.** Stronger models waste less: ρ = −0.45 across 36 models on
+   SWE-bench, and **ρ = −0.84 across 28 configurations on SWE-rebench**.
+3. **Waste does not predict which of a model's own attempts will fail.** On SWE-rebench (5
+   independent runs per model and task), waste rate's AUROC for failure falls as more is held fixed:
+
+   | Comparison | AUROC |
+   |---|---|
+   | Pooled | 0.585 |
+   | Same task, any model | 0.651 |
+   | Same task, same model | **0.52 [0.50, 0.54]** |
+
+   Early warning from the first 5–30 actions sits at 0.46–0.52 (chance). A replication on SWE-bench
+   Verified repeat runs (8 models run 2–3 times) gives 0.58 [0.54, 0.61]. There the signal comes
+   almost entirely from format errors, in attempts whose scaffold version produced many of them.
+4. **The one waste type that carries within-model signal is format errors** (odds ratio 1.25 per SD
+   on SWE-rebench, 2.1 on the SWE-bench repeats). Exact repeats, redundant reads and repeated errors
+   carry none. **Within the same model and task, longer runs succeed more often** (odds ratio
+   0.63–0.72 per SD). So "this run is dragging on" is not a failure signal either.
+5. **As a stop rule, waste beats a plain step cap at low loss.** On SWE-rebench test tasks, at 1–2% of
+   resolved runs lost it saves **+3.5 to +3.9 more points of compute** (95% CI lower bounds +0.6 and
+   +0.0). On SWE-bench the gain is +2.1 points [+0.1, +3.9]. Measured on pass@5 (does some attempt
+   still solve the task), the gain is not significant. The rule works by cutting runs that pile up
+   waste, which a length cap also catches eventually but later.
 
 This replicates the pattern in recent failure-prediction work: signals that look predictive across
-runs fall to near chance once task difficulty and model strength are held fixed. What's new here is
-the scale and the cost accounting of waste on a fixed scaffold, plus the controlled test.
+runs fall to chance once task difficulty and model strength are held fixed. The new contributions:
+- the first model-by-model cost accounting of wasted agent actions at scale, on two benchmarks;
+- a true same-model, same-task test (5 attempts) showing waste is not an early failure signal;
+- evidence that waste is still useful as a cheap compute-saving stop rule at low loss.
 
 ## Data
 
@@ -146,12 +160,104 @@ differences, which help pooled AUROC but not ranking within a task.
 Caveat: the simulation counts tokens only. A stopped run could have been retried, and a stopped
 "resolved" run is counted as lost even if it might have been rescued.
 
+## Same-model, same-task test (multi-attempt data)
+
+### SWE-rebench: 5 independent runs per model and task
+- **Data:** `nebius/SWE-rebench-leaderboard-trajectories`, subset `python_spring2026`, HF commit
+  `ed7fa382` (`data/rebench_commit.txt`), CC-BY-4.0.
+  - Common scaffold `swelike-py` only: **28 model configurations × 110 decontaminated Python tasks
+    (Mar–May 2026) × 5 runs = 15,376 runs, 893k actions**.
+  - 952 of the 3,079 (config, task) groups have mixed outcomes. Resolve rate 44.7%.
+  - Converted by `src/drw/rebench.py` and labelled with the same detectors
+    (`scripts/build_rebench.py`, `scripts/analyze_rebench.py`).
+- **Waste prevalence:** 7.9% of actions. By type: format errors 3.2%, redundant reads 3.4%, exact
+  repeats 1.7%, repeated errors 0.3%. 75% of runs have some waste. Direct cost $600 of the $12,250
+  spent by configs that report cost (4.9%); upper bound $1,274.
+- **Whole-run AUROC for failure, by level of control** (`results/rebench_results.json`):
+
+| Signal | Pooled | Same task, any model | Same task, same model |
+|---|---|---|---|
+| waste rate | 0.585 | 0.651 | **0.520 [0.501, 0.539]** |
+| # wasted actions | 0.602 | 0.642 | 0.494 |
+| format-error rate | 0.556 | 0.622 | 0.509 |
+| exact-repeat rate | 0.543 | 0.554 | 0.506 |
+| redundant-view rate | 0.541 | 0.523 | 0.488 |
+| log(#steps) | 0.562 | 0.520 | **0.447 [0.429, 0.468]** |
+
+- **Conditional logit** (strata = config × task, 4,756 runs in mixed groups), odds ratio for
+  failure per SD:
+
+| Feature | Odds ratio | p |
+|---|---|---|
+| waste rate | 1.29 | 2e-6 |
+| log1p waste rate | 1.12 | 0.03 (so the linear effect comes from a few heavy-waste runs) |
+| log #steps | 0.63 | 4e-9 |
+| format errors | 1.25 | 0.001 |
+| exact repeats | 1.27 | 2e-4 |
+| output overflow | 1.14 | 0.009 |
+| repeated errors | n.s. | |
+| redundant views | n.s. | |
+| timeouts | n.s. | |
+
+- **Early warning** (first k actions; classifier fitted on dev tasks with within-group centring,
+  scored within groups on test tasks): AUROC 0.46–0.52 for waste, activity, and both, at every k
+  from 5 to 30. Raw prefix waste count gives 0.50–0.52. All of these sit within ±0.04 of chance; the
+  figure's axis is zoomed in.
+
+![rebench same model](../results/fig_rebench_same_model.png)
+
+- **Stop rule** (`results/rebench_stop_rule.csv`, `results/rebench_stop_bootstrap.json`; test tasks,
+  bootstrap over tasks). Extra compute saved by "stop after m wasted actions" over a plain step cap,
+  at matched loss:
+
+| Matched loss | Difference | 95% CI |
+|---|---|---|
+| 1% of resolved runs | +3.5 pts | [+0.6, +7.5] |
+| 2% of resolved runs | +3.9 pts | [+0.0, +7.6] |
+| 3% of resolved runs | +3.5 pts | [−0.8, +7.2] |
+| 0.5% of pass@5 | +1.8 pts | [−2.2, +9.4] |
+| 1% of pass@5 | +4.7 pts | [−2.1, +9.5] |
+
+![rebench stop rule](../results/fig_rebench_stop_rule.png)
+
+### Replication: SWE-bench Verified models run more than once
+- **Data:** 8 model families, each run 2–3 times on mini-SWE-agent: Claude Haiku 4.5, Sonnet 4.5,
+  Opus 4.5, Gemini 3 Flash, Gemini 3 Pro, GPT-5.2 (×3), GPT-5-mini, DeepSeek V3.2.
+  - That's 17 attempts, 8,477 runs and 677 mixed (family, task) groups.
+  - Two of the attempts were found in the S3 bucket but aren't on the leaderboard (Haiku 4.5 v1.17.1,
+    Gemini 3 Flash preview v1.17.3).
+  - Attempts differ in scaffold version or effort setting, so attempt fixed effects absorb those
+    shifts (`scripts/analyze_swebench_repeats.py`, `results/swebench_repeats_results.json`).
+- **Same-family, same-task AUROC:**
+  - waste rate ranked within its own attempt: 0.58 [0.54, 0.61];
+  - format-error rate alone: 0.61;
+  - exact repeats 0.50, redundant views 0.46;
+  - log #steps 0.39 (longer runs succeed more).
+- **Conditional logit** (strata = family × task, attempt fixed effects), odds ratio per SD:
+
+| Feature | Odds ratio | p |
+|---|---|---|
+| waste rate | 1.98 | 1e-6 |
+| log1p waste rate | 1.41 | 5e-5 |
+| format errors | 2.15 | 8e-5 |
+| exact repeats | n.s. | |
+| repeated errors | n.s. | |
+| redundant views | n.s. | |
+| log #steps | 0.72 | 0.01 |
+
+### Reading the two together
+Run-to-run variation in waste within one model says little about which attempt fails. The
+exception is format errors: an attempt that keeps failing to issue valid actions is more likely to
+fail. That effect is larger where a scaffold version makes format errors common (the SWE-bench v1
+text-action attempts). Behaviours that look like "spinning" (repeats, re-reading, repeating an
+error) don't separate a model's failed attempts from its successful ones.
+
 ## Threats to validity
 
-- **One run per (model, task).** "Same task" means different models on the same task, so the
-  same-task test controls task difficulty but not model strength. We add model control with fixed
-  effects and within-model ranks. A clean test needs several attempts per (model, task). The
-  Nebius SWE-agent set may provide them, but huggingface.co is blocked from this environment.
+- **Multi-attempt coverage.** In the main SWE-bench analysis each model ran each task once. The
+  same-model test therefore relies on SWE-rebench (110 tasks, Python only, one scaffold) and on 8
+  SWE-bench families whose attempts differ in scaffold version. SWE-rebench "cost" is reported by
+  the harness, and open-weight configs report $0, so dollar figures cover paid configs only.
 - **Cost proxy.** Characters stand in for tokens, and output is weighted 4×. Real per-call token
   counts aren't recorded consistently across versions. Run-level dollar totals use the recorded
   `instance_cost`.
@@ -172,13 +278,18 @@ uv run python scripts/build_dataset.py data/raw data
 uv run python scripts/analyze.py data results
 uv run python scripts/stop_rule_bootstrap.py data results
 uv run python scripts/audit_detectors.py data/raw results 1000
+uv run python scripts/download.py /tmp/experiments data/raw --extra   # unlisted repeat runs
+bash scripts/download_rebench.sh data/raw_rebench                     # ~460 MB
+uv run python scripts/build_rebench.py data/raw_rebench data
+uv run python scripts/analyze_rebench.py data results
+uv run python scripts/rebench_stop_bootstrap.py data results
+uv run python scripts/analyze_swebench_repeats.py data results
 ```
 
 ## Suggested next steps
 
-1. Get multi-attempt data (several attempts per model and task) for a true same-model,
-   same-task test: the Nebius set (needs huggingface.co allowed), or re-run mini-SWE-agent with one
-   open model several times (needs a GPU, e.g. gpt-oss-20b on vLLM).
+1. Repeat the same-model test on the SWE-rebench multilingual subset (Go, Java, Rust, TypeScript)
+   and on agentic CLIs (Claude Code, Codex), which need their own event converters.
 2. Hand-label ~300 steps to measure detector precision and recall.
 3. Re-check the literature gap against full texts.
 4. Test whether *interventions* (feed format errors back with an example; collapse repeated

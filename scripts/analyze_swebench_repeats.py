@@ -55,7 +55,10 @@ def main(data, out):
     auc["waste_pct_in_attempt_ci95"] = boot_ci(r, lambda d: same_task_auroc(d, "waste_pct_in_attempt", group="grp")[0], n=300, group="grp")
     R["same_family_same_task_auroc"] = auc
     d = r[mixed]
-    att = pd.get_dummies(d.submission, drop_first=True).astype(float)
+    # attempt dummies, dropping each family's first attempt as its reference (else collinear with strata)
+    ref = {subs[0] for subs in FAMILIES.values()}
+    att = pd.get_dummies(d.submission).astype(float)
+    att = att[[c for c in att.columns if c not in ref]]
     cl = {}
     for feat in ["waste_rate", "waste_rate_log1p", "log_steps", "rate_format_error", "rate_exact_repeat",
                  "rate_repeated_error", "rate_redundant_view"]:

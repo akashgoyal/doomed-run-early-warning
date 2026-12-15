@@ -12,14 +12,20 @@
   tasks, and a stop rule vs a step-cap baseline (with bootstrap, `scripts/stop_rule_bootstrap.py`).
 - Write-up: `docs/REPORT.md`.
 
+- Multi-attempt data: SWE-rebench (28 configs × 110 tasks × 5 runs, 15,376 runs) plus 8 SWE-bench
+  model families run 2–3 times. Same-model, same-task analysis with stop-rule bootstrap
+  (`scripts/analyze_rebench.py`, `scripts/rebench_stop_bootstrap.py`, `scripts/analyze_swebench_repeats.py`).
+- Reproducibility check: rebuilding the SWE-bench tables from raw and rerunning `analyze.py`
+  reproduced 178/188 numbers exactly; the other 10 differ below 1e-4.
+
 ## Headline
-Waste is common (9.4% of actions) and costs 7.5–25% of spend. It's mostly a model trait (ρ = −0.45
-with resolve rate). Within a task and controlling the model, it predicts failure only weakly (within-model
-same-task AUROC 0.53). As a stop rule it beats a step cap by about 2 points of compute at 2% loss
-(CI just excludes 0).
+Waste is common (8–9% of actions, 5–8% of spend directly) and mostly a model trait (ρ = −0.84 across
+28 SWE-rebench configs). Among a model's own 5 attempts at a task, waste does not predict which
+one fails (AUROC 0.52 [0.50, 0.54]; early warning ≈ 0.50). Only format errors carry some
+within-model signal. As a stop rule, waste beats a step cap by 3.5–3.9 points of compute at 1–2% of
+resolved runs lost (lower CI bound 0.0–0.6).
 
 ## Open / next
-- Multi-attempt data for a true same-model, same-task test (Nebius set needs huggingface.co
-  allowed, or GPU re-runs with gpt-oss-20b on vLLM).
+- SWE-rebench multilingual subset and agentic CLIs (new converters needed).
 - Hand-labelled gold set for detector precision and recall.
 - Full-text verification of related work.

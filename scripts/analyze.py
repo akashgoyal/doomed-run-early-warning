@@ -79,7 +79,10 @@ def main(data, out):
     R = {}
 
     # ---------- dataset ----------
-    runs = runs[runs.n_steps > 0].copy()
+    # the main analysis covers leaderboard submissions only; runs found in the bucket but not listed
+    # on the leaderboard (scripts/download.py EXTRA) are used only in analyze_swebench_repeats.py
+    from download import EXTRA
+    runs = runs[(runs.n_steps > 0) & ~runs.submission.isin(EXTRA)].copy()
     lab = runs[runs.resolved.notna()].copy()
     lab["resolved"] = lab.resolved.astype(bool)
     lab["failed"] = (~lab.resolved).astype(int)
