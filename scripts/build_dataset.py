@@ -71,7 +71,8 @@ def process(args):
 
 
 def main(raw, out):
-    runs_in = list(find_runs(raw))
+    # v0.0.0 submissions use an older SWE-agent-style format and partial labels: excluded (see docs/decisions.md)
+    runs_in = [r for r in find_runs(raw) if "mini-v0.0.0" not in r[0]]
     # one trajectory per (submission, instance): prefer .traj.json
     best = {}
     for sub, iid, p in runs_in:
@@ -89,6 +90,9 @@ def main(raw, out):
             if i % 5000 == 0:
                 print(i, flush=True)
     runs = pd.DataFrame(run_rows)
+    os.makedirs(out, exist_ok=True)
+    pd.DataFrame(step_rows).to_parquet(os.path.join(out, "steps.parquet"), index=False)
+    del step_rows
     labels = {}
     for sub in runs.submission.unique():
         for iid, r in labels_for_submission(os.path.join(raw, sub)).items():
@@ -104,10 +108,8 @@ def main(raw, out):
                              reported_resolved_pct=(m.get("info") or {}).get("resolved"))
     for col in ["model", "scaffold_version", "reported_resolved_pct"]:
         runs[col] = runs.submission.map(lambda s: meta.get(s, {}).get(col))
-    os.makedirs(out, exist_ok=True)
-    pd.DataFrame(step_rows).to_parquet(os.path.join(out, "steps.parquet"), index=False)
     runs.to_parquet(os.path.join(out, "runs.parquet"), index=False)
-    print("runs", len(runs), "labelled", runs.resolved.notna().sum(), "steps", len(step_rows))
+    print("runs", len(runs), "labelled", runs.resolved.notna().sum(), "parse_errors", runs.get("parse_error", pd.Series(dtype=str)).notna().sum())
 
 
 if __name__ == "__main__":

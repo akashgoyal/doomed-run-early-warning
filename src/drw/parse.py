@@ -110,8 +110,13 @@ def labels_for_submission(sub_dir: str) -> dict[str, bool]:
             d = json.load(open(p))
         except Exception:
             continue
+        if "resolved" in d and not isinstance(d.get("resolved"), (dict, list)):
+            # flat layout: {"resolved": bool, ...}; instance id is the folder name
+            lab[os.path.basename(os.path.dirname(p))] = bool(d["resolved"])
+            continue
         for iid, r in d.items():
-            lab[iid] = bool(r.get("resolved"))
+            if isinstance(r, dict):
+                lab[iid] = bool(r.get("resolved"))
     if lab:
         return lab
     reps = sorted(glob.glob(os.path.join(sub_dir, "trajs", "sb-cli-reports", "*.json")))
