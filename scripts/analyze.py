@@ -151,6 +151,40 @@ def main(data, out):
     full["waste_rate_model_centered"] = dict(pooled=float(pooled_auroc(lab, "waste_rate_model_centered")), same_task=float(st))
     R["full_run"] = full
 
+    # ---------- RQ2b: controlled test: conditional logit, strata = task, model fixed effects ----------
+    # Does waste carry information about failure beyond (task difficulty, model strength)?
+    from statsmodels.discrete.conditional_models import ConditionalLogit
+    ctrl = {}
+    mdum = pd.get_dummies(lab.submission, drop_first=True).astype(float)
+    mix = lab.groupby("instance_id").failed.transform(lambda x: x.min() != x.max())
+    for feat in ["waste_rate", "log_steps"] + [f"rate_{w}" for w in WASTE_ORDER]:
+        d = lab[mix]
+        z = (d[feat] - d[feat].mean()) / (d[feat].std() + 1e-12)
+        Xf = pd.concat([z.rename(feat), mdum.loc[d.index]], axis=1)
+        Xf = Xf.loc[:, Xf.std() > 0]
+        try:
+            fit = ConditionalLogit(d.failed.values, Xf.values, groups=d.instance_id.values).fit(disp=0, method="bfgs", maxiter=400)
+            j = list(Xf.columns).index(feat)
+            ctrl[feat] = dict(odds_ratio_per_sd=float(np.exp(fit.params[j])), coef=float(fit.params[j]),
+                              se=float(fit.bse[j]), p=float(fit.pvalues[j]), n=int(len(d)))
+        except Exception as e:  # report, don't hide
+            ctrl[feat] = dict(error=repr(e)[:200])
+    # robustness: transforms of waste rate (heavy tail: a few runs are almost all format errors)
+    lab["waste_rate_log1p"] = np.log1p(lab.waste_rate * 100)
+    lab["waste_rate_pct_in_model"] = lab.groupby("submission").waste_rate.rank(pct=True)
+    st, _ = same_task_auroc(lab, "waste_rate_pct_in_model")
+    full["waste_rate_pct_in_model"] = dict(same_task=float(st))
+    for feat, sub in [("waste_rate_log1p", lab), ("waste_rate_pct_in_model", lab), ("waste_rate", lab[lab.waste_rate <= 0.5])]:
+        d = sub[mix.loc[sub.index]]
+        z = (d[feat] - d[feat].mean()) / (d[feat].std() + 1e-12)
+        Xf = pd.concat([z.rename("f"), mdum.loc[d.index]], axis=1)
+        Xf = Xf.loc[:, Xf.std() > 0]
+        fit = ConditionalLogit(d.failed.values, Xf.values, groups=d.instance_id.values).fit(disp=0, method="bfgs", maxiter=400)
+        key = feat if sub is lab else "waste_rate_trimmed_le_0.5"
+        ctrl[key] = dict(odds_ratio_per_sd=float(np.exp(fit.params[0])), coef=float(fit.params[0]),
+                         se=float(fit.bse[0]), p=float(fit.pvalues[0]), n=int(len(d)))
+    R["controlled_full_run"] = ctrl
+
     # ---------- RQ3: early warning from a fixed-length prefix ----------
     # features from the first k steps only; runs shorter than or equal to k are excluded
     # (they already ended), and that exclusion is reported.
@@ -207,13 +241,25 @@ def main(data, out):
             rule.append(dict(split=sp, m=m, runs_stopped=float(len(first) / nruns), weight_saved=float(saved_w / total_w),
                              resolved_lost=float(killed_res / max(n_res, 1)),
                              fail_rate_of_stopped=float(1 - first.resolved.mean()) if len(first) else float("nan")))
+        # baseline: plain step cap at L steps (no waste information)
+        for L in [20, 30, 40, 50, 60, 80, 100, 125, 150, 200]:
+            first = dd[dd.step == L].groupby(["submission", "instance_id"]).head(1)
+            saved_w = (first.after_share * tot.loc[first.index]).sum() + first.weight.sum()
+            rule.append(dict(split=sp, m=None, cap=L, runs_stopped=float(len(first) / nruns),
+                             weight_saved=float(saved_w / total_w),
+                             resolved_lost=float(first.resolved.sum() / max(n_res, 1)),
+                             fail_rate_of_stopped=float(1 - first.resolved.mean()) if len(first) else float("nan")))
     rule = pd.DataFrame(rule)
     rule.to_csv(os.path.join(out, "stop_rule.csv"), index=False)
     # pick m on dev: max savings with <=2% of resolved runs lost; report test at that m
-    devr = rule[(rule.split == "dev") & (rule.resolved_lost <= 0.02)]
+    devr = rule[(rule.split == "dev") & (rule.resolved_lost <= 0.02) & rule.m.notna()]
     m_star = int(devr.sort_values("weight_saved", ascending=False).m.iloc[0]) if len(devr) else None
+    devc = rule[(rule.split == "dev") & (rule.resolved_lost <= 0.02) & rule.m.isna()]
+    cap_star = int(devc.sort_values("weight_saved", ascending=False).cap.iloc[0]) if len(devc) else None
     R["stop_rule"] = dict(m_star_dev=m_star,
-                          test_at_m_star=rule[(rule.split == "test") & (rule.m == m_star)].to_dict("records"))
+                          test_at_m_star=rule[(rule.split == "test") & (rule.m == m_star)].to_dict("records"),
+                          cap_star_dev=cap_star,
+                          test_at_cap_star=rule[(rule.split == "test") & (rule.cap == cap_star)].to_dict("records"))
     # caveat: a stopped run might still have resolved had it continued; and a 'killed' run's tokens could be
     # spent on a retry. The simulation counts tokens only.
 
@@ -245,13 +291,19 @@ def main(data, out):
     fig.savefig(os.path.join(out, "fig_early_warning.png"), dpi=200)
 
     fig, ax = plt.subplots(figsize=(6, 4.2))
-    t = rule[rule.split == "test"]
-    ax.plot(t.resolved_lost * 100, t.weight_saved * 100, "-o", color="#3b6ea8")
+    t = rule[(rule.split == "test") & rule.m.notna()]
+    c = rule[(rule.split == "test") & rule.m.isna()]
+    ax.plot(t.resolved_lost * 100, t.weight_saved * 100, "-o", color="#3b6ea8", label="stop after m wasted steps")
+    ax.plot(c.resolved_lost * 100, c.weight_saved * 100, "-s", color="#999999", label="plain step cap L")
     for _, r in t.iterrows():
         ax.annotate(f"m={int(r.m)}", (r.resolved_lost * 100, r.weight_saved * 100), fontsize=7, xytext=(3, 2), textcoords="offset points")
+    for _, r in c.iterrows():
+        ax.annotate(f"L={int(r.cap)}", (r.resolved_lost * 100, r.weight_saved * 100), fontsize=7, color="#777", xytext=(3, -8), textcoords="offset points")
+    ax.legend(fontsize=8, frameon=False)
+    ax.set_xlim(0, 30)
     ax.set_xlabel("Resolved runs that would be stopped (%)")
     ax.set_ylabel("Token-weighted compute saved (%)")
-    ax.set_title("Stop after m wasted steps (test tasks)", fontsize=10)
+    ax.set_title("Stop rules on test tasks: waste-based vs step cap", fontsize=10)
     ax.spines[["top", "right"]].set_visible(False)
     fig.tight_layout()
     fig.savefig(os.path.join(out, "fig_stop_rule.png"), dpi=200)
