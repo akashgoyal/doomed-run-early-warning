@@ -90,7 +90,8 @@ def steps_from_rebench(traj: dict) -> list[dict]:
         if etype == "error_to_regenerate" and isinstance(er.get("context"), dict):
             etype = er["context"].get("type") or etype
         content = r.get("content")
-        obs = str(content) if content is not None else json.dumps(er)[:4000]
+        # no content and no error = the command printed nothing (e.g. `cat > file`, `mkdir`)
+        obs = str(content) if content is not None else (json.dumps(er)[:4000] if er else "")
         fmt = tool not in VALID_TOOLS or etype in FORMAT_ERR_TYPES
         if fmt:
             cmd = None

@@ -1,0 +1,3628 @@
+{
+ "key": {
+  "L000": {
+   "bench": "rebench",
+   "run": "swelike-py/glm-52/97c57ece-a672-43dc-a04e-1320825bdd1c",
+   "step": 64,
+   "stratum": "unflagged",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L001": {
+   "bench": "rebench",
+   "run": "swelike-py/glm-52-fix/df2d5de6-e2c3-4dfd-9d55-fa348b034aee",
+   "step": 4,
+   "stratum": "unflagged",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L002": {
+   "bench": "rebench",
+   "run": "swelike-py/claude-opus-4-7-tools-2026/250e7420-e3f6-477a-b781-6b441692606f",
+   "step": 2,
+   "stratum": "unflagged",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L003": {
+   "bench": "rebench",
+   "run": "swelike-py/deepseek-v4-flash/2b94d97f-0cc7-4fc0-a8f5-2a38c26ec07b",
+   "step": 128,
+   "stratum": "unflagged",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L004": {
+   "bench": "rebench",
+   "run": "swelike-py/laguna-m1-tools-no-demo/074b47b8-6183-45bb-bfec-7ba6507d1f37",
+   "step": 52,
+   "stratum": "unflagged",
+   "kind": "run",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L005": {
+   "bench": "rebench",
+   "run": "swelike-py/gemini-31-pro-preview-tools/ddd7206c-39dc-4d8f-8b05-0d0d5ada851e",
+   "step": 29,
+   "stratum": "unflagged",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L006": {
+   "bench": "swebench",
+   "run": "20250726_mini-v1.0.0_o4-mini-2025-04-16/pylint-dev__pylint-7277",
+   "step": 21,
+   "stratum": "flagged:timeout",
+   "kind": "edit",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": true,
+    "output_overflow": false
+   }
+  },
+  "L007": {
+   "bench": "swebench",
+   "run": "20260217_mini-v2.0.0_claude-4-5-sonnet-high/django__django-11848",
+   "step": 29,
+   "stratum": "unflagged",
+   "kind": "run",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L008": {
+   "bench": "swebench",
+   "run": "20250726_mini-v1.0.0_claude-sonnet-4-20250514/pydata__xarray-7229",
+   "step": 10,
+   "stratum": "unflagged",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L009": {
+   "bench": "swebench",
+   "run": "20260217_mini-v2.0.0_minimax-2-5-high/sympy__sympy-19040",
+   "step": 114,
+   "stratum": "flagged:timeout",
+   "kind": "run",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": true,
+    "output_overflow": false
+   }
+  },
+  "L010": {
+   "bench": "rebench",
+   "run": "swelike-py/gemini-31-pro-preview-tools/8a0623c9-2785-4bb5-bdc6-b95fd2686550",
+   "step": 7,
+   "stratum": "flagged:repeated_error",
+   "kind": "edit",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": true,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L011": {
+   "bench": "rebench",
+   "run": "swelike-py/minimax-m3-tools-2026/7cc887dd-0a42-4a39-879f-08045691e912",
+   "step": 110,
+   "stratum": "unflagged",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L012": {
+   "bench": "rebench",
+   "run": "swelike-py/ds-v4-pro-or/58a4e5c1-6127-4d64-b269-3e531cbda7ed",
+   "step": 41,
+   "stratum": "unflagged",
+   "kind": "run",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L013": {
+   "bench": "swebench",
+   "run": "20250807_mini-v1.7.0_gpt-5-nano/django__django-16631",
+   "step": 176,
+   "stratum": "flagged:exact_repeat",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": true,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L014": {
+   "bench": "rebench",
+   "run": "swelike-py/claude-opus-5-high-tools-2026/fc816900-1bd8-40ec-8489-81af93c99f6a",
+   "step": 20,
+   "stratum": "flagged:timeout",
+   "kind": "run",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": true,
+    "output_overflow": false
+   }
+  },
+  "L015": {
+   "bench": "swebench",
+   "run": "20251124_mini-v1.17.0_minimax-m2/django__django-13933",
+   "step": 123,
+   "stratum": "flagged:format_error",
+   "kind": "none",
+   "flags": {
+    "format_error": true,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L016": {
+   "bench": "swebench",
+   "run": "20260217_mini-v2.0.0_deepseek-3-2-high/sympy__sympy-18211",
+   "step": 14,
+   "stratum": "flagged:redundant_view",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": true,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L017": {
+   "bench": "rebench",
+   "run": "swelike-py/claude-opus-5-high-tools-2026/9737d60b-8148-4c1a-8e2f-1d0c2eea91a0",
+   "step": 19,
+   "stratum": "flagged:repeated_error",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": true,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L018": {
+   "bench": "rebench",
+   "run": "swelike-py/deepseek-v32-tools-no-demo/01e5d4f2-ec58-40b4-924f-d61414549874",
+   "step": 26,
+   "stratum": "unflagged",
+   "kind": "other",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L019": {
+   "bench": "swebench",
+   "run": "20260217_mini-v2.0.0_minimax-2-5-high/django__django-13315",
+   "step": 50,
+   "stratum": "unflagged",
+   "kind": "run",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L020": {
+   "bench": "rebench",
+   "run": "swelike-py/deepseek-v32-tools-no-demo/aa18acd9-1c14-45eb-9a9d-72a3e0457cce",
+   "step": 11,
+   "stratum": "flagged:format_error",
+   "kind": "none",
+   "flags": {
+    "format_error": true,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L021": {
+   "bench": "swebench",
+   "run": "20250802_mini-v1.0.0_claude-4-opus-20250514/django__django-15104",
+   "step": 3,
+   "stratum": "unflagged",
+   "kind": "edit",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L022": {
+   "bench": "rebench",
+   "run": "swelike-py/claude-opus-5-high-tools-2026/fc816900-1bd8-40ec-8489-81af93c99f6a",
+   "step": 22,
+   "stratum": "flagged:timeout",
+   "kind": "run",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": true,
+    "output_overflow": false
+   }
+  },
+  "L023": {
+   "bench": "swebench",
+   "run": "20250807_mini-v1.7.0_gpt-5-nano/django__django-16631",
+   "step": 82,
+   "stratum": "flagged:exact_repeat",
+   "kind": "other",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": true,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L024": {
+   "bench": "rebench",
+   "run": "swelike-py/gemini-31-pro-preview-tools/5b5e4c83-5e4b-445b-a869-f6e6855f58d8",
+   "step": 5,
+   "stratum": "flagged:exact_repeat",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": true,
+    "repeated_error": false,
+    "redundant_view": true,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L025": {
+   "bench": "rebench",
+   "run": "swelike-py/glm-52/3b244d5c-9824-43f7-93f1-d892838a1354",
+   "step": 53,
+   "stratum": "flagged:repeated_error",
+   "kind": "edit",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": true,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L026": {
+   "bench": "swebench",
+   "run": "20260217_mini-v2.0.0_claude-4-5-haiku-high/sympy__sympy-17655",
+   "step": 11,
+   "stratum": "flagged:redundant_view",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": true,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L027": {
+   "bench": "swebench",
+   "run": "20250807_mini-v1.7.0_gpt-5-nano/django__django-16631",
+   "step": 143,
+   "stratum": "flagged:exact_repeat",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": true,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L028": {
+   "bench": "swebench",
+   "run": "20251201_mini-v1.17.1_deepseek-v3.2-reasoner/pydata__xarray-3677",
+   "step": 35,
+   "stratum": "flagged:redundant_view",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": true,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L029": {
+   "bench": "rebench",
+   "run": "swelike-py/laguna-m1-tools-no-demo/074b47b8-6183-45bb-bfec-7ba6507d1f37",
+   "step": 87,
+   "stratum": "flagged:exact_repeat",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": true,
+    "repeated_error": false,
+    "redundant_view": true,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L030": {
+   "bench": "swebench",
+   "run": "20251201_mini-v1.17.1_deepseek-v3.2-reasoner/sympy__sympy-16597",
+   "step": 33,
+   "stratum": "unflagged",
+   "kind": "edit",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L031": {
+   "bench": "swebench",
+   "run": "20250807_mini-v1.7.0_gpt-5-nano/sympy__sympy-13974",
+   "step": 2,
+   "stratum": "unflagged",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L032": {
+   "bench": "swebench",
+   "run": "20251209_mini-v1.17.2_devstral-2512/django__django-13343",
+   "step": 7,
+   "stratum": "flagged:output_overflow",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": true
+   }
+  },
+  "L033": {
+   "bench": "rebench",
+   "run": "swelike-py/claude-opus-5-high-tools-2026/fc816900-1bd8-40ec-8489-81af93c99f6a",
+   "step": 19,
+   "stratum": "flagged:timeout",
+   "kind": "run",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": true,
+    "output_overflow": false
+   }
+  },
+  "L034": {
+   "bench": "rebench",
+   "run": "swelike-py/qwen-36-27b/a7dd872b-bcde-495c-a977-7beae3fb79db",
+   "step": 137,
+   "stratum": "unflagged",
+   "kind": "edit",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L035": {
+   "bench": "rebench",
+   "run": "swelike-py/glm-51-tools-no-demo/9ffaa146-6cf9-4856-bff9-bee55dd11ab2",
+   "step": 9,
+   "stratum": "unflagged",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L036": {
+   "bench": "swebench",
+   "run": "20260217_mini-v2.0.0_deepseek-3-2-high/sympy__sympy-19783",
+   "step": 32,
+   "stratum": "unflagged",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L037": {
+   "bench": "rebench",
+   "run": "swelike-py/kimi-k26-tools-no-demo/5ce3cf98-1e4b-474b-8b9e-1c10c4208cbf",
+   "step": 42,
+   "stratum": "flagged:repeated_error",
+   "kind": "edit",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": true,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L038": {
+   "bench": "swebench",
+   "run": "20251125_mini-v1.17.1_claude-haiku-4-5-20251001/astropy__astropy-14096",
+   "step": 11,
+   "stratum": "unflagged",
+   "kind": "run",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L039": {
+   "bench": "swebench",
+   "run": "20251201_mini-v1.17.1_glm-4.6/django__django-16662",
+   "step": 4,
+   "stratum": "flagged:output_overflow",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": true
+   }
+  },
+  "L040": {
+   "bench": "swebench",
+   "run": "20260217_mini-v2.0.0_minimax-2-5-high/matplotlib__matplotlib-24637",
+   "step": 15,
+   "stratum": "flagged:timeout",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": true,
+    "output_overflow": false
+   }
+  },
+  "L041": {
+   "bench": "rebench",
+   "run": "swelike-py/gemini-31-pro-preview-tools/6c7a9bc4-70e7-400a-b3fd-c0ddca39feea",
+   "step": 8,
+   "stratum": "unflagged",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L042": {
+   "bench": "rebench",
+   "run": "swelike-py/laguna-m1-tools-no-demo/f76fdc14-b7fe-4604-a34a-a4612b5c1b2b",
+   "step": 40,
+   "stratum": "flagged:exact_repeat",
+   "kind": "other",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": true,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L043": {
+   "bench": "rebench",
+   "run": "swelike-py/qwen-36-moe-35b/ac6abb34-d0af-472e-876c-3957b943a0a0",
+   "step": 18,
+   "stratum": "flagged:redundant_view",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": true,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L044": {
+   "bench": "rebench",
+   "run": "swelike-py/minimax-m3-tools-2026/09c88f54-39cb-4be2-a9c5-1976f8b292af",
+   "step": 76,
+   "stratum": "unflagged",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L045": {
+   "bench": "swebench",
+   "run": "20260217_mini-v2.0.0_glm-5-high/django__django-11451",
+   "step": 30,
+   "stratum": "flagged:repeated_error",
+   "kind": "other",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": true,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L046": {
+   "bench": "rebench",
+   "run": "swelike-py/claude-opus-5-high-tools-2026/9737d60b-8148-4c1a-8e2f-1d0c2eea91a0",
+   "step": 31,
+   "stratum": "flagged:timeout",
+   "kind": "run",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": true,
+    "output_overflow": false
+   }
+  },
+  "L047": {
+   "bench": "swebench",
+   "run": "20260217_mini-v2.0.0_glm-5-high/django__django-15554",
+   "step": 98,
+   "stratum": "flagged:redundant_view",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": true,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L048": {
+   "bench": "swebench",
+   "run": "20251120_mini-v1.15.0_gpt-5.1-2025-11-13/pydata__xarray-4687",
+   "step": 7,
+   "stratum": "flagged:output_overflow",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": true
+   }
+  },
+  "L049": {
+   "bench": "rebench",
+   "run": "swelike-py/gpt-55-2026-04-23-xhigh-tools-2026/9a25e059-b282-4602-8f43-765c4d12b4f8",
+   "step": 12,
+   "stratum": "flagged:repeated_error",
+   "kind": "edit",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": true,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L050": {
+   "bench": "swebench",
+   "run": "20251209_mini-v1.17.2_devstral-small-2512/django__django-12308",
+   "step": 45,
+   "stratum": "unflagged",
+   "kind": "edit",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L051": {
+   "bench": "swebench",
+   "run": "20251209_mini-v1.17.2_devstral-2512/django__django-13343",
+   "step": 119,
+   "stratum": "flagged:format_error",
+   "kind": "none",
+   "flags": {
+    "format_error": true,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L052": {
+   "bench": "swebench",
+   "run": "20260217_mini-v2.0.0_glm-5-high/django__django-11451",
+   "step": 27,
+   "stratum": "flagged:repeated_error",
+   "kind": "other",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": true,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L053": {
+   "bench": "swebench",
+   "run": "20260217_mini-v2.0.0_kimi-k2-5-high/django__django-11555",
+   "step": 10,
+   "stratum": "flagged:exact_repeat",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": true,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L054": {
+   "bench": "rebench",
+   "run": "swelike-py/kimi-k26-tools-no-demo/6d7f592f-3bd7-42b5-97ab-21c5bcc0a76b",
+   "step": 53,
+   "stratum": "unflagged",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L055": {
+   "bench": "swebench",
+   "run": "20250807_mini-v1.7.0_gpt-5-nano/sphinx-doc__sphinx-8548",
+   "step": 129,
+   "stratum": "unflagged",
+   "kind": "run",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L056": {
+   "bench": "rebench",
+   "run": "swelike-py/claude-opus-5-high-tools-2026/fc816900-1bd8-40ec-8489-81af93c99f6a",
+   "step": 35,
+   "stratum": "flagged:timeout",
+   "kind": "run",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": true,
+    "output_overflow": false
+   }
+  },
+  "L057": {
+   "bench": "swebench",
+   "run": "20251124_mini-v1.17.0_minimax-m2/django__django-13933",
+   "step": 73,
+   "stratum": "flagged:exact_repeat",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": true,
+    "repeated_error": false,
+    "redundant_view": true,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L058": {
+   "bench": "swebench",
+   "run": "20251125_mini-v1.17.1_claude-haiku-4-5-20251001/sphinx-doc__sphinx-9461",
+   "step": 49,
+   "stratum": "unflagged",
+   "kind": "edit",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L059": {
+   "bench": "rebench",
+   "run": "swelike-py/gemini-31-pro-preview-tools/2720b0b8-ed83-4e9b-9daf-d7279cdccd12",
+   "step": 50,
+   "stratum": "unflagged",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L060": {
+   "bench": "rebench",
+   "run": "swelike-py/qwen-36-27b/2b222710-f6c2-4c98-8647-c1b50474f2e6",
+   "step": 20,
+   "stratum": "unflagged",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L061": {
+   "bench": "swebench",
+   "run": "20251209_mini-v1.17.2_devstral-2512/sympy__sympy-24661",
+   "step": 16,
+   "stratum": "unflagged",
+   "kind": "run",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L062": {
+   "bench": "swebench",
+   "run": "20251201_mini-v1.17.1_deepseek-v3.2-reasoner/scikit-learn__scikit-learn-12973",
+   "step": 11,
+   "stratum": "flagged:redundant_view",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": true,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L063": {
+   "bench": "rebench",
+   "run": "swelike-py/ds-v4-pro-or/97a31da0-3a4a-4935-8395-de6799ed6451",
+   "step": 1,
+   "stratum": "unflagged",
+   "kind": "edit",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L064": {
+   "bench": "swebench",
+   "run": "20260217_mini-v2.0.0_claude-4-5-sonnet-high/matplotlib__matplotlib-21568",
+   "step": 5,
+   "stratum": "flagged:timeout",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": true,
+    "output_overflow": false
+   }
+  },
+  "L065": {
+   "bench": "swebench",
+   "run": "20250726_mini-v1.0.0_o3-2025-04-16/django__django-15563",
+   "step": 73,
+   "stratum": "flagged:repeated_error",
+   "kind": "edit",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": true,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L066": {
+   "bench": "rebench",
+   "run": "swelike-py/glm-52/7b890a8c-68c3-45d3-8af9-4a21de56820f",
+   "step": 38,
+   "stratum": "unflagged",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L067": {
+   "bench": "rebench",
+   "run": "swelike-py/ds-v4-pro-or/3a2b3c36-531b-4f1e-9a58-6bff3311a98f",
+   "step": 30,
+   "stratum": "flagged:exact_repeat",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": true,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L068": {
+   "bench": "rebench",
+   "run": "swelike-py/qwen-36-moe-35b/90d80ef7-a060-4f94-ad87-b50c5ae23bae",
+   "step": 17,
+   "stratum": "flagged:format_error",
+   "kind": "none",
+   "flags": {
+    "format_error": true,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L069": {
+   "bench": "rebench",
+   "run": "swelike-py/deepseek-v32-tools-no-demo/3d289fbd-9e56-4c17-ae46-25bede2b632c",
+   "step": 91,
+   "stratum": "flagged:format_error",
+   "kind": "none",
+   "flags": {
+    "format_error": true,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L070": {
+   "bench": "swebench",
+   "run": "20260217_mini-v2.0.0_deepseek-3-2-high/django__django-16642",
+   "step": 58,
+   "stratum": "unflagged",
+   "kind": "edit",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L071": {
+   "bench": "swebench",
+   "run": "20250807_mini-v1.7.0_gpt-5-nano/sympy__sympy-13974",
+   "step": 47,
+   "stratum": "flagged:exact_repeat",
+   "kind": "run",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": true,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L072": {
+   "bench": "swebench",
+   "run": "20251124_mini-v1.16.0_gpt-5.1-codex/matplotlib__matplotlib-24627",
+   "step": 25,
+   "stratum": "unflagged",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L073": {
+   "bench": "rebench",
+   "run": "swelike-py/mimo-v2.5-pro/8ca1aade-0efd-44a7-a52b-0b2d3c2e71b6",
+   "step": 24,
+   "stratum": "flagged:format_error",
+   "kind": "none",
+   "flags": {
+    "format_error": true,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L074": {
+   "bench": "swebench",
+   "run": "20251210_mini-v1.17.2_kimi-k2-thinking/django__django-15930",
+   "step": 48,
+   "stratum": "unflagged",
+   "kind": "run",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L075": {
+   "bench": "swebench",
+   "run": "20260217_mini-v2.0.0_glm-5-high/django__django-11451",
+   "step": 29,
+   "stratum": "flagged:repeated_error",
+   "kind": "other",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": true,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L076": {
+   "bench": "rebench",
+   "run": "swelike-py/kimi-k26-tools-no-demo/33f87615-7233-4d6b-bdaa-ffd2f3d4d15b",
+   "step": 42,
+   "stratum": "flagged:repeated_error",
+   "kind": "edit",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": true,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L077": {
+   "bench": "swebench",
+   "run": "20250802_mini-v1.0.0_claude-4-opus-20250514/django__django-15104",
+   "step": 7,
+   "stratum": "unflagged",
+   "kind": "edit",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L078": {
+   "bench": "swebench",
+   "run": "20260217_mini-v2.0.0_gpt-5-2-high/pytest-dev__pytest-5787",
+   "step": 33,
+   "stratum": "unflagged",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L079": {
+   "bench": "swebench",
+   "run": "20260226_mini-v2.0.0_gemini-3-pro-high/django__django-15973",
+   "step": 33,
+   "stratum": "unflagged",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L080": {
+   "bench": "swebench",
+   "run": "20260217_mini-v2.0.0_gemini-3-flash-high/sphinx-doc__sphinx-9229",
+   "step": 51,
+   "stratum": "unflagged",
+   "kind": "edit",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L081": {
+   "bench": "swebench",
+   "run": "20250807_mini-v1.7.0_gpt-5-nano/sphinx-doc__sphinx-8548",
+   "step": 67,
+   "stratum": "flagged:repeated_error",
+   "kind": "run",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": true,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L082": {
+   "bench": "rebench",
+   "run": "swelike-py/claude-sonnet-4-6-tools-2026/d62e173b-acb7-462b-96c5-6db45d3928c3",
+   "step": 8,
+   "stratum": "unflagged",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L083": {
+   "bench": "swebench",
+   "run": "20260217_mini-v2.0.0_kimi-k2-5-high/sympy__sympy-14531",
+   "step": 3,
+   "stratum": "flagged:output_overflow",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": true
+   }
+  },
+  "L084": {
+   "bench": "rebench",
+   "run": "swelike-py/ds-v4-pro-or/4526cb1f-f490-45fc-a69b-2d715c247071",
+   "step": 4,
+   "stratum": "flagged:format_error",
+   "kind": "none",
+   "flags": {
+    "format_error": true,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L085": {
+   "bench": "rebench",
+   "run": "swelike-py/gemini-31-pro-preview-tools/4ea5be96-0485-4cf4-813c-253d27c1c448",
+   "step": 13,
+   "stratum": "flagged:repeated_error",
+   "kind": "edit",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": true,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L086": {
+   "bench": "swebench",
+   "run": "20251209_mini-v1.17.2_devstral-2512/django__django-13343",
+   "step": 145,
+   "stratum": "flagged:format_error",
+   "kind": "none",
+   "flags": {
+    "format_error": true,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L087": {
+   "bench": "rebench",
+   "run": "swelike-py/laguna-m1-tools-no-demo/357d26b6-f3e8-4670-ac43-e12c9add1e9f",
+   "step": 61,
+   "stratum": "unflagged",
+   "kind": "run",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L088": {
+   "bench": "swebench",
+   "run": "20260217_mini-v2.0.0_glm-5-high/django__django-15554",
+   "step": 52,
+   "stratum": "flagged:repeated_error",
+   "kind": "other",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": true,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L089": {
+   "bench": "swebench",
+   "run": "20260217_mini-v2.0.0_minimax-2-5-high/sphinx-doc__sphinx-8120",
+   "step": 33,
+   "stratum": "unflagged",
+   "kind": "edit",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L090": {
+   "bench": "rebench",
+   "run": "swelike-py/deepseek-v32-tools-no-demo/5fd2b766-874a-42ef-a494-bcadebb76e3b",
+   "step": 28,
+   "stratum": "flagged:redundant_view",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": true,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L091": {
+   "bench": "rebench",
+   "run": "swelike-py/gemini-31-pro-preview-tools/0e1912fe-9af2-4701-990c-aaaddc853cdc",
+   "step": 65,
+   "stratum": "unflagged",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L092": {
+   "bench": "rebench",
+   "run": "swelike-py/qwen-36-27b/e2794c56-f85a-4913-bcc8-c20ee9f77755",
+   "step": 10,
+   "stratum": "unflagged",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L093": {
+   "bench": "swebench",
+   "run": "20251209_mini-v1.17.2_devstral-small-2512/django__django-11815",
+   "step": 60,
+   "stratum": "flagged:exact_repeat",
+   "kind": "edit",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": true,
+    "repeated_error": true,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L094": {
+   "bench": "rebench",
+   "run": "swelike-py/claude-opus-5-high-tools-2026/fc816900-1bd8-40ec-8489-81af93c99f6a",
+   "step": 21,
+   "stratum": "flagged:timeout",
+   "kind": "run",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": true,
+    "output_overflow": false
+   }
+  },
+  "L095": {
+   "bench": "rebench",
+   "run": "swelike-py/gemini-31-pro-preview-tools/9d4972ff-d499-460f-ab37-a4be1b5b8122",
+   "step": 27,
+   "stratum": "unflagged",
+   "kind": "edit",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L096": {
+   "bench": "rebench",
+   "run": "swelike-py/claude-opus-4-6-tools-2026/30c3ddd7-3697-4091-9fab-2cfdbf18f8af",
+   "step": 43,
+   "stratum": "unflagged",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L097": {
+   "bench": "swebench",
+   "run": "20260217_mini-v2.0.0_gemini-3-flash-high/astropy__astropy-8872",
+   "step": 51,
+   "stratum": "flagged:repeated_error",
+   "kind": "edit",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": true,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": true
+   }
+  },
+  "L098": {
+   "bench": "swebench",
+   "run": "20260217_mini-v2.0.0_claude-4-5-haiku-high/pydata__xarray-4687",
+   "step": 35,
+   "stratum": "flagged:redundant_view",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": true,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L099": {
+   "bench": "swebench",
+   "run": "20260217_mini-v2.0.0_minimax-2-5-high/django__django-16950",
+   "step": 17,
+   "stratum": "unflagged",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L100": {
+   "bench": "swebench",
+   "run": "20251201_mini-v1.17.1_glm-4.6/django__django-14351",
+   "step": 85,
+   "stratum": "unflagged",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L101": {
+   "bench": "rebench",
+   "run": "swelike-py/claude-sonnet-4-6-tools-2026/6327b41a-c479-4da2-b44b-1dc0b50c4495",
+   "step": 10,
+   "stratum": "flagged:redundant_view",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": true,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L102": {
+   "bench": "swebench",
+   "run": "20250726_mini-v1.0.0_o3-2025-04-16/django__django-15916",
+   "step": 3,
+   "stratum": "unflagged",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L103": {
+   "bench": "rebench",
+   "run": "swelike-py/claude-opus-4-8-xhigh-tools-2026/58591335-8f71-4af2-ae37-a3bf58aacb85",
+   "step": 70,
+   "stratum": "unflagged",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L104": {
+   "bench": "rebench",
+   "run": "swelike-py/kimi-k26-tools-no-demo/6d7f592f-3bd7-42b5-97ab-21c5bcc0a76b",
+   "step": 22,
+   "stratum": "unflagged",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L105": {
+   "bench": "rebench",
+   "run": "swelike-py/claude-opus-4-8-xhigh-tools-2026/87c322c0-0d22-4094-aee3-63f624e21b33",
+   "step": 0,
+   "stratum": "unflagged",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L106": {
+   "bench": "swebench",
+   "run": "20251209_mini-v1.17.2_devstral-2512/matplotlib__matplotlib-23299",
+   "step": 13,
+   "stratum": "flagged:format_error",
+   "kind": "none",
+   "flags": {
+    "format_error": true,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L107": {
+   "bench": "rebench",
+   "run": "swelike-py/claude-opus-4-8-xhigh-tools-2026/0b3807e7-f08f-49f7-a998-f701a4881af2",
+   "step": 11,
+   "stratum": "unflagged",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L108": {
+   "bench": "rebench",
+   "run": "swelike-py/laguna-m1-tools-no-demo/074b47b8-6183-45bb-bfec-7ba6507d1f37",
+   "step": 124,
+   "stratum": "flagged:exact_repeat",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": true,
+    "repeated_error": false,
+    "redundant_view": true,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L109": {
+   "bench": "rebench",
+   "run": "swelike-py/glm-51-tools-no-demo/91293538-5cd2-41ca-9e8f-a1338ca28308",
+   "step": 15,
+   "stratum": "unflagged",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L110": {
+   "bench": "swebench",
+   "run": "20250929_mini-v1.13.3_sonnet-4-5-20250929/django__django-14404",
+   "step": 16,
+   "stratum": "unflagged",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L111": {
+   "bench": "swebench",
+   "run": "20251120_mini-v1.15.0_gpt-5.1-2025-11-13/pydata__xarray-4687",
+   "step": 32,
+   "stratum": "flagged:format_error",
+   "kind": "none",
+   "flags": {
+    "format_error": true,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L112": {
+   "bench": "rebench",
+   "run": "swelike-py/claude-sonnet-4-6-tools-2026/6327b41a-c479-4da2-b44b-1dc0b50c4495",
+   "step": 15,
+   "stratum": "flagged:redundant_view",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": true,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L113": {
+   "bench": "swebench",
+   "run": "20251124_mini-v1.17.0_minimax-m2/sympy__sympy-21847",
+   "step": 13,
+   "stratum": "unflagged",
+   "kind": "run",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L114": {
+   "bench": "rebench",
+   "run": "swelike-py/ds-v4-pro-or/97a31da0-3a4a-4935-8395-de6799ed6451",
+   "step": 25,
+   "stratum": "flagged:output_overflow",
+   "kind": "edit",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": true
+   }
+  },
+  "L115": {
+   "bench": "swebench",
+   "run": "20260217_mini-v2.0.0_gemini-3-flash-high/django__django-14007",
+   "step": 49,
+   "stratum": "unflagged",
+   "kind": "edit",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L116": {
+   "bench": "rebench",
+   "run": "swelike-py/deepseek-v4-flash/f900d185-6d3a-43e8-8b67-675ef79b8ba0",
+   "step": 31,
+   "stratum": "unflagged",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L117": {
+   "bench": "swebench",
+   "run": "20251201_mini-v1.17.1_glm-4.6/django__django-14999",
+   "step": 29,
+   "stratum": "unflagged",
+   "kind": "edit",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L118": {
+   "bench": "rebench",
+   "run": "swelike-py/claude-opus-4-6-tools-2026/b5caad39-ef99-4ae4-8f65-15a3a73dad2f",
+   "step": 47,
+   "stratum": "flagged:exact_repeat",
+   "kind": "other",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": true,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L119": {
+   "bench": "rebench",
+   "run": "swelike-py/ds-v4-pro-or/3a2b3c36-531b-4f1e-9a58-6bff3311a98f",
+   "step": 46,
+   "stratum": "unflagged",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L120": {
+   "bench": "rebench",
+   "run": "swelike-py/mimo-v2.5-pro/8ca1aade-0efd-44a7-a52b-0b2d3c2e71b6",
+   "step": 14,
+   "stratum": "flagged:output_overflow",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": true
+   }
+  },
+  "L121": {
+   "bench": "rebench",
+   "run": "swelike-py/claude-opus-4-8-xhigh-tools-2026/91614216-efb7-4352-958e-246ed9814175",
+   "step": 13,
+   "stratum": "unflagged",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L122": {
+   "bench": "swebench",
+   "run": "20251217_mini-v1.17.3_gemini-3-flash-preview/django__django-12754",
+   "step": 28,
+   "stratum": "unflagged",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L123": {
+   "bench": "swebench",
+   "run": "20260217_mini-v2.0.0_kimi-k2-5-high/sphinx-doc__sphinx-11510",
+   "step": 19,
+   "stratum": "unflagged",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L124": {
+   "bench": "swebench",
+   "run": "20250807_mini-v1.7.0_gpt-5-mini/sympy__sympy-20428",
+   "step": 13,
+   "stratum": "flagged:output_overflow",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": true
+   }
+  },
+  "L125": {
+   "bench": "rebench",
+   "run": "swelike-py/claude-opus-5-high-tools-2026/fc816900-1bd8-40ec-8489-81af93c99f6a",
+   "step": 37,
+   "stratum": "flagged:timeout",
+   "kind": "run",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": true,
+    "output_overflow": false
+   }
+  },
+  "L126": {
+   "bench": "rebench",
+   "run": "swelike-py/gemma-4-31B/72bd2720-d035-4b87-81d8-0c90905a065f",
+   "step": 24,
+   "stratum": "flagged:exact_repeat",
+   "kind": "other",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": true,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L127": {
+   "bench": "rebench",
+   "run": "swelike-py/glm-52-fix/f092f2fb-124f-455a-8989-2e65274970e7",
+   "step": 10,
+   "stratum": "unflagged",
+   "kind": "run",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L128": {
+   "bench": "swebench",
+   "run": "20250807_mini-v1.7.0_gpt-5-nano/pytest-dev__pytest-5840",
+   "step": 10,
+   "stratum": "unflagged",
+   "kind": "run",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L129": {
+   "bench": "rebench",
+   "run": "swelike-py/mimo-v2.5-pro/8ca1aade-0efd-44a7-a52b-0b2d3c2e71b6",
+   "step": 7,
+   "stratum": "flagged:output_overflow",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": true
+   }
+  },
+  "L130": {
+   "bench": "swebench",
+   "run": "20251124_mini-v1.16.0_claude-opus-4-5-20251101/sympy__sympy-14531",
+   "step": 32,
+   "stratum": "unflagged",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L131": {
+   "bench": "swebench",
+   "run": "20260217_mini-v2.0.0_claude-4-5-sonnet-high/matplotlib__matplotlib-21568",
+   "step": 55,
+   "stratum": "flagged:timeout",
+   "kind": "run",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": true,
+    "output_overflow": false
+   }
+  },
+  "L132": {
+   "bench": "swebench",
+   "run": "20260217_mini-v2.0.0_glm-5-high/django__django-14053",
+   "step": 58,
+   "stratum": "flagged:redundant_view",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": true,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L133": {
+   "bench": "swebench",
+   "run": "20250929_mini-v1.13.3_sonnet-4-5-20250929/django__django-12754",
+   "step": 41,
+   "stratum": "unflagged",
+   "kind": "edit",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L134": {
+   "bench": "swebench",
+   "run": "20251209_mini-v1.17.2_devstral-2512/django__django-13343",
+   "step": 135,
+   "stratum": "flagged:format_error",
+   "kind": "none",
+   "flags": {
+    "format_error": true,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L135": {
+   "bench": "swebench",
+   "run": "20251118_mini-v1.15.0_gemini-3-pro-preview-20251118/django__django-16595",
+   "step": 13,
+   "stratum": "flagged:redundant_view",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": true,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L136": {
+   "bench": "rebench",
+   "run": "swelike-py/deepseek-v32-tools-no-demo/8774976f-dadc-4dd4-ae13-bb7f1ee83bcf",
+   "step": 10,
+   "stratum": "flagged:timeout",
+   "kind": "other",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": true,
+    "output_overflow": false
+   }
+  },
+  "L137": {
+   "bench": "rebench",
+   "run": "swelike-py/glm-52/d7049c36-3e22-4f08-b6cc-afc0e781ce87",
+   "step": 29,
+   "stratum": "unflagged",
+   "kind": "run",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L138": {
+   "bench": "rebench",
+   "run": "swelike-py/ds-v4-pro-or/c2d0d369-0a5e-40c0-8aa5-32dead02f827",
+   "step": 53,
+   "stratum": "unflagged",
+   "kind": "edit",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L139": {
+   "bench": "rebench",
+   "run": "swelike-py/gpt-55-2026-04-23-xhigh-tools-2026/d066a4b2-2700-4411-8382-fdc4f3d5eef6",
+   "step": 11,
+   "stratum": "flagged:output_overflow",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": true
+   }
+  },
+  "L140": {
+   "bench": "rebench",
+   "run": "swelike-py/minimax-m3-tools-2026/ec9c6c32-3a25-47d3-a8a8-2624622de0ca",
+   "step": 120,
+   "stratum": "flagged:timeout",
+   "kind": "run",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": true,
+    "output_overflow": false
+   }
+  },
+  "L141": {
+   "bench": "swebench",
+   "run": "20250807_mini-v1.7.0_gpt-5-nano/django__django-16631",
+   "step": 100,
+   "stratum": "flagged:exact_repeat",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": true,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L142": {
+   "bench": "swebench",
+   "run": "20250726_mini-v1.0.0_o4-mini-2025-04-16/pylint-dev__pylint-7277",
+   "step": 13,
+   "stratum": "unflagged",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L143": {
+   "bench": "rebench",
+   "run": "swelike-py/qwen-36-moe-35b/ac6abb34-d0af-472e-876c-3957b943a0a0",
+   "step": 16,
+   "stratum": "flagged:redundant_view",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": true,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L144": {
+   "bench": "swebench",
+   "run": "20260217_mini-v2.0.0_minimax-2-5-high/matplotlib__matplotlib-24637",
+   "step": 43,
+   "stratum": "flagged:timeout",
+   "kind": "other",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": true,
+    "output_overflow": false
+   }
+  },
+  "L145": {
+   "bench": "rebench",
+   "run": "swelike-py/gemma-4-31B/1eb66aaf-7d1b-43da-aed2-52ce6fa0067a",
+   "step": 4,
+   "stratum": "flagged:output_overflow",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": true
+   }
+  },
+  "L146": {
+   "bench": "rebench",
+   "run": "swelike-py/claude-opus-4-6-tools-2026/401526d0-58e4-4112-8d1e-0369e977be0b",
+   "step": 16,
+   "stratum": "unflagged",
+   "kind": "other",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L147": {
+   "bench": "swebench",
+   "run": "20250726_mini-v1.0.0_o3-2025-04-16/django__django-15563",
+   "step": 68,
+   "stratum": "flagged:repeated_error",
+   "kind": "edit",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": true,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L148": {
+   "bench": "rebench",
+   "run": "swelike-py/gemma-4-31B/72bd2720-d035-4b87-81d8-0c90905a065f",
+   "step": 9,
+   "stratum": "flagged:exact_repeat",
+   "kind": "other",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": true,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L149": {
+   "bench": "rebench",
+   "run": "swelike-py/minimax-m3-tools-2026/7cc887dd-0a42-4a39-879f-08045691e912",
+   "step": 37,
+   "stratum": "flagged:format_error",
+   "kind": "none",
+   "flags": {
+    "format_error": true,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L150": {
+   "bench": "swebench",
+   "run": "20251211_mini-v1.17.2_gpt-5.2-2025-12-11/sympy__sympy-15976",
+   "step": 15,
+   "stratum": "unflagged",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L151": {
+   "bench": "swebench",
+   "run": "20250807_mini-v1.7.0_gpt-oss-120b/pytest-dev__pytest-5631",
+   "step": 24,
+   "stratum": "flagged:timeout",
+   "kind": "run",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": true,
+    "output_overflow": false
+   }
+  },
+  "L152": {
+   "bench": "swebench",
+   "run": "20251118_mini-v1.15.0_gemini-3-pro-preview-20251118/scikit-learn__scikit-learn-14710",
+   "step": 30,
+   "stratum": "flagged:timeout",
+   "kind": "run",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": true,
+    "output_overflow": false
+   }
+  },
+  "L153": {
+   "bench": "rebench",
+   "run": "swelike-py/minimax-m3-tools-2026/6e62e0de-1f04-411b-98a1-4ad08b639097",
+   "step": 42,
+   "stratum": "unflagged",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L154": {
+   "bench": "swebench",
+   "run": "20260217_mini-v2.0.0_kimi-k2-5-high/django__django-11555",
+   "step": 48,
+   "stratum": "unflagged",
+   "kind": "run",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L155": {
+   "bench": "swebench",
+   "run": "20260217_mini-v2.0.0_glm-5-high/django__django-14053",
+   "step": 34,
+   "stratum": "unflagged",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L156": {
+   "bench": "rebench",
+   "run": "swelike-py/glm-47-tools-no-demo/fded0ef3-55e9-43ea-a38b-372c06ca5d1b",
+   "step": 40,
+   "stratum": "flagged:output_overflow",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": true
+   }
+  },
+  "L157": {
+   "bench": "swebench",
+   "run": "20250822_mini-v1.9.1_glm-4.5/sphinx-doc__sphinx-7440",
+   "step": 4,
+   "stratum": "unflagged",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L158": {
+   "bench": "rebench",
+   "run": "swelike-py/gemini-3-5-flash-tools/9f182ae5-9b32-4f71-830f-f7ce89606e7f",
+   "step": 45,
+   "stratum": "unflagged",
+   "kind": "run",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L159": {
+   "bench": "swebench",
+   "run": "20251125_mini-v1.17.1_claude-haiku-4-5-20251001/sympy__sympy-22456",
+   "step": 31,
+   "stratum": "unflagged",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L160": {
+   "bench": "rebench",
+   "run": "swelike-py/mimo-v2.5-pro/8d33b47d-eec2-4a16-9511-a643dddadc89",
+   "step": 32,
+   "stratum": "unflagged",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L161": {
+   "bench": "swebench",
+   "run": "20260217_mini-v2.0.0_claude-4-5-sonnet-high/django__django-11885",
+   "step": 37,
+   "stratum": "unflagged",
+   "kind": "edit",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L162": {
+   "bench": "rebench",
+   "run": "swelike-py/glm-51-tools-no-demo/9ffaa146-6cf9-4856-bff9-bee55dd11ab2",
+   "step": 4,
+   "stratum": "flagged:output_overflow",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": true
+   }
+  },
+  "L163": {
+   "bench": "swebench",
+   "run": "20251124_mini-v1.17.0_minimax-m2/sympy__sympy-21847",
+   "step": 18,
+   "stratum": "flagged:output_overflow",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": true
+   }
+  },
+  "L164": {
+   "bench": "swebench",
+   "run": "20250726_mini-v1.0.0_o3-2025-04-16/django__django-15563",
+   "step": 74,
+   "stratum": "flagged:repeated_error",
+   "kind": "edit",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": true,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L165": {
+   "bench": "rebench",
+   "run": "swelike-py/claude-sonnet-4-6-tools-2026/79d11a31-48ce-49fb-9b78-3c208cd9a661",
+   "step": 37,
+   "stratum": "unflagged",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L166": {
+   "bench": "swebench",
+   "run": "20251201_mini-v1.17.1_deepseek-v3.2-reasoner/sympy__sympy-16597",
+   "step": 83,
+   "stratum": "unflagged",
+   "kind": "edit",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L167": {
+   "bench": "rebench",
+   "run": "swelike-py/claude-opus-4-7-tools-2026/44a70bc7-8041-46dd-b356-3827b8cf7e72",
+   "step": 62,
+   "stratum": "flagged:format_error",
+   "kind": "none",
+   "flags": {
+    "format_error": true,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L168": {
+   "bench": "rebench",
+   "run": "swelike-py/claude-opus-4-6-tools-2026/5c75b734-f313-43b6-8503-1c05a0b68418",
+   "step": 5,
+   "stratum": "unflagged",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L169": {
+   "bench": "swebench",
+   "run": "20250726_mini-v1.0.0_o4-mini-2025-04-16/django__django-13089",
+   "step": 6,
+   "stratum": "unflagged",
+   "kind": "edit",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L170": {
+   "bench": "rebench",
+   "run": "swelike-py/ds-v4-pro-or/79a606a5-1cf8-4977-8f73-1e195e0e5ba8",
+   "step": 26,
+   "stratum": "unflagged",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L171": {
+   "bench": "rebench",
+   "run": "swelike-py/laguna-m1-tools-no-demo/074b47b8-6183-45bb-bfec-7ba6507d1f37",
+   "step": 95,
+   "stratum": "flagged:exact_repeat",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": true,
+    "repeated_error": false,
+    "redundant_view": true,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L172": {
+   "bench": "rebench",
+   "run": "swelike-py/qwen-36-27b/0bf8dc76-b630-4fa7-97c6-3e65c8203ac8",
+   "step": 40,
+   "stratum": "unflagged",
+   "kind": "other",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L173": {
+   "bench": "swebench",
+   "run": "20250726_mini-v1.0.0_o3-2025-04-16/django__django-15916",
+   "step": 6,
+   "stratum": "unflagged",
+   "kind": "other",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L174": {
+   "bench": "rebench",
+   "run": "swelike-py/claude-opus-4-8-tools-2026/3abfc781-3e02-4b18-83a2-d2046ff014e5",
+   "step": 22,
+   "stratum": "unflagged",
+   "kind": "edit",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L175": {
+   "bench": "swebench",
+   "run": "20260217_mini-v2.0.0_claude-4-5-sonnet-high/django__django-15380",
+   "step": 16,
+   "stratum": "unflagged",
+   "kind": "edit",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L176": {
+   "bench": "rebench",
+   "run": "swelike-py/laguna-m1-tools-no-demo/982c51dc-1b54-48da-bd96-ac09b8dda8b0",
+   "step": 223,
+   "stratum": "unflagged",
+   "kind": "run",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L177": {
+   "bench": "swebench",
+   "run": "20251211_mini-v1.17.2_gpt-5.2-2025-12-11-high/django__django-15973",
+   "step": 24,
+   "stratum": "unflagged",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L178": {
+   "bench": "rebench",
+   "run": "swelike-py/qwen35-397b-a17b-tools-no-demo/ad985171-714e-4466-b2d5-f28878ba98a8",
+   "step": 55,
+   "stratum": "flagged:repeated_error",
+   "kind": "edit",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": true,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L179": {
+   "bench": "swebench",
+   "run": "20260226_mini-v2.0.0_gemini-3-pro-high/matplotlib__matplotlib-25287",
+   "step": 44,
+   "stratum": "unflagged",
+   "kind": "run",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L180": {
+   "bench": "swebench",
+   "run": "20260217_mini-v2.0.0_minimax-2-5-high/matplotlib__matplotlib-24637",
+   "step": 36,
+   "stratum": "flagged:timeout",
+   "kind": "run",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": true,
+    "output_overflow": false
+   }
+  },
+  "L181": {
+   "bench": "swebench",
+   "run": "20251124_mini-v1.16.0_gpt-5.1-codex/matplotlib__matplotlib-24627",
+   "step": 8,
+   "stratum": "unflagged",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L182": {
+   "bench": "swebench",
+   "run": "20251209_mini-v1.17.2_devstral-2512/django__django-11477",
+   "step": 33,
+   "stratum": "flagged:format_error",
+   "kind": "none",
+   "flags": {
+    "format_error": true,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L183": {
+   "bench": "rebench",
+   "run": "swelike-py/glm-52/7b890a8c-68c3-45d3-8af9-4a21de56820f",
+   "step": 54,
+   "stratum": "flagged:repeated_error",
+   "kind": "edit",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": true,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L184": {
+   "bench": "swebench",
+   "run": "20250807_mini-v1.7.0_gpt-5-mini/django__django-13297",
+   "step": 2,
+   "stratum": "flagged:output_overflow",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": true
+   }
+  },
+  "L185": {
+   "bench": "swebench",
+   "run": "20251217_mini-v1.17.3_gemini-3-flash-preview/sphinx-doc__sphinx-9461",
+   "step": 108,
+   "stratum": "unflagged",
+   "kind": "edit",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L186": {
+   "bench": "rebench",
+   "run": "swelike-py/deepseek-v32-tools-no-demo/23c5c896-d979-42c6-880a-cd42fc13e584",
+   "step": 14,
+   "stratum": "flagged:format_error",
+   "kind": "none",
+   "flags": {
+    "format_error": true,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L187": {
+   "bench": "swebench",
+   "run": "20251124_mini-v1.17.0_minimax-m2/django__django-13933",
+   "step": 114,
+   "stratum": "flagged:format_error",
+   "kind": "none",
+   "flags": {
+    "format_error": true,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L188": {
+   "bench": "rebench",
+   "run": "swelike-py/deepseek-v32-tools-no-demo/23c5c896-d979-42c6-880a-cd42fc13e584",
+   "step": 44,
+   "stratum": "flagged:format_error",
+   "kind": "none",
+   "flags": {
+    "format_error": true,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L189": {
+   "bench": "swebench",
+   "run": "20260217_mini-v2.0.0_minimax-2-5-high/django__django-16950",
+   "step": 11,
+   "stratum": "flagged:redundant_view",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": true,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L190": {
+   "bench": "swebench",
+   "run": "20251201_mini-v1.17.1_deepseek-v3.2-reasoner/sphinx-doc__sphinx-8269",
+   "step": 26,
+   "stratum": "flagged:output_overflow",
+   "kind": "run",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": true
+   }
+  },
+  "L191": {
+   "bench": "rebench",
+   "run": "swelike-py/gpt-55-2026-04-23-xhigh-tools-2026/46353056-ecaf-44e0-aa30-1f4b7709fa63",
+   "step": 7,
+   "stratum": "unflagged",
+   "kind": "run",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L192": {
+   "bench": "swebench",
+   "run": "20260217_mini-v2.0.0_gpt-5-mini/django__django-15268",
+   "step": 10,
+   "stratum": "flagged:redundant_view",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": true,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L193": {
+   "bench": "swebench",
+   "run": "20251209_mini-v1.17.2_devstral-2512/sympy__sympy-24661",
+   "step": 40,
+   "stratum": "unflagged",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L194": {
+   "bench": "swebench",
+   "run": "20250822_mini-v1.9.1_glm-4.5/django__django-13344",
+   "step": 47,
+   "stratum": "unflagged",
+   "kind": "run",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L195": {
+   "bench": "swebench",
+   "run": "20250807_mini-v1.7.0_gpt-5-nano/sympy__sympy-13974",
+   "step": 43,
+   "stratum": "unflagged",
+   "kind": "run",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L196": {
+   "bench": "rebench",
+   "run": "swelike-py/gemini-31-pro-preview-tools/75be0501-787a-4581-9474-ca522b20c920",
+   "step": 14,
+   "stratum": "unflagged",
+   "kind": "edit",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L197": {
+   "bench": "swebench",
+   "run": "20251209_mini-v1.17.2_devstral-small-2512/matplotlib__matplotlib-25311",
+   "step": 197,
+   "stratum": "unflagged",
+   "kind": "edit",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L198": {
+   "bench": "rebench",
+   "run": "swelike-py/deepseek-v4-flash/e519dfac-2475-48a9-b144-f09f0df3bbdb",
+   "step": 9,
+   "stratum": "unflagged",
+   "kind": "edit",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L199": {
+   "bench": "swebench",
+   "run": "20260217_mini-v2.0.0_gpt-5-2-high/sympy__sympy-13852",
+   "step": 27,
+   "stratum": "unflagged",
+   "kind": "run",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L200": {
+   "bench": "rebench",
+   "run": "swelike-py/qwen-36-moe-35b/ac6abb34-d0af-472e-876c-3957b943a0a0",
+   "step": 19,
+   "stratum": "flagged:redundant_view",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": true,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L201": {
+   "bench": "rebench",
+   "run": "swelike-py/claude-opus-4-8-xhigh-tools-2026/58591335-8f71-4af2-ae37-a3bf58aacb85",
+   "step": 21,
+   "stratum": "unflagged",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L202": {
+   "bench": "rebench",
+   "run": "swelike-py/claude-sonnet-4-6-tools-2026/34e32bab-223e-494f-93a1-0a22b12745cd",
+   "step": 85,
+   "stratum": "unflagged",
+   "kind": "other",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L203": {
+   "bench": "rebench",
+   "run": "swelike-py/claude-opus-5-high-tools-2026/fc816900-1bd8-40ec-8489-81af93c99f6a",
+   "step": 39,
+   "stratum": "flagged:timeout",
+   "kind": "run",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": true,
+    "output_overflow": false
+   }
+  },
+  "L204": {
+   "bench": "rebench",
+   "run": "swelike-py/glm-52/6cf8a3c1-068f-4ea3-b849-110155816953",
+   "step": 60,
+   "stratum": "unflagged",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L205": {
+   "bench": "swebench",
+   "run": "20251201_mini-v1.17.1_deepseek-v3.2-reasoner/django__django-13933",
+   "step": 4,
+   "stratum": "unflagged",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L206": {
+   "bench": "swebench",
+   "run": "20251124_mini-v1.17.0_minimax-m2/django__django-15561",
+   "step": 1,
+   "stratum": "flagged:output_overflow",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": true
+   }
+  },
+  "L207": {
+   "bench": "rebench",
+   "run": "swelike-py/qwen-36-27b/a7dd872b-bcde-495c-a977-7beae3fb79db",
+   "step": 24,
+   "stratum": "flagged:redundant_view",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": true,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L208": {
+   "bench": "swebench",
+   "run": "20260217_mini-v2.0.0_glm-5-high/django__django-11451",
+   "step": 21,
+   "stratum": "flagged:repeated_error",
+   "kind": "other",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": true,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L209": {
+   "bench": "swebench",
+   "run": "20251217_mini-v1.17.3_gemini-3-flash-preview/django__django-12754",
+   "step": 78,
+   "stratum": "unflagged",
+   "kind": "edit",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L210": {
+   "bench": "rebench",
+   "run": "swelike-py/mimo-v2.5-pro/fa766047-6b0c-4653-b10c-a7e92f450556",
+   "step": 13,
+   "stratum": "flagged:redundant_view",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": true,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L211": {
+   "bench": "swebench",
+   "run": "20260217_mini-v2.0.0_claude-4-5-sonnet-high/astropy__astropy-8872",
+   "step": 65,
+   "stratum": "unflagged",
+   "kind": "run",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L212": {
+   "bench": "swebench",
+   "run": "20260217_mini-v2.0.0_deepseek-3-2-high/astropy__astropy-14369",
+   "step": 13,
+   "stratum": "unflagged",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L213": {
+   "bench": "rebench",
+   "run": "swelike-py/gemini-3-5-flash-tools/c61378e3-c754-478f-bae4-b907eb143c45",
+   "step": 1,
+   "stratum": "flagged:format_error",
+   "kind": "none",
+   "flags": {
+    "format_error": true,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L214": {
+   "bench": "rebench",
+   "run": "swelike-py/claude-sonnet-4-6-tools-2026/d62e173b-acb7-462b-96c5-6db45d3928c3",
+   "step": 25,
+   "stratum": "flagged:output_overflow",
+   "kind": "edit",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": true
+   }
+  },
+  "L215": {
+   "bench": "swebench",
+   "run": "20260217_mini-v2.0.0_minimax-2-5-high/sphinx-doc__sphinx-8120",
+   "step": 41,
+   "stratum": "unflagged",
+   "kind": "run",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L216": {
+   "bench": "rebench",
+   "run": "swelike-py/qwen35-397b-a17b-tools-no-demo/988f2d5d-2ea2-4634-ab7e-b4a709cbcc93",
+   "step": 5,
+   "stratum": "unflagged",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L217": {
+   "bench": "rebench",
+   "run": "swelike-py/glm-52/48a9021c-5e7a-48ee-a3dd-494619875e7a",
+   "step": 29,
+   "stratum": "unflagged",
+   "kind": "run",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L218": {
+   "bench": "swebench",
+   "run": "20250807_mini-v1.7.0_gpt-5-nano/django__django-16631",
+   "step": 247,
+   "stratum": "flagged:exact_repeat",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": true,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L219": {
+   "bench": "rebench",
+   "run": "swelike-py/glm-52/b33b34d6-8d0c-4914-8604-817a6062cb37",
+   "step": 9,
+   "stratum": "unflagged",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L220": {
+   "bench": "rebench",
+   "run": "swelike-py/gpt-55-2026-04-23-xhigh-tools-2026/4ee466bc-bb4c-4a11-8396-13ef063ff6c4",
+   "step": 22,
+   "stratum": "unflagged",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L221": {
+   "bench": "swebench",
+   "run": "20260217_mini-v2.0.0_gpt-5-mini/astropy__astropy-14096",
+   "step": 5,
+   "stratum": "unflagged",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L222": {
+   "bench": "swebench",
+   "run": "20251201_mini-v1.17.1_glm-4.6/psf__requests-1766",
+   "step": 4,
+   "stratum": "unflagged",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L223": {
+   "bench": "swebench",
+   "run": "20260217_mini-v2.0.0_claude-4-5-opus-high/django__django-11885",
+   "step": 38,
+   "stratum": "flagged:output_overflow",
+   "kind": "run",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": true
+   }
+  },
+  "L224": {
+   "bench": "rebench",
+   "run": "swelike-py/glm-51-tools-no-demo/cb0acb01-a206-45ed-979c-6facde00f54d",
+   "step": 43,
+   "stratum": "unflagged",
+   "kind": "run",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L225": {
+   "bench": "swebench",
+   "run": "20251209_mini-v1.17.2_devstral-2512/django__django-13343",
+   "step": 26,
+   "stratum": "flagged:format_error",
+   "kind": "none",
+   "flags": {
+    "format_error": true,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L226": {
+   "bench": "rebench",
+   "run": "swelike-py/qwen-36-moe-35b/3b300cd9-ddd8-4867-8ca2-897923a16bef",
+   "step": 31,
+   "stratum": "flagged:repeated_error",
+   "kind": "run",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": true,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L227": {
+   "bench": "rebench",
+   "run": "swelike-py/glm-52/b7955ca1-8240-4ade-9568-50a8a006fca4",
+   "step": 13,
+   "stratum": "unflagged",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L228": {
+   "bench": "rebench",
+   "run": "swelike-py/claude-opus-4-8-xhigh-tools-2026/1339396f-9479-4364-915d-7434740066fb",
+   "step": 14,
+   "stratum": "flagged:redundant_view",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": true,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L229": {
+   "bench": "rebench",
+   "run": "swelike-py/claude-opus-4-8-tools-2026/299dabbb-4a84-4a15-b33c-0655665ec3f4",
+   "step": 35,
+   "stratum": "unflagged",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L230": {
+   "bench": "swebench",
+   "run": "20250929_mini-v1.13.3_sonnet-4-5-20250929/scikit-learn__scikit-learn-14496",
+   "step": 14,
+   "stratum": "flagged:timeout",
+   "kind": "run",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": true,
+    "output_overflow": false
+   }
+  },
+  "L231": {
+   "bench": "rebench",
+   "run": "swelike-py/claude-sonnet-4-6-tools-2026/79d11a31-48ce-49fb-9b78-3c208cd9a661",
+   "step": 62,
+   "stratum": "flagged:exact_repeat",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": true,
+    "repeated_error": false,
+    "redundant_view": true,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L232": {
+   "bench": "rebench",
+   "run": "swelike-py/deepseek-v4-flash/2b94d97f-0cc7-4fc0-a8f5-2a38c26ec07b",
+   "step": 72,
+   "stratum": "flagged:redundant_view",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": true,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L233": {
+   "bench": "rebench",
+   "run": "swelike-py/gpt-56-sol-medium-tools-2026/e3c25471-6b6a-415d-8cd8-682c480a653c",
+   "step": 14,
+   "stratum": "flagged:output_overflow",
+   "kind": "other",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": true
+   }
+  },
+  "L234": {
+   "bench": "swebench",
+   "run": "20251209_mini-v1.17.2_devstral-2512/django__django-13343",
+   "step": 21,
+   "stratum": "flagged:exact_repeat",
+   "kind": "run",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": true,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L235": {
+   "bench": "swebench",
+   "run": "20251209_mini-v1.17.2_devstral-2512/django__django-16136",
+   "step": 50,
+   "stratum": "flagged:format_error",
+   "kind": "none",
+   "flags": {
+    "format_error": true,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L236": {
+   "bench": "rebench",
+   "run": "swelike-py/claude-opus-4-6-tools-2026/c39e6417-c2cc-421c-a945-371a78268dbe",
+   "step": 42,
+   "stratum": "unflagged",
+   "kind": "other",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L237": {
+   "bench": "rebench",
+   "run": "swelike-py/glm-52/a3f47f66-b5b4-4eb8-baad-9b4359f39866",
+   "step": 82,
+   "stratum": "flagged:output_overflow",
+   "kind": "edit",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": true
+   }
+  },
+  "L238": {
+   "bench": "rebench",
+   "run": "swelike-py/minimax-m3-tools-2026/dbd62fb1-3d94-42c0-b9f8-338191f4ce95",
+   "step": 197,
+   "stratum": "unflagged",
+   "kind": "run",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  },
+  "L239": {
+   "bench": "swebench",
+   "run": "20251209_mini-v1.17.2_devstral-small-2512/django__django-11815",
+   "step": 47,
+   "stratum": "unflagged",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false
+   }
+  }
+ },
+ "pool_sizes": {
+  "swebench": {
+   "flagged": {
+    "format_error": 570,
+    "exact_repeat": 280,
+    "repeated_error": 82,
+    "redundant_view": 270,
+    "timeout": 64,
+    "output_overflow": 325
+   },
+   "unflagged": 14623
+  },
+  "rebench": {
+   "flagged": {
+    "format_error": 729,
+    "exact_repeat": 314,
+    "repeated_error": 27,
+    "redundant_view": 649,
+    "timeout": 17,
+    "output_overflow": 51
+   },
+   "unflagged": 23311
+  }
+ }
+}
