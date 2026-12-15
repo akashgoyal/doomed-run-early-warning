@@ -3,3 +3,4 @@ data/raw/*.parquet
 .venv/
 __pycache__/
 *.pyc
+data/raw_rebench/

@@ -114,7 +114,7 @@ def label_run(steps: list[dict]) -> list[dict]:
     last_err_sig = None
     for s in steps:
         cmd = norm_cmd(s["cmd"])
-        kind = cmd_kind(cmd)
+        kind = s.get("kind_hint") or cmd_kind(cmd)  # kind_hint: scaffold file tools (SWE-rebench)
         s["kind"] = kind
         flags = {k: False for k in WASTE_ORDER}
         flags["format_error"] = bool(s["format_error"])

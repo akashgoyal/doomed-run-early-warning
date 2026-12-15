@@ -44,7 +44,7 @@ def fetch(sub, out_dir):
     for pg in s3.get_paginator("list_objects_v2").paginate(Bucket=sub["bucket"], Prefix=sub["prefix"]):
         for o in pg.get("Contents", []):
             k = o["Key"]
-            if k.endswith((".traj.json", ".traj", "/report.json")) or "/sb-cli-reports/" in k:
+            if k.endswith((".traj.json", ".traj", "/report.json", "/preds.json")) or "/sb-cli-reports/" in k:
                 keys.append(k)
 
     def one(k):
@@ -62,9 +62,25 @@ def fetch(sub, out_dir):
     return sub["name"], len(keys)
 
 
+# Runs in the bucket that are not on the leaderboard (found by listing bash-only/):
+# repeat attempts of models already covered, used for the same-model test.
+EXTRA = [
+    "20251125_gpt-5.1-2025-11-13-high",
+    "20251125_mini-v1.17.1_claude-haiku-4-5-20251001",
+    "20251217_mini-v1.17.3_gemini-3-flash-preview",
+    "20260128_mini-v2.0.0-toolcall_claude-4-5-opus",
+    "20260128_mini-v2.0.0-toolcall_claude-4-5-sonnet",
+    "20260128_mini-v2.0.0-toolcall_gpt-5-2",
+    "20260128_mini-v2.0.0-toolcall_gpt-5-mini",
+]
+
+
 if __name__ == "__main__":
     exp_dir, out_dir = sys.argv[1], sys.argv[2]
     subs = submissions(exp_dir)
+    if "--extra" in sys.argv:
+        subs = [dict(name=n, bucket="swe-bench-submissions", prefix=f"bash-only/{n}/", info={"unlisted": True},
+                     tags={"agent": "mini-SWE-agent"}) for n in EXTRA]
     print(f"{len(subs)} mini-SWE-agent submissions", flush=True)
     for s in subs:
         try:
