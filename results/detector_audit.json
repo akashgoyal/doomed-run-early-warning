@@ -1,0 +1,37 @@
+{
+ "format_error": {
+  "n": 1109,
+  "mean_output_already_seen": 0.7533914437431118,
+  "share_mostly_seen": 0.7655545536519387
+ },
+ "exact_repeat": {
+  "n": 509,
+  "mean_output_already_seen": 0.9976215722777609,
+  "share_mostly_seen": 0.9980353634577603
+ },
+ "repeated_error": {
+  "n": 132,
+  "mean_output_already_seen": 0.8190851533921356,
+  "share_mostly_seen": 0.7424242424242424
+ },
+ "redundant_view": {
+  "n": 583,
+  "mean_output_already_seen": 0.9798924059504067,
+  "share_mostly_seen": 1.0
+ },
+ "timeout": {
+  "n": 61,
+  "mean_output_already_seen": 0.15964484696257733,
+  "share_mostly_seen": 0.06557377049180328
+ },
+ "output_overflow": {
+  "n": 819,
+  "mean_output_already_seen": 0.06465596748668874,
+  "share_mostly_seen": 0.018315018315018316
+ },
+ "control_unflagged_views": {
+  "n": 7721,
+  "mean_output_already_seen": 0.4035530738131068,
+  "share_mostly_seen": 0.31278331822302813
+ }
+}

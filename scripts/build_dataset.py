@@ -72,7 +72,7 @@ def process(args):
 
 def main(raw, out):
     # v0.0.0 submissions use an older SWE-agent-style format and partial labels: excluded (see docs/decisions.md)
-    runs_in = [r for r in find_runs(raw) if "mini-v0.0.0" not in r[0]]
+    runs_in = [r for r in find_runs(raw) if "mini-v0.0.0" not in r[0] and r[0] != "20260219_mini-v2.0.0_gpt-5-2-codex"]
     # one trajectory per (submission, instance): prefer .traj.json
     best = {}
     for sub, iid, p in runs_in:
