@@ -11,6 +11,9 @@ numbers come from the JSON/CSV files in `results/`, produced by the scripts in `
    - SWE-rebench: 7.9% of actions wasted, **4.9% of spend directly ($600 of $12,250)**, with an upper
      bound of 10%.
    - Three-quarters of runs contain some waste.
+   - A blind label audit of 240 steps (labelled by Claude, not a human) finds ≥95% precision for
+     format errors, exact repeats, redundant reads and timeouts, but only ~50% recall. These rates
+     are lower bounds. Output overflow is not really waste; dropping it changes no conclusion.
 2. **Waste is mostly a model trait.** Stronger models waste less: ρ = −0.45 across 36 models on
    SWE-bench, **ρ = −0.84 across 28 configurations on SWE-rebench**, and ρ = −0.95 across 13 on
    SWE-rebench multilingual.
@@ -82,6 +85,56 @@ runs fall to chance once task difficulty and model strength are held fixed. The 
 Random examples of each type are in `results/detector_examples.md` for manual review. The audit
 shaped two definition changes, both logged: the first version of exact-repeat matched only 80%
 identical outputs, and the first redundant-view rule barely beat unflagged views.
+
+### Label audit: precision and recall against a blind labelled sample
+
+`scripts/sample_for_labelling.py` drew 240 steps (seed 7): 20 per waste type (10 SWE-bench,
+10 SWE-rebench) plus 120 random unflagged steps. **The labeller is Claude (the model running this
+project), not a human.** It labelled each step blind to the flags and stratum, using the
+4 previous steps and neutral lookups, under a rule fixed beforehand: *wasted* = the step yields
+no usable information or progress (it was not executed, re-fetches information already in context
+with no change since, or repeats a failure without change). Verification after an edit is not
+waste. A second pass (`scripts/review_labels.py`) reloaded every disagreement and every
+unflagged item in full. It changed 16 of the 240 labels (12 to waste, 2 to not waste, 2 to
+unsure). Most changes came from earlier reads that fell outside the 4-step window. Both passes are
+saved: `results/labelling/labels.jsonl` (blind) and `labels_reviewed.jsonl`, scored by
+`scripts/score_labels.py`.
+
+| Detector | Precision, reviewed (yes/n) | 95% CI | Blind pass |
+|---|---|---|---|
+| format_error | 20/20 | [0.84, 1.00] | 20/20 |
+| exact_repeat | 20/20 | [0.84, 1.00] | 19/20 |
+| redundant_view | 19/20 | [0.76, 0.99] | 16/20 |
+| timeout | 20/20 | [0.84, 1.00] | 20/20 |
+| repeated_error | 9/20 (SWE-bench 9/10, SWE-rebench 0/10) | [0.26, 0.66] | 6/20 |
+| output_overflow | 0/20 (11 unsure) | [0.00, 0.16] | 0/20 |
+
+Notes on the two weak detectors:
+- **output_overflow** is a cost signal, not waste. A truncated read still yields useful head and
+  tail lines. On SWE-rebench the `truncated` flag also fires on short, readable outputs.
+- **repeated_error** on SWE-rebench mostly flags agents that rewrite a test script and hit
+  another error with the same exit-code signature. That is iteration, not repetition.
+
+**Recall is moderate.** 10 of 120 unflagged steps (8%, CI [5%, 15%]) are waste, mostly re-reads
+just past an edit to an unrelated file. The redundancy rule resets on *any* edit, not per file.
+Weighting by pool sizes, the detectors catch an estimated **56% of wasted steps on SWE-bench and
+42% on SWE-rebench** (47% and 33% if unsure counts as waste). Weighted precision of the flags
+is 77% (SWE-bench) and 96% (SWE-rebench). Precision ÷ recall puts the true number of wasted steps
+at about 1.4× (SWE-bench) to 2.3× (SWE-rebench) the flagged count. The prevalence and cost figures
+above are therefore conservative. This is a step-count correction: missed waste is mostly short
+re-reads, so the cost correction is likely smaller.
+
+**Do the conclusions depend on the weak detectors?** No (`scripts/waste_sensitivity.py`,
+`results/waste_sensitivity.json`). Same-task AUROC of the waste rate, 95% cluster-bootstrap CI:
+
+| Waste definition | SWE-bench, same task | SWE-rebench py, same task and model | Multilingual, same task and model |
+|---|---|---|---|
+| All six types (main) | 0.62 [0.61, 0.64] | 0.52 [0.50, 0.54] | 0.53 [0.50, 0.55] |
+| Without output_overflow | 0.61 [0.59, 0.62] | 0.52 [0.50, 0.54] | 0.53 [0.50, 0.55] |
+| Only the 4 validated types | 0.60 [0.59, 0.62] | 0.52 [0.50, 0.54] | 0.53 [0.50, 0.55] |
+
+Dropping overflow lowers SWE-bench waste prevalence from 9.4% to 7.5% of actions. It barely
+changes SWE-rebench (7.9% to 7.8%).
 
 ## Results
 
@@ -294,7 +347,10 @@ error) don't separate a model's failed attempts from its successful ones.
   counts aren't recorded consistently across versions. Run-level dollar totals use the recorded
   `instance_cost`.
 - **Detectors.** Rule-based and tuned by inspection on random runs from all submissions, not on the
-  test split. Recall is unknown: no hand-labelled gold set yet.
+  test split. The label audit gives precision ≥0.95 for four types, but overflow and (on SWE-rebench)
+  repeated errors are mostly not waste. Recall is about 0.4–0.56. The labeller was Claude, blind to
+  flags, with a full-context second pass, not a human annotator. A human spot-check of
+  `results/labelling/labels_reviewed.jsonl` is the obvious next validation.
 - **Scaffold versions.** Versions differ (v1 text actions vs v2 tool calls). v2 hides rejected
   replies, so its format-error counts come only from the scaffold's error messages.
 - **Literature.** The related-work notes (`docs/related_work.md`) were checked from abstracts only
@@ -320,13 +376,19 @@ uv run python scripts/analyze_swebench_repeats.py data results
 uv run python scripts/build_rebench.py data/raw_rebench data ml
 uv run python scripts/analyze_rebench.py data results rebench_ml
 uv run python scripts/rebench_stop_bootstrap.py data results rebench_ml
+# label audit (labels themselves are in results/labelling/)
+uv run python scripts/sample_for_labelling.py data/raw data/raw_rebench results/labelling
+uv run python scripts/score_labels.py
+uv run python scripts/review_labels.py data/raw data/raw_rebench --scan
+uv run python scripts/waste_sensitivity.py
 ```
 
 ## Suggested next steps
 
 1. Repeat the same-model test on agentic CLIs (Claude Code, Codex, Cursor in SWE-rebench), which
    need their own event converters.
-2. Hand-label ~300 steps to measure detector precision and recall.
+2. Make the redundancy rule reset per file (the main source of misses in the label audit), drop
+   overflow from the waste definition, and have a human spot-check the labels.
 3. Re-check the literature gap against full texts.
 4. Test whether *interventions* (feed format errors back with an example; collapse repeated
    outputs) cut waste cost without lowering resolve rate.

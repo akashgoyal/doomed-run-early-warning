@@ -1,0 +1,89 @@
+{
+ "swebench_same_task": {
+  "all": {
+   "auroc": 0.623,
+   "ci": [
+    0.61,
+    0.637
+   ],
+   "pairs": 71223,
+   "step_rate": 0.0937
+  },
+  "no_overflow": {
+   "auroc": 0.605,
+   "ci": [
+    0.592,
+    0.62
+   ],
+   "pairs": 71223,
+   "step_rate": 0.0749
+  },
+  "validated": {
+   "auroc": 0.604,
+   "ci": [
+    0.591,
+    0.618
+   ],
+   "pairs": 71223,
+   "step_rate": 0.0705
+  }
+ },
+ "rebench_py_same_task_same_model": {
+  "all": {
+   "auroc": 0.52,
+   "ci": [
+    0.5,
+    0.539
+   ],
+   "pairs": 4625,
+   "step_rate": 0.0792
+  },
+  "no_overflow": {
+   "auroc": 0.518,
+   "ci": [
+    0.5,
+    0.538
+   ],
+   "pairs": 4625,
+   "step_rate": 0.0778
+  },
+  "validated": {
+   "auroc": 0.518,
+   "ci": [
+    0.498,
+    0.537
+   ],
+   "pairs": 4625,
+   "step_rate": 0.0758
+  }
+ },
+ "rebench_ml_same_task_same_model": {
+  "all": {
+   "auroc": 0.527,
+   "ci": [
+    0.5,
+    0.553
+   ],
+   "pairs": 2684,
+   "step_rate": 0.1046
+  },
+  "no_overflow": {
+   "auroc": 0.525,
+   "ci": [
+    0.498,
+    0.551
+   ],
+   "pairs": 2684,
+   "step_rate": 0.1025
+  },
+  "validated": {
+   "auroc": 0.528,
+   "ci": [
+    0.504,
+    0.553
+   ],
+   "pairs": 2684,
+   "step_rate": 0.1021
+  }
+ }
+}

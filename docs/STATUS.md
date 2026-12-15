@@ -18,6 +18,10 @@
 - Reproducibility check: rebuilding the SWE-bench tables from raw and rerunning `analyze.py`
   reproduced 178/188 numbers exactly; the other 10 differ below 1e-4.
 - Replication on SWE-rebench multilingual (13 configs × 111 tasks × 5 runs): same-model AUROC 0.53.
+- Label audit (240 steps, labelled by Claude blind to flags, then reviewed with full run context):
+  precision ≥0.95 for format_error, exact_repeat, redundant_view and timeout; repeated_error 0.45;
+  output_overflow 0.00 (not waste). Recall is about 0.56 on SWE-bench and 0.42 on SWE-rebench, so
+  prevalence is a lower bound (`scripts/score_labels.py`, `results/labelling/`).
 
 ## Headline
 Waste is common (8–9% of actions, 5–8% of spend directly) and mostly a model trait (ρ = −0.84 across
@@ -28,5 +32,5 @@ resolved runs lost (lower CI bound 0.0–0.6).
 
 ## Open / next
 - Agentic CLIs in SWE-rebench (new converters needed).
-- Hand-labelled gold set for detector precision and recall.
+- Human spot-check of the Claude labels; per-file reset for the redundancy rule.
 - Full-text verification of related work.

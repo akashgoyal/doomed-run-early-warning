@@ -1,0 +1,301 @@
+{
+ "labeller": "Claude (model), blind to flags; not a human",
+ "precision": {
+  "format_error": {
+   "swebench": {
+    "n": 10,
+    "yes": 10,
+    "unsure": 0,
+    "no": 0,
+    "rate_strict": 1.0,
+    "rate_lenient": 1.0,
+    "ci_strict": [
+     0.722,
+     1.0
+    ]
+   },
+   "rebench": {
+    "n": 10,
+    "yes": 10,
+    "unsure": 0,
+    "no": 0,
+    "rate_strict": 1.0,
+    "rate_lenient": 1.0,
+    "ci_strict": [
+     0.722,
+     1.0
+    ]
+   },
+   "all": {
+    "n": 20,
+    "yes": 20,
+    "unsure": 0,
+    "no": 0,
+    "rate_strict": 1.0,
+    "rate_lenient": 1.0,
+    "ci_strict": [
+     0.839,
+     1.0
+    ]
+   }
+  },
+  "exact_repeat": {
+   "swebench": {
+    "n": 10,
+    "yes": 10,
+    "unsure": 0,
+    "no": 0,
+    "rate_strict": 1.0,
+    "rate_lenient": 1.0,
+    "ci_strict": [
+     0.722,
+     1.0
+    ]
+   },
+   "rebench": {
+    "n": 10,
+    "yes": 10,
+    "unsure": 0,
+    "no": 0,
+    "rate_strict": 1.0,
+    "rate_lenient": 1.0,
+    "ci_strict": [
+     0.722,
+     1.0
+    ]
+   },
+   "all": {
+    "n": 20,
+    "yes": 20,
+    "unsure": 0,
+    "no": 0,
+    "rate_strict": 1.0,
+    "rate_lenient": 1.0,
+    "ci_strict": [
+     0.839,
+     1.0
+    ]
+   }
+  },
+  "repeated_error": {
+   "swebench": {
+    "n": 10,
+    "yes": 9,
+    "unsure": 0,
+    "no": 1,
+    "rate_strict": 0.9,
+    "rate_lenient": 0.9,
+    "ci_strict": [
+     0.596,
+     0.982
+    ]
+   },
+   "rebench": {
+    "n": 10,
+    "yes": 0,
+    "unsure": 2,
+    "no": 8,
+    "rate_strict": 0.0,
+    "rate_lenient": 0.2,
+    "ci_strict": [
+     -0.0,
+     0.278
+    ]
+   },
+   "all": {
+    "n": 20,
+    "yes": 9,
+    "unsure": 2,
+    "no": 9,
+    "rate_strict": 0.45,
+    "rate_lenient": 0.55,
+    "ci_strict": [
+     0.258,
+     0.658
+    ]
+   }
+  },
+  "redundant_view": {
+   "swebench": {
+    "n": 10,
+    "yes": 9,
+    "unsure": 0,
+    "no": 1,
+    "rate_strict": 0.9,
+    "rate_lenient": 0.9,
+    "ci_strict": [
+     0.596,
+     0.982
+    ]
+   },
+   "rebench": {
+    "n": 10,
+    "yes": 10,
+    "unsure": 0,
+    "no": 0,
+    "rate_strict": 1.0,
+    "rate_lenient": 1.0,
+    "ci_strict": [
+     0.722,
+     1.0
+    ]
+   },
+   "all": {
+    "n": 20,
+    "yes": 19,
+    "unsure": 0,
+    "no": 1,
+    "rate_strict": 0.95,
+    "rate_lenient": 0.95,
+    "ci_strict": [
+     0.764,
+     0.991
+    ]
+   }
+  },
+  "timeout": {
+   "swebench": {
+    "n": 10,
+    "yes": 10,
+    "unsure": 0,
+    "no": 0,
+    "rate_strict": 1.0,
+    "rate_lenient": 1.0,
+    "ci_strict": [
+     0.722,
+     1.0
+    ]
+   },
+   "rebench": {
+    "n": 10,
+    "yes": 10,
+    "unsure": 0,
+    "no": 0,
+    "rate_strict": 1.0,
+    "rate_lenient": 1.0,
+    "ci_strict": [
+     0.722,
+     1.0
+    ]
+   },
+   "all": {
+    "n": 20,
+    "yes": 20,
+    "unsure": 0,
+    "no": 0,
+    "rate_strict": 1.0,
+    "rate_lenient": 1.0,
+    "ci_strict": [
+     0.839,
+     1.0
+    ]
+   }
+  },
+  "output_overflow": {
+   "swebench": {
+    "n": 10,
+    "yes": 0,
+    "unsure": 9,
+    "no": 1,
+    "rate_strict": 0.0,
+    "rate_lenient": 0.9,
+    "ci_strict": [
+     -0.0,
+     0.278
+    ]
+   },
+   "rebench": {
+    "n": 10,
+    "yes": 0,
+    "unsure": 2,
+    "no": 8,
+    "rate_strict": 0.0,
+    "rate_lenient": 0.2,
+    "ci_strict": [
+     -0.0,
+     0.278
+    ]
+   },
+   "all": {
+    "n": 20,
+    "yes": 0,
+    "unsure": 11,
+    "no": 9,
+    "rate_strict": 0.0,
+    "rate_lenient": 0.55,
+    "ci_strict": [
+     -0.0,
+     0.161
+    ]
+   }
+  }
+ },
+ "unflagged_waste_rate": {
+  "swebench": {
+   "n": 60,
+   "yes": 4,
+   "unsure": 3,
+   "no": 53,
+   "rate_strict": 0.067,
+   "rate_lenient": 0.117,
+   "ci_strict": [
+    0.026,
+    0.159
+   ]
+  },
+  "rebench": {
+   "n": 60,
+   "yes": 6,
+   "unsure": 3,
+   "no": 51,
+   "rate_strict": 0.1,
+   "rate_lenient": 0.15,
+   "ci_strict": [
+    0.047,
+    0.201
+   ]
+  },
+  "all": {
+   "n": 120,
+   "yes": 10,
+   "unsure": 6,
+   "no": 104,
+   "rate_strict": 0.083,
+   "rate_lenient": 0.133,
+   "ci_strict": [
+    0.046,
+    0.147
+   ]
+  }
+ },
+ "recall_est": {
+  "swebench": {
+   "rate_strict": {
+    "caught_steps": 1231,
+    "missed_steps": 980,
+    "recall": 0.557
+   },
+   "rate_lenient": {
+    "caught_steps": 1523,
+    "missed_steps": 1711,
+    "recall": 0.471
+   }
+  },
+  "rebench": {
+   "rate_strict": {
+    "caught_steps": 1709,
+    "missed_steps": 2331,
+    "recall": 0.423
+   },
+   "rate_lenient": {
+    "caught_steps": 1725,
+    "missed_steps": 3497,
+    "recall": 0.33
+   }
+  }
+ },
+ "flagged_precision_weighted": {
+  "swebench": 0.774,
+  "rebench": 0.956
+ }
+}

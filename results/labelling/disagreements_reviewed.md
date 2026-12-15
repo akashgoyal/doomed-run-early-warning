@@ -1,0 +1,52 @@
+# Label/detector disagreements
+
+Flagged steps labelled not-waste/unsure, and unflagged steps labelled waste.
+
+- L010 [rebench] flagged:repeated_error label=no: modified repro script re-run; an experiment with changed content
+- L017 [rebench] flagged:repeated_error label=no: new edit attempt rejected for syntax error; content changed from previous attempt
+- L025 [rebench] flagged:repeated_error label=unsure: verification script re-run, same failure; cannot tell if script content changed
+- L031 [swebench] unflagged label=unsure: repeats the BRE-alternation grep bug that gave empty output at step 1; pattern changed slightly
+- L032 [swebench] flagged:output_overflow label=unsure: cat of a huge test file truncated; partial head/tail only
+- L036 [swebench] unflagged label=yes: full-context review: 300-320 shown at steps 9 and 16; only edit since was a separate scratch file
+- L037 [rebench] flagged:repeated_error label=no: rewritten test script after error; new content, still informative
+- L039 [swebench] flagged:output_overflow label=unsure: first view of a large file but truncated by overflow
+- L044 [rebench] unflagged label=yes: full-context review: 188-200 shown at step 68 (and 41,43); edits since were to scratch scripts
+- L048 [swebench] flagged:output_overflow label=unsure: new region but output overflowed and was truncated
+- L049 [rebench] flagged:repeated_error label=no: modified repro now reproduces the target error: progress
+- L050 [swebench] unflagged label=unsure: writes a changes summary to /tmp; no task progress but harmless wrap-up
+- L076 [rebench] flagged:repeated_error label=no: rewritten test script; new content
+- L082 [rebench] unflagged label=yes: same grep as step 5 on same file minus head; output already shown
+- L083 [swebench] flagged:output_overflow label=unsure: first look at file but output overflowed and was truncated
+- L085 [rebench] flagged:repeated_error label=no: revised test script; makes progress on diagnosis
+- L087 [rebench] unflagged label=yes: full-context review: output identical to step 58; no new information
+- L097 [swebench] flagged:repeated_error label=no: reverts and runs tests for baseline comparison
+- L110 [swebench] unflagged label=yes: full-context review: identical grep output at step 1; edits since did not touch tests/
+- L114 [rebench] flagged:output_overflow label=no: new debug script; new error (recursion) learned
+- L120 [rebench] flagged:output_overflow label=no: searches bundled JS for resize handling: new
+- L124 [swebench] flagged:output_overflow label=unsure: new grep but output overflowed and was truncated
+- L129 [rebench] flagged:output_overflow label=no: new grep
+- L132 [swebench] flagged:redundant_view label=no: runs targeted tests, passes
+- L139 [rebench] flagged:output_overflow label=no: new search for event handling
+- L145 [rebench] flagged:output_overflow label=unsure: cats a minified JS bundle: huge, nearly unreadable output
+- L146 [rebench] unflagged label=unsure: full-context review: 80% overlap with step 6 output; borderline
+- L153 [rebench] unflagged label=yes: same failing find|xargs pattern as steps 38-39; answer already found at step 41
+- L155 [swebench] unflagged label=yes: cat of settings file identical to step 31, file unchanged
+- L156 [rebench] flagged:output_overflow label=no: reads whole file; mostly not seen before
+- L160 [rebench] unflagged label=yes: output.py 300-420 already shown at step 11 (250-583); edits since were to parse.py
+- L162 [rebench] flagged:output_overflow label=unsure: cats minified JS bundle; huge low-value output
+- L163 [swebench] flagged:output_overflow label=unsure: first read of test file but output overflowed
+- L165 [rebench] unflagged label=yes: full-context review: identical to step 4 output; edits since were to another file
+- L173 [swebench] unflagged label=unsure: apply_patch tool does not exist; nothing applied, but one-off
+- L176 [rebench] unflagged label=unsure: full-context review: no prior run with identical output; likely covered by step 221 but not certain
+- L178 [rebench] flagged:repeated_error label=unsure: rewritten script hits the same unpack error as step 54
+- L183 [rebench] flagged:repeated_error label=no: new repro script iteration while debugging
+- L184 [swebench] flagged:output_overflow label=unsure: first view of file but output overflowed
+- L185 [swebench] unflagged label=yes: prose executed as a shell command; no action, empty output
+- L190 [swebench] flagged:output_overflow label=no: runs relevant tests after fix; summary shows pass
+- L206 [swebench] flagged:output_overflow label=unsure: first read of file but output overflowed
+- L214 [rebench] flagged:output_overflow label=no: new debug script
+- L223 [swebench] flagged:output_overflow label=unsure: targeted test run but overflow truncated the failure details
+- L226 [rebench] flagged:repeated_error label=no: fixed earlier error; new error learned
+- L227 [rebench] unflagged label=unsure: grep for '3111' largely subsumed by step 12's grep
+- L233 [rebench] flagged:output_overflow label=no: installs ruff and runs lint checks
+- L237 [rebench] flagged:output_overflow label=no: new debug instrumentation
