@@ -36,12 +36,13 @@ numbers come from the JSON/CSV files in `results/`, produced by the scripts in `
    resolved runs lost it saves **+3.5 to +3.9 more points of compute** (95% CI lower bounds +0.6 and
    +0.0). Multilingual gives +5.9 [+3.0, +8.8] at 1%, and SWE-bench +2.1 [+0.1, +3.9] at 2%. The gain
    is consistent only at the lowest loss levels. Measured on pass@5 (does some attempt
-   still solve the task), the gain is not significant. The rule works by cutting runs that pile up
+   still solve the task), the gain is significant only for multilingual at 0.5% loss (+5.8 [+1.0, +7.7]). The rule works by cutting runs that pile up
    waste, which a length cap also catches eventually but later.
 
 This replicates the pattern in recent failure-prediction work: signals that look predictive across
 runs fall to chance once task difficulty and model strength are held fixed. The new contributions:
-- the first model-by-model cost accounting of wasted agent actions at scale, on two benchmarks;
+- a model-by-model cost accounting of wasted agent actions at scale, on two benchmarks (we found no
+  prior one, but the literature check was abstract-level only);
 - a true same-model, same-task test (5 attempts) showing waste is not an early failure signal;
 - evidence that waste is still useful as a cheap compute-saving stop rule at low loss.
 
