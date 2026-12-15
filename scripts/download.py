@@ -44,7 +44,7 @@ def fetch(sub, out_dir):
     for pg in s3.get_paginator("list_objects_v2").paginate(Bucket=sub["bucket"], Prefix=sub["prefix"]):
         for o in pg.get("Contents", []):
             k = o["Key"]
-            if k.endswith((".traj.json", ".traj")) or k.endswith("/report.json"):
+            if k.endswith((".traj.json", ".traj", "/report.json")) or "/sb-cli-reports/" in k:
                 keys.append(k)
 
     def one(k):
