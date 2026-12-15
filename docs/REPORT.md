@@ -12,7 +12,8 @@ numbers come from the JSON/CSV files in `results/`, produced by the scripts in `
      bound of 10%.
    - Three-quarters of runs contain some waste.
 2. **Waste is mostly a model trait.** Stronger models waste less: ρ = −0.45 across 36 models on
-   SWE-bench, and **ρ = −0.84 across 28 configurations on SWE-rebench**.
+   SWE-bench, **ρ = −0.84 across 28 configurations on SWE-rebench**, and ρ = −0.95 across 13 on
+   SWE-rebench multilingual.
 3. **Waste does not predict which of a model's own attempts will fail.** On SWE-rebench (5
    independent runs per model and task), waste rate's AUROC for failure falls as more is held fixed:
 
@@ -22,16 +23,19 @@ numbers come from the JSON/CSV files in `results/`, produced by the scripts in `
    | Same task, any model | 0.651 |
    | Same task, same model | **0.52 [0.50, 0.54]** |
 
-   Early warning from the first 5–30 actions sits at 0.46–0.52 (chance). A replication on SWE-bench
-   Verified repeat runs (8 models run 2–3 times) gives 0.58 [0.54, 0.61]. There the signal comes
-   almost entirely from format errors, in attempts whose scaffold version produced many of them.
-4. **The one waste type that carries within-model signal is format errors** (odds ratio 1.25 per SD
-   on SWE-rebench, 2.1 on the SWE-bench repeats). Exact repeats, redundant reads and repeated errors
+   Early warning from the first 5–30 actions sits at 0.46–0.52 (chance). Two replications:
+   - SWE-rebench multilingual (13 configs, 5 languages): 0.53 [0.50, 0.55].
+   - SWE-bench Verified repeat runs (8 models run 2–3 times): 0.58 [0.54, 0.61]. The signal there
+     comes almost entirely from format errors, in attempts whose scaffold version produced many of
+     them.
+4. **The one waste type that sometimes carries within-model signal is format errors** (odds ratio
+   1.25 per SD on SWE-rebench, 2.1 on the SWE-bench repeats, but none on multilingual). Exact repeats, redundant reads and repeated errors
    carry none. **Within the same model and task, longer runs succeed more often** (odds ratio
    0.63–0.72 per SD). So "this run is dragging on" is not a failure signal either.
 5. **As a stop rule, waste beats a plain step cap at low loss.** On SWE-rebench test tasks, at 1–2% of
    resolved runs lost it saves **+3.5 to +3.9 more points of compute** (95% CI lower bounds +0.6 and
-   +0.0). On SWE-bench the gain is +2.1 points [+0.1, +3.9]. Measured on pass@5 (does some attempt
+   +0.0). Multilingual gives +5.9 [+3.0, +8.8] at 1%, and SWE-bench +2.1 [+0.1, +3.9] at 2%. The gain
+   is consistent only at the lowest loss levels. Measured on pass@5 (does some attempt
    still solve the task), the gain is not significant. The rule works by cutting runs that pile up
    waste, which a length cap also catches eventually but later.
 
@@ -245,9 +249,36 @@ Caveat: the simulation counts tokens only. A stopped run could have been retried
 | redundant views | n.s. | |
 | log #steps | 0.72 | 0.01 |
 
-### Reading the two together
-Run-to-run variation in waste within one model says little about which attempt fails. The
-exception is format errors: an attempt that keeps failing to issue valid actions is more likely to
+### Replication 2: SWE-rebench multilingual (Go, Java, Python, Rust, TypeScript)
+- **Data:** subset `multilingual_2026_07`, common scaffold `swelike`: **13 configs × 111 tasks × 5 runs
+  = 7,215 runs, 547k actions**, 537 mixed groups (`results/rebench_ml_results.json`).
+  - Built with `scripts/build_rebench.py ... ml` and analysed with `scripts/analyze_rebench.py ... rebench_ml`.
+  - This subset reports no costs, so there are no dollar figures for it.
+- **Prevalence:** 10.5% of actions wasted. Config-level ρ (resolve rate vs waste) = −0.95 (13 configs).
+- **Waste rate AUROC:**
+
+| Comparison | AUROC |
+|---|---|
+| Pooled | 0.641 |
+| Same task, any model | 0.733 |
+| Same task, same model | **0.527 [0.501, 0.553]** |
+
+  For log #steps, same model and task: 0.487 [0.459, 0.513].
+- **Conditional logit** (config × task strata): nothing significant. Waste rate gives an odds ratio
+  of 1.08 (p = 0.43). Every waste type is n.s.; format errors give 0.91 (p = 0.49).
+- **Early warning:** 0.49–0.55 at k = 5–30.
+- **Stop rule vs step cap** (`results/rebench_ml_stop_bootstrap.json`):
+
+| Matched loss | Difference | 95% CI |
+|---|---|---|
+| 1% of resolved runs | +5.9 pts | [+3.0, +8.8] |
+| 2% of resolved runs | +2.7 pts | [−0.8, +6.5] |
+| 0.5% of pass@5 | +5.8 pts | [+1.0, +7.7] |
+| 2% of pass@5 | −1.3 pts | [−6.9, +2.7] |
+
+### Reading the three together
+Across three datasets, run-to-run variation in waste within one model says little about which
+attempt fails. The partial exception is format errors: an attempt that keeps failing to issue valid actions is more likely to
 fail. That effect is larger where a scaffold version makes format errors common (the SWE-bench v1
 text-action attempts). Behaviours that look like "spinning" (repeats, re-reading, repeating an
 error) don't separate a model's failed attempts from its successful ones.
@@ -279,17 +310,21 @@ uv run python scripts/analyze.py data results
 uv run python scripts/stop_rule_bootstrap.py data results
 uv run python scripts/audit_detectors.py data/raw results 1000
 uv run python scripts/download.py /tmp/experiments data/raw --extra   # unlisted repeat runs
-bash scripts/download_rebench.sh data/raw_rebench                     # ~460 MB
+bash scripts/download_rebench.sh data/raw_rebench                     # ~620 MB
 uv run python scripts/build_rebench.py data/raw_rebench data
 uv run python scripts/analyze_rebench.py data results
 uv run python scripts/rebench_stop_bootstrap.py data results
 uv run python scripts/analyze_swebench_repeats.py data results
+# multilingual (files fetched by download_rebench.sh):
+uv run python scripts/build_rebench.py data/raw_rebench data ml
+uv run python scripts/analyze_rebench.py data results rebench_ml
+uv run python scripts/rebench_stop_bootstrap.py data results rebench_ml
 ```
 
 ## Suggested next steps
 
-1. Repeat the same-model test on the SWE-rebench multilingual subset (Go, Java, Rust, TypeScript)
-   and on agentic CLIs (Claude Code, Codex), which need their own event converters.
+1. Repeat the same-model test on agentic CLIs (Claude Code, Codex, Cursor in SWE-rebench), which
+   need their own event converters.
 2. Hand-label ~300 steps to measure detector precision and recall.
 3. Re-check the literature gap against full texts.
 4. Test whether *interventions* (feed format errors back with an example; collapse repeated

@@ -1,7 +1,9 @@
 """Build data/rebench_steps.parquet and data/rebench_runs.parquet from SWE-rebench
 leaderboard trajectories (python_spring2026, common scaffold swelike-py only).
 
-Usage: uv run python scripts/build_rebench.py data/raw_rebench data
+Usage: uv run python scripts/build_rebench.py data/raw_rebench data [py|ml]
+  py (default): python_spring2026, scaffold swelike-py -> data/rebench_{steps,runs}.parquet
+  ml:           multilingual_2026_07, scaffold swelike -> data/rebench_ml_{steps,runs}.parquet
 """
 import glob
 import json
@@ -16,7 +18,8 @@ from drw.rebench import steps_from_rebench  # noqa: E402
 from drw.waste import WASTE_ORDER, label_run  # noqa: E402
 
 OUT_WEIGHT = 4.0
-META = ["trajectory_id", "instance_id", "agent_config_id", "canonical_model", "reasoning_effort", "run_index",
+SUBSETS = {"py": ("py-*.parquet", "swelike-py", "rebench"), "ml": ("ml-*.parquet", "swelike", "rebench_ml")}
+META = ["programming_language", "trajectory_id", "instance_id", "agent_config_id", "canonical_model", "reasoning_effort", "run_index",
         "resolved", "exit_status"]
 
 
@@ -46,21 +49,22 @@ def process(row):
     return srows, run
 
 
-def main(raw, out):
+def main(raw, out, subset="py"):
+    pattern, scaffold, tag = SUBSETS[subset]
     step_rows, run_rows = [], []
     with Pool(4) as pool:
-        for f in sorted(glob.glob(os.path.join(raw, "py-*.parquet"))):
+        for f in sorted(glob.glob(os.path.join(raw, pattern))):
             df = pd.read_parquet(f, columns=META + ["scaffold", "trajectory"])
-            df = df[df.scaffold == "swelike-py"]
+            df = df[df.scaffold == scaffold]
             for srows, run in pool.imap_unordered(process, df.to_dict("records"), chunksize=16):
                 step_rows.extend(srows)
                 run_rows.append(run)
             print(os.path.basename(f), len(run_rows), flush=True)
-    pd.DataFrame(step_rows).to_parquet(os.path.join(out, "rebench_steps.parquet"), index=False)
+    pd.DataFrame(step_rows).to_parquet(os.path.join(out, f"{tag}_steps.parquet"), index=False)
     runs = pd.DataFrame(run_rows)
-    runs.to_parquet(os.path.join(out, "rebench_runs.parquet"), index=False)
+    runs.to_parquet(os.path.join(out, f"{tag}_runs.parquet"), index=False)
     print("runs", len(runs), "steps", len(step_rows), "configs", runs.agent_config_id.nunique())
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2])
+    main(sys.argv[1], sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else "py")

@@ -1,6 +1,7 @@
 """Same-model, same-task test on SWE-rebench (5 independent runs per config x task).
 
-Usage: uv run python scripts/analyze_rebench.py data results
+Usage: uv run python scripts/analyze_rebench.py data results [tag]
+  tag: rebench (default, python_spring2026) or rebench_ml (multilingual_2026_07)
 
 Groups: one group = (agent config, task), holding that config's 5 runs of that task.
 "Same-config AUROC": AUROC computed inside groups with both outcomes, averaged with
@@ -37,9 +38,9 @@ def clogit(d, cols, group="grp"):
     return {c: dict(odds_ratio_per_sd=float(np.exp(fit.params[i])), p=float(fit.pvalues[i])) for i, c in enumerate(cols)}
 
 
-def main(data, out):
-    runs = pd.read_parquet(os.path.join(data, "rebench_runs.parquet"))
-    steps = pd.read_parquet(os.path.join(data, "rebench_steps.parquet"))
+def main(data, out, tag="rebench"):
+    runs = pd.read_parquet(os.path.join(data, f"{tag}_runs.parquet"))
+    steps = pd.read_parquet(os.path.join(data, f"{tag}_steps.parquet"))
     R = {}
     runs = runs[runs.n_steps > 0].copy()
     runs["resolved"] = runs.resolved.astype(bool)
@@ -76,7 +77,7 @@ def main(data, out):
                                                   steps=("n_steps", "sum"), mean_steps=("n_steps", "mean"),
                                                   cost=("cost", "sum"))
     per_cfg["waste_step_rate"] = per_cfg.waste / per_cfg.steps
-    per_cfg.drop(columns=["waste", "steps"]).to_csv(os.path.join(out, "rebench_per_config.csv"))
+    per_cfg.drop(columns=["waste", "steps"]).to_csv(os.path.join(out, f"{tag}_per_config.csv"))
     from scipy.stats import spearmanr
     rho, p = spearmanr(per_cfg.resolve_rate, per_cfg.waste_step_rate)
     R["prevalence"]["config_level_spearman_resolve_vs_waste"] = dict(rho=float(rho), p=float(p), n=int(len(per_cfg)))
@@ -158,7 +159,7 @@ def main(data, out):
         for L in [30, 40, 50, 60, 70, 80, 100, 120, 150, 200]:
             record(dd[dd.step == L].groupby("trajectory_id").head(1), "cap", L)
     rules = pd.DataFrame(rules)
-    rules.to_csv(os.path.join(out, "rebench_stop_rule.csv"), index=False)
+    rules.to_csv(os.path.join(out, f"{tag}_stop_rule.csv"), index=False)
 
     def interp(df, target, ycol="weight_saved", xcol="resolved_runs_lost"):
         df = df.sort_values(xcol)
@@ -197,7 +198,7 @@ def main(data, out):
     ax.legend(frameon=False, fontsize=8)
     ax.spines[["top", "right"]].set_visible(False)
     fig.tight_layout()
-    fig.savefig(os.path.join(out, "fig_rebench_same_model.png"), dpi=200)
+    fig.savefig(os.path.join(out, f"fig_{tag}_same_model.png"), dpi=200)
 
     fig, ax = plt.subplots(figsize=(6, 4.2))
     for rule, c, mk in [("waste", "#3b6ea8", "o"), ("cap", "#999999", "s")]:
@@ -207,15 +208,15 @@ def main(data, out):
     ax.set_xlim(0, 25)
     ax.set_xlabel("Resolved runs that would be stopped (%)")
     ax.set_ylabel("Token-weighted compute saved (%)")
-    ax.set_title("SWE-rebench test tasks: waste rule vs step cap", fontsize=10)
+    ax.set_title(f"SWE-rebench ({tag}) test tasks: waste rule vs step cap", fontsize=10)
     ax.legend(frameon=False, fontsize=8)
     ax.spines[["top", "right"]].set_visible(False)
     fig.tight_layout()
-    fig.savefig(os.path.join(out, "fig_rebench_stop_rule.png"), dpi=200)
+    fig.savefig(os.path.join(out, f"fig_{tag}_stop_rule.png"), dpi=200)
 
-    json.dump(R, open(os.path.join(out, "rebench_results.json"), "w"), indent=1, default=float)
+    json.dump(R, open(os.path.join(out, f"{tag}_results.json"), "w"), indent=1, default=float)
     print(json.dumps(R, indent=1, default=float))
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2])
+    main(sys.argv[1], sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else "rebench")

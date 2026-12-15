@@ -1,7 +1,7 @@
 """SWE-rebench: bootstrap (over test tasks) compute saved by the waste stop rule minus a
 plain step cap, at matched share of resolved runs lost and at matched pass@5 lost.
 
-Usage: uv run python scripts/rebench_stop_bootstrap.py data results
+Usage: uv run python scripts/rebench_stop_bootstrap.py data results [tag]
 """
 import json
 import os
@@ -19,12 +19,12 @@ T_RUNS = [0.01, 0.02, 0.03, 0.05]
 T_P5 = [0.005, 0.01, 0.02]
 
 
-def main(data, out):
-    runs = pd.read_parquet(os.path.join(data, "rebench_runs.parquet"))
+def main(data, out, tag="rebench"):
+    runs = pd.read_parquet(os.path.join(data, f"{tag}_runs.parquet"))
     runs = runs[(runs.n_steps > 0) & (runs.instance_id.map(split_of) == "test")].copy()
     runs["resolved"] = runs.resolved.astype(bool)
     runs["grp"] = runs.agent_config_id + "|" + runs.instance_id
-    st = pd.read_parquet(os.path.join(data, "rebench_steps.parquet"), columns=["trajectory_id", "step", "weight", "wasted"])
+    st = pd.read_parquet(os.path.join(data, f"{tag}_steps.parquet"), columns=["trajectory_id", "step", "weight", "wasted"])
     st = st[st.trajectory_id.isin(runs.trajectory_id)].sort_values(["trajectory_id", "step"])
     g = st.groupby("trajectory_id")
     st["cum_w"] = g.weight.cumsum()
@@ -83,9 +83,9 @@ def main(data, out):
     res = {lab: dict(saved_diff_pp=100 * float(point[i]),
                      ci95_pp=[100 * float(np.percentile(boots[:, i], 2.5)), 100 * float(np.percentile(boots[:, i], 97.5))])
            for i, lab in enumerate(labels)}
-    json.dump(res, open(os.path.join(out, "rebench_stop_bootstrap.json"), "w"), indent=1)
+    json.dump(res, open(os.path.join(out, f"{tag}_stop_bootstrap.json"), "w"), indent=1)
     print(json.dumps(res, indent=1))
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2])
+    main(sys.argv[1], sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else "rebench")

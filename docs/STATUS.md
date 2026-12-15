@@ -17,6 +17,7 @@
   (`scripts/analyze_rebench.py`, `scripts/rebench_stop_bootstrap.py`, `scripts/analyze_swebench_repeats.py`).
 - Reproducibility check: rebuilding the SWE-bench tables from raw and rerunning `analyze.py`
   reproduced 178/188 numbers exactly; the other 10 differ below 1e-4.
+- Replication on SWE-rebench multilingual (13 configs × 111 tasks × 5 runs): same-model AUROC 0.53.
 
 ## Headline
 Waste is common (8–9% of actions, 5–8% of spend directly) and mostly a model trait (ρ = −0.84 across
@@ -26,6 +27,6 @@ within-model signal. As a stop rule, waste beats a step cap by 3.5–3.9 points 
 resolved runs lost (lower CI bound 0.0–0.6).
 
 ## Open / next
-- SWE-rebench multilingual subset and agentic CLIs (new converters needed).
+- Agentic CLIs in SWE-rebench (new converters needed).
 - Hand-labelled gold set for detector precision and recall.
 - Full-text verification of related work.
