@@ -229,8 +229,13 @@ data). Same-agent signals are therefore reported against a 200-draw within-group
   datasets. The only exception is the smallest set (96 groups). So the signal is a description of
   how the run ended, not an early warning.
 - **It needs references from the same task.** References from other tasks carry nothing, except
-  on TB2 Terminus-2 (0.62). There a task-agnostic full-run pattern separates failures, consistent
-  with Terminal-Bench being the scope exception above.
+  on TB2 Terminus-2 (0.62). That exception is the harness wall-clock limit: 909 of the 968 runs
+  that hit it fail, and "hit the limit" alone gives 0.65 within groups. On runs that completed
+  normally, the placebo drops to 0.54 and other agents' references to 0.53 (from 0.65)
+  (`completed_runs_only` in the JSON). Dropping abnormal endings also weakens the same-agent signal
+  where they are common: TB2 harnesses 0.59 → 0.53, OpenHands 0.65 → 0.61. On the SWE-rebench and
+  vendor-CLI sets nothing moves by more than 0.02. Part of the full-run signal is how the run
+  ended, which is known only at the end.
 - **Consequence for the position:** the only run-level signal we find requires solved runs of the
   same task and the full trajectory. A monitor on a new task, early in the run, has neither. What
   stays measurable and actionable is the agent's waste level.

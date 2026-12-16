@@ -46,7 +46,8 @@ def main(data, results):
         res = fit(r, interaction=multi)
         out[tag] = dict(label=label, runs=len(r), **res)
         print(label, {k: round(v, 3) for k, v in res["shares"].items()}, flush=True)
-    json.dump(out, open(os.path.join(results, "agent_level", "latent_passfail.json"), "w"), indent=1)
+        # written after each dataset: the larger fits take tens of minutes
+        json.dump(out, open(os.path.join(results, "agent_level", "latent_passfail.json"), "w"), indent=1)
 
 
 if __name__ == "__main__":

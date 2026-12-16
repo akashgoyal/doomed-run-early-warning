@@ -786,7 +786,8 @@ What else holds:
   successful vs failed runs beats a 200-draw permutation null on 6 of 7 (excess +0.06 to +0.16;
   leave-one-out scores have a null below 0.5, hence the calibration). After 10 or 20 steps the
   excess is ≤0.04 on 6 of 7. References from other tasks carry nothing except on TB2 Terminus-2
-  (0.62).
+  (0.62). That exception comes from runs that hit the harness wall-clock limit: on normally
+  completed runs it drops to 0.54.
 - **Landscape** (`docs/landscape_protocol.md`, `results/landscape/coding.csv`): of 31 papers that
   evaluate run-level failure signals for LLM agents, 21 evaluate pooled across tasks and agents and
   5 within agent and task. Of those 5, the 3 with task-agnostic signals report nulls; the 2

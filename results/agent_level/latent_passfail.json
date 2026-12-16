@@ -1,0 +1,15 @@
+{
+ "swebench_verified": {
+  "label": "SWE-bench Verified",
+  "runs": 17976,
+  "variances": {
+   "config": 1.3894189366559102,
+   "task": 9.72100693374785
+  },
+  "shares": {
+   "config": 0.09648545621778967,
+   "task": 0.675056143366238,
+   "residual_latent": 0.2284584004159724
+  }
+ }
+}

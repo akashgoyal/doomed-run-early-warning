@@ -46,6 +46,8 @@ SIGNALS = ["waste_rate", "ref_same_agent", "ref_same_agent_first10", "ref_same_a
            "ref_other_tasks", "log_steps"]
 N_BOOT = 1000
 N_PERM = 200
+# exit statuses of runs that ended normally (others: context overflow, wall-clock limit, errors)
+COMPLETED = {"completed", "submit", "submitted", "turn.completed", "success"}
 
 
 def jac(a, b):
@@ -147,7 +149,7 @@ def main(data, results):
     for tag, label in DATASETS:
         rng = np.random.default_rng(0)
         r = pd.read_parquet(os.path.join(data, f"{tag}_runs.parquet"),
-                            columns=["trajectory_id", "agent_config_id", "instance_id", "resolved", "n_steps", "n_wasted"])
+                            columns=["trajectory_id", "agent_config_id", "instance_id", "resolved", "n_steps", "n_wasted", "exit_status"])
         r["failed"] = (~r.resolved.astype(bool)).astype(int)
         r["waste_rate"] = r.n_wasted / r.n_steps.clip(lower=1)
         r["log_steps"] = np.log1p(r.n_steps)
@@ -202,11 +204,21 @@ def main(data, results):
         res = dict(label=label, mixed_groups=int(len(mixed)), runs_scored=int(len(m)))
         for col in SIGNALS:
             res[col] = auc_ci(group_stats(m, col), np.random.default_rng(0))
+        # Terminal-Bench runs can end on the harness wall-clock limit (AgentTimeoutError), which by
+        # itself separates failures within groups; re-score the groups on runs that completed
+        done = m[m.exit_status.fillna("completed").isin(COMPLETED)]
+        res["completed_runs_only"] = dict(runs=int(len(done)), **{c: auc_ci(group_stats(done, c), np.random.default_rng(0))
+                                                                for c in SIGNALS if c != "ref_same_agent_first20"})
+        res["not_completed_as_signal"] = auc_ci(group_stats(m.assign(nc=(m.index.isin(done.index) == False).astype(int)), "nc"),
+                                                np.random.default_rng(0))
         res["same_agent_vs_permutation_null"] = same_agent_perm(
             m, {"ref_same_agent": full, "ref_same_agent_first10": f10, "ref_same_agent_first20": f20}, np.random.default_rng(0))
         print("   permutation null:", {k: f"obs {v['observed']:.3f} null {v['null_mean']:.3f} excess {v['excess']:+.3f} p {v['p_perm']:.3f}"
                                        for k, v in res["same_agent_vs_permutation_null"].items()}, flush=True)
         out[tag] = res
+        print("   completed runs only:", res["completed_runs_only"]["runs"], {c: (None if v["auroc"] is None else round(v["auroc"], 3))
+              for c, v in res["completed_runs_only"].items() if c != "runs"}, "| not completed as signal:",
+              res["not_completed_as_signal"]["auroc"], flush=True)
         print(label, res["mixed_groups"], "groups |", {c: (None if res[c]["auroc"] is None else
               f"{res[c]['auroc']:.3f} [{res[c]['ci95'][0]:.3f},{res[c]['ci95'][1]:.3f}]") for c in SIGNALS}, flush=True)
     os.makedirs(os.path.join(results, "agent_level"), exist_ok=True)
