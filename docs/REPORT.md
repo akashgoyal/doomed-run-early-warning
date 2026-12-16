@@ -776,8 +776,9 @@ What else holds:
 - **Length control.** Removing log run length leaves config dominant (SWE-rebench rank shares 0.43
   vs 0.05).
 - **Changing the agent moves its waste.** In 31 of 43 same-task config pairs (effort level, model
-  upgrade or scaffold swap), waste changes significantly. Higher effort lowers waste and raises
-  success (ρ = −0.86 over 7 pairs). Scaffold swaps move waste both ways, with no consistent link to
+  upgrade or scaffold swap), waste changes significantly. Effort moves waste, in a direction
+  that depends on the model: down along the Opus 4.8 ladder (6 of the 7 pairs), up for GPT-5.5
+  medium → xhigh (+0.75 points [0.41, 1.11]). Resolve rises in both. Scaffold swaps move waste both ways, with no consistent link to
   success.
 
 - **Pass/fail on the latent scale.** A logistic mixed model (crossed config, task and config ×

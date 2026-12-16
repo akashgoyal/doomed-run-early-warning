@@ -130,7 +130,7 @@ task run under two scaffolds counts once. Share of variance explained:
 
 | Change | Pairs | Waste moved significantly | Δwaste vs Δresolve |
 |---|---|---|---|
-| Effort level | 7 | 5 | ρ = −0.86 (p = 0.01; pairs share configs) |
+| Effort level | 7 (two models) | 5 | Direction depends on the model; see below |
 | Model upgrade, same scaffold | 10 | 8 | ρ = −0.37, n.s. |
 | Scaffold or harness, same model | 26 | 18 | ρ = −0.21, n.s. |
 | Placebo: same model, scaffold and effort, rerun | 2 | 1 | – |
@@ -148,6 +148,13 @@ task run under two scaffolds counts once. Share of variance explained:
   - GLM 4.7 → 5.1: waste −4.3, resolve +12.5.
 - **Counterexample:** Opus 4.6 → 4.7 wastes 4.4 points more and resolves 5.3 more.
 - Scaffold swaps move waste in both directions with no consistent link to success.
+- **Effort moves waste, but its direction depends on the model.** Six of the seven effort pairs
+  come from one ladder: Opus 4.8 in Claude Code, four levels. There, waste falls at every step up
+  while resolve rises (low → xhigh: −1.0 points of waste, +9.5 of resolve). The seventh pair,
+  GPT-5.5 in a SWE-agent-like scaffold, goes the other way on waste: medium → xhigh adds 0.75
+  points [0.41, 1.11] while resolve rises 3.8 points. The pooled ρ = −0.86 is the Opus ladder
+  plus one point. It is not evidence that effort generally lowers waste. What the effort pairs do
+  show is that waste moves with a setting of the agent.
 
 ## Scope and what did not hold up
 

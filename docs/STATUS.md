@@ -113,7 +113,7 @@
   variance components with half-sample intervals, robust to outliers (rank-transformed waste,
   heavy-waster drop); within-config task share; the benchmark-factor test against 2611.07238
   (does not replicate on coding agents); 43 same-task agent-change pairs (72% move waste
-  significantly; effort ρ = −0.86 between Δwaste and Δresolve). Terminal-Bench is the stated limit.
+  significantly; effort moves waste, down for Opus 4.8 and up for GPT-5.5). Terminal-Bench is the stated limit.
 
 ## Headline
 Paper claim: wasted effort is a property of the agent, not of the run (`docs/positioning.md`).
