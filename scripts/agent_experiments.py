@@ -381,11 +381,16 @@ def main(data, results):
         rr = r.assign(waste_rank=r.waste_rate.rank(pct=True))
         cw = r.groupby("agent_config_id").waste_rate.mean()
         VC[tag]["robust_rank"] = var_components(rr, np.random.default_rng(0), cols=("waste_rank",))["waste_rank"]
+        # length control: rank waste with a linear fit on log run length removed
+        x = np.log1p(rr.n_steps)
+        rr["waste_rank_len"] = rr.waste_rank - np.polyval(np.polyfit(x, rr.waste_rank, 1), x)
+        VC[tag]["robust_rank_length_removed"] = dict(corr_with_log_steps=float(np.corrcoef(x, rr.waste_rank)[0, 1]),
+                                                     **var_components(rr, np.random.default_rng(0), cols=("waste_rank_len",))["waste_rank_len"])
         if (cw > 0.25).any() and (cw <= 0.25).sum() > 2:
             VC[tag]["robust_drop_heavy"] = dict(dropped=sorted(cw[cw > 0.25].index),
                                                 **var_components(r[r.agent_config_id.isin(cw[cw <= 0.25].index)], np.random.default_rng(0), cols=("waste_rate",))["waste_rate"])
         print(label, VC[tag]["configs"], "cfgs", VC[tag]["tasks"], "tasks", VC[tag]["attempts_per_cell"], "att")
-        for rk in ["robust_rank", "robust_drop_heavy"]:
+        for rk in ["robust_rank", "robust_rank_length_removed", "robust_drop_heavy"]:
             if rk in VC[tag]:
                 print("    ", rk, {k: f"{v:.2f} [{VC[tag][rk]['ci95'][k][0]:.2f},{VC[tag][rk]['ci95'][k][1]:.2f}]" for k, v in VC[tag][rk]["point"].items()})
         for c in ["waste_rate", "resolved"]:

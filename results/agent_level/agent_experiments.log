@@ -1,36 +1,44 @@
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 SWE-bench Verified 36 cfgs 476 tasks 1 att
      robust_rank {'config': '0.36 [0.24,0.47]', 'task': '0.06 [0.03,0.08]', 'interaction_plus_residual': '0.59 [0.48,0.69]'}
+     robust_rank_length_removed {'config': '0.35 [0.23,0.46]', 'task': '0.06 [0.04,0.09]', 'interaction_plus_residual': '0.59 [0.49,0.69]'}
     waste_rate {'config': '0.30 [0.18,0.42]', 'task': '0.02 [0.01,0.04]', 'interaction_plus_residual': '0.68 [0.56,0.79]'}
     resolved {'config': '0.06 [0.02,0.10]', 'task': '0.51 [0.44,0.58]', 'interaction_plus_residual': '0.43 [0.38,0.47]'}
 SWE-rebench 28 cfgs 99 tasks 5 att
      robust_rank {'config': '0.47 [0.31,0.63]', 'task': '0.04 [0.01,0.07]', 'interaction': '0.12 [0.08,0.17]', 'residual': '0.36 [0.25,0.47]'}
+     robust_rank_length_removed {'config': '0.43 [0.25,0.61]', 'task': '0.05 [0.02,0.09]', 'interaction': '0.14 [0.09,0.19]', 'residual': '0.38 [0.26,0.51]'}
      robust_drop_heavy {'config': '0.25 [0.08,0.43]', 'task': '0.04 [0.00,0.07]', 'interaction': '0.21 [0.12,0.31]', 'residual': '0.50 [0.33,0.66]'}
     waste_rate {'config': '0.62 [0.14,1.00]', 'task': '0.02 [0.00,0.05]', 'interaction': '0.10 [0.00,0.26]', 'residual': '0.26 [0.00,0.58]'}
     resolved {'config': '0.06 [0.00,0.13]', 'task': '0.47 [0.37,0.58]', 'interaction': '0.16 [0.12,0.21]', 'residual': '0.30 [0.24,0.36]'}
 SWE-rebench multilingual 13 cfgs 111 tasks 5 att
      robust_rank {'config': '0.65 [0.38,0.93]', 'task': '0.03 [0.00,0.07]', 'interaction': '0.09 [0.02,0.17]', 'residual': '0.22 [0.04,0.40]'}
+     robust_rank_length_removed {'config': '0.56 [0.29,0.83]', 'task': '0.06 [0.01,0.10]', 'interaction': '0.12 [0.04,0.19]', 'residual': '0.27 [0.10,0.43]'}
      robust_drop_heavy {'config': '0.54 [0.24,0.85]', 'task': '0.04 [0.00,0.08]', 'interaction': '0.13 [0.03,0.22]', 'residual': '0.29 [0.06,0.51]'}
     waste_rate {'config': '0.81 [0.38,1.00]', 'task': '0.02 [0.00,0.06]', 'interaction': '0.05 [0.00,0.18]', 'residual': '0.12 [0.00,0.41]'}
     resolved {'config': '0.10 [0.02,0.19]', 'task': '0.37 [0.26,0.48]', 'interaction': '0.16 [0.11,0.22]', 'residual': '0.37 [0.30,0.44]'}
 Vendor CLIs 8 cfgs 110 tasks 2 att
      robust_rank {'config': '0.23 [0.00,0.47]', 'task': '0.06 [0.00,0.17]', 'interaction': '0.21 [0.05,0.37]', 'residual': '0.49 [0.24,0.74]'}
+     robust_rank_length_removed {'config': '0.21 [0.01,0.41]', 'task': '0.06 [0.00,0.17]', 'interaction': '0.23 [0.08,0.38]', 'residual': '0.50 [0.29,0.71]'}
     waste_rate {'config': '0.14 [0.00,0.38]', 'task': '0.14 [0.00,0.39]', 'interaction': '0.32 [0.05,0.58]', 'residual': '0.41 [0.13,0.68]'}
     resolved {'config': '0.00 [0.00,0.01]', 'task': '0.62 [0.50,0.74]', 'interaction': '0.09 [0.00,0.18]', 'residual': '0.29 [0.20,0.38]'}
 Vendor CLIs multilingual 3 cfgs 111 tasks 5 att
      robust_rank {'config': '0.67 [0.10,1.00]', 'task': '0.01 [0.00,0.06]', 'interaction': '0.11 [0.00,0.29]', 'residual': '0.21 [0.00,0.62]'}
+     robust_rank_length_removed {'config': '0.51 [0.02,1.00]', 'task': '0.05 [0.00,0.12]', 'interaction': '0.13 [0.02,0.24]', 'residual': '0.31 [0.00,0.66]'}
     waste_rate {'config': '0.41 [0.00,0.92]', 'task': '0.00 [0.00,0.02]', 'interaction': '0.19 [0.02,0.36]', 'residual': '0.40 [0.00,0.88]'}
     resolved {'config': '0.01 [0.00,0.02]', 'task': '0.52 [0.37,0.67]', 'interaction': '0.20 [0.07,0.32]', 'residual': '0.28 [0.21,0.35]'}
 TB2 Terminus-2 8 cfgs 60 tasks 5 att
      robust_rank {'config': '0.16 [0.00,0.36]', 'task': '0.19 [0.06,0.31]', 'interaction': '0.21 [0.10,0.31]', 'residual': '0.45 [0.31,0.59]'}
+     robust_rank_length_removed {'config': '0.18 [0.00,0.39]', 'task': '0.13 [0.03,0.24]', 'interaction': '0.22 [0.10,0.34]', 'residual': '0.47 [0.32,0.62]'}
     waste_rate {'config': '0.15 [0.00,0.33]', 'task': '0.10 [0.01,0.19]', 'interaction': '0.22 [0.08,0.36]', 'residual': '0.53 [0.37,0.69]'}
     resolved {'config': '0.07 [0.00,0.17]', 'task': '0.46 [0.31,0.60]', 'interaction': '0.13 [0.06,0.21]', 'residual': '0.34 [0.26,0.41]'}
 TB2 harnesses 11 cfgs 65 tasks 5 att
      robust_rank {'config': '0.17 [0.01,0.32]', 'task': '0.10 [0.01,0.18]', 'interaction': '0.21 [0.12,0.30]', 'residual': '0.52 [0.41,0.64]'}
+     robust_rank_length_removed {'config': '0.10 [0.01,0.20]', 'task': '0.06 [0.00,0.13]', 'interaction': '0.23 [0.14,0.31]', 'residual': '0.61 [0.50,0.72]'}
     waste_rate {'config': '0.08 [0.00,0.17]', 'task': '0.09 [0.01,0.17]', 'interaction': '0.28 [0.10,0.46]', 'residual': '0.55 [0.36,0.75]'}
     resolved {'config': '0.13 [0.00,0.31]', 'task': '0.24 [0.07,0.40]', 'interaction': '0.29 [0.19,0.39]', 'residual': '0.34 [0.20,0.49]'}
 OpenHands corpus 1 cfgs 5702 tasks 7 att
      robust_rank {'task': '0.45 [0.44,0.46]', 'residual': '0.55 [0.54,0.56]'}
+     robust_rank_length_removed {'task': '0.45 [0.44,0.46]', 'residual': '0.55 [0.54,0.56]'}
     waste_rate {'task': '0.45 [0.43,0.47]', 'residual': '0.55 [0.53,0.57]'}
     resolved {'task': '0.80 [0.79,0.81]', 'residual': '0.20 [0.19,0.21]'}
 within-config task share {'rebench': {'waste_rate': 0.29, 'waste_no_overflow': 0.28, 'waste_error_types': 0.25, 'output_overflow': 0.38, 'resolved': 0.67}, 'rebench_ml': {'waste_rate': 0.31, 'waste_no_overflow': 0.32, 'waste_error_types': 0.21, 'output_overflow': 0.45, 'resolved': 0.62}, 'cli': {'waste_rate': 0.43, 'waste_no_overflow': 0.38, 'waste_error_types': 0.37, 'output_overflow': 0.49, 'resolved': 0.71}, 'cli_ml': {'waste_rate': 0.25, 'waste_no_overflow': 0.25, 'waste_error_types': 0.25, 'output_overflow': 0.33, 'resolved': 0.72}, 'tb2': {'waste_rate': 0.38, 'waste_no_overflow': 0.33, 'waste_error_types': 0.2, 'output_overflow': 0.53, 'resolved': 0.63}, 'tb2h': {'waste_rate': 0.32, 'waste_no_overflow': 0.28, 'waste_error_types': 0.19, 'output_overflow': 0.41, 'resolved': 0.61}, 'oh': {'waste_rate': 0.45, 'waste_no_overflow': 0.29, 'waste_error_types': 0.27, 'output_overflow': 0.62, 'resolved': 0.8}}
