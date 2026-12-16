@@ -55,12 +55,25 @@ numbers come from the JSON/CSV files in `results/`, produced by the scripts in `
    waste, which a length cap also catches eventually but later. Agent CLIs on Python show the
    largest gain (+10.3 [+4.1, +16.8] at 2%), driven by runaway loops; CLIs on multilingual show none.
 
-This replicates the pattern in recent failure-prediction work: signals that look predictive across
-runs fall to chance once task difficulty and model strength are held fixed. The new contributions:
-- a model-by-model cost accounting of wasted agent actions at scale, on two benchmarks (we found no
-  prior one, but the literature check was abstract-level only);
-- a true same-model, same-task test (5 attempts) showing waste is not an early failure signal;
-- evidence that waste is still useful as a cheap compute-saving stop rule at low loss.
+This replicates the pattern in recent failure-prediction work (arXiv 2610.05572, 2610.35971):
+signals that look predictive across runs fall to chance once task difficulty and model strength are
+held fixed. A full-text literature check (`docs/related_work.md`) changes what we can claim:
+- **Not first.** Two 2026 papers already measure wasted effort and its cost in coding agents:
+  arXiv 2609.30725 (3 behaviours, 1,200 trajectories, 4 configs, up to 22.75% of cost) and
+  2611.07238 (LLM-judged token waste, about 18% of output tokens).
+  - Our contribution is breadth and validation: about 45k runs, 88 configs, two benchmarks and
+    vendor CLIs, with cheap online-computable detectors and a blind label audit.
+- **A replication, extended.** The within-task null for waste replicates on frontier leaderboard
+  configs, 5 languages and vendor CLIs, broken down by waste type. The two concurrent papers used
+  open-weight OpenHands/SWE-agent corpora.
+- **Possibly new within-model results.**
+  - The effort ladder: Opus 4.8 wastes less and solves more at higher effort.
+  - A strong capability–waste link across configs (ρ = −0.84). This contrasts with 2611.07238,
+    which sees no clear waste–success trade-off across 6 models.
+- **The stop-rule result is provisional.** 2610.35971 shows such gains can come entirely from
+  between-task allocation, and that continuing a run usually beats restarting it. Our gain over a
+  step cap needs the same between/within-task decomposition and a comparison with pre-execution
+  task allocation.
 
 ## Data
 
@@ -517,8 +530,11 @@ error) don't separate a model's failed attempts from its successful ones.
   redundant reads. The CLI timeout stratum now has only one audited survivor. Junie logs no tool
   outputs and Codex logs no rejected calls, so their waste rates undercount by construction. CLI
   runs have few mixed-outcome groups (184 and 96), so their CIs are wide.
-- **Literature.** The related-work notes (`docs/related_work.md`) were checked from abstracts only
-  and need full-text verification.
+- **Literature.** The 35 closest papers were checked in full text on 2026-12-16
+  (`docs/related_work.md`, queries in `results/lit/`). The search used arXiv only, so venue-only
+  papers may be missing.
+- **Cost proxy vs billing.** arXiv 2607.12161 shows that prompt caching can make billed cost diverge
+  from token counts. Our character-based shares ignore caching.
 
 ## Reproduce
 
@@ -559,6 +575,8 @@ uv run python scripts/waste_sensitivity.py
 
 1. Have a human spot-check both label sets. If it confirms them, adopt the per-file redundancy
    rule and drop overflow from the main waste definition (neither changes the conclusions).
-2. Re-check the literature gap against full texts.
+2. Decompose the stop-rule gain into between-task and within-task parts and compare it with
+   pre-execution task allocation (the 2610.35971 and 2610.05572 critique). This is needed before
+   the stop rule can be claimed.
 3. Test whether *interventions* (feed format errors back with an example; collapse repeated
    outputs) cut waste cost without lowering resolve rate.

@@ -37,6 +37,12 @@
   misses, which lifts recall to about 0.78 (SWE-bench) and 0.71 (SWE-rebench). Same-task AUROCs
   move by at most 0.01 (`results/waste_sensitivity.json`). Kept as a sensitivity check.
 
+- Full-text literature check (`docs/related_work.md`, `results/lit/`): 38 arXiv queries, 492
+  candidates, 35 read in full. Two 2026 papers (2609.30725, 2611.07238) already measure coding-agent
+  waste and its cost, so we are not first; ours is broader and validated. The within-task null
+  replicates 2610.05572 and 2610.35971. The stop-rule claim needs a between/within-task
+  decomposition.
+
 ## Headline
 Waste is common (8–9% of actions, 5–8% of spend directly) and mostly a model trait (ρ = −0.84 across
 28 SWE-rebench configs). Among a model's own 5 attempts at a task, waste does not predict which
@@ -49,4 +55,5 @@ waste less, mostly in a few runaway loops.
 - Human spot-check of both Claude label sets; if confirmed, adopt per-file redundancy and drop
   overflow in the main definition (conclusions unchanged either way).
 - Interventions (format-error feedback, collapsing repeated outputs) need a GPU for live runs.
-- Full-text verification of related work.
+- Stop-rule decomposition into between-task and within-task gain, against pre-execution task
+  allocation (needed after the literature check).

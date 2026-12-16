@@ -1,0 +1,494 @@
+arxiv_id,published,title,query,read_full_text
+hep-th/9905027,1999-05-05,Extension of worldline computational algorithms for QCD to open fermionic contours,"abs:""agent"" AND abs:""spinning"" AND abs:loop",False
+hep-th/0008078,2000-08-09,Polyakov's spin factor and new algorithms for efficient perturbative computations in QCD,"abs:""agent"" AND abs:""spinning"" AND abs:loop",False
+1505.06887,2015-05-26,Nano Superconducting Quantum Interference device: a powerful tool for nanoscale investigations,"abs:""agent"" AND abs:""spinning"" AND abs:loop",False
+1702.06054,2017-02-20,Learning to Repeat: Fine Grained Action Repetition for Deep Reinforcement Learning,"abs:""action repetition"" AND abs:agents",False
+1704.04199,2017-04-13,Evolution and Analysis of Embodied Spiking Neural Networks Reveals Task-Specific Clusters of Effective Networks,"abs:""within-task"" AND abs:agents",False
+1802.07239,2018-02-20,Continual Reinforcement Learning with Complex Synapses,"abs:""within-task"" AND abs:agents",False
+2012.08660,2020-12-15,Accelerating Distributed Online Meta-Learning via Multi-Agent Collaboration under Limited Communication,"abs:""within-task"" AND abs:agents",False
+2102.03718,2021-02-07,An Analysis of Frame-skipping in Reinforcement Learning,"abs:""action repetition"" AND abs:agents",False
+2105.03041,2021-05-07,Utilizing Skipped Frames in Action Repeats via Pseudo-Actions,"abs:""action repetition"" AND abs:agents",False
+2210.13417,2022-10-24,Avalon: A Benchmark for RL Generalization Using Procedurally Generated Worlds,"abs:""within-task"" AND abs:agents",False
+2212.14530,2022-12-30,POMRL: No-Regret Learning-to-Plan with Increasing Horizons,"abs:""within-task"" AND abs:agents",False
+2304.14213,2023-04-27,Timing Analysis of Embedded Software Updates,"abs:""wasted"" AND abs:""tool calls""",False
+2305.19308,2023-05-30,SheetCopilot: Bringing Software Productivity to the Next Level through Large Language Models,abs:repetitive AND abs:actions AND abs:agents AND abs:LLM,False
+2306.16165,2023-06-28,"Application of spin glass ideas in social sciences, economics and finance","abs:""agent"" AND abs:""spinning"" AND abs:loop",False
+2402.01869,2024-02-02,InferCept: Efficient Intercept Support for Augmented Large Language Model Inference,abs:wasted AND abs:agent AND abs:LLM,False
+2402.11359,2024-02-17,Offline Training of Language Model Agents with Functions as Learnable Weights,"abs:""early stopping"" AND abs:""LLM agents""",False
+2403.02661,2024-03-05,How to Save My Gas Fees: Understanding and Detecting Real-world Gas Issues in Solidity Programs,"abs:""wasted"" AND abs:""tool calls""",False
+2403.09971,2024-03-15,Advancing Object Goal Navigation Through LLM-enhanced Object Affinities Transfer,"abs:""cost-inefficient"" AND abs:agents",False
+2403.19962,2024-03-29,Enhancing the General Agent Capabilities of Low-Parameter LLMs through Tuning and Multi-Branch Reasoning,"abs:""format errors"" AND abs:agents AND abs:LLM",False
+2405.06021,2024-05-09,Power-law entanglement and Hilbert space fragmentation in non-reciprocal quantum circuits,"abs:""agent"" AND abs:""spinning"" AND abs:loop",False
+2406.06947,2024-06-11,CAAP: Context-Aware Action Planning Prompting to Solve Computer Tasks with Front-End UI Only,abs:repetitive AND abs:actions AND abs:agents AND abs:LLM,False
+2406.10136,2024-06-14,"Rationalizability, Cost-Rationalizability, and Afriat's Efficiency Index","abs:""cost-inefficient"" AND abs:agents",False
+2407.01489,2024-07-01,Agentless: Demystifying LLM-based Software Engineering Agents,"abs:cost AND abs:""SWE-bench"" AND abs:agents",False
+2407.20859,2024-07-30,Breaking Agents: Compromising Autonomous LLM Agents Through Malfunction Amplification,abs:repetitive AND abs:actions AND abs:agents AND abs:LLM,False
+2409.00922,2024-09-02,ProphetFuzz: Fully Automated Prediction and Fuzzing of High-Risk Option Combinations with Only Documentation via Large Language Model,"abs:""wasted"" AND abs:""tool calls""",False
+2411.03284,2024-11-05,SMoA: Improving Multi-agent Large Language Models with Sparse Mixture-of-Agents,"abs:""early stopping"" AND abs:""LLM agents""",False
+2412.02334,2024-12-03,Reinforcement learning to learn quantum states for Heisenberg scaling accuracy,"abs:""action repetition"" AND abs:agents",False
+2412.21139,2024-12-30,Training Software Engineering Agents and Verifiers with SWE-Gym,"abs:""agent trajectories"" AND abs:""SWE-bench""",False
+2501.01702,2025-01-03,AgentRefine: Enhancing Agent Generalization through Refinement Tuning,"abs:""format errors"" AND abs:agents AND abs:LLM",False
+2502.02747,2025-02-04,PatchPilot: A Cost-Efficient Software Engineering Agent with Early Attempts on Formal Verification,"abs:efficiency AND abs:""SWE-bench"" AND abs:agents",False
+2502.02542,2025-02-04,OverThink: Slowdown Attacks on Reasoning LLMs,abs:overthinking AND abs:agentic,False
+2502.08235,2025-02-12,The Danger of Overthinking: Examining the Reasoning-Action Dilemma in Agentic Tasks,abs:overthinking AND abs:agentic,True
+2503.02268,2025-03-04,AppAgentX: Evolving GUI Agents as Proficient Smartphone Users,abs:repetitive AND abs:actions AND abs:agents AND abs:LLM,False
+2503.11074,2025-03-14,Exploring the Necessity of Reasoning in LLM-based Agent Scenarios,abs:overthinking AND abs:agentic,False
+2503.14269,2025-03-18,DARS: Dynamic Action Re-Sampling to Enhance Coding Agent Performance by Adaptive Tree Traversal,"abs:""trajectory"" AND abs:""inefficiency"" AND abs:""software engineering""",False
+2503.18891,2025-03-24,AgentDropout: Dynamic Agent Elimination for Token-Efficient and High-Performance LLM-Based Multi-Agent Collaboration,"abs:""token consumption"" AND abs:agent",False
+2504.07164,2025-04-09,R2E-Gym: Procedural Environments and Hybrid Verifiers for Scaling Open-Weights SWE Agents,"abs:""agent trajectories"" AND abs:""SWE-bench""",False
+2504.08696,2025-04-11,SeaView: Software Engineering Agent Visual Interface for Enhanced Workflow,"abs:""software engineering agents"" AND abs:trajectory AND abs:analysis",False
+2504.15228,2025-04-21,A Self-Improving Coding Agent,"abs:efficiency AND abs:""SWE-bench"" AND abs:agents",False
+2504.20903,2025-04-29,When Should AI Follow? Task Structure and Joint Adaptation by Human and AI Agents,"abs:""within-task"" AND abs:agents",False
+2505.20411,2025-05-26,SWE-rebench: An Automated Pipeline for Task Collection and Decontaminated Evaluation of Software Engineering Agents,"abs:""SWE-rebench""",False
+2505.21741,2025-05-27,AI-Supported Platform for System Monitoring and Decision-Making in Nuclear Waste Management with Large Language Models,abs:wasted AND abs:agent AND abs:LLM,False
+2505.23671,2025-05-29,GSO: Challenging Software Optimization Tasks for Evaluating SWE-Agents,"abs:""SWE-agent"" AND abs:trajectories AND abs:failures",False
+2505.23422,2025-05-29,From Knowledge to Noise: CTIM-Rover and the Pitfalls of Episodic Memory in Software Engineering Agents,"abs:""trajectory"" AND abs:""inefficiency"" AND abs:""software engineering""",False
+2506.00886,2025-06-01,Position: Agent Should Invoke External Tools ONLY When Epistemically Necessary,abs:overthinking AND abs:agentic,False
+2506.03278,2025-06-03,FailureSensorIQ: A Multi-Choice QA Dataset for Understanding Sensor Relationships and Failure Modes,"abs:""failure prediction"" AND abs:agent AND abs:LLM",False
+2506.02951,2025-06-03,Adaptive Graph Pruning for Multi-Agent Communication,"abs:""token consumption"" AND abs:agent",False
+2506.07636,2025-06-09,SWE-Dev: Building Software Engineering Agents with Training and Inference Scaling,"abs:""agent trajectories"" AND abs:""SWE-bench""",False
+2507.00014,2025-06-13,SWE-Bench-CL: Continual Learning for Coding Agents,"abs:efficiency AND abs:""SWE-bench"" AND abs:agents",False
+2507.01489,2025-07-02,Agent-as-Tool: A Study on the Hierarchical Decision Making with Reinforcement Learning,"abs:redundant AND abs:""tool calls"" AND abs:agent",False
+2507.02076,2025-07-02,Reasoning on a Budget: A Survey of Adaptive and Controllable Test-Time Compute in LLMs,abs:overthinking AND abs:agentic,False
+2507.09329,2025-07-12,When Developer Aid Becomes Security Debt: A Systematic Analysis of Insecure Behaviors in LLM Coding Agents,"abs:""behavioral"" AND abs:""coding agents"" AND abs:""success""",False
+2507.15761,2025-07-21,GasAgent: A Multi-Agent Framework for Automated Gas Optimization in Smart Contracts,abs:wasted AND abs:agent AND abs:LLM,False
+2507.23361,2025-07-31,SWE-Exp: Experience-Driven Software Issue Resolution,"abs:""agent trajectories"" AND abs:""SWE-bench""",False
+2508.02736,2025-08-02,AgentSight: System-Level Observability for AI Agents Using eBPF,abs:wasted AND abs:agent AND abs:LLM,False
+2508.01550,2025-08-03,RepoForge: Training a SOTA Fast-thinking SWE Agent with an End-to-End Data Curation Pipeline Synergizing SFT and RL at Scale,"abs:efficiency AND abs:""SWE-bench"" AND abs:agents",False
+2508.02085,2025-08-04,SE-Agent: Self-Evolution Trajectory Optimization in Multi-Step Reasoning with LLM-Based Agents,"abs:efficiency AND abs:""SWE-bench"" AND abs:agents",False
+2508.03501,2025-08-05,"Training Long-Context, Multi-Turn Software Engineering Agents with Reinforcement Learning","abs:""SWE-rebench""",False
+2508.11252,2025-08-15,Beyond Solving Math Quiz: Evaluating the Ability of Large Reasoning Models to Ask for Information,abs:overthinking AND abs:agentic,False
+2508.18298,2025-08-22,Murakkab: Resource-Efficient Agentic Workflow Orchestration in Cloud Platforms,"abs:""wasted"" AND abs:""tool calls""",False
+2509.01055,2025-09-01,VerlTool: Towards Holistic Agentic Reinforcement Learning with Tool Use,"abs:""trajectory"" AND abs:""inefficiency"" AND abs:""software engineering""",False
+2509.02360,2025-09-02,When Agents go Astray: Course-Correcting SWE Agents with PRMs,"abs:""SWE-agent"" AND abs:trajectories AND abs:failures",False
+2509.10446,2025-09-12,DeepDive: Advancing Deep Search Agents with Knowledge Graphs and Multi-Turn RL,"abs:redundant AND abs:""tool calls"" AND abs:agent",False
+2509.13941,2025-09-17,An Empirical Study on Failures in Automated Issue Solving,"abs:efficiency AND abs:""SWE-bench"" AND abs:agents",False
+2509.16431,2025-09-19,Proactive Statistical Process Control Using AI: A Time Series Forecasting Approach for Semiconductor Manufacturing,"abs:""wasted"" AND abs:""tool calls""",False
+2509.16941,2025-09-21,SWE-Bench Pro: Can AI Agents Solve Long-Horizon Software Engineering Tasks?,"abs:""agent trajectories"" AND abs:""SWE-bench""",False
+2510.00023,2025-09-24,ToolBrain: A Flexible Reinforcement Learning Framework for Agentic Tools,abs:wasted AND abs:agent AND abs:LLM,False
+2509.23045,2025-09-27,Kimi-Dev: Agentless Training as Skill Prior for SWE-Agents,"abs:efficiency AND abs:""SWE-bench"" AND abs:agents",False
+2509.23586,2025-09-28,Reducing Cost of LLM Agents with Trajectory Reduction,abs:wasted AND abs:agent AND abs:LLM,True
+2509.24091,2025-09-28,PerfBench: Can Agents Resolve Real-World Performance Bugs?,"abs:""wasted"" AND abs:""coding agents""",False
+2510.03081,2025-10-03,Toward Physical Recursive Self-Improvement: A Call for Body-Control Co-Design for Humanoid Robot,"abs:""within-task"" AND abs:agents",False
+2510.12838,2025-10-13,A$^2$FM: An Adaptive Agent Foundation Model for Tool-Aware Hybrid Reasoning,abs:overthinking AND abs:agentic,False
+2510.12264,2025-10-14,Reducing Belief Deviation in Reinforcement Learning for Active Reasoning,abs:repetitive AND abs:actions AND abs:agents AND abs:LLM,False
+2510.16635,2025-10-18,MA-SAPO: Multi-Agent Reasoning for Score-Aware Prompt Optimization,abs:repetitive AND abs:actions AND abs:agents AND abs:LLM,False
+2510.18170,2025-10-20,AgentChangeBench: A Multi-Dimensional Evaluation Framework for Goal-Shift Robustness in Conversational AI,"abs:""wasted"" AND abs:""tool calls""",False
+2510.18270,2025-10-21,Can Old Tests Do New Tricks for Resolving SWE Issues?,"abs:cost AND abs:""SWE-bench"" AND abs:agents",False
+2510.19898,2025-10-22,BugPilot: Complex Bug Generation for Efficient Learning of SWE Skills,"abs:efficiency AND abs:""SWE-bench"" AND abs:agents",False
+2510.21902,2025-10-24,Software Engineering Agents for Embodied Controller Generation : A Study in Minigrid Environments,"abs:""mini-SWE-agent""",False
+2510.22775,2025-10-26,Scalable Supervision for Software Agents via Patch Reasoning,"abs:""agent trajectories"" AND abs:""SWE-bench""",False
+2510.22477,2025-10-26,Agent-GSPO: Communication-Efficient Multi-Agent Systems via Group Sequence Policy Optimization,"abs:""token consumption"" AND abs:agent",False
+2510.25694,2025-10-29,Process-Level Trajectory Evaluation for Environment Configuration in Software Engineering Agents,"abs:""software engineering agents"" AND abs:trajectory AND abs:analysis",False
+2510.26585,2025-10-30,Stop Wasting Your Tokens: Towards Efficient Runtime Multi-Agent Systems,"abs:""token consumption"" AND abs:agent",False
+2511.00197,2025-10-31,Understanding Code Agent Behaviour: An Empirical Study of Success and Failure Trajectories,"abs:""coding agent"" AND abs:trajectories AND abs:failure",True
+2511.00872,2025-11-02,A Comprehensive Empirical Evaluation of Agent Frameworks on Code-centric Software Engineering Tasks,"abs:""software engineering agents"" AND abs:trajectory AND abs:analysis",False
+2511.02230,2025-11-04,Continuum: Efficient and Robust Multi-Turn LLM Agent Scheduling with KV Cache Time-to-Live,"abs:variance AND abs:agents AND abs:""SWE-bench""",False
+2511.05931,2025-11-08,Self-Abstraction from Grounded Experience for Plan-Guided Policy Refinement,"abs:""mini-SWE-agent""",False
+2511.08798,2025-11-11,Structured Uncertainty guided Clarification for LLM Agents,"abs:redundant AND abs:""tool calls"" AND abs:agent",False
+2511.10583,2025-11-13,Evaluating Prompting Strategies with MedGemma for Medical Order Extraction,abs:overthinking AND abs:agentic,False
+2511.11012,2025-11-14,Beyond Accuracy: Behavioral Dynamics of Agentic Multi-Hunk Repair,"abs:""Claude Code"" AND abs:trajectories",False
+2511.12560,2025-11-16,A Complex Topological Phase in C-Spin Active Matter,"abs:""agent"" AND abs:""spinning"" AND abs:loop",False
+2511.16708,2025-11-20,Do Specialist Agents Help Code Verifiers? An Execution-Grounded Re-Evaluation of Multi-Agent Code Verification,"abs:cost AND abs:""SWE-bench"" AND abs:agents",False
+2511.17673,2025-11-21,Bridging Symbolic Control and Neural Reasoning in LLM Agents -- The Structured Cognitive Loop,"abs:redundant AND abs:""tool calls"" AND abs:agent",False
+2511.20718,2025-11-25,Stabilizing Off-Policy Training for Long-Horizon LLM Agent via Turn-Level Importance Sampling and Clipping-Triggered Normalization,"abs:""early stopping"" AND abs:""LLM agents""",False
+2512.02605,2025-12-02,IACT: A Self-Organizing Recursive Model for General AI Agents: A Technical White Paper on the Architecture Behind kragent.ai,"abs:""redundant"" AND abs:""coding agents""",False
+2512.09108,2025-12-09,Evolving Excellence: Automated Optimization of LLM-based Agents,"abs:""mini-SWE-agent""",False
+2512.09543,2025-12-10,SWEnergy: An Empirical Study on Energy Efficiency in Agentic Issue Resolution Frameworks with SLMs,abs:wasted AND abs:agent AND abs:LLM,False
+2512.10218,2025-12-11,Does SWE-Bench-Verified Test Agent Ability or Model Memory?,"abs:""SWE-rebench""",False
+2512.12360,2025-12-13,VideoARM: Agentic Reasoning over Hierarchical Memory for Long-Form Video Understanding,"abs:""token consumption"" AND abs:agent",False
+2512.15813,2025-12-17,CodeMem: Architecting Reproducible Agents via Dynamic MCP and Procedural Memory,abs:repetitive AND abs:actions AND abs:agents AND abs:LLM,False
+2601.06052,2025-12-19,Reinforcement Learning for Chain of Thought Compression with One-Domain-to-All Generalization,abs:overthinking AND abs:agentic,False
+2512.21066,2025-12-24,Agentic Explainable Artificial Intelligence (Agentic XAI) Approach To Explore Better Explanation: A Case Study in Decision Support for Rice Cultivation in Japan,"abs:""early stopping"" AND abs:""LLM agents""",False
+2512.23631,2025-12-29,BOAD: Discovering Hierarchical Software Engineering Agents via Bandit Optimization,"abs:efficiency AND abs:""SWE-bench"" AND abs:agents",False
+2601.01685,2026-01-04,Lying with Truths: Open-Channel Multi-Agent Collusion for Belief Manipulation via Generative Montage,abs:overthinking AND abs:agentic,False
+2601.06860,2026-01-11,ET-Agent: Incentivizing Effective Tool-Integrated Reasoning Agent via Behavior Calibration,"abs:redundant AND abs:""tool calls"" AND abs:agent",False
+2601.08462,2026-01-13,M3-BENCH: Process-Aware Evaluation of LLM Agents' Social Behaviors in Mixed-Motive Games,abs:overthinking AND abs:agentic,False
+2601.12024,2026-01-17,Beyond Sentiment: A Multi-Agent Pipeline for Actionable Business Advice from Reviews,abs:repetitive AND abs:actions AND abs:agents AND abs:LLM,False
+2601.12967,2026-01-19,Sutradhara: An Intelligent Orchestrator-Engine Co-design for Tool-based Agentic Inference,abs:wasted AND abs:agent AND abs:LLM,False
+2601.13112,2026-01-19,CODE: A Contradiction-Based Deliberation Extension Framework for Overthinking Attacks on Retrieval-Augmented Generation,abs:overthinking AND abs:agentic,False
+2601.14470,2026-01-20,Tokenomics: Quantifying Where Tokens Are Used in Agentic Software Engineering,"abs:""token consumption"" AND abs:agent",True
+2601.20676,2026-01-28,Efficient Multimodal Planning Agent for Visual Question-Answering,"abs:redundant AND abs:""tool calls"" AND abs:agent",False
+2601.20404,2026-01-28,On the Impact of AGENTS.md Files on the Efficiency of AI Coding Agents,"abs:""token consumption"" AND abs:agent",False
+2601.20789,2026-01-28,SERA: Soft-Verified Efficient Repository Agents,"abs:""Claude Code"" AND abs:trajectories",False
+2601.22037,2026-01-29,Optimizing Agentic Workflows using Meta-tools,"abs:redundant AND abs:""tool calls"" AND abs:agent",False
+2601.22129,2026-01-29,SWE-Replay: Efficient Test-Time Scaling for Software Engineering Agents,"abs:efficiency AND abs:""SWE-bench"" AND abs:agents",False
+2602.02486,2026-02-02,RE-TRAC: REcursive TRAjectory Compression for Deep Search Agents,"abs:redundant AND abs:""tool calls"" AND abs:agent",False
+2602.07150,2026-02-06,On Randomness in Agentic Evals,"abs:variance AND abs:agents AND abs:""SWE-bench""",True
+2602.09345,2026-02-10,AgentCgroup: Understanding and Controlling OS Resources of AI Agents,"abs:""wasted"" AND abs:""coding agents""",False
+2602.11574,2026-02-12,Learning to Configure Agentic AI Systems,abs:wasted AND abs:agent AND abs:LLM,False
+2602.11619,2026-02-12,When Agents Disagree With Themselves: Behavioral Consistency as an Uncertainty Signal for LLM Agents,"abs:variance AND abs:agents AND abs:""SWE-bench""",True
+2602.12852,2026-02-13,WebClipper: Efficient Evolution of Web Agents with Graph-based Trajectory Pruning,"abs:redundant AND abs:""tool calls"" AND abs:agent",False
+2602.14089,2026-02-15,TabTracer: Monte Carlo Tree Search for Complex Table Reasoning with Large Language Models,"abs:redundant AND abs:""tool calls"" AND abs:agent",False
+2602.14798,2026-02-16,Overthinking Loops in Tool-Using LLM Agents: Structural Cost Amplification via MCP Tool Registries,"abs:""coding agent"" AND abs:trajectories AND abs:failure",True
+2602.16069,2026-02-17,The Limits of Long-Context Reasoning in Automated Bug Fixing,"abs:""SWE-agent"" AND abs:trajectories AND abs:failures",False
+2602.17037,2026-02-19,Wink: Recovering from Misbehaviors in Coding Agents,"abs:""coding agent"" AND abs:trajectories AND abs:failure",True
+2602.19519,2026-02-23,Ada-RS: Adaptive Rejection Sampling for Selective Thinking,"abs:""wasted"" AND abs:""tool calls""",False
+2602.20659,2026-02-24,Recursive Belief Vision Language Action Models,"abs:""action repetition"" AND abs:agents",False
+2602.23949,2026-02-27,HotelQuEST: Balancing Quality and Efficiency in Agentic Search,"abs:redundant AND abs:""tool calls"" AND abs:agent",False
+2602.23681,2026-02-27,ODAR: Principled Adaptive Routing for LLM Reasoning via Active Inference,abs:overthinking AND abs:agentic,False
+2603.00349,2026-02-27,"COOP$^2$: Defining, Observing, and Repairing Cooperation in LLM Multi-Agent Systems","abs:""within-task"" AND abs:agents",False
+2602.23866,2026-02-27,SWE-rebench V2: Language-Agnostic SWE Task Collection at Scale,"abs:""SWE-rebench""",False
+2603.00846,2026-03-01,Tiny-Critic RAG: Empowering Agentic Fallback with Parameter-Efficient Small Language Models,"abs:redundant AND abs:""tool calls"" AND abs:agent",False
+2603.02615,2026-03-03,"Think, But Don't Overthink: Reproducing Recursive Language Models",abs:overthinking AND abs:agentic,False
+2603.03800,2026-03-04,A Rubric-Supervised Critic from Sparse Real-World Outcomes,"abs:""behavioral"" AND abs:""coding agents"" AND abs:""success""",False
+2603.05744,2026-03-05,CodeScout: Contextual Problem Statement Enhancement for Software Agents,"abs:""software engineering agents"" AND abs:trajectory AND abs:analysis",False
+2603.10041,2026-03-06,Evaluating Generalization Mechanisms in Autonomous Cyber Attack Agents,abs:repetitive AND abs:actions AND abs:agents AND abs:LLM,False
+2603.08806,2026-03-09,Test-Driven AI Agent Definition (TDAD): Compiling Tool-Using Agents from Behavioral Specifications,"abs:""behavioral"" AND abs:""coding agents"" AND abs:""success""",False
+2603.09890,2026-03-10,Influencing LLM Multi-Agent Dialogue via Policy-Parameterized Prompts,abs:repetitive AND abs:actions AND abs:agents AND abs:LLM,False
+2603.12634,2026-03-13,"Spend Less, Reason Better: Budget-Aware Value Tree Search for LLM Agents","abs:redundant AND abs:""tool calls"" AND abs:agent",False
+2604.16359,2026-03-18,LLM4Log: A Systematic Review of Large Language Model-based Log Analysis,"abs:""failure prediction"" AND abs:agent AND abs:LLM",False
+2603.17381,2026-03-18,An Auditable AI Agent Loop for Empirical Economics: A Case Study in Forecast Combination,"abs:loops AND abs:""coding agents""",False
+2603.18429,2026-03-19,AndroTMem: From Interaction Trajectories to Anchored Memory in Long-Horizon GUI Agents,"abs:""within-task"" AND abs:agents",False
+2603.19896,2026-03-20,Utility-Guided Agent Orchestration for Efficient LLM Tool Use,"abs:redundant AND abs:""tool calls"" AND abs:agent",False
+2603.21362,2026-03-22,AdaRubric: Task-Adaptive Rubrics for Reliable LLM Agent Evaluation and Reward Learning,"abs:""agent trajectories"" AND abs:""SWE-bench""",False
+2603.24631,2026-03-25,Coherence Collapse: Diagnosing Why Code Agents Fail After Reaching the Right Code,"abs:""coding agent"" AND abs:trajectories AND abs:failure",True
+2603.24755,2026-03-25,SlopCodeBench: Benchmarking How Coding Agents Degrade Over Long-Horizon Iterative Tasks,"abs:""redundant"" AND abs:""coding agents""",False
+2603.25498,2026-03-26,EcoThink: A Green Adaptive Inference Framework for Sustainable and Accessible Agents,abs:overthinking AND abs:agentic,False
+2603.27415,2026-03-28,Greedy Is a Strong Default: Agents as Iterative Optimizers,"abs:""early stopping"" AND abs:""LLM agents""",False
+2604.00824,2026-04-01,"Yet Even Less Is Even Better For Agentic, Reasoning, and Coding LLMs","abs:cost AND abs:""SWE-bench"" AND abs:agents",False
+2604.02547,2026-04-02,Beyond Resolution Rates: Behavioral Drivers of Coding Agent Success and Failure,"abs:""coding agent"" AND abs:trajectories AND abs:failure",True
+2604.03016,2026-04-03,Agentic-MME: What Agentic Capability Really Brings to Multimodal Intelligence?,abs:overthinking AND abs:agentic,False
+2604.03196,2026-04-03,From Industry Claims to Empirical Reality: An Empirical Study of Code Review Agents in Pull Requests,"abs:""wasted"" AND abs:""coding agents""",False
+2604.03933,2026-04-05,"Deploy, Calibrate, Monitor, Heal -- No Human Required: An Autonomous AI SRE Agent for Elasticsearch","abs:""failure prediction"" AND abs:agent AND abs:LLM",False
+2604.05164,2026-04-06,Not All Turns Are Equally Hard: Adaptive Thinking Budgets For Efficient Multi-Turn Reasoning in Agents,abs:overthinking AND abs:agentic,False
+2604.10493,2026-04-12,SWE-Shepherd: Advancing PRMs for Reinforcing Code Agents,"abs:efficiency AND abs:""SWE-bench"" AND abs:agents",False
+2604.10842,2026-04-12,Resilient Write: A Six-Layer Durable Write Surface for LLM Coding Agents,"abs:""wasted"" AND abs:""coding agents""",False
+2604.16529,2026-04-16,Scaling Test-Time Compute for Agentic Coding,"abs:""SWE-agent"" AND abs:trajectories AND abs:failures",False
+2604.16753,2026-04-17,Know When to Trust the Skill: Delayed Appraisal and Epistemic Vigilance for Single-Agent LLMs,abs:overthinking AND abs:agentic,False
+2604.16022,2026-04-17,SocialGrid: A Benchmark for Planning and Social Reasoning in Embodied Multi-Agent Systems,"abs:""stuck"" AND abs:""LLM agents"" AND abs:detect",False
+2604.17111,2026-04-18,HiveMind: OS-Inspired Scheduling for Concurrent LLM Agent Workloads,"abs:""wasted"" AND abs:""coding agents""",False
+2604.17950,2026-04-20,CADMAS-CTX: Contextual Capability Calibration for Multi-Agent Delegation,"abs:variance AND abs:agents AND abs:""SWE-bench""",False
+2604.19049,2026-04-21,Refute-or-Promote: An Adversarial Stage-Gated Multi-Agent Review Methodology for High-Precision LLM-Assisted Defect Discovery,"abs:""SWE-rebench""",False
+2604.21375,2026-04-23,"VLAA-GUI: Knowing When to Stop, Recover, and Search, A Modular Framework for GUI Automation","abs:""wasted"" AND abs:""coding agents""",False
+2604.22750,2026-04-24,How Do AI Agents Spend Your Money? Analyzing and Predicting Token Consumption in Agentic Coding Tasks,"abs:""token consumption"" AND abs:agent",True
+2604.23283,2026-04-25,Revisable by Design: A Theory of Streaming LLM Agent Execution,abs:wasted AND abs:agent AND abs:LLM,False
+2604.24212,2026-04-27,Empowering Autonomous Debugging Agents with Efficient Dynamic Analysis,"abs:efficiency AND abs:""SWE-bench"" AND abs:agents",False
+2604.26102,2026-04-28,SWE-Edit: Rethinking Code Editing for Efficient SWE-Agent,"abs:cost AND abs:""SWE-bench"" AND abs:agents",False
+2604.27419,2026-04-30,InteractWeb-Bench: Can Multimodal Agent Escape Blind Execution in Interactive Website Generation?,"abs:""redundant"" AND abs:""coding agents""",False
+2605.15206,2026-05-01,AgentStop: Terminating Local AI Agents Early to Save Energy in Consumer Devices,abs:wasted AND abs:agent AND abs:LLM,True
+2605.06455,2026-05-07,PrefixGuard: Online Failure Warning and Trace-Grounded Diagnosis for LLM Agents,"abs:""failure prediction"" AND abs:agent AND abs:LLM",True
+2605.05980,2026-05-07,TACT: Mitigating Overthinking and Overacting in Coding Agents via Activation Steering,abs:overthinking AND abs:agentic,True
+2605.06068,2026-05-07,VibeServe: Can AI Agents Build Bespoke LLM Serving Systems?,"abs:loops AND abs:""coding agents""",False
+2605.16352,2026-05-08,LARGER: Lexically Anchored Repository Graph Exploration and Retrieval,"abs:loops AND abs:""coding agents""",False
+2605.08876,2026-05-09,OTora: A Unified Red Teaming Framework for Reasoning-Level Denial-of-Service in LLM Agents,abs:overthinking AND abs:agentic,False
+2605.08941,2026-05-09,MDGYM: Benchmarking AI Agents on Molecular Simulations,"abs:""Claude Code"" AND abs:trajectories",False
+2605.09684,2026-05-10,MonitoringBench: Semi-Automated Red-Teaming for Agent Monitoring,"abs:""agent monitoring"" AND abs:trajectories",False
+2605.09252,2026-05-10,LLM Agents Already Know When to Call Tools -- Even Without Reasoning,"abs:""wasted"" AND abs:""tool calls""",False
+2605.09934,2026-05-11,TRACER: Verifiable Generative Provenance for Multimodal Tool-Using Agents,"abs:redundant AND abs:""tool calls"" AND abs:agent",False
+2605.11169,2026-05-11,OLIVIA: Online Learning via Inference-time Action Adaptation for Decision Making in LLM ReAct Agents,"abs:""wasted"" AND abs:""tool calls""",False
+2605.12493,2026-05-12,LongMemEval-V2: Evaluating Long-Term Agent Memory Toward Experienced Colleagues,"abs:""coding agent"" AND abs:trajectories AND abs:failure",False
+2605.13625,2026-05-13,How to Interpret Agent Behavior,"abs:""Claude Code"" AND abs:trajectories",False
+2605.18859,2026-05-14,TwinRouterBench: Fast Static and Live Dynamic Evaluation for Realistic Agentic LLM Routing,"abs:cost AND abs:""SWE-bench"" AND abs:agents",False
+2605.14563,2026-05-14,Remember Your Trace: Memory-Guided Long-Horizon Agentic Framework for Consistent and Hierarchical Repository-Level Code Documentation,"abs:""redundant"" AND abs:""coding agents""",False
+2605.14671,2026-05-14,Agentic Design of Compositional Descriptors via Autoresearch for Materials Science Applications,"abs:""redundant"" AND abs:""coding agents""",False
+2605.17242,2026-05-17,From Runnable to Shippable: Multi-Agent Test-Driven Development for Generating Full-Stack Web Applications from Requirements,"abs:loops AND abs:""coding agents""",False
+2605.17444,2026-05-17,MemRepair: Hierarchical Memory for Agentic Repository-Level Vulnerability Repair,"abs:""SWE-agent"" AND abs:trajectories AND abs:failures",False
+2605.20251,2026-05-18,ProcCtrlBench: Evaluating Process-Level Defects and Control Preservation in LLM Coding Agents,"abs:""agent trajectories"" AND abs:""SWE-bench""",False
+2605.18332,2026-05-18,"Same Signal, Different Semantics: A Cross-Framework Behavioral Analysis of Software Engineering Agents","abs:variance AND abs:agents AND abs:""SWE-bench""",True
+2605.17830,2026-05-18,"Remembering More, Risking More: Longitudinal Safety Risks in Memory-Equipped LLM Agents","abs:""within-task"" AND abs:agents",False
+2605.20072,2026-05-19,Probing an Embodied LLM: When Higher Observation Fidelity Hurts Problem Solving,abs:repetitive AND abs:actions AND abs:agents AND abs:LLM,False
+2605.21082,2026-05-20,AutoRPA: Efficient GUI Automation through LLM-Driven Code Synthesis from Interactions,abs:repetitive AND abs:actions AND abs:agents AND abs:LLM,False
+2605.24216,2026-05-22,Agent-ToM: Learning to Monitor Autonomous LLM Agents via Theory-of-Mind Reasoning,"abs:""agent monitoring"" AND abs:trajectories",False
+2605.24220,2026-05-22,Polar: Agentic RL on Any Harness at Scale,"abs:""Claude Code"" AND abs:trajectories",False
+2605.24110,2026-05-22,EvoCode-Bench: Evaluating Coding Agents in Multi-Turn Iterative Interactions,"abs:""behavioral"" AND abs:""coding agents"" AND abs:""success""",False
+2605.25188,2026-05-24,"DarkForest: Less Talk, Higher Accuracy for Multi-Agent LLMs","abs:""token consumption"" AND abs:agent",False
+2605.24785,2026-05-24,PANDO: Efficient Multimodal AI Agents via Online Skill Distillation,"abs:""action repetition"" AND abs:agents",False
+2605.25430,2026-05-25,CODESKILL: Learning Self-Evolving Skills for Coding Agents,"abs:""agent trajectories"" AND abs:""SWE-bench""",False
+2606.07557,2026-05-25,SPIN: Decentralized Swarm Control via Tensorized Policy Coordination,"abs:""agent"" AND abs:""spinning"" AND abs:loop",False
+2605.26169,2026-05-25,"ESBMC: A Survey of Its Evolution, Integration, and Future Directions in Formal Software Verification","abs:""agent"" AND abs:""spinning"" AND abs:loop",False
+2605.26563,2026-05-26,TrajAudit: Automated Failure Diagnosis for Agentic Coding Systems,"abs:""coding agent"" AND abs:trajectories AND abs:failure",False
+2605.26952,2026-05-26,Efficient Agentic Reinforcement Learning with On-Policy Intrinsic Knowledge Boundary Enhancement,"abs:redundant AND abs:""tool calls"" AND abs:agent",False
+2605.27787,2026-05-27,Long Live the Librarian! A Persistent Search Sub-Agent for Energy-Efficient Multi-Agent Software Engineering Systems,"abs:cost AND abs:""SWE-bench"" AND abs:agents",False
+2605.29682,2026-05-28,Scaling Laws for Agent Harnesses via Effective Feedback Compute,"abs:redundant AND abs:""tool calls"" AND abs:agent",False
+2606.00135,2026-05-28,On Effectiveness and Efficiency of Agentic Tool-calling and RL Training,"abs:""wasted"" AND abs:""tool calls""",False
+2605.31308,2026-05-29,TraceGraph: Shared Decision Landscapes for Diagnosing and Improving Agent Trajectories,"abs:""agent trajectories"" AND abs:""SWE-bench""",False
+2606.01365,2026-05-31,Early Diagnosis of Wasted Computation in Multi-Agent LLM Systems via Failure-Aware Observability,abs:wasted AND abs:agent AND abs:LLM,True
+2606.09863,2026-06-01,From Confident Closing to Silent Failure: Characterizing False Success in LLM Agents,"abs:""coding agent"" AND abs:trajectories AND abs:failure",False
+2606.02132,2026-06-01,Learning When Not to Act: Mitigating Tool Abuse in Agentic Reinforcement Learning,"abs:redundant AND abs:""tool calls"" AND abs:agent",False
+2606.03321,2026-06-02,Validation-Gated Multi-Agent Governance for Online Adaptation of Thermal-Hydraulic Surrogate Models under Operating-Regime Shift,"abs:""agent monitoring"" AND abs:trajectories",False
+2606.09878,2026-06-03,FailureScope: Cross-Regime Behavioral Diagnosis of Language Model Weaknesses,"abs:""failure prediction"" AND abs:agent AND abs:LLM",False
+2606.05342,2026-06-03,SentinelBench: A Benchmark for Long-Running Monitoring Agents,"abs:""wasted"" AND abs:""tool calls""",False
+2606.07297,2026-06-05,SWE-Explore: Benchmarking How Coding Agents Explore Repositories,"abs:""agent trajectories"" AND abs:""SWE-bench""",False
+2606.07074,2026-06-05,SlimSearcher: Training Efficiency-Aware Web Agents via Adaptive Reward Gating,"abs:""wasted"" AND abs:""tool calls""",False
+2606.07462,2026-06-05,Act As a Real Researcher: A Suite of Benchmarks Evaluating Frontier LLMs and Agentic Harnesses in Research Lifecycle,"abs:""mini-SWE-agent""",False
+2606.08348,2026-06-06,Bayesian-Agent: Posterior-Guided Skill Evolution Across LLM Agent Harnesses,"abs:""Claude Code"" AND abs:trajectories",False
+2606.13705,2026-06-09,When Can One Neuron Fix Repetition Loops in LLMs?,"abs:""doom loop""",False
+2606.12344,2026-06-10,Claw-SWE-Bench: A Benchmark for Evaluating OpenClaw-style Agent Harnesses on Coding Tasks,"abs:efficiency AND abs:""SWE-bench"" AND abs:agents",False
+2606.12834,2026-06-11,Fantastic Scientific Agents and How to Build Them: AgentBuild for Rietveld Refinement,"abs:""coding agent"" AND abs:trajectories AND abs:failure",False
+2606.13468,2026-06-11,Understanding the Rejection of Fixes Generated by Agentic Pull Requests -- Insights from the AIDev Dataset,"abs:""wasted"" AND abs:""coding agents""",False
+2606.14066,2026-06-12,FastContext: Training Efficient Repository Explorer for Coding Agents,"abs:""mini-SWE-agent""",False
+2606.16038,2026-06-14,Open-SWE-Traces: Advancing Dual-Mode Multilingual Distillation for Software Engineering Agents,"abs:""agent trajectories"" AND abs:""SWE-bench""",False
+2606.15954,2026-06-14,Green SARC: Predictive Cost and Carbon Governance for Agentic AI Systems,"abs:""SWE-rebench""",False
+2606.19616,2026-06-17,Before the Pull Request: Mining Multi-Agent Coordination,"abs:""redundant"" AND abs:""coding agents""",False
+2606.19980,2026-06-18,ENPIRE: Agentic Robot Policy Self-Improvement in the Real World,"abs:loops AND abs:""coding agents""",False
+2606.20512,2026-06-18,Probe-and-Refine Tuning of Repository Guidance for Coding Agents,"abs:""step budget"" AND abs:agents AND abs:""SWE-bench""",False
+2607.09691,2026-06-19,What Context Does a Coding Agent Actually Need to Act?,"abs:""wasted"" AND abs:""coding agents""",False
+2606.22110,2026-06-20,TraceView: Interactive Visualization of Agentic Program Repair Trajectories,abs:repetitive AND abs:actions AND abs:agents AND abs:LLM,False
+2606.22678,2026-06-21,RigorBench: Benchmarking Engineering Process Discipline in Autonomous AI Coding Agents,"abs:""doom loop""",False
+2606.22741,2026-06-22,GRADE: Graph Representation of LLM Agent Dependency and Execution,"abs:""failure prediction"" AND abs:agent AND abs:LLM",False
+2606.25514,2026-06-24,Unlocking Model Potentials Through Adaptive Multi-Agent Scaffolding for Efficient Issue Resolution,"abs:efficiency AND abs:""SWE-bench"" AND abs:agents",False
+2606.26978,2026-06-25,To Run or Not to Run: Analyzing the Cost-Effectiveness of Code Execution in LLM-Based Program Repair,"abs:cost AND abs:""SWE-bench"" AND abs:agents",False
+2606.30251,2026-06-29,TACO: Tool-Augmented Credit Optimization for Agentic Tool Use,"abs:redundant AND abs:""tool calls"" AND abs:agent",False
+2607.00053,2026-06-30,SWE-Router: Routing in Multi-turn Agentic Software Engineering Tasks,abs:wasted AND abs:agent AND abs:LLM,False
+2607.01518,2026-07-01,Overthink-Triggered Slowdown Attacks on LVLM-Based Robotic Systems,abs:overthinking AND abs:agentic,False
+2607.00871,2026-07-01,Self-Evolving Agents with Anytime-Valid Certificates,"abs:variance AND abs:agents AND abs:""SWE-bench""",False
+2607.02598,2026-07-01,Evaluating Agentic Harness Systems for Autonomous Computational Pathology,"abs:""Claude Code"" AND abs:trajectories",False
+2607.01916,2026-07-02,ContextSniper: AntTrail's Token-Efficient Code Memory for Repository-Level Program Repair,"abs:efficiency AND abs:""SWE-bench"" AND abs:agents",False
+2607.01597,2026-07-02,A Single Patch Is Not Enough: Deterministic Fusion of Repair Candidates,"abs:cost AND abs:""SWE-bench"" AND abs:agents",False
+2607.03441,2026-07-03,No Time Like the Present: Agentic Test-Time Training for LLM Agents,abs:repetitive AND abs:actions AND abs:agents AND abs:LLM,False
+2607.03451,2026-07-03,SkillOpt-Lite: Better and Faster Agent Self-evolution via One Line of Vibe,"abs:""redundant"" AND abs:""coding agents""",False
+2607.02857,2026-07-03,MOSAIC: Knowledge-Guided CLI Command Composition Attack in LLM Coding Agents,"abs:""behavioral"" AND abs:""coding agents"" AND abs:""success""",False
+2607.05391,2026-07-06,LLM-as-a-Verifier: A General-Purpose Verification Framework,"abs:variance AND abs:agents AND abs:""SWE-bench""",False
+2607.06503,2026-07-07,Doomed from the Start: Early Abort of LLM Agent Episodes via a Recall-Controlled Probe Cascade,"abs:""early stopping"" AND abs:""LLM agents""",True
+2607.06065,2026-07-07,SWE-Review: Closing the Loop on Issue Resolution with Agentic Code Review,"abs:loops AND abs:""coding agents""",False
+2607.06411,2026-07-07,RuBench: A Repository-Level Agentic Coding Benchmark with Natively Authored Russian Task Specifications,"abs:""Claude Code"" AND abs:trajectories",False
+2607.06873,2026-07-08,Mining Workflow Graphs for Black-Box Boundary Testing of Conversational LLM Agents,abs:repetitive AND abs:actions AND abs:agents AND abs:LLM,False
+2607.07882,2026-07-08,Bug Report Specification Refinement with Trajectory Guidance for Automated Program Repair,"abs:""SWE-agent"" AND abs:trajectories AND abs:failures",False
+2607.07368,2026-07-08,Multi-Agent AI Control: Distributed Attacks Hamper Per-Instance Monitors,"abs:""agent monitoring"" AND abs:trajectories",False
+2607.08010,2026-07-09,Tool-Making and Self-Evolving LLM Agents in Low-Latency Systems,abs:wasted AND abs:agent AND abs:LLM,False
+2607.08983,2026-07-09,Adaptive Supervision of Coding Agents for Test Generation,"abs:loops AND abs:""coding agents""",False
+2607.09510,2026-07-10,Failure is a Process: The Anatomy of CLI Coding Agent Trajectories,"abs:""coding agent"" AND abs:trajectories AND abs:failure",True
+2607.10508,2026-07-11,"Confining Nondeterminism: AI-Driven Research Systems as DBMSs for Reliable, Non-Wasteful, Transparent, and Collaborative Research [Vision]",abs:wasted AND abs:agent AND abs:LLM,False
+2607.10569,2026-07-12,When Does Restricting a Coding Agent to execute_code Help? A Regime $\times$ Agent-Design Ablation,"abs:cost AND abs:""SWE-bench"" AND abs:agents",False
+2607.22682,2026-07-13,A Vocabulary for Multi-Agent Automated Research Systems,"abs:""same task"" AND abs:""repeated runs"" AND abs:agents",False
+2607.12161,2026-07-13,Token Reduction Is Not Cost Reduction,"abs:""Claude Code"" AND abs:trajectories",True
+2607.12236,2026-07-14,Speculate with Memory: Lossless Acceleration for LLM Agents,abs:repetitive AND abs:actions AND abs:agents AND abs:LLM,False
+2607.13988,2026-07-15,TRACE: Turn-level Reward Assignment via Credit Estimation for Long-Horizon Agents,"abs:redundant AND abs:""tool calls"" AND abs:agent",False
+2607.14171,2026-07-15,Branching Policy Optimization: Sandbox-Native Language Agent Reinforcement Learning,"abs:variance AND abs:agents AND abs:""SWE-bench""",False
+2607.15610,2026-07-17,Process Reward Informed Tree Rollout for Effective Multi-Turn RL,"abs:""agent trajectories"" AND abs:""SWE-bench""",False
+2607.22688,2026-07-17,Co-Harness: Co-Evolving Harnesses and Model Weights for LLM Agents,"abs:efficiency AND abs:""SWE-bench"" AND abs:agents",False
+2607.16387,2026-07-17,Fantastic Adaptive Taxonomies and How to Use Them,"abs:""SWE-agent"" AND abs:trajectories AND abs:failures",False
+2607.17937,2026-07-20,When and How Context Rot Appears in Coding Agents: A White-Box Study of Agent Skills in Code Auditing,"abs:""coding agent"" AND abs:trajectories AND abs:failure",False
+2607.22711,2026-07-20,CORVUS: Context Optimization and Reduction Via Underlying Synchronization for LLM Coding Agents,"abs:redundant AND abs:""tool calls"" AND abs:agent",False
+2607.18366,2026-07-20,Operational Hallucination and Safety Drift in AI Agents,abs:repetitive AND abs:actions AND abs:agents AND abs:LLM,False
+2608.11216,2026-07-20,AutoWorldModel-Bench: A State-Centric Benchmark for Automated World-Model Research,"abs:loops AND abs:""coding agents""",False
+2607.18057,2026-07-20,Test Coverage Analysis of Agentic Pull Requests,"abs:loops AND abs:""coding agents""",False
+2607.18161,2026-07-20,TRIM: Reducing AI-Generated CodeSlop via Agent Trajectory Minimization,"abs:""redundant"" AND abs:""coding agents""",False
+2607.21324,2026-07-23,GRADRAG: Cross-Component Prompt Adaptation for Coordinated Multi-Agent RAG,"abs:""early stopping"" AND abs:""LLM agents""",False
+2608.07533,2026-07-26,MetaSpace: Metamorphic Testing for Spatial Cognition in Embodied Agents,"abs:""trajectory"" AND abs:""inefficiency"" AND abs:""software engineering""",False
+2607.25400,2026-07-28,COVENANT: Natural-Language Workflow Compilation for Aligned Agent Execution,abs:wasted AND abs:agent AND abs:LLM,False
+2607.26148,2026-07-28,Embodied Agents Take Control: Minimal-Interface Zero-Shot Agents Rival Industrial-Scale Policies in Vision-and-Language Navigation,"abs:""mini-SWE-agent""",False
+2607.26375,2026-07-29,(Im)Paired Programming: Coding Agents Improve Productivity but Harm Understanding,"abs:loops AND abs:""coding agents""",False
+2607.26937,2026-07-29,VITAL-RAG: Invariance Race for Context Allocation in Coding Agents,"abs:""redundant"" AND abs:""coding agents""",False
+2607.28815,2026-07-30,ECLoop: An Evidence-Conditioned Execution Layer for Coding Agents,"abs:""agent trajectories"" AND abs:""SWE-bench""",False
+2607.28225,2026-07-30,FaithEyes: Towards Faithful Tool Use via Multi-Agent Process-Image Self-Verification,"abs:""wasted"" AND abs:""tool calls""",False
+2607.29055,2026-07-31,Autonomous Repair for Multi-Agent Systems via Monte-Carlo Tree Search,"abs:""token consumption"" AND abs:agent",False
+2608.00267,2026-07-31,LoopsBench: From Harness Engineering to Loop Engineering in Coding Agent Evaluation,"abs:loops AND abs:""coding agents""",False
+2608.13598,2026-07-31,Measuring Cross-Task Behavioral Consistency in Language Model Agents,"abs:""within-task"" AND abs:agents",False
+2607.29658,2026-07-31,Reusing Past Repairs Through Hierarchical Trajectory Abstraction for Coding Agents,"abs:""mini-SWE-agent""",False
+2608.00808,2026-08-01,Turning Interaction History into Execution State: A Runtime Layer for Long-Horizon Coding Agents,"abs:""redundant"" AND abs:""coding agents""",False
+2608.02582,2026-08-03,ACEM: A Cost Estimation Model for Agentic Software Engineering,"abs:""token consumption"" AND abs:agent",False
+2608.11246,2026-08-03,Towards the Harness of Embodied Agents,"abs:loops AND abs:""coding agents""",False
+2608.02113,2026-08-03,MemArbiter: Decision-Time Memory Arbitration for Long-Horizon LLM Agents,"abs:""action repetition"" AND abs:agents",False
+2608.03169,2026-08-04,Low Reasoning Effort Is Enough for Routine Office Work by Language-Model Agents,abs:overthinking AND abs:agentic,False
+2608.03222,2026-08-04,"Fail-Fast, Restart-Smart: Early Failure Prediction and Restart for SWE Agentic Tasks","abs:""SWE-agent"" AND abs:trajectories AND abs:failures",True
+2608.05886,2026-08-06,CodeGrep: An RL-Trained Retrieval Agent for LLM Coding Agents,"abs:""agent trajectories"" AND abs:""SWE-bench""",False
+2608.06362,2026-08-06,AV-AIVAT: 74x Cheaper Agent Evaluation with Certified Anytime-Valid Stopping in Imperfect-Information Games,"abs:""early stopping"" AND abs:""LLM agents""",False
+2608.06153,2026-08-06,Learning Globally Reusable Skills for Coding Agents,"abs:""mini-SWE-agent""",False
+2608.06811,2026-08-07,Coupling Planning with Episodic Memory in LLM Agents for Software Issue Resolution,"abs:""stuck"" AND abs:""LLM agents"" AND abs:detect",False
+2608.08570,2026-08-09,FailForge: Distilling Procedural Competence from Persistent Failures into Code Agents,"abs:""coding agent"" AND abs:trajectories AND abs:failure",False
+2608.14711,2026-08-11,Beyond Pass@k: Measuring Reliability and Security of Agentic Code Generation,"abs:""pass@k"" AND abs:""coding agents"" AND abs:runs",False
+2609.26261,2026-08-13,Coding Agents are Strong Prompt Optimizers,"abs:""coding agent"" AND abs:trajectories AND abs:failure",False
+2608.16211,2026-08-17,BaT: Towards Self-Evolving Medical Research Agent with Stage Rubrics,"abs:""Claude Code"" AND abs:trajectories",False
+2608.17414,2026-08-18,REChart: Reasoning-Efficient Chart Editing with Large Reasoning Models,abs:overthinking AND abs:agentic,False
+2608.18389,2026-08-18,Programmable Distributions of Semantics-Preserving Variants for Evaluating Code Agents,"abs:""mini-SWE-agent""",False
+2608.20518,2026-08-20,FL-MAESTRO: Multi-Agent LLM Orchestration for Resource-Constrained Federated Learning,abs:wasted AND abs:agent AND abs:LLM,False
+2608.20099,2026-08-20,Reward-Guided Autoregressive Graph Generation for Efficient Multi-Agent Communication Topology Design,"abs:""token consumption"" AND abs:agent",False
+2608.19799,2026-08-20,SWE-bench Science: Can Coding Agents Resolve Engineering Tasks in Science?,"abs:efficiency AND abs:""SWE-bench"" AND abs:agents",False
+2608.22191,2026-08-23,"Disagree to Explore, Agree to Commit: Routing-Guided Test-Time Scaling for Software Agents","abs:""software engineering agents"" AND abs:trajectory AND abs:analysis",False
+2608.23670,2026-08-24,Automata from Agent Traces: Failure and Next-Step Prediction,"abs:""early stopping"" AND abs:""LLM agents""",True
+2608.23740,2026-08-24,AgentRoom: Concurrent Multi-Agent Coding in a CRDT-Backed Shared Workspace,"abs:""redundant"" AND abs:""coding agents""",False
+2608.24188,2026-08-25,Paritok-4B: Intent-Conditioned Context Compression for Coding Agents,"abs:""agent trajectories"" AND abs:""SWE-bench""",False
+2608.26432,2026-08-26,SpeechGym: An Audio-Native Gym for Training Voice Agents via Reinforcement Learning,"abs:""wasted"" AND abs:""tool calls""",False
+2608.27449,2026-08-27,"SWE-Prime: Fewer Trajectories, Better Performance","abs:""agent trajectories"" AND abs:""SWE-bench""",False
+2608.28877,2026-08-28,HALO: A Physics-Aware LLM Agent Framework for Nanophotonic Design,"abs:""coding agent"" AND abs:trajectories AND abs:failure",False
+2608.28281,2026-08-28,LoopArena: Benchmarking Models as Runtime Controllers for Loop Engineering,"abs:loops AND abs:""coding agents""",False
+2608.29363,2026-08-29,TRACER: Per-Tool Context Retention for LLM Agents via Consequence-Attributed Reinforcement Learning,"abs:""token consumption"" AND abs:agent",False
+2608.29310,2026-08-29,Super Library Agent: Joint Generation and Maintenance of Multiple Applications Beyond the Single Codebase,"abs:""redundant"" AND abs:""coding agents""",False
+2608.30391,2026-08-31,Using Grounded Theory for Agent Behavior Analysis at Scale,"abs:""failure prediction"" AND abs:agent AND abs:LLM",False
+2609.01481,2026-09-01,Harness-of-Harness: Multi-Day Autonomous Software Development with Continual Improvement,"abs:loops AND abs:""coding agents""",False
+2609.00643,2026-09-01,REVISE: Validity-Guided Recovery for Online Revisions in Agent Workflows,"abs:""wasted"" AND abs:""coding agents""",False
+2609.02057,2026-09-02,Monitoring Web Agents Without Internal Signals: Observable Trajectories and Key-Step Supervision,"abs:""agent monitoring"" AND abs:trajectories",False
+2609.03493,2026-09-03,Making Every Tool Call Count: Necessary Tool-Evidence Path Rewards for Agentic Vision-Language Models,"abs:redundant AND abs:""tool calls"" AND abs:agent",False
+2612.15561,2026-09-04,Agent Traffic as a 6G Workload: A Two-Level Empirical Characterization from Real Platform Telemetry,"abs:""within-task"" AND abs:agents",False
+2609.04749,2026-09-04,DCFA: Dual-view Causal-inspired Attribution for Failure Reasoning in LLM-based Multi-agent Systems,"abs:""format errors"" AND abs:agents AND abs:LLM",False
+2609.09153,2026-09-08,Procedural Graphs: Self-Evolving Execution Structures for LLM Agents,abs:repetitive AND abs:actions AND abs:agents AND abs:LLM,False
+2609.09526,2026-09-08,Benchmarking Agentic HLS Design Tasks With HLS-Eval,"abs:""mini-SWE-agent""",False
+2609.13334,2026-09-11,The Agentic Company OS: Substrate Inversion for Sustained Enterprise Agent Deployment,abs:repetitive AND abs:actions AND abs:agents AND abs:LLM,False
+2609.16287,2026-09-14,AgentGuard: Learning Execution Guardrails from Anomalous Coding-Agent Trajectories,"abs:""coding agent"" AND abs:trajectories AND abs:failure",False
+2609.16302,2026-09-14,Assurance Envelopes for Autonomous Coding Agents: Minimum-Cost Evidence for Software Change,"abs:""wasted"" AND abs:""coding agents""",False
+2609.15309,2026-09-14,When Agents Slow Down: Understanding LLM Agents' Test-Time Strategies via Elo-per-token Analysis,"abs:""within-task"" AND abs:agents",False
+2609.17221,2026-09-15,Grounding SWE-Agent Decisions in Architecture-0 Design: Navigating Unknown Unknowns through Physical Mapping,"abs:""software engineering agents"" AND abs:trajectory AND abs:analysis",False
+2609.17985,2026-09-16,RideWay: Benchmarking Efficient Task Completion for Tool-Using Language Agents,"abs:redundant AND abs:""tool calls"" AND abs:agent",False
+2609.18417,2026-09-16,Dependency-Aware Trajectory Refinement for Efficient Multi-Turn Agent Fine-Tuning,"abs:redundant AND abs:""tool calls"" AND abs:agent",False
+2609.18805,2026-09-16,ProgramDistill: From Interactive Web Apps to Verifiable Reference-Guided SWE Tasks,"abs:""behavioral"" AND abs:""coding agents"" AND abs:""success""",False
+2609.19947,2026-09-17,Not All AI Agents Are Equal: Characterizing Resource and Performance Dynamics,abs:wasted AND abs:agent AND abs:LLM,True
+2609.20543,2026-09-17,Language-model groups overstate consensus when replaying human deliberation on a reasoning task,"abs:""early stopping"" AND abs:""LLM agents""",False
+2609.20519,2026-09-17,SoL-Pi: Recursively Scaling Auto-Research Loops for Efficient Agent Harness,"abs:""Claude Code"" AND abs:trajectories",False
+2609.23570,2026-09-20,VibeMemBench: Evaluating Memory Systems for Coding Agents on Real Repository Coding Tasks,"abs:""SWE-rebench""",False
+2609.24234,2026-09-21,The Work Behind Delegation: A Framework for Supervising AI Coding Agents,"abs:loops AND abs:""coding agents""",False
+2609.24025,2026-09-21,Synthesizing Reactive Character Behaviors for Continuous Games via Programmatic Policy Search,"abs:""redundant"" AND abs:""coding agents""",False
+2609.25911,2026-09-22,When Should Dependency Updates Invoke Repair Agents? A Lightweight Routing Study,"abs:""wasted"" AND abs:""coding agents""",False
+2609.25678,2026-09-22,"Toolcompass: Guiding Tool Trialing, Not Suppressing It","abs:""wasted"" AND abs:""tool calls""",False
+2609.28559,2026-09-23,Who Is Behind the Harness? Verifying Model Identity in Coding Agents through Behavioral Fingerprinting,"abs:""coding agent"" AND abs:trajectories AND abs:failure",False
+2609.28724,2026-09-23,Persistent Loop-Legality Premises for Compilers and Coding Agents,"abs:loops AND abs:""coding agents""",False
+2609.27717,2026-09-23,SkillGym: Internalizing Human Skills into LLMs for Real-World Problem Solving,"abs:""Claude Code"" AND abs:trajectories",False
+2609.31746,2026-09-23,"VisionPsy-Nano: Improving Accuracy, Efficiency, and Reliability in On-Device Vision-Language Models","abs:""doom loop""",False
+2609.30691,2026-09-25,ADF-EA: A Unified Execution Assurance System for Agent Device Foundation,abs:repetitive AND abs:actions AND abs:agents AND abs:LLM,False
+2609.30725,2026-09-25,Analyzing and Mitigating Cost-Inefficient Behaviors in Coding Agents,"abs:efficiency AND abs:""SWE-bench"" AND abs:agents",True
+2609.32960,2026-09-26,Environmental Impact of Generative and Agentic AI: An in-Depth Analysis and Green Solutions,"abs:""wasted"" AND abs:""tool calls""",False
+2609.32459,2026-09-26,Beyond the Model: Demystifying Harness Effects in Software Engineering Agents,"abs:""mini-SWE-agent""",True
+2609.33875,2026-09-27,Counterfactual Rollout Replay: Forkable Environments as Free Process Rewards for Software Engineering Agents,"abs:cost AND abs:""SWE-bench"" AND abs:agents",False
+2609.33146,2026-09-27,"LiteEvo: Automated, Cost-Efficient Harness Evolution for Generalization to Unseen Tasks","abs:""Claude Code"" AND abs:trajectories",False
+2609.33243,2026-09-27,CodeSkill: Latent Skill Abstraction for Long-Horizon Code Agents,"abs:""behavioral"" AND abs:""coding agents"" AND abs:""success""",False
+2609.38224,2026-09-28,Separation of Duties for Privileged LLM Agents: A Governed Execution Architecture with Measured Security-Utility Trade-offs,abs:repetitive AND abs:actions AND abs:agents AND abs:LLM,False
+2609.37453,2026-09-28,Commitment Hierarchies under Intent Revision: A Belief-Revision Account of Salvage in Tool-Use Agents,"abs:""wasted"" AND abs:""tool calls""",False
+2609.35357,2026-09-28,Do Coding Agents Reuse Existing Code or Reinvent the Wheel?,"abs:""redundant"" AND abs:""coding agents""",False
+2609.34712,2026-09-28,RSI-Router: Evolving Subtask-Level LLM Routing and Skills for Cost-Efficient Agents,"abs:""within-task"" AND abs:agents",False
+2609.34210,2026-09-28,RLE-Bench: A Qualifying Exam for Coding Agents as Robot Learning Engineers,"abs:""behavioral"" AND abs:""coding agents"" AND abs:""success""",False
+2609.37985,2026-09-29,"Merged, Not Measured: An Empirical Study of Performance Issues Fixed by Coding Agents","abs:""redundant"" AND abs:""coding agents""",False
+2609.38345,2026-09-29,OpenCollab: A Multi-Agent Coding Framework with Programmable Collaboration and Controllable Runtime,"abs:""mini-SWE-agent""",False
+2609.38885,2026-09-30,Doing More with Less Tokens: Hierarchical Reinforcement Learning for Efficient Coding Agents,"abs:efficiency AND abs:""SWE-bench"" AND abs:agents",False
+2609.38723,2026-09-30,Towards Efficient HPC Systems for Agents: Challenges and Opportunities,"abs:loops AND abs:""coding agents""",False
+2610.00425,2026-09-30,"Code That Works, Environments That Don't: Measuring Environment Reproducibility in AI-Generated Software","abs:""redundant"" AND abs:""coding agents""",False
+2609.40303,2026-09-30,How Much of a Harness Does a Strong Agent Need for Autonomous ML Engineering?,"abs:""redundant"" AND abs:""coding agents""",False
+2609.38923,2026-09-30,GraphForge: Training Working Agents with Graph-Anchored Workspace Synthesis,"abs:""Claude Code"" AND abs:trajectories",False
+2610.02396,2026-10-01,Inherit-MAS: Test-Time Evolution of Multi-Agent Systems through Workflow and Execution Inheritance,"abs:redundant AND abs:""tool calls"" AND abs:agent",False
+2610.00948,2026-10-01,GUI-HARVEST: Self-Improving GUI Agents through Evidence-Driven Harness Evolution,"abs:""within-task"" AND abs:agents",False
+2610.02417,2026-10-01,Scaling discovery in quantum materials with recursive self-improvement,"abs:""agent"" AND abs:""spinning"" AND abs:loop",False
+2610.02616,2026-10-02,VERSE: Verified Self-Evolving Optimizer for Agent Harnesses,"abs:""SWE-rebench""",False
+2610.02769,2026-10-02,When History Fails to Become Experience: Action Calibration in Language Agents,"abs:""action repetition"" AND abs:agents",False
+2610.04575,2026-10-03,From Probe Scores to Alarm Policies: Operational Validity of Activation Monitors for Language-Model Agents,"abs:""agent monitoring"" AND abs:trajectories",False
+2610.04561,2026-10-03,Recursive Improvement of a Differentiable Scientific Software Ecosystem,"abs:""redundant"" AND abs:""coding agents""",False
+2610.04658,2026-10-03,RETRACE: From Entangled Repair Histories to Reusable Experience for CI Repair,"abs:""mini-SWE-agent""",False
+2610.04433,2026-10-03,"What Does a Harness Buy? Tokens, Mostly","abs:""mini-SWE-agent""",True
+2610.05241,2026-10-04,StateWise: Diagnosing and Repairing Persistent Operational State Before Agent Actions,"abs:""coding agent"" AND abs:trajectories AND abs:failure",False
+2610.05223,2026-10-04,Look Before You Leap: Thermodynamic Arbitration of Parametric and Non-Parametric Knowledge in LLM Agents via Self-Regulating Memory Architectures,abs:wasted AND abs:agent AND abs:LLM,False
+2610.05572,2026-10-04,Disentangling Task Difficulty from Run-Level Failure in Agent Failure Prediction,"abs:""early stopping"" AND abs:""LLM agents""",True
+2610.05099,2026-10-04,Small Agents with Semantic Search: Efficient Multilingual Code Localization,"abs:efficiency AND abs:""SWE-bench"" AND abs:agents",False
+2610.07261,2026-10-05,Verifying Coordination in Parallel Coding Agents: NP-Bench and a Scheduling Planner,"abs:""wasted"" AND abs:""coding agents""",False
+2610.06001,2026-10-05,AgentSpy: Making AI Agent Behavior Observable,"abs:""same task"" AND abs:""repeated runs"" AND abs:agents",False
+2610.07898,2026-10-06,FC-SWE: Failure-Conditioned RL for Long-Horizon Software Engineering Agents,"abs:""SWE-agent"" AND abs:trajectories AND abs:failures",False
+2610.08432,2026-10-06,EMHO: EMbodied Agent Harness Optimization via Experience Traces,"abs:""agent monitoring"" AND abs:trajectories",False
+2610.10263,2026-10-07,When Sub-Agents Work in Parallel: The Promises and Pitfalls of Dynamic Concurrency in Long-Horizon Coding Tasks,"abs:""coding agent"" AND abs:trajectories AND abs:failure",False
+2610.10226,2026-10-07,Why Software Engineering Is Indispensable in the Age of Coding Agents,"abs:""redundant"" AND abs:""coding agents""",False
+2610.12086,2026-10-08,EvoAlloc: A Self-Evolving Resource Allocation Agent for Efficient Program Evolution,abs:wasted AND abs:agent AND abs:LLM,False
+2610.11447,2026-10-08,Closed-loop evaluation of LLM agents for embedded software development,"abs:loops AND abs:""coding agents""",False
+2610.12269,2026-10-08,Cadence: Strategic Guidance for Coding Agents,"abs:""mini-SWE-agent""",False
+2610.12289,2026-10-08,TestPrism: Rethinking Test Evaluation Beyond a Single Reference,"abs:""behavioral"" AND abs:""coding agents"" AND abs:""success""",False
+2610.13361,2026-10-09,AgentSWE: Can Coding Agents Build the Agent You Actually Want?,"abs:""coding agent"" AND abs:trajectories AND abs:failure",False
+2610.13152,2026-10-09,"Quality, Not Just Outcome: A Structural Scoring Framework for Selecting Coding-Agent Trajectories for Supervised Fine-Tuning","abs:""agent trajectories"" AND abs:""SWE-bench""",False
+2610.13267,2026-10-09,Forgetting is Not Always Bad: A Neuro-Inspired Memory Repair Mechanism for Poisoned LLM Agents,"abs:""token consumption"" AND abs:agent",False
+2610.13356,2026-10-09,SWE-Critix: Post-Training Generalist Verifiers for Assessing Coding-Agent Trajectories,"abs:""behavioral"" AND abs:""coding agents"" AND abs:""success""",False
+2610.13238,2026-10-09,State-OPD: State-Grounded On-Policy Distillation for Multi-Turn Agents,"abs:""action repetition"" AND abs:agents",False
+2610.14405,2026-10-09,SPROUT: Scaling Agentic Reinforcement Learning for Long-Horizon Software Engineering,"abs:""trajectory"" AND abs:""inefficiency"" AND abs:""software engineering""",False
+2611.23266,2026-10-11,Skill Roulette: Measuring Skill Invocation Rate Across LLM Coding Agents,abs:repetitive AND abs:actions AND abs:agents AND abs:LLM,False
+2610.16426,2026-10-12,AuthGateBench: Benchmarking LLMs as Authorization Gate,"abs:""Claude Code"" AND abs:trajectories",False
+2610.17193,2026-10-12,Principles and Techniques for Agentic Research in Experimental Physics,"abs:""agent"" AND abs:""spinning"" AND abs:loop",False
+2610.18004,2026-10-13,SWEPatchTest: Evaluating Software Tests Beyond Reproduction,"abs:""agent trajectories"" AND abs:""SWE-bench""",False
+2610.18206,2026-10-13,SWE-MISBEHAVIOR: Benchmarking and Mitigating Boundary Violations in Software Coding Agents,"abs:loops AND abs:""coding agents""",False
+2610.18780,2026-10-13,BLADE: Auditing Information Use for Failure Attribution in LLM Multi-Agent Systems,"abs:""within-task"" AND abs:agents",False
+2610.17560,2026-10-13,EdgeWise: Bringing Long-Horizon Agents to the Edge via Selective Cloud Delegation,"abs:""SWE-rebench""",False
+2610.19596,2026-10-14,JevCoder: When Does Decision Delegation Pay Off in Code Repair?,"abs:cost AND abs:""SWE-bench"" AND abs:agents",False
+2610.20384,2026-10-14,Look Before You Restore: Learning to Predict Before Acting for Agentic Image Restoration,"abs:""wasted"" AND abs:""tool calls""",False
+2610.19422,2026-10-14,AgentSafeEvo: Adversarial Co-Evolution for LLM Agent Safety,"abs:""within-task"" AND abs:agents",False
+2610.19843,2026-10-14,LAGO: Language Agents with Reusable Growing Options,"abs:""mini-SWE-agent""",False
+2610.21073,2026-10-15,Skip the Compressor: Coding Agents Fix More Issues When They Pick Whole Files,"abs:""SWE-rebench""",False
+2610.23782,2026-10-16,Enforcing Code Reasoning in Agentic Scaffold for More Effective Issue Resolution,"abs:cost AND abs:""SWE-bench"" AND abs:agents",False
+2610.24611,2026-10-17,HSPR: Recovering Software-Agent Benchmark Scores via Hierarchical Posterior Inference,"abs:variance AND abs:agents AND abs:""SWE-bench""",False
+2610.24914,2026-10-17,Arctic-SWE: Revisiting the Long Horizon Agent Training by Modeling-System Co-Design,"abs:""SWE-rebench""",False
+2610.25525,2026-10-18,StopLoss: Teaching Agents to Predict Failure and Stop Early,"abs:""SWE-rebench""",True
+2610.24949,2026-10-18,Over-Defense in Coding Agents Begins at Silent Forks,"abs:""behavioral"" AND abs:""coding agents"" AND abs:""success""",False
+2610.25957,2026-10-19,Productive State-Space Exploration for Multi-turn RL in LLM Agents,abs:repetitive AND abs:actions AND abs:agents AND abs:LLM,False
+2610.27046,2026-10-19,ReuF2F: Benchmarking Coding Agents on Formalized Undergraduate Research Problems,"abs:""mini-SWE-agent""",False
+2610.26770,2026-10-19,HarnessPro: Recursive Harness Self-Improvement with Pareto Optimization for Performance-Cost Trade-offs,"abs:""Claude Code"" AND abs:trajectories",False
+2610.25834,2026-10-19,FrontierRefactor: Benchmarking Multi-Scale Performance-Oriented Codebase Refactoring,"abs:""behavioral"" AND abs:""coding agents"" AND abs:""success""",False
+2610.27524,2026-10-20,MemDev-Bench: Does Memory Help Code Agents?Benchmarking Memory Systems over Real Repository Histories,"abs:""coding agent"" AND abs:trajectories AND abs:failure",False
+2610.28612,2026-10-20,TraceLite: Efficient Trace Reduction for SWE Agents via Optical Compression and Redundancy Removal,"abs:""agent trajectories"" AND abs:""SWE-bench""",True
+2610.30284,2026-10-21,SWE-VERIFIER: Selective Verification for Cost-Efficient Coding Agents,"abs:""wasted"" AND abs:""coding agents""",False
+2610.31712,2026-10-22,"Reuse, Rewrite, or Reject: Evidence-Constrained Trace Reuse for Repeated Mobile GUI Control",abs:repetitive AND abs:actions AND abs:agents AND abs:LLM,False
+2610.32338,2026-10-23,From Faulty Claims to Incorrect Patches: An Empirical Study of Task-Grounded Reasoning in Coding Agents,"abs:""coding agent"" AND abs:trajectories AND abs:failure",False
+2610.32131,2026-10-23,"Pairing Matters: Performance, Failures, and Efficiency in Lightweight Coding Agents","abs:""coding agent"" AND abs:trajectories AND abs:failure",False
+2610.32648,2026-10-23,StateMirror: Pre-Execution Detection of Hallucinated Tool Calls in Coding Agents,"abs:""token consumption"" AND abs:agent",False
+2610.32686,2026-10-23,OpenDraco: A Platform for Engineering and Experimenting with Configurable Multi-Agent Architectures for Software Engineering,"abs:cost AND abs:""SWE-bench"" AND abs:agents",False
+2610.33667,2026-10-24,"SWE-Ladder: Learning to Localize, Reproduce, and Patch via Progressive Privileged Self-Distillation","abs:""SWE-agent"" AND abs:trajectories AND abs:failures",False
+2610.34491,2026-10-25,What Effort Level Should I Choose? On the Economics of Reasoning Effort in LLM Agents,"abs:""cost-inefficient"" AND abs:agents",True
+2610.35971,2026-10-26,Continue or Restart? The Limits of Early Failure Prediction in Coding Agents,"abs:""within-task"" AND abs:agents",True
+2610.34763,2026-10-26,The Physical Cost of Context: Quality-Constrained Resource Accounting for Coding Agents,"abs:""SWE-rebench""",False
+2610.35333,2026-10-26,RepoTrace: Improving Requirement Tracing in Multi-Round Agent Interactions,"abs:""Claude Code"" AND abs:trajectories",False
+2610.35616,2026-10-26,Hierarchical Skill Evolution for Coding Agent,"abs:""Claude Code"" AND abs:trajectories",False
+2610.37609,2026-10-27,EnvSched: Environment-Aware Scheduling for Rollout-Efficient Agent Reinforcement Learning,"abs:""within-task"" AND abs:agents",False
+2610.36469,2026-10-27,CoHARL: Co-Evolving Agent Policies and Executable Harnesses with Reinforcement Learning,"abs:""SWE-rebench""",False
+2610.37434,2026-10-27,FeatureArc: Benchmarking Coding Agents on Evolving Features,"abs:""behavioral"" AND abs:""coding agents"" AND abs:""success""",False
+2610.39417,2026-10-29,Well-Specified and Well-Tested? Assessing SWE-bench-Style Datasets with a Self-Evolving Agent,"abs:""SWE-rebench""",False
+2611.01317,2026-10-31,AgentCBO: Causal Belief Routing for Bayesian Optimization under Unknown Graphs,abs:wasted AND abs:agent AND abs:LLM,False
+2611.00725,2026-10-31,The Long Con on the Web: Earn-then-Exploit Fraud Attacks against Coding Agents,"abs:""behavioral"" AND abs:""coding agents"" AND abs:""success""",False
+2611.02074,2026-11-01,SWE-Trail: History-Guided Trajectory Collection for Coding Agent Training,"abs:""redundant"" AND abs:""coding agents""",False
+2611.02368,2026-11-02,Beyond Accuracy: How Quantization Affects Coding Agents,"abs:""coding agent"" AND abs:trajectories AND abs:failure",False
+2611.03868,2026-11-02,EvoGroup: A Self-Evolving Harness for Group Agents in Shared Contexts,"abs:""Claude Code"" AND abs:trajectories",False
+2611.03575,2026-11-02,VeriHarm-Bench: Measuring Harmful Success in LLM Coding Agents Verifiably,"abs:""behavioral"" AND abs:""coding agents"" AND abs:""success""",False
+2611.07238,2026-11-04,How Do AI Agents Waste Your Money?,abs:wasted AND abs:agent AND abs:LLM,True
+2611.06506,2026-11-04,Trace2Eval: Contextualized Evaluation of Coding Agents from Real-World Traces,"abs:""Claude Code"" AND abs:trajectories",False
+2611.06768,2026-11-04,PyRUA-REAL: Robot Exploration and Adaptive Learning through RSI in the Real World,"abs:""behavioral"" AND abs:""coding agents"" AND abs:""success""",False
+2611.07595,2026-11-05,Evolver: Turning Agent Exploration into Evolving Capabilities,"abs:""token consumption"" AND abs:agent",False
+2611.08666,2026-11-05,Pdb or Not to Be: Comparing Debugging Interfaces With Pass$_{X}$@$k$,"abs:variance AND abs:agents AND abs:""SWE-bench""",False
+2611.09030,2026-11-06,"A Controlled Study of Models, Skills, Feedback, and Curriculum in Agentic Robotics","abs:loops AND abs:""coding agents""",False
+2611.10832,2026-11-07,Firepool: Brokering Warm GPU Capacity for Agentic and RL Workloads at LinkedIn,"abs:""wasted"" AND abs:""tool calls""",False
+2611.10837,2026-11-07,Patch correctness in automated program repair: A five-dimensional evidence framework and cross-benchmark audit from classical repair to coding agents,"abs:""behavioral"" AND abs:""coding agents"" AND abs:""success""",False
+2611.13541,2026-11-10,Agent Benchmarks Stop Ranking Before They Run Out of Tasks,"abs:cost AND abs:""SWE-bench"" AND abs:agents",False
+2611.14808,2026-11-10,OverServe: Resource Amplification Attacks on SaaS Agents via Tool--Prompt Co-Design,"abs:""wasted"" AND abs:""tool calls""",False
+2611.14980,2026-11-11,CoLFA: Collaboration-Guided Lightweight Failure Attribution for LLM-Based Multi-Agent Systems,"abs:""token consumption"" AND abs:agent",False
+2611.19140,2026-11-14,When the Mythical Man-Month Meets Agentic Web Systems: Structured Coordination for Scalable Development,"abs:""token consumption"" AND abs:agent",False
+2611.21845,2026-11-16,EmbedGym: Letting Coding Agents Develop and Debug Embedded Firmware Without Physical Hardware,"abs:loops AND abs:""coding agents""",False
+2611.21515,2026-11-16,Beyond Leaderboard Ranks: Selecting Software Engineering Agents Under Budget Constraints,"abs:cost AND abs:""SWE-bench"" AND abs:agents",False
+2611.21056,2026-11-16,Evaluation-Free Recursive Self-Improvement for Coding Agents,"abs:""redundant"" AND abs:""coding agents""",False
+2611.21765,2026-11-16,AI Scientist Discovered Robust Quantum Control,"abs:""agent"" AND abs:""spinning"" AND abs:loop",False
+2611.22238,2026-11-17,Context Has a Price: Adding and Removing Context for LLM Coding Agents under Prefix Caching,"abs:cost AND abs:""SWE-bench"" AND abs:agents",False
+2611.23203,2026-11-17,Identifying and Repairing Energy Smells with Agent Skills,"abs:""wasted"" AND abs:""coding agents""",False
+2611.24422,2026-11-18,Resolution as Attention for Efficient Agent Memory Perception,"abs:""token consumption"" AND abs:agent",False
+2611.24269,2026-11-18,Keeping Up with the Kernel: Can LLMs Adapt Linux Drivers to Interface Changes?,"abs:""mini-SWE-agent""",False
+2611.26749,2026-11-19,Fully Automated Discovery of Phase Diagrams Using Agentic Large Language Models,"abs:""agent"" AND abs:""spinning"" AND abs:loop",False
+2611.27210,2026-11-20,The Rise of Agents and the Labor Market,"abs:""token consumption"" AND abs:agent",False
+2611.31316,2026-11-23,"Diffs Are Cheap, Show Me the Trajectory: An Empirical Study of Trajectory-Informed Code Review","abs:""coding agent"" AND abs:trajectories AND abs:failure",False
+2611.30383,2026-11-23,Bounded Autonomy: A Trust-Anchored Defense Against Resource-Exhaustion Attacks on Tool-Augmented LLM Agents,"abs:""token consumption"" AND abs:agent",False
+2611.30350,2026-11-23,RepoClean: Evaluating Coding Agents on Repository-Level Obsolete Code Cleanup,"abs:""redundant"" AND abs:""coding agents""",False
+2611.30405,2026-11-23,Optimistic Online Learning for Coding Agents with Aggregate Feedback,"abs:""within-task"" AND abs:agents",False
+2611.32246,2026-11-24,SkillCore: Internalizing Generalizable Skills via Scaffolding-Removed Fine-Tuning,"abs:""agent trajectories"" AND abs:""SWE-bench""",False
+2611.32415,2026-11-24,"Within-task hazards of AI agents: what time-horizon curves, repeated runs and step-level outcomes can identify","abs:""within-task"" AND abs:agents",True
+2611.34875,2026-11-25,"How Much Do Coding Agents Over-Edit, and Why? An Empirical Study of Unneeded Edits in Repository-Level Agent Patches","abs:""agent trajectories"" AND abs:""SWE-bench""",False
+2611.37204,2026-11-27,Delegate or Pay: LLM Agents Navigating Knowledge Graphs with Decision Models,abs:wasted AND abs:agent AND abs:LLM,False
+2611.37149,2026-11-27,RELAY: Readout-Driven Early Stopping and Visual Relay for Multimodal Multi-Agent Reasoning,abs:overthinking AND abs:agentic,False
+2611.36831,2026-11-27,A2Optimizer: Accelerating Time-to-Efficiency of LLM Serving with Agents,"abs:loops AND abs:""coding agents""",False
+2611.38385,2026-11-28,What Compact MoE Models Reveal About Coding Harnesses,"abs:""mini-SWE-agent""",False
+2611.39889,2026-11-29,DynaDrive-Bench: Evaluating LLM Driving Agents on User Experience in a Dynamic City,abs:wasted AND abs:agent AND abs:LLM,False
+2611.39193,2026-11-29,Integrated Coherent Ising Machine Based on Spiking Dynamics of Photonic Bose-Hubbard Dimers With Applications in Multi-Agent Reinforcement Learning,"abs:""agent"" AND abs:""spinning"" AND abs:loop",False
+2611.40353,2026-11-30,SheetCraft: Fine-Tuning Code Agents for Execution-Guided Spreadsheet Reasoning and Construction,"abs:""coding agent"" AND abs:trajectories AND abs:failure",False
+2611.41314,2026-11-30,RIFT: How Faithfully Can Agents Reconstruct Interactive Worlds?,"abs:loops AND abs:""coding agents""",False
+2611.41619,2026-11-30,Model or Scaffold? Decomposing the Ability of AI Coding Agents with Explanatory Item Response Theory,"abs:variance AND abs:agents AND abs:""SWE-bench""",False
+2611.41879,2026-11-30,Vision in the Era of Agents: Toward Recursive Self-Improvement,"abs:""within-task"" AND abs:agents",False
+2611.40591,2026-11-30,Roller: Agent Trajectory Collection Across Models and Harnesses,"abs:""Claude Code"" AND abs:trajectories",True
+2612.10544,2026-12-02,Validating Autonomous Scientific Modeling: Agent Skills and Black-Hole Recoil Prediction,"abs:""agent"" AND abs:""spinning"" AND abs:loop",False
+2612.04169,2026-12-02,DriveBlox: Driving Video Generation from Code-Defined Blocks World with Instance-Level Memory,"abs:""agent"" AND abs:""spinning"" AND abs:loop",False
+2612.04925,2026-12-03,ShadowTool: Advancing Serverless Workflows Ahead of Agent Decisions,"abs:""token consumption"" AND abs:agent",False
+2612.05836,2026-12-03,Beyond Motion Execution: Benchmarking Embodied Agents on Wet-Lab Operations and Procedures,"abs:""within-task"" AND abs:agents",False
+2612.04946,2026-12-03,"Predict the Product, Not the Observation: Product-Level World Models for Coding Agents","abs:""SWE-rebench""",False
+2612.05412,2026-12-03,When Action History Overrides Vision: Understanding and Mitigating Late-Layer Copying in Multimodal Game Agents,"abs:""action repetition"" AND abs:agents",False
+2612.07186,2026-12-04,NovaHarness: Recursive Self-Improvement of Financial Agent Harnesses,"abs:""same task"" AND abs:""repeated runs"" AND abs:agents",False
+2612.08852,2026-12-05,Specialize by Subtraction: Deployment-Specific Configuration of Coding Agents,"abs:cost AND abs:""SWE-bench"" AND abs:agents",False
+2612.08921,2026-12-05,Short Branching: Revealing Early Resolvability in Software Engineering Agents,"abs:""SWE-rebench""",True
+2612.09306,2026-12-06,Livelock in the Agent Harness: Delegation-Induced Liveness Failure in LLM Systems,"abs:""early abort"" AND abs:agent",False
+2612.09905,2026-12-06,ResearchWorld: Evaluating and Improving AI Research Agents,"abs:""Claude Code"" AND abs:trajectories",False
+2612.11230,2026-12-07,SandWeaver: A Workload-aware Sandbox Service for Post-training Coding Agents,"abs:""wasted"" AND abs:""coding agents""",False
+2612.12229,2026-12-08,Coding Agents (Don't) Adhere to Process Requirements,"abs:""mini-SWE-agent""",False
+2612.19170,2026-12-09,Hardware Hallucinations: When Code Agents Fabricate Hardware Facts,"abs:""token consumption"" AND abs:agent",False
+2612.16829,2026-12-10,What Makes a Good Rubric Reward? Reinforcement Learning for Coding Agents Beyond Correctness,"abs:""agent trajectories"" AND abs:""SWE-bench""",False
+2612.17119,2026-12-10,CAFE: Cost-efficient Agentic Explanation of SAE Features via Stagnation-aware Early Stopping,"abs:""token consumption"" AND abs:agent",False
+2612.18215,2026-12-11,RedRSI-RL: Recursive Self-Improvement of Post-Training Infrastructure via Memory-Driven Evolving Workflows and Runtime Co-Design,"abs:""wasted"" AND abs:""coding agents""",False
+2612.19732,2026-12-12,Yimao: Goal-Centered Agents for Long-Horizon Tasks in Open Environments,"abs:""early stopping"" AND abs:""LLM agents""",False
+2612.19520,2026-12-12,ChassisHarness: Physics-Aware Safe Coordination of Autonomous Driving and Intelligent Chassis,"abs:""agent"" AND abs:""spinning"" AND abs:loop",False
+2612.21234,2026-12-13,PreMortem: Predicting the Payoff of Agentic Code Changes,"abs:""within-task"" AND abs:agents",False
+2612.22773,2026-12-14,Weight-Space Programming Needs a Standard Library,"abs:loops AND abs:""coding agents""",False
+2612.23859,2026-12-15,Hinge: Learning Efficient Long-Horizon Software Agents from Compaction Boundaries,"abs:efficiency AND abs:""SWE-bench"" AND abs:agents",False
+2612.24075,2026-12-15,Measurable planning signals rarely govern action in chain-of-thought language agents,"abs:""action repetition"" AND abs:agents",False
+2607.01641,2026-07-02,When Agents Do Not Stop: Uncovering Infinite Agentic Loops in LLM Agents,(cited in earlier notes; fetched by id),True

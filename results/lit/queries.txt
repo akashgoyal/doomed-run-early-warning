@@ -1,0 +1,38 @@
+abs:"coding agent" AND abs:trajectories AND abs:failure
+abs:"software engineering agents" AND abs:trajectory AND abs:analysis
+abs:"agent trajectories" AND abs:"SWE-bench"
+abs:wasted AND abs:agent AND abs:LLM
+abs:redundant AND abs:"tool calls" AND abs:agent
+abs:"early stopping" AND abs:"LLM agents"
+abs:"failure prediction" AND abs:agent AND abs:LLM
+abs:"token consumption" AND abs:agent
+abs:repetitive AND abs:actions AND abs:agents AND abs:LLM
+abs:efficiency AND abs:"SWE-bench" AND abs:agents
+abs:overthinking AND abs:agentic
+abs:loops AND abs:"coding agents"
+abs:"SWE-agent" AND abs:trajectories AND abs:failures
+abs:cost AND abs:"SWE-bench" AND abs:agents
+abs:variance AND abs:agents AND abs:"SWE-bench"
+abs:"stuck" AND abs:"LLM agents" AND abs:detect
+abs:"pass@k" AND abs:"coding agents" AND abs:runs
+abs:"agent monitoring" AND abs:trajectories
+abs:"wasted" AND abs:"coding agents"
+abs:"wasted" AND abs:"tool calls"
+abs:"redundant" AND abs:"coding agents"
+abs:"cost-inefficient" AND abs:agents
+abs:"early abort" AND abs:agent
+abs:"early termination" AND abs:"coding agent"
+abs:restart AND abs:"SWE" AND abs:failure AND abs:prediction
+abs:"within-task" AND abs:agents
+abs:"task difficulty" AND abs:"failure prediction"
+abs:"same task" AND abs:"repeated runs" AND abs:agents
+abs:"SWE-rebench"
+abs:"mini-SWE-agent"
+abs:"Claude Code" AND abs:trajectories
+abs:"behavioral" AND abs:"coding agents" AND abs:"success"
+abs:"step budget" AND abs:agents AND abs:"SWE-bench"
+abs:"action repetition" AND abs:agents
+abs:"format errors" AND abs:agents AND abs:LLM
+abs:"agent" AND abs:"spinning" AND abs:loop
+abs:"doom loop"
+abs:"trajectory" AND abs:"inefficiency" AND abs:"software engineering"
