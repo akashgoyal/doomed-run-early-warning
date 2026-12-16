@@ -12,9 +12,10 @@ format_error ("rejected call": the tool layer refused the call, so nothing ran)
   junie        not observable
 
 timeout
-  claude-code  Bash exit code 124/137/143 or "timed out"
+  claude-code  Bash exit code 124/137/143, or the harness message "Command timed out after"
   codex        exit code 124
-  cursor       shell result moved to background with SHELL_BACKGROUND_REASON_TIMEOUT, or aborted
+  cursor       shell command aborted (SHELL_BACKGROUND_REASON_TIMEOUT only means the shell stopped
+               waiting and left the command running in the background: not a timeout)
   junie        step summary says the command exceeded the time limit
 
 output_overflow (only what the agent itself saw cut; dataset-side `size_limit` omissions are not
@@ -47,7 +48,7 @@ CUR_VIEW = {"read"}
 CUR_SEARCH = {"grep", "glob"}
 CC_TRUNC_RE = re.compile(r"exceeds maximum allowed tokens|\[\d+ (characters|lines) truncated\]|Output too large", re.I)
 CC_EXIT_RE = re.compile(r"^Exit code (\d+)\n?")
-TIMEOUT_TXT_RE = re.compile(r"timed out|exceeded the \d+-second time limit", re.I)
+TIMEOUT_TXT_RE = re.compile(r"^(?:Exit code \d+\s*)?Command timed out after|exceeded the \d+-second time limit")
 BASH_LC_RE = re.compile(r"""^/bin/(?:ba)?sh -lc (['"])(.*)\1$""", re.S)
 JUNIE_RANGE_RE = re.compile(r"^(\S+)\s*\[(\d+)\s*[-—–]\s*(\d+)\]")
 
@@ -119,7 +120,7 @@ def _cursor(tool, inp, r):
         obs = "" if omitted else (body.get("interleavedOutput") or (body.get("stdout") or "") + (body.get("stderr") or ""))
         rc = body.get("exitCode")
         rc = int(rc) if isinstance(rc, (int, float)) else (1 if r.get("status") == "error" else 0)
-        timeout = body.get("backgroundReason") == "SHELL_BACKGROUND_REASON_TIMEOUT" or bool(body.get("aborted"))
+        timeout = bool(body.get("aborted"))
         return cmd, None, obs, rc, False, timeout, False
     kind = "edit" if tool in CUR_EDIT else "view" if tool in CUR_VIEW else "search" if tool in CUR_SEARCH else "other"
     succ = c.get("success") if isinstance(c, dict) else None

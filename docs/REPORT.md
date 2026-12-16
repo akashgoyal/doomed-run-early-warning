@@ -13,11 +13,15 @@ numbers come from the JSON/CSV files in `results/`, produced by the scripts in `
      bound of 10%.
    - Three-quarters of runs contain some waste.
    - Vendor agent CLIs (Claude Code, Codex, Cursor, Junie on SWE-rebench) waste less: 3.2% of
-     actions on Python, 6.7% multilingual, about 2% of spend. Their waste is concentrated in a few
+     actions on Python, 6.6% multilingual, about 2% of spend. Their waste is concentrated in a few
      runaway loops, such as hundreds of no-op calls while a background job hangs.
    - A blind label audit of 240 steps (labelled by Claude, not a human) finds ≥95% precision for
      format errors, exact repeats, redundant reads and timeouts, but only ~50% recall. These rates
      are lower bounds. Output overflow is not really waste; dropping it changes no conclusion.
+     A second blind audit of 173 steps covers the agentic CLIs and the main source of misses
+     (redundancy that resets on any edit). Format errors, exact repeats and redundant reads hold up
+     on CLIs too (14/15, 15/15, 12/15). A per-file redundancy rule adds steps that are 93% waste
+     and raises recall to about 0.7–0.8. Neither changes a conclusion.
 2. **Waste is mostly a model trait.** Stronger models waste less: ρ = −0.45 across 36 models on
    SWE-bench, **ρ = −0.84 across 28 configurations on SWE-rebench**, and ρ = −0.95 across 13 on
    SWE-rebench multilingual. The same holds across 8 agent-CLI configs (ρ = −0.69). Within one model it
@@ -34,7 +38,7 @@ numbers come from the JSON/CSV files in `results/`, produced by the scripts in `
 
    Early warning from the first 5–30 actions sits at 0.46–0.52 (chance). Two replications:
    - SWE-rebench multilingual (13 configs, 5 languages): 0.53 [0.50, 0.55].
-   - Agentic CLIs (8 configs Python, 3 multilingual): 0.49 [0.45, 0.53] and 0.50 [0.45, 0.55]. Even
+   - Agentic CLIs (8 configs Python, 3 multilingual): 0.48 [0.44, 0.52] and 0.50 [0.45, 0.55]. Even
      format errors carry no signal there.
    - SWE-bench Verified repeat runs (8 models run 2–3 times): 0.58 [0.54, 0.61]. The signal there
      comes almost entirely from format errors, in attempts whose scaffold version produced many of
@@ -136,14 +140,74 @@ re-reads, so the cost correction is likely smaller.
 **Do the conclusions depend on the weak detectors?** No (`scripts/waste_sensitivity.py`,
 `results/waste_sensitivity.json`). Same-task AUROC of the waste rate, 95% cluster-bootstrap CI:
 
-| Waste definition | SWE-bench, same task | SWE-rebench py, same task and model | Multilingual, same task and model |
-|---|---|---|---|
-| All six types (main) | 0.62 [0.61, 0.64] | 0.52 [0.50, 0.54] | 0.53 [0.50, 0.55] |
-| Without output_overflow | 0.61 [0.59, 0.62] | 0.52 [0.50, 0.54] | 0.53 [0.50, 0.55] |
-| Only the 4 validated types | 0.60 [0.59, 0.62] | 0.52 [0.50, 0.54] | 0.53 [0.50, 0.55] |
+| Waste definition | SWE-bench, same task | SWE-rebench py, same task and model | Multilingual, same task and model | CLI py, same task and config | CLI multilingual, same task and config |
+|---|---|---|---|---|---|
+| All six types (main) | 0.62 [0.61, 0.64] | 0.52 [0.50, 0.54] | 0.53 [0.50, 0.55] | 0.48 [0.45, 0.52] | 0.50 [0.45, 0.55] |
+| Without output_overflow | 0.61 [0.59, 0.62] | 0.52 [0.50, 0.54] | 0.53 [0.50, 0.55] | 0.48 [0.44, 0.51] | 0.48 [0.43, 0.53] |
+| Only the 4 validated types | 0.60 [0.59, 0.62] | 0.52 [0.50, 0.54] | 0.53 [0.50, 0.55] | 0.49 [0.45, 0.53] | 0.47 [0.42, 0.52] |
+| Per-file redundancy, all six types | 0.62 [0.61, 0.63] | 0.51 [0.49, 0.53] | 0.52 [0.49, 0.54] | 0.49 [0.45, 0.53] | 0.49 [0.44, 0.54] |
+| Per-file redundancy, 4 validated types | 0.60 [0.58, 0.61] | 0.50 [0.49, 0.52] | 0.52 [0.50, 0.55] | 0.48 [0.45, 0.52] | 0.47 [0.42, 0.52] |
 
 Dropping overflow lowers SWE-bench waste prevalence from 9.4% to 7.5% of actions. It barely
-changes SWE-rebench (7.9% to 7.8%).
+changes SWE-rebench (7.9% to 7.8%). The per-file rule raises flagged prevalence to 10.3%
+(SWE-bench), 9.2% (SWE-rebench py), 11.3% (multilingual), 3.5% (CLI py) and 6.9% (CLI multilingual).
+
+### Second label audit: agentic CLIs and per-file redundancy
+
+**Per-file redundancy variant.** The first audit's misses were mostly re-reads after an edit to a
+*different* file, because the main rule clears everything it has seen on any edit.
+`w_redundant_view_pf` (in `src/drw/waste.py`) keeps a separate seen set per file:
+- A successful edit clears only the edited files' sets.
+- It clears everything when the target is unknown, when the step touches the whole tree
+  (`git checkout/stash/apply`, `patch`, `find -delete`, `xargs`), or when it changes the
+  environment (installs).
+- The flag fires on a view of ≥5 lines with ≥80% of them already seen.
+
+`scripts/build_redundancy_pf.py` re-labels all five datasets from raw and stores the flagged steps
+in `data/*_pf.parquet`. It also asserts the main flags are unchanged, which they are for every run.
+The variant flags 24,262 steps vs 16,292 on SWE-bench, 40,954 vs 29,919 on SWE-rebench, and
+1,705 vs 1,340 on CLI Python. **It is reported as a sensitivity check; the main definition is
+unchanged** (decided before the second audit, see `docs/decisions.md`).
+
+**Design.** `scripts/sample_cli_labelling.py` (seed 11) drew 173 steps:
+- 15 CLI steps per detector (only 8 timeouts existed);
+- 60 random unflagged CLI steps;
+- 10 steps per benchmark (SWE-bench, SWE-rebench, CLI) flagged *only* by the per-file rule.
+
+Each item shows the step, its 4 predecessors, and the earlier step whose output overlaps it most,
+plus the edits made since. The labeller (Claude again, not a human) saw no flags or strata and
+applied the same rule as the first audit. Labels are in `results/labelling_cli/labels.jsonl`;
+`scripts/score_cli_labels.py` scores them (`scores.json`), and every disagreement is written up in
+`disagreements.md`.
+
+| Detector on CLI steps | Precision (yes/n) | 95% CI | First audit (common scaffold) |
+|---|---|---|---|
+| exact_repeat | 15/15 | [0.80, 1.00] | 20/20 |
+| format_error | 14/15 | [0.70, 0.99] | 20/20 |
+| redundant_view | 12/15 | [0.55, 0.93] | 19/20 |
+| repeated_error | 3/15 | [0.07, 0.45] | 9/20 |
+| timeout | 1/8 before the fix below, 1/1 after | | 20/20 |
+| output_overflow | 0/15 | [0.00, 0.20] | 0/20 |
+
+- **Timeouts exposed two converter bugs.** Claude Code's loose "timed out" text match fired on test
+  output that merely mentioned timeouts. Cursor's "moved to background" marker was counted as a
+  kill. `src/drw/cli.py` now uses only the harness's own timeout message, exit codes 124/137/143,
+  and Cursor's `aborted` field. That leaves 11 CLI timeout steps across both slices, and the one
+  audited timeout that survives is real waste. All CLI results above were rerun after the fix; the
+  numbers moved by at most 0.006 AUROC.
+- The one format-error "no" is a path-not-found error that still told the agent something.
+  Repeated errors on CLIs are mostly retries after a change, as on SWE-rebench.
+- **Recall.** 2 of 60 unflagged CLI steps are waste (3.3%, CI [0.9%, 11.4%]). Weighting by pool
+  sizes, the detectors catch about 41% of CLI waste (46% with the per-file rule). Weighted
+  precision of all CLI flags is 0.62, pulled down by overflow; without overflow it is above 0.8.
+- **Per-file-only flags are waste.** 28 of 30 are labelled waste (93%, CI [0.79, 0.98]): 9/10
+  SWE-bench, 9/10 SWE-rebench, 10/10 CLI. The other 2 are unsure, and none is labelled not waste.
+- **They fix half the first audit's misses.** Of the 10 unflagged first-audit steps labelled waste,
+  the per-file rule flags 5 (SWE-bench L036, L155; SWE-rebench L044, L160, L165). It flags none of
+  the steps labelled not waste. The estimated recall rises from 0.56 to about 0.78 on SWE-bench and
+  from 0.42 to about 0.71 on SWE-rebench. These counts are small.
+- **Conclusions do not move.** With the per-file rule, every same-task AUROC stays within 0.01 of
+  the main definition (table above).
 
 ## Results
 
@@ -365,9 +429,9 @@ Caveat: the simulation counts tokens only. A stopped run could have been retried
   - Junie logs only step summaries, with no outputs or exit codes. Repeated errors and overflow
     cannot fire there, so its waste rate is a stronger lower bound than the others'.
   - Codex and Cursor report no cost, so dollar figures cover Claude Code and Junie only.
-- **Prevalence:** CLIs waste less than the common scaffold. **3.2% of actions (Python) and 6.7%
+- **Prevalence:** CLIs waste less than the common scaffold. **3.2% of actions (Python) and 6.6%
   (multilingual)**, vs 7.9% and 10.5%.
-  - Direct cost: $37 of the $3,386 paid by Claude Code and Junie (2.0% of spend per run on
+  - Direct cost: $36 of the $3,386 paid by Claude Code and Junie (2.0% of spend per run on
     average; upper bound 3.8%).
   - Per config (`results/cli_per_config.csv`):
     - Junie: 0.3%.
@@ -397,23 +461,23 @@ Caveat: the simulation counts tokens only. A stopped run could have been retried
 
 | Signal | Python: pooled | Python: same task, any config | Python: same task, same config | Multilingual: same task, same config |
 |---|---|---|---|---|
-| waste rate | 0.527 | 0.533 | **0.489 [0.449, 0.525]** | **0.500 [0.451, 0.547]** |
+| waste rate | 0.527 | 0.533 | **0.483 [0.441, 0.521]** | **0.501 [0.453, 0.548]** |
 | log(#steps) | 0.568 | 0.506 | 0.477 [0.421, 0.524] | 0.499 [0.438, 0.564] |
 
-  - Without overflow: 0.480 [0.44, 0.52] (Python) and 0.482 [0.44, 0.53] (multilingual).
-  - With only the four validated types: 0.489 and 0.475 (`results/waste_sensitivity.json`).
+  - Without overflow: 0.476 [0.44, 0.51] (Python) and 0.478 [0.43, 0.53] (multilingual).
+  - With only the four validated types: 0.486 and 0.472 (`results/waste_sensitivity.json`).
 - **Conditional logit** (config × task strata; 742 and 480 runs): nothing significant. Waste rate
-  gives an odds ratio of 0.96 (p = 0.74) on Python and 1.18 (p = 0.40) on multilingual. Every type
+  gives an odds ratio of 0.95 (p = 0.64) on Python and 1.14 (p = 0.49) on multilingual. Every type
   is n.s., format errors included (0.88 and 0.97).
-- **Early warning:** 0.50–0.57 for waste at k = 5–30 on Python test tasks, and 0.48–0.52 on
+- **Early warning:** 0.51–0.57 for waste at k = 5–30 on Python test tasks, and 0.48–0.49 on
   multilingual. Pair counts are small (74–205).
 - **Stop rule vs step cap** (`results/cli_stop_bootstrap.json`, `results/cli_ml_stop_bootstrap.json`):
 
 | Matched loss | Python | Multilingual |
 |---|---|---|
-| 1% of resolved runs | +6.8 pts [+1.8, +15.2] | −3.4 pts [−12.0, +2.4] |
-| 2% of resolved runs | +10.3 pts [+4.1, +16.8] | −2.6 pts [−11.3, +4.2] |
-| 1% of pass@5 | +18.8 pts [+0.4, +27.3] | +17.9 pts [−12.0, +29.4] |
+| 1% of resolved runs | +6.7 pts [+1.8, +15.2] | −3.6 pts [−12.0, +2.8] |
+| 2% of resolved runs | +10.3 pts [+4.1, +16.8] | −2.4 pts [−11.4, +4.6] |
+| 1% of pass@5 | +18.8 pts [+0.4, +26.3] | +18.4 pts [−11.3, +30.8] |
 
   On Python, the rule saves 13.8% of compute at 2% of resolved runs lost, against 3.5% for a cap.
   The rule pays off where waste comes in runaway loops that a cap cuts only late. On multilingual,
@@ -442,15 +506,17 @@ error) don't separate a model's failed attempts from its successful ones.
 - **Detectors.** Rule-based and tuned by inspection on random runs from all submissions, not on the
   test split. The label audit gives precision ≥0.95 for four types, but overflow and (on SWE-rebench)
   repeated errors are mostly not waste. Recall is about 0.4–0.56. The labeller was Claude, blind to
-  flags, with a full-context second pass, not a human annotator. A human spot-check of
-  `results/labelling/labels_reviewed.jsonl` is the obvious next validation.
+  flags, with a full-context second pass, not a human annotator. The second audit (CLI and
+  per-file items) had no review pass. A human spot-check of `results/labelling/labels_reviewed.jsonl`
+  and `results/labelling_cli/labels.jsonl` is the obvious next validation.
 - **Scaffold versions.** Versions differ (v1 text actions vs v2 tool calls). v2 hides rejected
   replies, so its format-error counts come only from the scaffold's error messages.
 - **Agent-CLI traces.** The CLI converters (`src/drw/cli.py`) map each vendor's tool events onto the
-  same detectors. The label audit did not cover CLI steps. Junie logs no tool outputs and Codex logs
-  no rejected calls, so their waste rates undercount by construction. Spot checks of flagged CLI
-  steps per type looked right, but they are not a labelled audit. CLI runs have few mixed-outcome
-  groups (184 and 96), so their CIs are wide.
+  same detectors. A second blind audit (173 steps) covers CLI steps. It found two timeout mapping
+  bugs, which are now fixed, and confirmed precision for format errors, exact repeats and
+  redundant reads. The CLI timeout stratum now has only one audited survivor. Junie logs no tool
+  outputs and Codex logs no rejected calls, so their waste rates undercount by construction. CLI
+  runs have few mixed-outcome groups (184 and 96), so their CIs are wide.
 - **Literature.** The related-work notes (`docs/related_work.md`) were checked from abstracts only
   and need full-text verification.
 
@@ -482,13 +548,17 @@ uv run python scripts/rebench_stop_bootstrap.py data results cli    # and: ... c
 uv run python scripts/sample_for_labelling.py data/raw data/raw_rebench results/labelling
 uv run python scripts/score_labels.py
 uv run python scripts/review_labels.py data/raw data/raw_rebench --scan
+# second label audit (CLI + per-file redundancy); labels in results/labelling_cli/
+uv run python scripts/build_redundancy_pf.py data/raw data/raw_rebench data
+uv run python scripts/sample_cli_labelling.py data/raw data/raw_rebench results/labelling_cli
+uv run python scripts/score_cli_labels.py
 uv run python scripts/waste_sensitivity.py
 ```
 
 ## Suggested next steps
 
-1. Make the redundancy rule reset per file (the main source of misses in the label audit), drop
-   overflow from the waste definition, and have a human spot-check the labels.
+1. Have a human spot-check both label sets. If it confirms them, adopt the per-file redundancy
+   rule and drop overflow from the main waste definition (neither changes the conclusions).
 2. Re-check the literature gap against full texts.
 3. Test whether *interventions* (feed format errors back with an example; collapse repeated
    outputs) cut waste cost without lowering resolve rate.

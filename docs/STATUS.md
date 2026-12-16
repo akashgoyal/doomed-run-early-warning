@@ -23,10 +23,19 @@
   output_overflow 0.00 (not waste). Recall is about 0.56 on SWE-bench and 0.42 on SWE-rebench, so
   prevalence is a lower bound (`scripts/score_labels.py`, `results/labelling/`).
 - Agentic CLIs (Claude Code, Codex, Cursor, Junie; 3,080 Python + 1,665 multilingual runs, 5 per
-  config × task): new converter `src/drw/cli.py`, `scripts/build_cli.py`. Waste 3.2% / 6.7% of
-  actions; same-model AUROC 0.49 [0.45, 0.53] / 0.50 [0.45, 0.55]; effort level moves waste and
+  config × task): new converter `src/drw/cli.py`, `scripts/build_cli.py`. Waste 3.2% / 6.6% of
+  actions; same-model AUROC 0.48 [0.44, 0.52] / 0.50 [0.45, 0.55]; effort level moves waste and
   success together (Opus 4.8: 7.7% → 1.2% waste, 53.6% → 63.2% resolved, low → xhigh); stop rule
   beats a cap on Python (+10.3 pts [+4.1, +16.8] at 2% loss), not on multilingual.
+- Second label audit (173 steps, seed 11, `scripts/sample_cli_labelling.py`,
+  `scripts/score_cli_labels.py`, `results/labelling_cli/`). CLI precision: exact_repeat 15/15,
+  format_error 14/15, redundant_view 12/15, repeated_error 3/15, output_overflow 0/15. CLI recall is
+  about 0.41. Timeouts were 1/8, which exposed two converter bugs; after the fix in `src/drw/cli.py`
+  11 CLI timeout steps remain and all CLI results were rerun.
+- Per-file redundancy variant (`w_redundant_view_pf`, `scripts/build_redundancy_pf.py`,
+  `data/*_pf.parquet`). Its extra flags are 93% waste (28/30). It catches 5 of the first audit's 10
+  misses, which lifts recall to about 0.78 (SWE-bench) and 0.71 (SWE-rebench). Same-task AUROCs
+  move by at most 0.01 (`results/waste_sensitivity.json`). Kept as a sensitivity check.
 
 ## Headline
 Waste is common (8–9% of actions, 5–8% of spend directly) and mostly a model trait (ρ = −0.84 across
@@ -37,6 +46,7 @@ resolved runs lost (lower CI bound 0.6–1.2). The null holds for vendor agent C
 waste less, mostly in a few runaway loops.
 
 ## Open / next
-- A labelled audit of CLI steps (the current audit covers mini-SWE-agent and swelike only).
-- Human spot-check of the Claude labels; per-file reset for the redundancy rule.
+- Human spot-check of both Claude label sets; if confirmed, adopt per-file redundancy and drop
+  overflow in the main definition (conclusions unchanged either way).
+- Interventions (format-error feedback, collapsing repeated outputs) need a GPU for live runs.
 - Full-text verification of related work.

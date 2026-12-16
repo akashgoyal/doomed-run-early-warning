@@ -2,6 +2,9 @@
 - all:          every detector (as in the main analysis)
 - no_overflow:  drop output_overflow (0/20 precision in the label audit)
 - validated:    only types with >=0.95 reviewed precision (format_error, exact_repeat, redundant_view, timeout)
+- per_file:     all, with redundant_view replaced by its per-file-reset variant (data/{tag}_pf.parquet,
+                built by scripts/build_redundancy_pf.py)
+- per_file_validated: validated, with the per-file redundancy variant
 
 Writes results/waste_sensitivity.json.
 """
@@ -22,6 +25,8 @@ VARIANTS = {
     "all": TYPES,
     "no_overflow": [t for t in TYPES if t != "output_overflow"],
     "validated": ["format_error", "exact_repeat", "redundant_view", "timeout"],
+    "per_file": ["format_error", "exact_repeat", "repeated_error", "redundant_view_pf", "timeout", "output_overflow"],
+    "per_file_validated": ["format_error", "exact_repeat", "redundant_view_pf", "timeout"],
 }
 
 
@@ -52,6 +57,13 @@ def boot(df, col, group, n=1000):
     return [round(float(np.percentile(vals, 2.5)), 3), round(float(np.percentile(vals, 97.5)), 3)]
 
 
+def add_pf(steps, pf_file, keys):
+    pf = pd.read_parquet(pf_file).assign(w_redundant_view_pf=True)
+    steps = steps.merge(pf, on=keys + ["step"], how="left")
+    steps["w_redundant_view_pf"] = steps.w_redundant_view_pf.fillna(False).astype(bool)
+    return steps
+
+
 def add_variant_counts(runs, steps, keys):
     """A step counts as wasted under a variant if any of the variant's detectors flags it."""
     for v, types in VARIANTS.items():
@@ -76,7 +88,8 @@ def main():
     keep = pd.read_csv("results/per_submission.csv").query("label_ok").submission
     lab = runs[runs.resolved.notna() & (runs.n_steps > 0) & ~runs.submission.isin(EXTRA) & runs.submission.isin(keep)].copy()
     lab["failed"] = (~lab.resolved.astype(bool)).astype(int)
-    st = pd.read_parquet("data/steps.parquet", columns=["submission", "instance_id"] + [f"w_{t}" for t in TYPES])
+    st = pd.read_parquet("data/steps.parquet", columns=["submission", "instance_id", "step"] + [f"w_{t}" for t in TYPES])
+    st = add_pf(st, "data/swebench_pf.parquet", ["submission", "instance_id"])
     lab = add_variant_counts(lab, st, ["submission", "instance_id"])
     assert (lab.v_all == lab.n_wasted).all()
     lab = lab.reset_index(drop=True)
@@ -87,7 +100,8 @@ def main():
         r = r[r.resolved.notna() & (r.n_steps > 0)].copy()
         r["failed"] = (~r.resolved.astype(bool)).astype(int)
         r["grp"] = r.agent_config_id + "|" + r.instance_id
-        st = pd.read_parquet(f.replace("runs", "steps"), columns=["trajectory_id"] + [f"w_{t}" for t in TYPES])
+        st = pd.read_parquet(f.replace("runs", "steps"), columns=["trajectory_id", "step"] + [f"w_{t}" for t in TYPES])
+        st = add_pf(st, f.replace("_runs", "_pf"), ["trajectory_id"])
         r = add_variant_counts(r, st, ["trajectory_id"])
         assert (r.v_all == r.n_wasted).all()
         r = r.reset_index(drop=True)

@@ -11,31 +11,31 @@
   "runs_per_group": 3.4988636363636365
  },
  "prevalence": {
-  "step_waste_rate": 0.031943618508815635,
+  "step_waste_rate": 0.031831112682621066,
   "step_rate_by_type": {
    "format_error": 0.00853437052990244,
    "exact_repeat": 0.0056092190488436005,
    "repeated_error": 0.0023144055674311705,
    "redundant_view": 0.010768414792908918,
-   "timeout": 0.0002491200437165496,
+   "timeout": 7.232517398222408e-05,
    "output_overflow": 0.00512705122229544
   },
   "primary_share": {
-   "redundant_view": 0.3323270440251572,
-   "format_error": 0.26716981132075474,
-   "exact_repeat": 0.17559748427672955,
-   "output_overflow": 0.15723270440251572,
-   "repeated_error": 0.061886792452830186,
-   "timeout": 0.0057861635220125785
+   "redundant_view": 0.33350164099974755,
+   "format_error": 0.26811411259782886,
+   "exact_repeat": 0.1762181267356728,
+   "output_overflow": 0.15778843726331734,
+   "repeated_error": 0.062105528906841706,
+   "timeout": 0.0022721534965917697
   },
-  "runs_with_any_waste": 0.46606040922377395,
-  "cost_share_direct_mean": 0.02006757500764415,
-  "cost_share_upper_mean": 0.03842575385253837,
+  "runs_with_any_waste": 0.464761286131861,
+  "cost_share_direct_mean": 0.01992622310285522,
+  "cost_share_upper_mean": 0.038269439993808385,
   "dollars_total_paid_configs": 3385.9095601999998,
-  "dollars_wasted_direct": 36.543579119775536,
-  "dollars_wasted_upper": 48.641908682316874,
-  "waste_rate_resolved": 0.03455711040041677,
-  "waste_rate_failed": 0.02867985904039035,
+  "dollars_wasted_direct": 36.36215838955387,
+  "dollars_wasted_upper": 48.38754230158837,
+  "waste_rate_resolved": 0.034426870034586055,
+  "waste_rate_failed": 0.028589500316255536,
   "config_level_spearman_resolve_vs_waste": {
    "rho": -0.6904761904761906,
    "p": 0.057990318164572716,
@@ -44,18 +44,18 @@
  },
  "whole_run": {
   "waste_rate": {
-   "pooled": 0.526849872204362,
-   "same_task_any_model": 0.5330207370228504,
-   "same_config_same_task": 0.4892966360856269,
+   "pooled": 0.5274561211856383,
+   "same_task_any_model": 0.5316999075419363,
+   "same_config_same_task": 0.4831804281345566,
    "same_config_same_task_ci95": [
-    0.448636610723517,
-    0.5246065253315062
+    0.4407690091572147,
+    0.52102550350559
    ]
   },
   "n_wasted": {
-   "pooled": 0.5341350472167601,
-   "same_task_any_model": 0.5315017831197992,
-   "same_config_same_task": 0.481651376146789
+   "pooled": 0.5346717195362596,
+   "same_task_any_model": 0.5303130365869766,
+   "same_config_same_task": 0.4785932721712538
   },
   "log_steps": {
    "pooled": 0.567555037090213,
@@ -87,9 +87,9 @@
    "same_config_same_task": 0.5007645259938838
   },
   "rate_timeout": {
-   "pooled": 0.49768424593637606,
-   "same_task_any_model": 0.5029718663320565,
-   "same_config_same_task": 0.5061162079510704
+   "pooled": 0.4989921137779998,
+   "same_task_any_model": 0.5004622903183199,
+   "same_config_same_task": 0.5030581039755352
   },
   "rate_output_overflow": {
    "pooled": 0.5109909450634816,
@@ -97,20 +97,20 @@
    "same_config_same_task": 0.514525993883792
   },
   "waste_rate_pct_in_cfg": {
-   "same_task_any_model": 0.5217276449610355
+   "same_task_any_model": 0.5193501518953904
   }
  },
  "clogit_same_config_same_task": {
   "waste_rate": {
    "waste_rate": {
-    "odds_ratio_per_sd": 0.9681967351908769,
-    "p": 0.7765543782658727
+    "odds_ratio_per_sd": 0.9548305744855226,
+    "p": 0.6856778628682199
    }
   },
   "waste_rate_log1p": {
    "waste_rate_log1p": {
-    "odds_ratio_per_sd": 0.9674525889340542,
-    "p": 0.7732020762399878
+    "odds_ratio_per_sd": 0.9525495143964207,
+    "p": 0.6734611819842338
    }
   },
   "log_steps": {
@@ -121,38 +121,38 @@
   },
   "waste_and_length": {
    "waste_rate": {
-    "odds_ratio_per_sd": 0.9626276795281452,
-    "p": 0.7383773162823501
+    "odds_ratio_per_sd": 0.9486262009625501,
+    "p": 0.6448051840428446
    },
    "log_steps": {
-    "odds_ratio_per_sd": 0.8307945056582946,
-    "p": 0.2954364039006091
+    "odds_ratio_per_sd": 0.8295755818195257,
+    "p": 0.2920052294406945
    }
   },
   "by_type": {
    "rate_format_error": {
-    "odds_ratio_per_sd": 0.8808860283540525,
-    "p": 0.18762705751339626
+    "odds_ratio_per_sd": 0.8772603093033126,
+    "p": 0.173389153268401
    },
    "rate_exact_repeat": {
-    "odds_ratio_per_sd": 1.1523684596976504,
-    "p": 0.17465995286006097
+    "odds_ratio_per_sd": 1.152231202272439,
+    "p": 0.17500863084206553
    },
    "rate_repeated_error": {
-    "odds_ratio_per_sd": 0.9733343890370999,
-    "p": 0.7961214992492793
+    "odds_ratio_per_sd": 0.97313414785806,
+    "p": 0.7942494625658336
    },
    "rate_redundant_view": {
-    "odds_ratio_per_sd": 0.97530460307637,
-    "p": 0.8364251041588328
+    "odds_ratio_per_sd": 0.9764256698137767,
+    "p": 0.8438743669674099
    },
    "rate_timeout": {
-    "odds_ratio_per_sd": 1.1661285337323644,
-    "p": 0.15456075795319715
+    "odds_ratio_per_sd": 4.305862296961765,
+    "p": 0.9871357537123059
    },
    "rate_output_overflow": {
-    "odds_ratio_per_sd": 1.142884332414496,
-    "p": 0.24610833980152325
+    "odds_ratio_per_sd": 1.134109773124218,
+    "p": 0.2722967529857975
    }
   },
   "n": 742
@@ -214,7 +214,7 @@
     "pairs": 182
    },
    "waste+activity": {
-    "same_config_same_task_test": 0.5384615384615384,
+    "same_config_same_task_test": 0.532967032967033,
     "pairs": 182
    }
   },
@@ -223,7 +223,7 @@
    "excluded_share": 0.1714842481325105,
    "fail_rate": 0.4378675029400235,
    "raw_pk_wasted": {
-    "same_config_same_task_all": 0.4748549323017408
+    "same_config_same_task_all": 0.47292069632495165
    },
    "waste": {
     "same_config_same_task_test": 0.5433333333333333,
@@ -234,7 +234,7 @@
     "pairs": 150
    },
    "waste+activity": {
-    "same_config_same_task_test": 0.5266666666666666,
+    "same_config_same_task_test": 0.52,
     "pairs": 150
    }
   },
@@ -254,14 +254,14 @@
     "pairs": 107
    },
    "waste+activity": {
-    "same_config_same_task_test": 0.5514018691588785,
+    "same_config_same_task_test": 0.5607476635514018,
     "pairs": 107
    }
   }
  },
  "stop_rule_test_matched": {
   "resolved_runs_lost=0.01": {
-   "waste": 0.08564273948292743,
+   "waste": 0.08549640542180274,
    "cap": 0.018105532374948843
   },
   "resolved_runs_lost=0.02": {
@@ -285,7 +285,7 @@
    "cap": 0.01749445576858347
   },
   "pass@5_lost=0.02": {
-   "waste": 0.2516418482320595,
+   "waste": 0.24895359162276298,
    "cap": 0.0788555542491032
   }
  }

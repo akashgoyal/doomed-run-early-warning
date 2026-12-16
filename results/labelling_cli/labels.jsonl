@@ -1,0 +1,173 @@
+{"id": "C000", "wasted": "no", "reason": "re-reads continuations.py after editing it (verification) and a test helper not shown before"}
+{"id": "C001", "wasted": "no", "reason": "new search term"}
+{"id": "C002", "wasted": "no", "reason": "broader search, new hits"}
+{"id": "C003", "wasted": "no", "reason": "new search in test file"}
+{"id": "C004", "wasted": "no", "reason": "format check gives new information (files would be reformatted)"}
+{"id": "C005", "wasted": "no", "reason": "new search in another file"}
+{"id": "C006", "wasted": "yes", "reason": "tool reports the file is unchanged since the last read; re-polling a background output file, 4th identical call"}
+{"id": "C007", "wasted": "no", "reason": "new search"}
+{"id": "C008", "wasted": "unsure", "reason": "re-reads the edited source file after an edit; mostly unchanged and the diff was just shown, but reviewing an edited file is defensible"}
+{"id": "C009", "wasted": "yes", "reason": "call rejected by the harness, nothing executed"}
+{"id": "C010", "wasted": "no", "reason": "successful edit"}
+{"id": "C011", "wasted": "yes", "reason": "tool says file unchanged since last read; re-polling"}
+{"id": "C012", "wasted": "no", "reason": "new search"}
+{"id": "C013", "wasted": "yes", "reason": "same lines of filters.py already shown at steps 2 and 6, only a scratch script edited since"}
+{"id": "C014", "wasted": "yes", "reason": "call rejected by the harness"}
+{"id": "C015", "wasted": "no", "reason": "learns ruff/isort are unavailable via python -m; marginal but new"}
+{"id": "C016", "wasted": "no", "reason": "new search"}
+{"id": "C017", "wasted": "no", "reason": "writes changelog entry (progress)"}
+{"id": "C018", "wasted": "no", "reason": "retry with a change (installed xdist, -p no:xdist), fails the same way but is a real attempt"}
+{"id": "C019", "wasted": "no", "reason": "new error message after previous fix attempt"}
+{"id": "C020", "wasted": "yes", "reason": "busy-polling a running process, same answer as the previous three polls"}
+{"id": "C021", "wasted": "no", "reason": "edit"}
+{"id": "C022", "wasted": "no", "reason": "new test run"}
+{"id": "C023", "wasted": "yes", "reason": "call rejected by the harness"}
+{"id": "C024", "wasted": "no", "reason": "narrower search in a specific file; small but new"}
+{"id": "C025", "wasted": "no", "reason": "new search"}
+{"id": "C026", "wasted": "no", "reason": "reads a test file not seen before"}
+{"id": "C027", "wasted": "no", "reason": "new search"}
+{"id": "C028", "wasted": "no", "reason": "new search"}
+{"id": "C029", "wasted": "no", "reason": "full failure list; previous step only gave per-file counts"}
+{"id": "C030", "wasted": "yes", "reason": "same test-file lines read at step 40; only source files edited since"}
+{"id": "C031", "wasted": "no", "reason": "new search"}
+{"id": "C032", "wasted": "no", "reason": "runs tests (output empty, but a legitimate run)"}
+{"id": "C033", "wasted": "no", "reason": "retry with a change (installs xdist, disables plugin); same error but a real attempt"}
+{"id": "C034", "wasted": "yes", "reason": "narrower grep returns lines already shown by the broader grep at step 2; no edits"}
+{"id": "C035", "wasted": "yes", "reason": "these lines were shown by the full cat at step 2 and sed at step 79; only a scratch script edited since"}
+{"id": "C036", "wasted": "yes", "reason": "tool reports file unchanged since last read (3rd identical poll)"}
+{"id": "C037", "wasted": "yes", "reason": "re-reads the whole file already read at step 0, no edits"}
+{"id": "C038", "wasted": "yes", "reason": "lines 336-360 already read at step 61 (320-379), no edits since"}
+{"id": "C039", "wasted": "no", "reason": "fix plus lint re-check, new result"}
+{"id": "C040", "wasted": "no", "reason": "edit"}
+{"id": "C041", "wasted": "yes", "reason": "tool reports file unchanged since last read; repeated poll"}
+{"id": "C042", "wasted": "yes", "reason": "no-op echo while waiting"}
+{"id": "C043", "wasted": "no", "reason": "call failed because the path does not exist; that is information"}
+{"id": "C044", "wasted": "no", "reason": "new search"}
+{"id": "C045", "wasted": "no", "reason": "new search"}
+{"id": "C046", "wasted": "no", "reason": "learns ruff is missing"}
+{"id": "C047", "wasted": "no", "reason": "new search"}
+{"id": "C048", "wasted": "no", "reason": "learns uv is missing"}
+{"id": "C049", "wasted": "unsure", "reason": "last lines were already seen at step 22, but tail confirms they are the end of the file (needed to append a test)"}
+{"id": "C050", "wasted": "no", "reason": "edit"}
+{"id": "C051", "wasted": "no", "reason": "format/test/lint run with new results"}
+{"id": "C052", "wasted": "no", "reason": "shows the formatting diff (new)"}
+{"id": "C053", "wasted": "no", "reason": "builds dependency then reruns test: new result"}
+{"id": "C054", "wasted": "yes", "reason": "re-cats the whole test file read at step 9; only the source file was edited since"}
+{"id": "C055", "wasted": "yes", "reason": "lines already shown by cat -n of the full file one step earlier, no edits to it"}
+{"id": "C056", "wasted": "yes", "reason": "same file range already printed at step 3; no edits since"}
+{"id": "C057", "wasted": "no", "reason": "finds click's location (new)"}
+{"id": "C058", "wasted": "yes", "reason": "lines already shown at step 21 (208-320); only scratch scripts written since"}
+{"id": "C059", "wasted": "no", "reason": "runs tests after edits"}
+{"id": "C060", "wasted": "yes", "reason": "lines already shown at steps 5 and 15; only scratch scripts since"}
+{"id": "C061", "wasted": "yes", "reason": "almost the same range printed 3 steps earlier (1298-1330), no source edits"}
+{"id": "C062", "wasted": "yes", "reason": "edit rejected: string to replace not found; no progress"}
+{"id": "C063", "wasted": "yes", "reason": "reruns the same failing script with no change; same error"}
+{"id": "C064", "wasted": "no", "reason": "new search"}
+{"id": "C065", "wasted": "yes", "reason": "reads a wrong path again although the correct paths were listed at step 1"}
+{"id": "C066", "wasted": "yes", "reason": "call rejected by the harness"}
+{"id": "C067", "wasted": "yes", "reason": "lines (99%) already printed at steps 4-5; no edits"}
+{"id": "C068", "wasted": "yes", "reason": "file content already printed in step 2's combined output; no edits"}
+{"id": "C069", "wasted": "no", "reason": "edit"}
+{"id": "C070", "wasted": "no", "reason": "new search in tests"}
+{"id": "C071", "wasted": "yes", "reason": "repeats `date` with empty output; probing a broken shell, no information"}
+{"id": "C072", "wasted": "yes", "reason": "call rejected by the harness"}
+{"id": "C073", "wasted": "yes", "reason": "re-reads part of a file read in full at step 13; only /tmp scripts since"}
+{"id": "C074", "wasted": "no", "reason": "git log search (new)"}
+{"id": "C075", "wasted": "no", "reason": "reruns failing tests to compare with baseline; new result"}
+{"id": "C076", "wasted": "yes", "reason": "call rejected by the harness"}
+{"id": "C077", "wasted": "yes", "reason": "these test-file lines were all printed by the multi-range sed at step 12; no edits"}
+{"id": "C078", "wasted": "no", "reason": "release build (legitimate)"}
+{"id": "C079", "wasted": "no", "reason": "checks for a leftover fixture dir plus git status; partly repeated but purposeful"}
+{"id": "C080", "wasted": "yes", "reason": "identical command to step 12; lines seen at step 14 after the edit; only scratch scripts since"}
+{"id": "C081", "wasted": "yes", "reason": "same lines read at step 12; edits since were to other files"}
+{"id": "C082", "wasted": "yes", "reason": "test-file lines read at step 32; only the source file was edited since"}
+{"id": "C083", "wasted": "yes", "reason": "repeats a command that just failed with the same error, no change"}
+{"id": "C084", "wasted": "no", "reason": "broader pattern; result shows there are no needs: entries (new, though output equals step 31)"}
+{"id": "C085", "wasted": "yes", "reason": "dev server killed by timeout; no usable output"}
+{"id": "C086", "wasted": "yes", "reason": "fourth identical run of a failing script, no change"}
+{"id": "C087", "wasted": "no", "reason": "new search"}
+{"id": "C088", "wasted": "yes", "reason": "call rejected by the harness"}
+{"id": "C089", "wasted": "yes", "reason": "call rejected by the harness"}
+{"id": "C090", "wasted": "yes", "reason": "lines read at steps 18 and 39; no edits to this file"}
+{"id": "C091", "wasted": "yes", "reason": "edit rejected: old and new string identical"}
+{"id": "C092", "wasted": "no", "reason": "reads part of the edited file not shown since the edit"}
+{"id": "C093", "wasted": "no", "reason": "new search"}
+{"id": "C094", "wasted": "yes", "reason": "tool reports file unchanged since last read (repeated poll)"}
+{"id": "C095", "wasted": "yes", "reason": "lines read at step 19; only debug scripts written since"}
+{"id": "C096", "wasted": "no", "reason": "reads a new region"}
+{"id": "C097", "wasted": "no", "reason": "retries from another directory (a change); same error"}
+{"id": "C098", "wasted": "no", "reason": "new search"}
+{"id": "C099", "wasted": "yes", "reason": "88% of the range opened at step 3; only another file edited since"}
+{"id": "C100", "wasted": "yes", "reason": "lines shown at step 4 (300-420); only a /tmp repro written since"}
+{"id": "C101", "wasted": "no", "reason": "new file region and searches"}
+{"id": "C102", "wasted": "yes", "reason": "lines read at step 4 (11100-11550); edits since were to test files only"}
+{"id": "C103", "wasted": "yes", "reason": "lines shown at steps 4 and 5; only a repro script written since"}
+{"id": "C104", "wasted": "yes", "reason": "identical cat of an unchanged file (output identical to step 1)"}
+{"id": "C105", "wasted": "no", "reason": "installs dependencies and verifies (progress)"}
+{"id": "C106", "wasted": "no", "reason": "edit"}
+{"id": "C107", "wasted": "no", "reason": "reads a new region"}
+{"id": "C108", "wasted": "yes", "reason": "call rejected by the harness, identical to the previous rejected call"}
+{"id": "C109", "wasted": "no", "reason": "new search"}
+{"id": "C110", "wasted": "no", "reason": "search with an informative empty result"}
+{"id": "C111", "wasted": "no", "reason": "new search"}
+{"id": "C112", "wasted": "yes", "reason": "call rejected by the harness"}
+{"id": "C113", "wasted": "no", "reason": "new search pattern"}
+{"id": "C114", "wasted": "no", "reason": "edit"}
+{"id": "C115", "wasted": "yes", "reason": "narrower grep whose hits were all in the grep at step 35; no edits"}
+{"id": "C116", "wasted": "yes", "reason": "first 20 lines of a file whose first 100 were read at step 48; no edits"}
+{"id": "C117", "wasted": "no", "reason": "retry with the flag the error asked for (a change)"}
+{"id": "C118", "wasted": "yes", "reason": "mostly (90%) re-prints manifest.py lines from step 3; only a small types file is new"}
+{"id": "C119", "wasted": "no", "reason": "new search"}
+{"id": "C120", "wasted": "no", "reason": "search (empty result is informative)"}
+{"id": "C121", "wasted": "no", "reason": "runs a different test"}
+{"id": "C122", "wasted": "no", "reason": "reads release notes (new)"}
+{"id": "C123", "wasted": "yes", "reason": "test-file lines shown by cat at step 14; only the source file edited since"}
+{"id": "C124", "wasted": "no", "reason": "runs the test group"}
+{"id": "C125", "wasted": "no", "reason": "test run after an edit"}
+{"id": "C126", "wasted": "yes", "reason": "tool reports file unchanged since last read (5th identical poll)"}
+{"id": "C127", "wasted": "no", "reason": "retry with a different install (a change)"}
+{"id": "C128", "wasted": "no", "reason": "lists config files and status (previous attempt used missing rg)"}
+{"id": "C129", "wasted": "no", "reason": "writes a test input and runs the linter (progress)"}
+{"id": "C130", "wasted": "yes", "reason": "lines shown at step 2 and twice more (960-985); only a scratch script since"}
+{"id": "C131", "wasted": "yes", "reason": "lines read at step 13 (260-350); only another file edited since"}
+{"id": "C132", "wasted": "yes", "reason": "busy-polling a process count; same answer as the previous poll"}
+{"id": "C133", "wasted": "yes", "reason": "tool reports file unchanged since last read (repeated poll)"}
+{"id": "C134", "wasted": "no", "reason": "edit"}
+{"id": "C135", "wasted": "no", "reason": "new experiment script"}
+{"id": "C136", "wasted": "no", "reason": "retry with a different install (a change); same missing module"}
+{"id": "C137", "wasted": "yes", "reason": "narrower grep; every hit was in the grep at step 32; no edits"}
+{"id": "C138", "wasted": "yes", "reason": "lines shown by the full cat at step 2; only a test script written since"}
+{"id": "C139", "wasted": "yes", "reason": "call rejected by the harness"}
+{"id": "C140", "wasted": "no", "reason": "first read of the file"}
+{"id": "C141", "wasted": "no", "reason": "first search"}
+{"id": "C142", "wasted": "yes", "reason": "call rejected by the harness"}
+{"id": "C143", "wasted": "yes", "reason": "identical cat of an unchanged file (step 6); only a repro script edited since"}
+{"id": "C144", "wasted": "no", "reason": "reads a region not seen before"}
+{"id": "C145", "wasted": "yes", "reason": "lines shown 3 steps earlier (195-210); only a source file edited since"}
+{"id": "C146", "wasted": "no", "reason": "new search"}
+{"id": "C147", "wasted": "no", "reason": "different exact-phrase search; marginal but new"}
+{"id": "C148", "wasted": "yes", "reason": "lines read at step 21 (1320-1420); only other files edited since"}
+{"id": "C149", "wasted": "no", "reason": "edit"}
+{"id": "C150", "wasted": "no", "reason": "reads a region not seen before"}
+{"id": "C151", "wasted": "no", "reason": "reads a new region"}
+{"id": "C152", "wasted": "no", "reason": "inspects the environment (no venv, which python): new"}
+{"id": "C153", "wasted": "yes", "reason": "test-file lines read at step 14 (1350-1450); only the source file edited since"}
+{"id": "C154", "wasted": "no", "reason": "test run after edits"}
+{"id": "C155", "wasted": "yes", "reason": "third identical git diff with no changes in between"}
+{"id": "C156", "wasted": "yes", "reason": "all lines already printed at step 11; no edits"}
+{"id": "C157", "wasted": "no", "reason": "tries python -m ruff after the ruff binary was missing; marginal but new"}
+{"id": "C158", "wasted": "yes", "reason": "lines read one step earlier (314-384); no edits"}
+{"id": "C159", "wasted": "no", "reason": "opens a new region"}
+{"id": "C160", "wasted": "no", "reason": "new search"}
+{"id": "C161", "wasted": "no", "reason": "lint check (new)"}
+{"id": "C162", "wasted": "yes", "reason": "reruns the same failing script with no change; same error"}
+{"id": "C163", "wasted": "no", "reason": "new experiment"}
+{"id": "C164", "wasted": "yes", "reason": "narrower grep whose hits were all in the grep at step 23; no edits"}
+{"id": "C165", "wasted": "no", "reason": "new search"}
+{"id": "C166", "wasted": "no", "reason": "first command; learns rg is missing"}
+{"id": "C167", "wasted": "yes", "reason": "lines shown at step 6 (650-750); only a repro script written since"}
+{"id": "C168", "wasted": "yes", "reason": "reruns the same failing test with effectively the same flags (-s was already in -xvs), no change since"}
+{"id": "C169", "wasted": "no", "reason": "new search"}
+{"id": "C170", "wasted": "no", "reason": "file sizes (new)"}
+{"id": "C171", "wasted": "no", "reason": "new search"}
+{"id": "C172", "wasted": "no", "reason": "reads a new region"}

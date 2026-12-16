@@ -1,0 +1,201 @@
+{
+ "strata": {
+  "cli:exact_repeat": {
+   "n": 15,
+   "yes": 15,
+   "unsure": 0,
+   "no": 0,
+   "rate_strict": 1.0,
+   "rate_lenient": 1.0,
+   "ci_strict": [
+    0.796,
+    1.0
+   ]
+  },
+  "cli:format_error": {
+   "n": 15,
+   "yes": 14,
+   "unsure": 0,
+   "no": 1,
+   "rate_strict": 0.933,
+   "rate_lenient": 0.933,
+   "ci_strict": [
+    0.702,
+    0.988
+   ]
+  },
+  "cli:output_overflow": {
+   "n": 15,
+   "yes": 0,
+   "unsure": 0,
+   "no": 15,
+   "rate_strict": 0.0,
+   "rate_lenient": 0.0,
+   "ci_strict": [
+    -0.0,
+    0.204
+   ]
+  },
+  "cli:redundant_view": {
+   "n": 15,
+   "yes": 12,
+   "unsure": 0,
+   "no": 3,
+   "rate_strict": 0.8,
+   "rate_lenient": 0.8,
+   "ci_strict": [
+    0.548,
+    0.93
+   ]
+  },
+  "cli:repeated_error": {
+   "n": 15,
+   "yes": 3,
+   "unsure": 0,
+   "no": 12,
+   "rate_strict": 0.2,
+   "rate_lenient": 0.2,
+   "ci_strict": [
+    0.07,
+    0.452
+   ]
+  },
+  "cli:timeout": {
+   "n": 8,
+   "yes": 1,
+   "unsure": 0,
+   "no": 7,
+   "rate_strict": 0.125,
+   "rate_lenient": 0.125,
+   "ci_strict": [
+    0.022,
+    0.471
+   ]
+  },
+  "cli:unflagged": {
+   "n": 60,
+   "yes": 2,
+   "unsure": 0,
+   "no": 58,
+   "rate_strict": 0.033,
+   "rate_lenient": 0.033,
+   "ci_strict": [
+    0.009,
+    0.114
+   ]
+  },
+  "pf_only:cli": {
+   "n": 10,
+   "yes": 10,
+   "unsure": 0,
+   "no": 0,
+   "rate_strict": 1.0,
+   "rate_lenient": 1.0,
+   "ci_strict": [
+    0.722,
+    1.0
+   ]
+  },
+  "pf_only:rebench": {
+   "n": 10,
+   "yes": 9,
+   "unsure": 1,
+   "no": 0,
+   "rate_strict": 0.9,
+   "rate_lenient": 1.0,
+   "ci_strict": [
+    0.596,
+    0.982
+   ]
+  },
+  "pf_only:swebench": {
+   "n": 10,
+   "yes": 9,
+   "unsure": 1,
+   "no": 0,
+   "rate_strict": 0.9,
+   "rate_lenient": 1.0,
+   "ci_strict": [
+    0.596,
+    0.982
+   ]
+  }
+ },
+ "pf_only_all": {
+  "n": 30,
+  "yes": 28,
+  "unsure": 2,
+  "no": 0,
+  "rate_strict": 0.933,
+  "rate_lenient": 1.0,
+  "ci_strict": [
+   0.787,
+   0.982
+  ]
+ },
+ "cli_recall_main_strict": 0.412,
+ "cli_recall_per_file_strict": 0.461,
+ "cli_flagged_precision_weighted_strict": 0.621,
+ "cli_recall_main_lenient": 0.412,
+ "cli_recall_per_file_lenient": 0.461,
+ "cli_flagged_precision_weighted_lenient": 0.621,
+ "first_audit_unflagged_vs_per_file": {
+  "swebench": {
+   "unflagged": 60,
+   "labelled_waste": 4,
+   "caught_by_pf": 2,
+   "pf_flags_on_labelled_no": 0,
+   "pf_flags_on_unsure": 0,
+   "caught_ids": [
+    "L036",
+    "L155"
+   ]
+  },
+  "rebench": {
+   "unflagged": 60,
+   "labelled_waste": 6,
+   "caught_by_pf": 3,
+   "pf_flags_on_labelled_no": 0,
+   "pf_flags_on_unsure": 0,
+   "caught_ids": [
+    "L044",
+    "L160",
+    "L165"
+   ]
+  },
+  "all": {
+   "unflagged": 120,
+   "labelled_waste": 10,
+   "caught_by_pf": 5,
+   "pf_flags_on_labelled_no": 0,
+   "pf_flags_on_unsure": 0,
+   "caught_ids": [
+    "L036",
+    "L044",
+    "L155",
+    "L160",
+    "L165"
+   ]
+  }
+ },
+ "pool_sizes": {
+  "cli": {
+   "flagged": {
+    "format_error": 549,
+    "exact_repeat": 41,
+    "repeated_error": 43,
+    "redundant_view": 406,
+    "timeout": 8,
+    "output_overflow": 382
+   },
+   "unflagged": 35230,
+   "pf_only": 105
+  },
+  "rebench": {
+   "pf_only": 125
+  },
+  "swebench": {
+   "pf_only": 91
+  }
+ }
+}

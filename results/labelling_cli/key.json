@@ -1,0 +1,2792 @@
+{
+ "key": {
+  "C000": {
+   "bench": "cli",
+   "run": "codex-cli/gpt-5.5/swan-cli-normalized-r2--codex--run-0--sigma67__ytmusicapi-909_interface",
+   "step": 22,
+   "stratum": "cli:unflagged",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C001": {
+   "bench": "cli",
+   "run": "cursor/cursor__run-4__pydantic__pydantic-ai-5842",
+   "step": 11,
+   "stratum": "cli:output_overflow",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": true,
+    "redundant_view_pf": false
+   }
+  },
+  "C002": {
+   "bench": "cli",
+   "run": "cursor/cursor__run-2__danny-avila__LibreChat-13166",
+   "step": 1,
+   "stratum": "cli:output_overflow",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": true,
+    "redundant_view_pf": false
+   }
+  },
+  "C003": {
+   "bench": "cli",
+   "run": "cursor/cursor__run-0__gleam-lang__gleam-5797",
+   "step": 55,
+   "stratum": "cli:output_overflow",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": true,
+    "redundant_view_pf": false
+   }
+  },
+  "C004": {
+   "bench": "cli",
+   "run": "claude-code-cli/claude-opus-4-8/effort-xhigh/claude-opus48-effort--xhigh--run-0--youssofal__mtplx-21",
+   "step": 44,
+   "stratum": "cli:unflagged",
+   "kind": "other",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C005": {
+   "bench": "cli",
+   "run": "cursor/cursor__run-1__mikro-orm__mikro-orm-7799",
+   "step": 50,
+   "stratum": "cli:output_overflow",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": true,
+    "redundant_view_pf": false
+   }
+  },
+  "C006": {
+   "bench": "cli",
+   "run": "claude-code-cli/claude-opus-4-8/effort-xhigh/claude-opus48-effort--xhigh--run-0--itsdnns__docsight-437",
+   "step": 72,
+   "stratum": "cli:exact_repeat",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": true,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C007": {
+   "bench": "cli",
+   "run": "junie/claude-opus-4-8/swan-cli--junie--run-3--schemathesis__schemathesis-4087",
+   "step": 18,
+   "stratum": "cli:unflagged",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C008": {
+   "bench": "rebench",
+   "run": "swelike-py/glm-47-tools-no-demo/a19330f2-769f-486e-ab40-84c55d86398f",
+   "step": 45,
+   "stratum": "pf_only:rebench",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": true
+   }
+  },
+  "C009": {
+   "bench": "cli",
+   "run": "cursor-cli/composer-2.5/swan-cli--cursor--run-1--marshmallow-code__marshmallow-2925_interface",
+   "step": 0,
+   "stratum": "cli:format_error",
+   "kind": "none",
+   "flags": {
+    "format_error": true,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C010": {
+   "bench": "cli",
+   "run": "claude-code/claude-code__run-2__facebook__lexical-8676",
+   "step": 25,
+   "stratum": "cli:unflagged",
+   "kind": "edit",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C011": {
+   "bench": "cli",
+   "run": "claude-code/claude-code__run-3__fallow-rs__fallow-821",
+   "step": 103,
+   "stratum": "cli:exact_repeat",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": true,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C012": {
+   "bench": "cli",
+   "run": "cursor/cursor__run-4__ivov__lisette-491",
+   "step": 76,
+   "stratum": "cli:output_overflow",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": true,
+    "redundant_view_pf": false
+   }
+  },
+  "C013": {
+   "bench": "swebench",
+   "run": "20251124_mini-v1.17.0_minimax-m2/django__django-11400",
+   "step": 18,
+   "stratum": "pf_only:swebench",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": true
+   }
+  },
+  "C014": {
+   "bench": "cli",
+   "run": "cursor/cursor__run-4__fathah__hermes-desktop-249",
+   "step": 3,
+   "stratum": "cli:format_error",
+   "kind": "none",
+   "flags": {
+    "format_error": true,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C015": {
+   "bench": "cli",
+   "run": "claude-code-cli/claude-opus-4-8/effort-high/claude-opus48-effort--high--run-1--vprusso__toqito-1538",
+   "step": 27,
+   "stratum": "cli:unflagged",
+   "kind": "other",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C016": {
+   "bench": "cli",
+   "run": "cursor/cursor__run-3__fallow-rs__fallow-762",
+   "step": 1,
+   "stratum": "cli:output_overflow",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": true,
+    "redundant_view_pf": false
+   }
+  },
+  "C017": {
+   "bench": "cli",
+   "run": "claude-code-cli/claude-opus-4-7/swan-cli-normalized-r2--claude-code--run-4--tox-dev__tox-3846",
+   "step": 41,
+   "stratum": "cli:unflagged",
+   "kind": "edit",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C018": {
+   "bench": "cli",
+   "run": "cursor-cli/composer-2.5/swan-cli--cursor--run-2--copier-org__copier-2646",
+   "step": 62,
+   "stratum": "cli:repeated_error",
+   "kind": "run",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": true,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C019": {
+   "bench": "cli",
+   "run": "cursor-cli/composer-2.5/swan-cli--cursor--run-0--tox-dev__tox-3846",
+   "step": 25,
+   "stratum": "cli:repeated_error",
+   "kind": "run",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": true,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C020": {
+   "bench": "cli",
+   "run": "claude-code/claude-code__run-2__cloudflare__vinext-1574",
+   "step": 111,
+   "stratum": "cli:exact_repeat",
+   "kind": "other",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": true,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C021": {
+   "bench": "cli",
+   "run": "cursor/cursor__run-1__mozilla-ai__any-llm-1121",
+   "step": 28,
+   "stratum": "cli:unflagged",
+   "kind": "edit",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C022": {
+   "bench": "cli",
+   "run": "claude-code/claude-code__run-3__nesquena__hermes-webui-3069",
+   "step": 93,
+   "stratum": "cli:timeout",
+   "kind": "run",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": true,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C023": {
+   "bench": "cli",
+   "run": "cursor/cursor__run-3__fallow-rs__fallow-821",
+   "step": 18,
+   "stratum": "cli:format_error",
+   "kind": "none",
+   "flags": {
+    "format_error": true,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C024": {
+   "bench": "cli",
+   "run": "claude-code/claude-code__run-1__fallow-rs__fallow-913",
+   "step": 61,
+   "stratum": "cli:unflagged",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C025": {
+   "bench": "cli",
+   "run": "cursor-cli/composer-2.5/swan-cli--cursor--run-3--zauberzeug__nicegui-5858",
+   "step": 18,
+   "stratum": "cli:output_overflow",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": true,
+    "redundant_view_pf": false
+   }
+  },
+  "C026": {
+   "bench": "cli",
+   "run": "claude-code/claude-code__run-1__nesquena__hermes-webui-3069",
+   "step": 2,
+   "stratum": "cli:unflagged",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C027": {
+   "bench": "cli",
+   "run": "cursor/cursor__run-2__ivov__lisette-627",
+   "step": 23,
+   "stratum": "cli:output_overflow",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": true,
+    "redundant_view_pf": false
+   }
+  },
+  "C028": {
+   "bench": "cli",
+   "run": "cursor/cursor__run-3__mikro-orm__mikro-orm-7799",
+   "step": 7,
+   "stratum": "cli:output_overflow",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": true,
+    "redundant_view_pf": false
+   }
+  },
+  "C029": {
+   "bench": "cli",
+   "run": "claude-code/claude-code__run-0__nesquena__hermes-webui-3069",
+   "step": 82,
+   "stratum": "cli:unflagged",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C030": {
+   "bench": "cli",
+   "run": "claude-code-cli/claude-opus-4-7/swan-cli-normalized-r2--claude-code--run-4--tobymao__sqlglot-7457",
+   "step": 64,
+   "stratum": "cli:unflagged",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C031": {
+   "bench": "cli",
+   "run": "cursor/cursor__run-0__fallow-rs__fallow-762",
+   "step": 74,
+   "stratum": "cli:unflagged",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C032": {
+   "bench": "cli",
+   "run": "cursor/cursor__run-1__ivov__lisette-657",
+   "step": 38,
+   "stratum": "cli:timeout",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": true,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C033": {
+   "bench": "cli",
+   "run": "cursor-cli/composer-2.5/swan-cli--cursor--run-3--copier-org__copier-2646",
+   "step": 41,
+   "stratum": "cli:repeated_error",
+   "kind": "run",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": true,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C034": {
+   "bench": "cli",
+   "run": "cursor/cursor__run-4__marimo-team__marimo-9754",
+   "step": 5,
+   "stratum": "cli:redundant_view",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": true,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": true
+   }
+  },
+  "C035": {
+   "bench": "rebench",
+   "run": "swelike-py/laguna-m1-tools-no-demo/2b5af480-e661-4f27-92a9-7b9c981956d5",
+   "step": 115,
+   "stratum": "pf_only:rebench",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": true
+   }
+  },
+  "C036": {
+   "bench": "cli",
+   "run": "claude-code/claude-code__run-2__fallow-rs__fallow-762",
+   "step": 104,
+   "stratum": "cli:exact_repeat",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": true,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C037": {
+   "bench": "cli",
+   "run": "cursor/cursor__run-3__marimo-team__marimo-9754",
+   "step": 36,
+   "stratum": "cli:exact_repeat",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": true,
+    "repeated_error": false,
+    "redundant_view": true,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": true
+   }
+  },
+  "C038": {
+   "bench": "cli",
+   "run": "claude-code-cli/claude-opus-4-7/swan-cli-normalized-r2--claude-code--run-2--spack__spack-52244",
+   "step": 64,
+   "stratum": "cli:redundant_view",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": true,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": true
+   }
+  },
+  "C039": {
+   "bench": "cli",
+   "run": "codex-cli/gpt-5.5/swan-cli-normalized-r2--codex--run-2--vprusso__toqito-1538",
+   "step": 25,
+   "stratum": "cli:repeated_error",
+   "kind": "edit",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": true,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C040": {
+   "bench": "cli",
+   "run": "claude-code-cli/claude-opus-4-7/swan-cli-normalized-r2--claude-code--run-4--kubeflow__pipelines-13112",
+   "step": 37,
+   "stratum": "cli:unflagged",
+   "kind": "edit",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C041": {
+   "bench": "cli",
+   "run": "claude-code/claude-code__run-1__cloudflare__vinext-1574",
+   "step": 113,
+   "stratum": "cli:exact_repeat",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": true,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C042": {
+   "bench": "cli",
+   "run": "claude-code/claude-code__run-1__fallow-rs__fallow-762",
+   "step": 111,
+   "stratum": "cli:unflagged",
+   "kind": "other",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C043": {
+   "bench": "cli",
+   "run": "cursor/cursor__run-4__cloudflare__vinext-1371",
+   "step": 0,
+   "stratum": "cli:format_error",
+   "kind": "none",
+   "flags": {
+    "format_error": true,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C044": {
+   "bench": "cli",
+   "run": "cursor/cursor__run-1__nesquena__hermes-webui-3069",
+   "step": 54,
+   "stratum": "cli:output_overflow",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": true,
+    "redundant_view_pf": false
+   }
+  },
+  "C045": {
+   "bench": "cli",
+   "run": "claude-code/claude-code__run-2__marimo-team__marimo-9766",
+   "step": 56,
+   "stratum": "cli:unflagged",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C046": {
+   "bench": "cli",
+   "run": "junie/claude-opus-4-8/swan-cli--junie--run-0--meltano__meltano-9929",
+   "step": 34,
+   "stratum": "cli:unflagged",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C047": {
+   "bench": "cli",
+   "run": "claude-code-cli/claude-opus-4-7/swan-cli-normalized-r2--claude-code--run-2--spack__spack-52244",
+   "step": 66,
+   "stratum": "cli:unflagged",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C048": {
+   "bench": "cli",
+   "run": "codex-cli/gpt-5.5/swan-cli-normalized-r2--codex--run-2--meltano__meltano-9929",
+   "step": 19,
+   "stratum": "cli:unflagged",
+   "kind": "run",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C049": {
+   "bench": "swebench",
+   "run": "20260217_mini-v2.0.0_claude-4-5-haiku-high/django__django-12754",
+   "step": 56,
+   "stratum": "pf_only:swebench",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": true
+   }
+  },
+  "C050": {
+   "bench": "cli",
+   "run": "claude-code-cli/claude-opus-4-8/effort-medium/claude-opus48-effort--medium--run-1--kubeflow__pipelines-13112",
+   "step": 50,
+   "stratum": "cli:unflagged",
+   "kind": "edit",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C051": {
+   "bench": "cli",
+   "run": "codex/codex__run-0__cloudflare__vinext-1837",
+   "step": 13,
+   "stratum": "cli:repeated_error",
+   "kind": "other",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": true,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C052": {
+   "bench": "cli",
+   "run": "claude-code/claude-code__run-2__open-jarvis__OpenJarvis-465",
+   "step": 65,
+   "stratum": "cli:repeated_error",
+   "kind": "other",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": true,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C053": {
+   "bench": "cli",
+   "run": "cursor/cursor__run-1__better-auth__better-auth-9756",
+   "step": 71,
+   "stratum": "cli:repeated_error",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": true,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C054": {
+   "bench": "rebench",
+   "run": "swelike-py/glm-51-tools-no-demo/e0201f1c-e686-4337-996a-25e961fd09a9",
+   "step": 32,
+   "stratum": "pf_only:rebench",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": true
+   }
+  },
+  "C055": {
+   "bench": "rebench",
+   "run": "swelike-py/qwen-36-moe-35b/e611d8c6-2047-4306-933c-efbe1ad9ef39",
+   "step": 10,
+   "stratum": "pf_only:rebench",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": true
+   }
+  },
+  "C056": {
+   "bench": "cli",
+   "run": "codex-cli/gpt-5.5/swan-cli-normalized-r2--codex--run-3--zarr-developers__virtualizarr-979",
+   "step": 9,
+   "stratum": "pf_only:cli",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": true
+   }
+  },
+  "C057": {
+   "bench": "cli",
+   "run": "cursor-cli/composer-2.5/swan-cli--cursor--run-3--meltano__meltano-9950",
+   "step": 30,
+   "stratum": "cli:unflagged",
+   "kind": "run",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C058": {
+   "bench": "swebench",
+   "run": "20251124_mini-v1.17.0_minimax-m2/pydata__xarray-7229",
+   "step": 38,
+   "stratum": "pf_only:swebench",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": true
+   }
+  },
+  "C059": {
+   "bench": "cli",
+   "run": "claude-code/claude-code__run-3__intellectronica__ruler-556",
+   "step": 21,
+   "stratum": "cli:unflagged",
+   "kind": "other",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C060": {
+   "bench": "swebench",
+   "run": "20251201_mini-v1.17.1_deepseek-v3.2-reasoner/django__django-13516",
+   "step": 22,
+   "stratum": "pf_only:swebench",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": true
+   }
+  },
+  "C061": {
+   "bench": "swebench",
+   "run": "20260217_mini-v2.0.0_claude-4-5-opus-high/django__django-13925",
+   "step": 17,
+   "stratum": "pf_only:swebench",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": true
+   }
+  },
+  "C062": {
+   "bench": "cli",
+   "run": "cursor/cursor__run-2__mui__base-ui-4849",
+   "step": 54,
+   "stratum": "cli:format_error",
+   "kind": "none",
+   "flags": {
+    "format_error": true,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C063": {
+   "bench": "cli",
+   "run": "claude-code-cli/claude-opus-4-8/effort-low/claude-opus48-effort--low--run-0--tobymao__sqlglot-7479",
+   "step": 15,
+   "stratum": "cli:repeated_error",
+   "kind": "run",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": true,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C064": {
+   "bench": "cli",
+   "run": "claude-code/claude-code__run-4__mikro-orm__mikro-orm-7799",
+   "step": 29,
+   "stratum": "cli:unflagged",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C065": {
+   "bench": "cli",
+   "run": "claude-code-cli/claude-opus-4-8/effort-medium/claude-opus48-effort--medium--run-0--vprusso__toqito-1538",
+   "step": 3,
+   "stratum": "cli:repeated_error",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": true,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C066": {
+   "bench": "cli",
+   "run": "cursor/cursor__run-4__better-auth__better-auth-10070",
+   "step": 14,
+   "stratum": "cli:format_error",
+   "kind": "none",
+   "flags": {
+    "format_error": true,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C067": {
+   "bench": "cli",
+   "run": "codex-cli/gpt-5.5/swan-cli-normalized-r2--codex--run-0--python-scim__scim2-models-139_interface",
+   "step": 6,
+   "stratum": "cli:redundant_view",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": true,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": true
+   }
+  },
+  "C068": {
+   "bench": "cli",
+   "run": "codex-cli/gpt-5.5/swan-cli-normalized-r2--codex--run-3--zauberzeug__nicegui-5858",
+   "step": 3,
+   "stratum": "cli:redundant_view",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": true,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": true
+   }
+  },
+  "C069": {
+   "bench": "cli",
+   "run": "cursor/cursor__run-1__danny-avila__LibreChat-13166",
+   "step": 99,
+   "stratum": "cli:unflagged",
+   "kind": "edit",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C070": {
+   "bench": "cli",
+   "run": "cursor/cursor__run-2__pydantic__pydantic-ai-5842",
+   "step": 55,
+   "stratum": "cli:unflagged",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C071": {
+   "bench": "cli",
+   "run": "claude-code/claude-code__run-4__fallow-rs__fallow-821",
+   "step": 116,
+   "stratum": "cli:exact_repeat",
+   "kind": "other",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": true,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C072": {
+   "bench": "cli",
+   "run": "cursor/cursor__run-0__astral-sh__ruff-25414",
+   "step": 7,
+   "stratum": "cli:format_error",
+   "kind": "none",
+   "flags": {
+    "format_error": true,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C073": {
+   "bench": "cli",
+   "run": "claude-code-cli/claude-opus-4-7/swan-cli-normalized-r2--claude-code--run-2--macbre__sql-metadata-625_interface",
+   "step": 25,
+   "stratum": "pf_only:cli",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": true
+   }
+  },
+  "C074": {
+   "bench": "cli",
+   "run": "cursor/cursor__run-0__facebook__lexical-8676",
+   "step": 26,
+   "stratum": "cli:unflagged",
+   "kind": "edit",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C075": {
+   "bench": "cli",
+   "run": "claude-code/claude-code__run-2__nesquena__hermes-webui-3069",
+   "step": 77,
+   "stratum": "cli:unflagged",
+   "kind": "edit",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C076": {
+   "bench": "cli",
+   "run": "cursor-cli/composer-2.5/swan-cli--cursor--run-4--zauberzeug__nicegui-5914",
+   "step": 0,
+   "stratum": "cli:format_error",
+   "kind": "none",
+   "flags": {
+    "format_error": true,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C077": {
+   "bench": "cli",
+   "run": "codex-cli/gpt-5.5/swan-cli-normalized-r2--codex--run-1--kubeflow__pipelines-13112",
+   "step": 13,
+   "stratum": "cli:redundant_view",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": true,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": true
+   }
+  },
+  "C078": {
+   "bench": "cli",
+   "run": "cursor/cursor__run-4__PerryTS__perry-3982",
+   "step": 64,
+   "stratum": "cli:timeout",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": true,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C079": {
+   "bench": "cli",
+   "run": "claude-code/claude-code__run-3__cloudflare__vinext-1837",
+   "step": 70,
+   "stratum": "cli:redundant_view",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": true,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": true
+   }
+  },
+  "C080": {
+   "bench": "swebench",
+   "run": "20251124_mini-v1.17.0_minimax-m2/django__django-11951",
+   "step": 35,
+   "stratum": "pf_only:swebench",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": true
+   }
+  },
+  "C081": {
+   "bench": "cli",
+   "run": "cursor/cursor__run-0__astral-sh__ruff-25414",
+   "step": 56,
+   "stratum": "pf_only:cli",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": true
+   }
+  },
+  "C082": {
+   "bench": "cli",
+   "run": "claude-code/claude-code__run-1__danny-avila__LibreChat-13166",
+   "step": 40,
+   "stratum": "pf_only:cli",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": true
+   }
+  },
+  "C083": {
+   "bench": "cli",
+   "run": "claude-code-cli/claude-opus-4-8/effort-high/claude-opus48-effort--high--run-1--huggingface__huggingface_hub-4056",
+   "step": 11,
+   "stratum": "cli:exact_repeat",
+   "kind": "run",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": true,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C084": {
+   "bench": "cli",
+   "run": "claude-code-cli/claude-opus-4-7/swan-cli-normalized-r2--claude-code--run-3--spack__spack-52244",
+   "step": 35,
+   "stratum": "cli:redundant_view",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": true,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": true
+   }
+  },
+  "C085": {
+   "bench": "cli",
+   "run": "claude-code/claude-code__run-3__cloudflare__vinext-1371",
+   "step": 45,
+   "stratum": "cli:timeout",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": true,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C086": {
+   "bench": "cli",
+   "run": "claude-code-cli/claude-opus-4-8/effort-low/claude-opus48-effort--low--run-0--tobymao__sqlglot-7479",
+   "step": 17,
+   "stratum": "cli:exact_repeat",
+   "kind": "run",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": true,
+    "repeated_error": true,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C087": {
+   "bench": "cli",
+   "run": "cursor-cli/composer-2.5/swan-cli--cursor--run-4--spack__spack-52244",
+   "step": 45,
+   "stratum": "cli:unflagged",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C088": {
+   "bench": "cli",
+   "run": "cursor-cli/composer-2.5/swan-cli--cursor--run-0--zauberzeug__nicegui-5858",
+   "step": 6,
+   "stratum": "cli:format_error",
+   "kind": "none",
+   "flags": {
+    "format_error": true,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C089": {
+   "bench": "cli",
+   "run": "cursor-cli/composer-2.5/swan-cli--cursor--run-1--spack__spack-52244",
+   "step": 48,
+   "stratum": "cli:format_error",
+   "kind": "none",
+   "flags": {
+    "format_error": true,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C090": {
+   "bench": "cli",
+   "run": "cursor/cursor__run-1__danny-avila__LibreChat-13166",
+   "step": 62,
+   "stratum": "cli:redundant_view",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": true,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": true
+   }
+  },
+  "C091": {
+   "bench": "cli",
+   "run": "cursor/cursor__run-2__marimo-team__marimo-9754",
+   "step": 50,
+   "stratum": "cli:format_error",
+   "kind": "none",
+   "flags": {
+    "format_error": true,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C092": {
+   "bench": "cli",
+   "run": "claude-code-cli/claude-opus-4-8/effort-high/claude-opus48-effort--high--run-1--python-wheel-build__fromager-1124",
+   "step": 43,
+   "stratum": "cli:unflagged",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C093": {
+   "bench": "cli",
+   "run": "cursor-cli/composer-2.5/swan-cli--cursor--run-0--spack__spack-52244",
+   "step": 49,
+   "stratum": "cli:output_overflow",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": true,
+    "redundant_view_pf": false
+   }
+  },
+  "C094": {
+   "bench": "cli",
+   "run": "claude-code-cli/claude-opus-4-8/effort-xhigh/claude-opus48-effort--xhigh--run-0--itsdnns__docsight-437",
+   "step": 67,
+   "stratum": "cli:exact_repeat",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": true,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C095": {
+   "bench": "rebench",
+   "run": "swelike-py/laguna-m1-tools-no-demo/e6e58c2f-d5ff-41e2-8b67-fef7e4cdd220",
+   "step": 40,
+   "stratum": "pf_only:rebench",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": true
+   }
+  },
+  "C096": {
+   "bench": "cli",
+   "run": "claude-code-cli/claude-opus-4-7/swan-cli-normalized-r2--claude-code--run-4--spack__spack-52244",
+   "step": 99,
+   "stratum": "cli:unflagged",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C097": {
+   "bench": "cli",
+   "run": "claude-code-cli/claude-opus-4-8/effort-low/claude-opus48-effort--low--run-0--kubeflow__pipelines-13112",
+   "step": 14,
+   "stratum": "cli:repeated_error",
+   "kind": "run",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": true,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C098": {
+   "bench": "cli",
+   "run": "claude-code/claude-code__run-1__marimo-team__marimo-9754",
+   "step": 60,
+   "stratum": "cli:unflagged",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C099": {
+   "bench": "cli",
+   "run": "junie/claude-opus-4-8/swan-cli--junie--run-4--spack__spack-52244",
+   "step": 17,
+   "stratum": "pf_only:cli",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": true
+   }
+  },
+  "C100": {
+   "bench": "rebench",
+   "run": "swelike-py/glm-52-fix/2897ddb7-8c92-4209-93ea-a17e31b6aec9",
+   "step": 11,
+   "stratum": "pf_only:rebench",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": true
+   }
+  },
+  "C101": {
+   "bench": "cli",
+   "run": "codex/codex__run-1__gleam-lang__gleam-5798",
+   "step": 6,
+   "stratum": "cli:unflagged",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C102": {
+   "bench": "cli",
+   "run": "claude-code/claude-code__run-3__gleam-lang__gleam-5798",
+   "step": 29,
+   "stratum": "pf_only:cli",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": true
+   }
+  },
+  "C103": {
+   "bench": "swebench",
+   "run": "20251201_mini-v1.17.1_deepseek-v3.2-reasoner/django__django-11149",
+   "step": 19,
+   "stratum": "pf_only:swebench",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": true
+   }
+  },
+  "C104": {
+   "bench": "rebench",
+   "run": "swelike-py/deepseek-v4-pro-tools-no-demo/36cd4ccf-d5e9-43de-9da5-50729b01a5f5",
+   "step": 34,
+   "stratum": "pf_only:rebench",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": true
+   }
+  },
+  "C105": {
+   "bench": "cli",
+   "run": "claude-code-cli/claude-opus-4-8/effort-xhigh/claude-opus48-effort--xhigh--run-0--youssofal__mtplx-21",
+   "step": 28,
+   "stratum": "cli:unflagged",
+   "kind": "run",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C106": {
+   "bench": "cli",
+   "run": "claude-code/claude-code__run-0__fathah__hermes-desktop-268",
+   "step": 35,
+   "stratum": "cli:unflagged",
+   "kind": "edit",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C107": {
+   "bench": "cli",
+   "run": "cursor-cli/composer-2.5/swan-cli--cursor--run-0--tobymao__sqlglot-7479",
+   "step": 26,
+   "stratum": "cli:unflagged",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C108": {
+   "bench": "cli",
+   "run": "cursor/cursor__run-0__mui__base-ui-4849",
+   "step": 1,
+   "stratum": "cli:format_error",
+   "kind": "none",
+   "flags": {
+    "format_error": true,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C109": {
+   "bench": "cli",
+   "run": "claude-code/claude-code__run-4__marimo-team__marimo-9766",
+   "step": 18,
+   "stratum": "cli:unflagged",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C110": {
+   "bench": "cli",
+   "run": "claude-code-cli/claude-opus-4-7/swan-cli-normalized-r2--claude-code--run-3--tobymao__sqlglot-7479",
+   "step": 14,
+   "stratum": "cli:unflagged",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C111": {
+   "bench": "cli",
+   "run": "cursor/cursor__run-0__raullenchai__Rapid-MLX-426",
+   "step": 20,
+   "stratum": "cli:output_overflow",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": true,
+    "redundant_view_pf": false
+   }
+  },
+  "C112": {
+   "bench": "cli",
+   "run": "cursor/cursor__run-1__marimo-team__marimo-9626",
+   "step": 5,
+   "stratum": "cli:format_error",
+   "kind": "none",
+   "flags": {
+    "format_error": true,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C113": {
+   "bench": "cli",
+   "run": "cursor/cursor__run-1__mikro-orm__mikro-orm-7799",
+   "step": 31,
+   "stratum": "cli:unflagged",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C114": {
+   "bench": "cli",
+   "run": "claude-code-cli/claude-opus-4-7/swan-cli-normalized-r2--claude-code--run-0--vprusso__toqito-1538",
+   "step": 35,
+   "stratum": "cli:unflagged",
+   "kind": "edit",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C115": {
+   "bench": "cli",
+   "run": "cursor/cursor__run-0__cloudflare__vinext-1837",
+   "step": 51,
+   "stratum": "cli:redundant_view",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": true,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": true
+   }
+  },
+  "C116": {
+   "bench": "cli",
+   "run": "cursor/cursor__run-2__danny-avila__LibreChat-13166",
+   "step": 71,
+   "stratum": "cli:redundant_view",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": true,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": true
+   }
+  },
+  "C117": {
+   "bench": "cli",
+   "run": "codex-cli/gpt-5.5/swan-cli-normalized-r2--codex--run-0--spack__spack-52244",
+   "step": 38,
+   "stratum": "cli:repeated_error",
+   "kind": "other",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": true,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C118": {
+   "bench": "cli",
+   "run": "codex-cli/gpt-5.5/swan-cli-normalized-r2--codex--run-3--zarr-developers__virtualizarr-979",
+   "step": 11,
+   "stratum": "pf_only:cli",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": true
+   }
+  },
+  "C119": {
+   "bench": "cli",
+   "run": "cursor/cursor__run-3__ivov__lisette-491",
+   "step": 15,
+   "stratum": "cli:output_overflow",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": true,
+    "redundant_view_pf": false
+   }
+  },
+  "C120": {
+   "bench": "cli",
+   "run": "codex-cli/gpt-5.5/swan-cli-normalized-r2--codex--run-0--zarr-developers__virtualizarr-979",
+   "step": 1,
+   "stratum": "cli:unflagged",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C121": {
+   "bench": "cli",
+   "run": "cursor/cursor__run-3__ivov__lisette-491",
+   "step": 62,
+   "stratum": "cli:redundant_view",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": true,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": true
+   }
+  },
+  "C122": {
+   "bench": "cli",
+   "run": "claude-code-cli/claude-opus-4-8/effort-low/claude-opus48-effort--low--run-1--zarr-developers__virtualizarr-979",
+   "step": 35,
+   "stratum": "cli:unflagged",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C123": {
+   "bench": "rebench",
+   "run": "swelike-py/ds-v4-pro-or/86ea5a20-71c8-4a20-8943-17e758ee5b6e",
+   "step": 21,
+   "stratum": "pf_only:rebench",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": true
+   }
+  },
+  "C124": {
+   "bench": "cli",
+   "run": "codex/codex__run-4__ivov__lisette-491",
+   "step": 18,
+   "stratum": "cli:unflagged",
+   "kind": "other",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C125": {
+   "bench": "cli",
+   "run": "claude-code/claude-code__run-2__better-auth__better-auth-10070",
+   "step": 42,
+   "stratum": "cli:timeout",
+   "kind": "other",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": true,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C126": {
+   "bench": "cli",
+   "run": "claude-code-cli/claude-opus-4-8/effort-xhigh/claude-opus48-effort--xhigh--run-0--itsdnns__docsight-437",
+   "step": 74,
+   "stratum": "cli:exact_repeat",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": true,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C127": {
+   "bench": "cli",
+   "run": "cursor-cli/composer-2.5/swan-cli--cursor--run-4--zauberzeug__nicegui-5914",
+   "step": 34,
+   "stratum": "cli:repeated_error",
+   "kind": "run",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": true,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C128": {
+   "bench": "cli",
+   "run": "codex/codex__run-4__fathah__hermes-desktop-268",
+   "step": 3,
+   "stratum": "cli:unflagged",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C129": {
+   "bench": "cli",
+   "run": "cursor/cursor__run-4__astral-sh__ruff-25414",
+   "step": 12,
+   "stratum": "cli:timeout",
+   "kind": "edit",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": true,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C130": {
+   "bench": "rebench",
+   "run": "swelike-py/laguna-m1-tools-no-demo/2b5af480-e661-4f27-92a9-7b9c981956d5",
+   "step": 134,
+   "stratum": "pf_only:rebench",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": true
+   }
+  },
+  "C131": {
+   "bench": "cli",
+   "run": "claude-code-cli/claude-opus-4-7/swan-cli-normalized-r2--claude-code--run-1--tobymao__sqlglot-7479",
+   "step": 64,
+   "stratum": "pf_only:cli",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": true
+   }
+  },
+  "C132": {
+   "bench": "cli",
+   "run": "claude-code/claude-code__run-2__cloudflare__vinext-1574",
+   "step": 109,
+   "stratum": "cli:exact_repeat",
+   "kind": "other",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": true,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C133": {
+   "bench": "cli",
+   "run": "claude-code-cli/claude-opus-4-8/effort-xhigh/claude-opus48-effort--xhigh--run-0--itsdnns__docsight-437",
+   "step": 69,
+   "stratum": "cli:exact_repeat",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": true,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C134": {
+   "bench": "cli",
+   "run": "cursor-cli/composer-2.5/swan-cli--cursor--run-1--idaholab__montepy-933_interface",
+   "step": 36,
+   "stratum": "cli:unflagged",
+   "kind": "edit",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C135": {
+   "bench": "cli",
+   "run": "codex-cli/gpt-5.5/swan-cli-normalized-r2--codex--run-3--scikit-learn__scikit-learn-33565",
+   "step": 8,
+   "stratum": "cli:unflagged",
+   "kind": "run",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C136": {
+   "bench": "cli",
+   "run": "cursor-cli/composer-2.5/swan-cli--cursor--run-0--copier-org__copier-2646",
+   "step": 61,
+   "stratum": "cli:repeated_error",
+   "kind": "run",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": true,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C137": {
+   "bench": "cli",
+   "run": "cursor/cursor__run-0__astral-sh__ruff-25567",
+   "step": 37,
+   "stratum": "cli:redundant_view",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": true,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": true
+   }
+  },
+  "C138": {
+   "bench": "swebench",
+   "run": "20260217_mini-v2.0.0_deepseek-3-2-high/django__django-16145",
+   "step": 12,
+   "stratum": "pf_only:swebench",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": true
+   }
+  },
+  "C139": {
+   "bench": "cli",
+   "run": "cursor/cursor__run-1__facebook__lexical-8676",
+   "step": 69,
+   "stratum": "cli:format_error",
+   "kind": "none",
+   "flags": {
+    "format_error": true,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C140": {
+   "bench": "cli",
+   "run": "claude-code-cli/claude-opus-4-7/swan-cli-normalized-r2--claude-code--run-0--zauberzeug__nicegui-5914",
+   "step": 0,
+   "stratum": "cli:unflagged",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C141": {
+   "bench": "cli",
+   "run": "cursor-cli/composer-2.5/swan-cli--cursor--run-3--meltano__meltano-9929",
+   "step": 0,
+   "stratum": "cli:unflagged",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C142": {
+   "bench": "cli",
+   "run": "cursor/cursor__run-0__better-auth__better-auth-9756",
+   "step": 13,
+   "stratum": "cli:format_error",
+   "kind": "none",
+   "flags": {
+    "format_error": true,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C143": {
+   "bench": "rebench",
+   "run": "swelike-py/gemma-4-31B/aa3bf351-eb39-4b58-b5be-73419e617079",
+   "step": 13,
+   "stratum": "pf_only:rebench",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": true
+   }
+  },
+  "C144": {
+   "bench": "cli",
+   "run": "claude-code-cli/claude-opus-4-8/effort-low/claude-opus48-effort--low--run-0--copier-org__copier-2646",
+   "step": 13,
+   "stratum": "cli:unflagged",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C145": {
+   "bench": "swebench",
+   "run": "20251209_mini-v1.17.2_devstral-2512/django__django-11490",
+   "step": 28,
+   "stratum": "pf_only:swebench",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": true
+   }
+  },
+  "C146": {
+   "bench": "cli",
+   "run": "claude-code/claude-code__run-0__fathah__hermes-desktop-268",
+   "step": 15,
+   "stratum": "cli:unflagged",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C147": {
+   "bench": "cli",
+   "run": "cursor/cursor__run-4__raullenchai__Rapid-MLX-426",
+   "step": 39,
+   "stratum": "cli:unflagged",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C148": {
+   "bench": "cli",
+   "run": "cursor/cursor__run-4__better-auth__better-auth-10070",
+   "step": 45,
+   "stratum": "pf_only:cli",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": true
+   }
+  },
+  "C149": {
+   "bench": "cli",
+   "run": "claude-code-cli/claude-opus-4-8/effort-xhigh/claude-opus48-effort--xhigh--run-0--tox-dev__tox-3846",
+   "step": 37,
+   "stratum": "cli:unflagged",
+   "kind": "edit",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C150": {
+   "bench": "cli",
+   "run": "claude-code-cli/claude-opus-4-7/swan-cli-normalized-r2--claude-code--run-4--copier-org__copier-2646",
+   "step": 9,
+   "stratum": "cli:unflagged",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C151": {
+   "bench": "cli",
+   "run": "cursor/cursor__run-0__gleam-lang__gleam-5797",
+   "step": 19,
+   "stratum": "cli:unflagged",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C152": {
+   "bench": "cli",
+   "run": "claude-code-cli/claude-opus-4-8/effort-medium/claude-opus48-effort--medium--run-1--schemathesis__schemathesis-3933",
+   "step": 17,
+   "stratum": "cli:repeated_error",
+   "kind": "run",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": true,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C153": {
+   "bench": "cli",
+   "run": "cursor/cursor__run-3__raullenchai__Rapid-MLX-426",
+   "step": 82,
+   "stratum": "pf_only:cli",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": true
+   }
+  },
+  "C154": {
+   "bench": "cli",
+   "run": "cursor/cursor__run-0__PerryTS__perry-3982",
+   "step": 61,
+   "stratum": "cli:timeout",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": true,
+    "output_overflow": false,
+    "redundant_view_pf": true
+   }
+  },
+  "C155": {
+   "bench": "cli",
+   "run": "codex/codex__run-1__fathah__hermes-desktop-249",
+   "step": 20,
+   "stratum": "cli:exact_repeat",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": true,
+    "repeated_error": false,
+    "redundant_view": true,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": true
+   }
+  },
+  "C156": {
+   "bench": "cli",
+   "run": "codex-cli/gpt-5.5/swan-cli-normalized-r2--codex--run-0--spack__spack-52244",
+   "step": 12,
+   "stratum": "cli:redundant_view",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": true,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": true
+   }
+  },
+  "C157": {
+   "bench": "cli",
+   "run": "junie/claude-opus-4-8/swan-cli--junie--run-2--tobymao__sqlglot-7479",
+   "step": 58,
+   "stratum": "cli:unflagged",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C158": {
+   "bench": "cli",
+   "run": "cursor-cli/composer-2.5/swan-cli--cursor--run-4--tobymao__sqlglot-7479",
+   "step": 50,
+   "stratum": "cli:redundant_view",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": true,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": true
+   }
+  },
+  "C159": {
+   "bench": "cli",
+   "run": "junie/claude-opus-4-8/swan-cli--junie--run-1--tobymao__sqlglot-7457",
+   "step": 4,
+   "stratum": "cli:unflagged",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C160": {
+   "bench": "cli",
+   "run": "cursor-cli/composer-2.5/swan-cli--cursor--run-3--meltano__meltano-9950",
+   "step": 16,
+   "stratum": "cli:unflagged",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C161": {
+   "bench": "cli",
+   "run": "cursor/cursor__run-0__mui__base-ui-4849",
+   "step": 114,
+   "stratum": "cli:timeout",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": true,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C162": {
+   "bench": "cli",
+   "run": "claude-code-cli/claude-opus-4-8/effort-low/claude-opus48-effort--low--run-0--tobymao__sqlglot-7457",
+   "step": 4,
+   "stratum": "cli:exact_repeat",
+   "kind": "run",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": true,
+    "repeated_error": true,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C163": {
+   "bench": "cli",
+   "run": "cursor-cli/composer-2.5/swan-cli--cursor--run-4--macbre__sql-metadata-625_interface",
+   "step": 24,
+   "stratum": "cli:unflagged",
+   "kind": "run",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C164": {
+   "bench": "cli",
+   "run": "cursor/cursor__run-1__nesquena__hermes-webui-3069",
+   "step": 34,
+   "stratum": "cli:redundant_view",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": true,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": true
+   }
+  },
+  "C165": {
+   "bench": "cli",
+   "run": "claude-code/claude-code__run-2__marimo-team__marimo-9766",
+   "step": 20,
+   "stratum": "cli:unflagged",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C166": {
+   "bench": "cli",
+   "run": "codex/codex__run-1__fathah__hermes-desktop-268",
+   "step": 0,
+   "stratum": "cli:unflagged",
+   "kind": "other",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C167": {
+   "bench": "swebench",
+   "run": "20250822_mini-v1.9.1_glm-4.5/scikit-learn__scikit-learn-13124",
+   "step": 11,
+   "stratum": "pf_only:swebench",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": true
+   }
+  },
+  "C168": {
+   "bench": "cli",
+   "run": "cursor-cli/composer-2.5/swan-cli--cursor--run-3--zauberzeug__nicegui-5858",
+   "step": 55,
+   "stratum": "cli:repeated_error",
+   "kind": "run",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": true,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C169": {
+   "bench": "cli",
+   "run": "cursor/cursor__run-4__astral-sh__ruff-25567",
+   "step": 7,
+   "stratum": "cli:output_overflow",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": true,
+    "redundant_view_pf": false
+   }
+  },
+  "C170": {
+   "bench": "cli",
+   "run": "claude-code/claude-code__run-1__PerryTS__perry-3982",
+   "step": 12,
+   "stratum": "cli:unflagged",
+   "kind": "other",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  },
+  "C171": {
+   "bench": "cli",
+   "run": "cursor-cli/composer-2.5/swan-cli--cursor--run-4--meltano__meltano-9929",
+   "step": 2,
+   "stratum": "cli:output_overflow",
+   "kind": "search",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": true,
+    "redundant_view_pf": false
+   }
+  },
+  "C172": {
+   "bench": "cli",
+   "run": "cursor-cli/composer-2.5/swan-cli--cursor--run-2--copier-org__copier-2646",
+   "step": 20,
+   "stratum": "cli:unflagged",
+   "kind": "view",
+   "flags": {
+    "format_error": false,
+    "exact_repeat": false,
+    "repeated_error": false,
+    "redundant_view": false,
+    "timeout": false,
+    "output_overflow": false,
+    "redundant_view_pf": false
+   }
+  }
+ },
+ "pool_sizes": {
+  "cli": {
+   "flagged": {
+    "format_error": 549,
+    "exact_repeat": 41,
+    "repeated_error": 43,
+    "redundant_view": 406,
+    "timeout": 8,
+    "output_overflow": 382
+   },
+   "unflagged": 35230,
+   "pf_only": 105
+  },
+  "rebench": {
+   "pf_only": 125
+  },
+  "swebench": {
+   "pf_only": 91
+  }
+ }
+}

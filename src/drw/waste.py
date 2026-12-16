@@ -13,6 +13,12 @@ the order in WASTE_ORDER):
   repeated_error   failed with the same error as the previous failed step
   output_overflow  output too long and was cut by the scaffold
   timeout          command timed out
+
+Variant (not in WASTE_ORDER, reported as a sensitivity check): `w_redundant_view_pf` is
+redundant_view with a per-file reset. Lines shown by a read of a known file are kept per
+file; an edit whose target files can be identified forgets only those files (plus output
+not tied to a file, e.g. search and test output); an edit with unknown targets, or an
+environment change, forgets everything, as the main rule does after every edit.
 """
 from __future__ import annotations
 
@@ -102,6 +108,50 @@ def error_signature(obs: str) -> str:
     return sig
 
 
+TOOL_PATH_RE = re.compile(r'"(?:file_path|path|notebook_path|target_file)":\s*"([^"]+)"')
+PATHLIKE_RE = re.compile(r"""(?<![\w])((?:[\w.-]+/)*[\w-]+\.[A-Za-z0-9]{1,6})(?![\w/])""")
+REDIR_RE = re.compile(r"(?:>>?|\btee\s+(?:-a\s+)?)\s*['\"]?([\w./-]+)")
+WHOLE_TREE_RE = re.compile(r"git\s+(checkout|restore|stash|reset|apply|am|merge|rebase|pull|clean)|\bpatch\b|\bfind\b.*-(delete|exec)|\bxargs\b")
+
+
+def _base(path: str) -> str:
+    return path.rstrip("/").split("/")[-1]
+
+
+def edit_targets(cmd: str) -> set[str] | None:
+    """Basenames of the files an edit-like step changes, or None if unknown/whole-tree."""
+    if cmd.startswith("@"):
+        if cmd.startswith("@file_change "):
+            return {_base(p) for p in cmd.split()[1:]} or None
+        m = TOOL_PATH_RE.findall(cmd)
+        if m:
+            return {_base(p) for p in m}
+        toks = cmd.split(None, 2)  # SWE-rebench "@tool target {...}", Junie "@edit ... Updated a, b"
+        if len(toks) >= 2 and "/" in toks[1] or (len(toks) >= 2 and "." in toks[1] and not toks[1].startswith("{")):
+            return {_base(toks[1])}
+        found = set(PATHLIKE_RE.findall(cmd))
+        return {_base(p) for p in found} or None
+    if WHOLE_TREE_RE.search(cmd):
+        return None
+    found = set(REDIR_RE.findall(cmd)) | set(PATHLIKE_RE.findall(cmd))
+    found = {f for f in found if not f.startswith("&") and not f.isdigit() and f not in ("/dev/null",)}
+    return {_base(p) for p in found} or None
+
+
+def read_source(cmd: str, kind: str) -> str | None:
+    """Basename of the single file a view step reads, else None."""
+    if kind != "view":
+        return None
+    if cmd.startswith("@"):
+        m = TOOL_PATH_RE.findall(cmd)
+        if len(m) == 1:
+            return _base(m[0])
+        toks = cmd.split()
+        return _base(toks[1]) if len(toks) > 1 and ("/" in toks[1] or "." in toks[1]) and not toks[1].startswith("{") else None
+    vt = view_target(cmd)
+    return _base(vt[0]) if vt else None
+
+
 def _lines(obs: str) -> set[str]:
     return {l.strip() for l in (obs or "").splitlines() if len(l.strip()) > 8 and not l.lstrip().startswith("<")}
 
@@ -111,6 +161,7 @@ def label_run(steps: list[dict]) -> list[dict]:
     state = 0  # bumps after every edit-like step: crude "workspace version"
     seen_cmd: dict[str, tuple[int, str]] = {}
     seen_lines: set[str] = set()  # output lines shown since the last edit
+    seen_pf: dict[str | None, set[str]] = {}  # per-file variant: source file (None = not a file read) -> lines
     last_err_sig = None
     for s in steps:
         cmd = norm_cmd(s["cmd"])
@@ -120,6 +171,7 @@ def label_run(steps: list[dict]) -> list[dict]:
         flags["format_error"] = bool(s["format_error"])
         flags["timeout"] = bool(s["timeout"])
         flags["output_overflow"] = bool(s["too_long"])
+        pf = False
         if cmd is not None and kind not in ("submit",):
             nobs = norm_obs(s["obs"])
             if seen_cmd.get(cmd) == (state, nobs):
@@ -128,6 +180,8 @@ def label_run(steps: list[dict]) -> list[dict]:
                 L = _lines(s["obs"])
                 if len(L) >= 5 and len(L & seen_lines) / len(L) >= 0.8:
                     flags["redundant_view"] = True
+                if len(L) >= 5 and sum(any(l in b for b in seen_pf.values()) for l in L) / len(L) >= 0.8:
+                    pf = True
             rc = s.get("returncode")
             if rc not in (None, 0):
                 sig = error_signature(s["obs"])
@@ -141,8 +195,18 @@ def label_run(steps: list[dict]) -> list[dict]:
                 state += 1
                 seen_lines = set()
                 # a successful edit invalidates the read-cache
+                tg = None if ENV_RE.search(cmd) else edit_targets(cmd)
+                if tg is None:
+                    seen_pf = {}
+                else:
+                    for k in list(seen_pf):
+                        if k is None or k in tg:
+                            del seen_pf[k]
         if s.get("obs"):
             seen_lines |= _lines(s["obs"])
+            src = read_source(cmd, kind) if cmd is not None else None
+            seen_pf.setdefault(src, set()).update(_lines(s["obs"]))
+        s["w_redundant_view_pf"] = pf
         s.update({f"w_{k}": v for k, v in flags.items()})
         s["waste_primary"] = next((k for k in WASTE_ORDER if flags[k]), None)
         s["wasted"] = s["waste_primary"] is not None

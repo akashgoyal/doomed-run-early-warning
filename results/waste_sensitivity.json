@@ -26,14 +26,32 @@
    ],
    "pairs": 71223,
    "step_rate": 0.0705
+  },
+  "per_file": {
+   "auroc": 0.619,
+   "ci": [
+    0.605,
+    0.631
+   ],
+   "pairs": 71223,
+   "step_rate": 0.103
+  },
+  "per_file_validated": {
+   "auroc": 0.597,
+   "ci": [
+    0.583,
+    0.612
+   ],
+   "pairs": 71223,
+   "step_rate": 0.0798
   }
  },
  "rebench_py_same_task_same_model": {
   "all": {
    "auroc": 0.52,
    "ci": [
-    0.5,
-    0.539
+    0.502,
+    0.54
    ],
    "pairs": 4625,
    "step_rate": 0.0792
@@ -41,7 +59,7 @@
   "no_overflow": {
    "auroc": 0.518,
    "ci": [
-    0.5,
+    0.499,
     0.538
    ],
    "pairs": 4625,
@@ -50,18 +68,36 @@
   "validated": {
    "auroc": 0.518,
    "ci": [
-    0.498,
-    0.537
+    0.499,
+    0.536
    ],
    "pairs": 4625,
    "step_rate": 0.0758
+  },
+  "per_file": {
+   "auroc": 0.511,
+   "ci": [
+    0.491,
+    0.533
+   ],
+   "pairs": 4625,
+   "step_rate": 0.0916
+  },
+  "per_file_validated": {
+   "auroc": 0.504,
+   "ci": [
+    0.485,
+    0.523
+   ],
+   "pairs": 4625,
+   "step_rate": 0.0882
   }
  },
  "rebench_ml_same_task_same_model": {
   "all": {
    "auroc": 0.527,
    "ci": [
-    0.5,
+    0.501,
     0.553
    ],
    "pairs": 2684,
@@ -70,7 +106,7 @@
   "no_overflow": {
    "auroc": 0.525,
    "ci": [
-    0.498,
+    0.499,
     0.551
    ],
    "pairs": 2684,
@@ -80,68 +116,122 @@
    "auroc": 0.528,
    "ci": [
     0.504,
-    0.553
+    0.554
    ],
    "pairs": 2684,
    "step_rate": 0.1021
+  },
+  "per_file": {
+   "auroc": 0.518,
+   "ci": [
+    0.487,
+    0.543
+   ],
+   "pairs": 2684,
+   "step_rate": 0.113
+  },
+  "per_file_validated": {
+   "auroc": 0.523,
+   "ci": [
+    0.5,
+    0.549
+   ],
+   "pairs": 2684,
+   "step_rate": 0.1104
   }
  },
  "cli_py_same_task_same_model": {
   "all": {
-   "auroc": 0.489,
+   "auroc": 0.483,
    "ci": [
-    0.451,
-    0.531
+    0.445,
+    0.523
    ],
    "pairs": 654,
-   "step_rate": 0.0319
+   "step_rate": 0.0318
   },
   "no_overflow": {
-   "auroc": 0.48,
+   "auroc": 0.476,
    "ci": [
-    0.44,
-    0.52
+    0.435,
+    0.514
    ],
    "pairs": 654,
-   "step_rate": 0.0269
+   "step_rate": 0.0268
   },
   "validated": {
-   "auroc": 0.489,
+   "auroc": 0.486,
    "ci": [
-    0.456,
-    0.53
+    0.447,
+    0.525
    ],
    "pairs": 654,
-   "step_rate": 0.025
+   "step_rate": 0.0249
+  },
+  "per_file": {
+   "auroc": 0.487,
+   "ci": [
+    0.447,
+    0.529
+   ],
+   "pairs": 654,
+   "step_rate": 0.0348
+  },
+  "per_file_validated": {
+   "auroc": 0.483,
+   "ci": [
+    0.448,
+    0.522
+   ],
+   "pairs": 654,
+   "step_rate": 0.0278
   }
  },
  "cli_ml_same_task_same_model": {
   "all": {
-   "auroc": 0.5,
+   "auroc": 0.501,
    "ci": [
     0.45,
-    0.548
+    0.547
    ],
    "pairs": 460,
-   "step_rate": 0.0673
+   "step_rate": 0.066
   },
   "no_overflow": {
-   "auroc": 0.482,
+   "auroc": 0.478,
    "ci": [
-    0.435,
-    0.529
+    0.434,
+    0.53
    ],
    "pairs": 460,
-   "step_rate": 0.0537
+   "step_rate": 0.0523
   },
   "validated": {
-   "auroc": 0.475,
+   "auroc": 0.472,
    "ci": [
-    0.427,
-    0.521
+    0.422,
+    0.518
    ],
    "pairs": 460,
-   "step_rate": 0.053
+   "step_rate": 0.0517
+  },
+  "per_file": {
+   "auroc": 0.492,
+   "ci": [
+    0.438,
+    0.542
+   ],
+   "pairs": 460,
+   "step_rate": 0.0686
+  },
+  "per_file_validated": {
+   "auroc": 0.466,
+   "ci": [
+    0.417,
+    0.518
+   ],
+   "pairs": 460,
+   "step_rate": 0.0543
   }
  }
 }
