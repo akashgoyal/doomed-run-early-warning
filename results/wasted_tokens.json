@@ -1,0 +1,241 @@
+{
+ "prices": {
+  "uncached_input": 1.0,
+  "cached_input": 0.1,
+  "output": 5.0
+ },
+ "datasets": {
+  "tb2": {
+   "coverage": {
+    "runs": 3510,
+    "mapped": 3510,
+    "exact": 3054,
+    "exact_share": 0.8700854700854701,
+    "configs_without_counts": [
+     "Terminus2__GLM-5"
+    ]
+   },
+   "exact": {
+    "runs": 3054,
+    "tokens_total": 1599949751.0,
+    "tokens_in": 1497834035.0,
+    "tokens_out": 102115716.0,
+    "cached_share_of_input": 0.2699897355450332,
+    "wasted_direct": 170799340.0,
+    "wasted_upper": 386874518.0,
+    "pooled_share_direct": 0.10675294014280577,
+    "pooled_share_upper": 0.24180416776101615,
+    "mean_run_share_direct": 0.09644141323482884,
+    "mean_run_share_upper": 0.22786150031941563,
+    "mean_run_cost_share_direct": 0.10603789360278187,
+    "mean_run_cost_share_upper": 0.19110264723502268,
+    "wasted_out_share_of_output": 0.1785663922681598
+   },
+   "estimate_on_same_runs": {
+    "runs": 3054,
+    "tokens_total": 1599949751.0,
+    "tokens_in": 1497834035.0,
+    "tokens_out": 102115716.0,
+    "cached_share_of_input": 0.2699897355450332,
+    "wasted_direct": 173180481.6406585,
+    "wasted_upper": 490011559.27800006,
+    "pooled_share_direct": 0.10824120040796112,
+    "pooled_share_upper": 0.30626684305037283,
+    "mean_run_share_direct": 0.09650999687507868,
+    "mean_run_share_upper": 0.2610046898271483,
+    "mean_run_cost_share_direct": 0.106649066929752,
+    "mean_run_cost_share_upper": 0.2182156603584176,
+    "wasted_out_share_of_output": 0.19304336159289073
+   },
+   "estimator_check": {
+    "run_share_direct_spearman": 0.9878734488689395,
+    "run_share_direct_median_abs_err_pts": 0.1125032602591356,
+    "run_cost_share_direct_median_abs_err_pts": 0.23180597479357593,
+    "pooled_direct_ratio_est_over_exact": 1.0139411641793141,
+    "pooled_upper_ratio_est_over_exact": 1.266590422680669,
+    "config_mean_share_direct_spearman": 0.9642857142857143
+   }
+  },
+  "tb2h": {
+   "coverage": {
+    "runs": 4841,
+    "mapped": 4841,
+    "exact": 3524,
+    "exact_share": 0.7279487709151002,
+    "configs_without_counts": [
+     "ClaudeCode__GLM-4.7",
+     "NexAU-AHE__gpt-5.5",
+     "Wecode__GPT-5.5"
+    ]
+   },
+   "exact": {
+    "runs": 3524,
+    "tokens_total": 5249008352.0,
+    "tokens_in": 5169014938.0,
+    "tokens_out": 79993414.0,
+    "cached_share_of_input": 0.8239495238618713,
+    "wasted_direct": 274817854.5819264,
+    "wasted_upper": 593330753.3950753,
+    "pooled_share_direct": 0.05235614732394436,
+    "pooled_share_upper": 0.11303673257997425,
+    "mean_run_share_direct": 0.03249385103184106,
+    "mean_run_share_upper": 0.07085344650763498,
+    "mean_run_cost_share_direct": 0.03328929075556374,
+    "mean_run_cost_share_upper": 0.06179328252496171,
+    "wasted_out_share_of_output": 0.03407404825208296
+   },
+   "estimate_on_same_runs": {
+    "runs": 3524,
+    "tokens_total": 5249008352.0,
+    "tokens_in": 5169014938.0,
+    "tokens_out": 79993414.0,
+    "cached_share_of_input": 0.8239495238618713,
+    "wasted_direct": 300679291.18764937,
+    "wasted_upper": 570092659.7384269,
+    "pooled_share_direct": 0.05728306587149613,
+    "pooled_share_upper": 0.10860959280455473,
+    "mean_run_share_direct": 0.037078909577653175,
+    "mean_run_share_upper": 0.0744170400790902,
+    "mean_run_cost_share_direct": 0.03671697703074934,
+    "mean_run_cost_share_upper": 0.06449342866867355,
+    "wasted_out_share_of_output": 0.034891465379300456
+   },
+   "estimator_check": {
+    "run_share_direct_spearman": 0.9881322706179408,
+    "run_share_direct_median_abs_err_pts": 0.0,
+    "run_cost_share_direct_median_abs_err_pts": 0.0,
+    "pooled_direct_ratio_est_over_exact": 1.094103917101985,
+    "pooled_upper_ratio_est_over_exact": 0.9608345033125646,
+    "config_mean_share_direct_spearman": 0.9523809523809523
+   }
+  },
+  "rebench": {
+   "coverage": {
+    "runs": 15388,
+    "with_totals": 15376
+   },
+   "estimate": {
+    "runs": 15376,
+    "tokens_total": 63534422630.0,
+    "tokens_in": 63244174637.0,
+    "tokens_out": 290247993.0,
+    "cached_share_of_input": 0.43199311504677707,
+    "wasted_direct": 4572578581.965665,
+    "wasted_upper": 8879436106.271969,
+    "pooled_share_direct": 0.07197009735328203,
+    "pooled_share_upper": 0.13975787830767558,
+    "mean_run_share_direct": 0.07546329538613498,
+    "mean_run_share_upper": 0.13736772068710024,
+    "mean_run_cost_share_direct": 0.07900256550957459,
+    "mean_run_cost_share_upper": 0.1378324438946748,
+    "wasted_out_share_of_output": 0.16574523788602105
+   }
+  },
+  "rebench_ml": {
+   "coverage": {
+    "runs": 7215,
+    "with_totals": 7215
+   },
+   "estimate": {
+    "runs": 7215,
+    "tokens_total": 59401851136.0,
+    "tokens_in": 59196450189.0,
+    "tokens_out": 205400947.0,
+    "cached_share_of_input": 0.48118838715928736,
+    "wasted_direct": 5200306785.116109,
+    "wasted_upper": 11456331627.403688,
+    "pooled_share_direct": 0.08754452404538797,
+    "pooled_share_upper": 0.19286152549647856,
+    "mean_run_share_direct": 0.0829782978824904,
+    "mean_run_share_upper": 0.1688144673594426,
+    "mean_run_cost_share_direct": 0.08703976446325984,
+    "mean_run_cost_share_upper": 0.16955542994199566,
+    "wasted_out_share_of_output": 0.25941950314637824
+   }
+  },
+  "cli": {
+   "coverage": {
+    "runs": 3080,
+    "with_totals": 3047
+   },
+   "estimate": {
+    "runs": 3047,
+    "tokens_total": 6181062874.0,
+    "tokens_in": 6129810390.0,
+    "tokens_out": 51252484.0,
+    "cached_share_of_input": 0.8223319855412363,
+    "wasted_direct": 125241941.39032993,
+    "wasted_upper": 275168975.798829,
+    "pooled_share_direct": 0.020262201492424088,
+    "pooled_share_upper": 0.04451806775114662,
+    "mean_run_share_direct": 0.01885379789083929,
+    "mean_run_share_upper": 0.03703642935798683,
+    "mean_run_cost_share_direct": 0.0208653134737816,
+    "mean_run_cost_share_upper": 0.03631818616815676,
+    "wasted_out_share_of_output": 0.01847611446310182
+   }
+  },
+  "cli_ml": {
+   "coverage": {
+    "runs": 1665,
+    "with_totals": 1660
+   },
+   "estimate": {
+    "runs": 1660,
+    "tokens_total": 5124656625.0,
+    "tokens_in": 5100280287.0,
+    "tokens_out": 24376338.0,
+    "cached_share_of_input": 0.7604587263343082,
+    "wasted_direct": 197261518.33721423,
+    "wasted_upper": 278352348.23654735,
+    "pooled_share_direct": 0.038492631364782266,
+    "pooled_share_upper": 0.054316292506046165,
+    "mean_run_share_direct": 0.027996524871538697,
+    "mean_run_share_upper": 0.05246625807031236,
+    "mean_run_cost_share_direct": 0.0317649675686562,
+    "mean_run_cost_share_upper": 0.05122842052327286,
+    "wasted_out_share_of_output": 0.03752299980086064
+   }
+  },
+  "swebench_verified": {
+   "coverage": {
+    "runs": 18000,
+    "with_logged_usage": 10989,
+    "tokenizer_estimate": 7000
+   },
+   "estimate": {
+    "runs": 17989,
+    "tokens_total": 14731634581.644892,
+    "tokens_in": 14512646482.775637,
+    "tokens_out": 218988098.86925492,
+    "cached_share_of_input": 0.5248356175450122,
+    "wasted_direct": 1653163544.5625587,
+    "wasted_upper": 4182766738.8295727,
+    "pooled_share_direct": 0.11221860923853917,
+    "pooled_share_upper": 0.28393093214796106,
+    "mean_run_share_direct": 0.07161484304637292,
+    "mean_run_share_upper": 0.25458484540675774,
+    "mean_run_cost_share_direct": 0.07637642453273578,
+    "mean_run_cost_share_upper": 0.22647687730276475,
+    "wasted_out_share_of_output": 0.11708641288673252
+   },
+   "estimate_logged_usage_only": {
+    "runs": 10989,
+    "tokens_total": 12080648829.0,
+    "tokens_in": 11891723187.0,
+    "tokens_out": 188925642.0,
+    "cached_share_of_input": 0.6405088362069019,
+    "wasted_direct": 1228326792.4403949,
+    "wasted_upper": 3152286552.1005974,
+    "pooled_share_direct": 0.1016772203072202,
+    "pooled_share_upper": 0.2609368583360712,
+    "mean_run_share_direct": 0.06385248628874236,
+    "mean_run_share_upper": 0.23166811662510406,
+    "mean_run_cost_share_direct": 0.06872669817692191,
+    "mean_run_cost_share_upper": 0.19219520825623437,
+    "wasted_out_share_of_output": 0.1030364665571302
+   }
+  }
+ },
+ "chars_per_token_gpt_oss_tokenizer": 3.7768815268096243
+}

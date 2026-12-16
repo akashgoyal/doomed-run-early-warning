@@ -76,6 +76,13 @@
   trajectories, mostly failures); 55 other submissions log bespoke formats. Spot-check found two
   converter bugs (wait expiry counted as timeout; NexAU error trailer), fixed and rerun.
 
+- Wasted tokens (`scripts/wasted_tokens.py`, `results/wasted_tokens*.{json,csv}`): exact
+  per-call counts on Terminal-Bench (6,578 runs), estimated from run totals elsewhere. About 12.2B
+  of 156B tokens (7.8%) go directly to wasted actions: 7–11% on the common scaffolds, 2–4% for
+  vendor CLIs, 3–11% on Terminal-Bench. The estimator matches exact counts on Terminal-Bench (per-run
+  Spearman 0.99, pooled ratio 1.01–1.09). Upper bounds are loose (up to +27%). 14 SWE-bench
+  Verified submissions without logged usage are lower bounds (hidden reasoning).
+
 ## Headline
 Waste is common (8–9% of actions, 5–8% of spend directly) and mostly a model trait (ρ = −0.84 across
 28 SWE-rebench configs). Among a model's own 5 attempts at a task, waste does not predict which

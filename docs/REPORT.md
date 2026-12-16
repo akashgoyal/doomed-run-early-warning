@@ -729,6 +729,60 @@ fail. That effect is larger where a scaffold version makes format errors common 
 text-action attempts). Behaviours that look like "spinning" (repeats, re-reading, repeating an
 error) don't separate a model's failed attempts from its successful ones.
 
+## Wasted tokens
+
+`scripts/wasted_tokens.py` turns the waste labels into token counts. Outputs:
+`results/wasted_tokens.json`, `results/wasted_tokens_per_config.csv`, and per-run numbers in
+`data/wasted_tokens_runs.parquet`.
+
+- **Exact (Terminal-Bench 2).** Most Harbor trajectories log each model call's input, cached and
+  output tokens: 3,054 of 3,510 Terminus-2 runs and 3,524 of 4,841 other-harness runs. GLM-5,
+  Claude Code/GLM-4.7, NexAU and Wecode log no per-call counts and are left out here. A wasted
+  step is charged the tokens of the call that made it (direct). It is also charged the context it
+  added, re-read by each later call until the context is summarised or truncated (carried; upper
+  = direct + carried). Input tokens are normalised across harnesses that report cache hits
+  differently.
+- **Estimated (all other datasets).** These logs give token totals per run only. The run's input
+  tokens are shared among steps by prompt characters, its output tokens by visible output
+  characters. Totals come from the logged usage: all SWE-rebench and CLI runs, and 22 of 36
+  SWE-bench Verified submissions. For the other 14 SWE-bench Verified submissions the totals come
+  from the gpt-oss tokenizer (3.78 characters per token). That misses hidden reasoning tokens:
+  where usage is logged, output runs at 1.07 visible characters per token. So those 14 are lower
+  bounds in absolute tokens; their shares are less affected.
+- **Check of the estimator against exact counts (Terminal-Bench, same runs).**
+  - Per-run direct share: Spearman 0.99 on both sets; median absolute error 0.1 points.
+  - Pooled direct tokens: estimate / exact = 1.01 (Terminus-2) and 1.09 (other harnesses).
+  - Per-config means: Spearman 0.96 and 0.95.
+  - The upper bound is less reliable: it overstates by 27% on Terminus-2, because it ignores
+    context resets (gpt-oss-20b, with summarisation, goes from 0.31 to 1.0). Upper numbers for
+    the estimated datasets should be read as loose.
+
+| Dataset | Method | Tokens | Wasted, direct | Pooled share direct / upper | Mean per-run share direct / upper | Price-weighted per-run, direct / upper | Cached share of input |
+|---|---|---|---|---|---|---|---|
+| SWE-bench Verified | estimate | 14.7B | 1.65B | 11.2% / 28.4% | 7.2% / 25.5% | 7.6% / 22.6% | 52% |
+| SWE-rebench | estimate | 63.5B | 4.57B | 7.2% / 14.0% | 7.5% / 13.7% | 7.9% / 13.8% | 43% |
+| SWE-rebench multilingual | estimate | 59.4B | 5.20B | 8.8% / 19.3% | 8.3% / 16.9% | 8.7% / 17.0% | 48% |
+| Vendor CLIs | estimate | 6.2B | 0.13B | 2.0% / 4.5% | 1.9% / 3.7% | 2.1% / 3.6% | 82% |
+| Vendor CLIs, multilingual | estimate | 5.1B | 0.20B | 3.8% / 5.4% | 2.8% / 5.2% | 3.2% / 5.1% | 76% |
+| Terminal-Bench, Terminus-2 | exact | 1.6B | 0.17B | 10.7% / 24.2% | 9.6% / 22.8% | 10.6% / 19.1% | 27% |
+| Terminal-Bench, other harnesses | exact | 5.2B | 0.27B | 5.2% / 11.3% | 3.2% / 7.1% | 3.3% / 6.2% | 82% |
+
+Price weights: uncached input 1, cached input 0.1, output 5.
+
+- In total, about 12.2B of 156B tokens (7.8%) go directly to wasted actions.
+- Per config, the direct share runs from 0.2% (Junie) and 0.6% (vix) to 38–57% for the weakest
+  open models (qwen3.5-35b-a3b, deepseek-v3.2 on SWE-rebench). This follows the action-level
+  ranking.
+- Wasted output tokens are a larger share of output than wasted input is of input (Terminus-2:
+  17.9% of output tokens). Wasted calls carry long reasoning, so on price the direct share is a
+  little higher than on raw tokens.
+- Prompt caching matters most for the carried part. Where 76–82% of input is cached (vendor CLIs,
+  the other Terminal-Bench harnesses), the price-weighted upper bound sits only 1–3 points above
+  direct.
+- Caveat on Terminal-Bench: GPT-5.3-Codex under Terminus-2 reports very small input counts
+  (server-side conversation state). Its input tokens are not comparable with other configs; its
+  shares agree with the estimate (11.9% exact vs 12.2% estimated).
+
 ## Threats to validity
 
 - **Multi-attempt coverage.** In the main SWE-bench analysis each model ran each task once. The
@@ -814,6 +868,8 @@ uv run python scripts/analyze_rebench.py data results/tb2h tb2h
 uv run python scripts/rebench_stop_bootstrap.py data results/tb2h tb2h
 uv run python scripts/stop_decomposition.py data results/tb2h tb2h
 uv run python scripts/waste_sensitivity.py
+# wasted tokens (exact on Terminal-Bench, estimated elsewhere; downloads the gpt-oss tokenizer)
+uv run python scripts/wasted_tokens.py data results
 # stop-rule decomposition and intervention groundwork
 uv run python scripts/stop_decomposition.py data results
 uv run python scripts/replay_interventions.py data/raw_rebench results --check
