@@ -800,7 +800,8 @@ What else holds:
 
 What did not hold or is limited:
 - **Terminal-Bench is the limit.** Task and config × task matter as much as config, and waste rises
-  on hard tasks (11.5% vs 8.6%).
+  on hard tasks (11.5% vs 8.6%). Without output_overflow flags (not waste per the audit), config
+  leads task there too (0.23 vs 0.11). On the SWE sets it leads by 0.19–0.69 vs 0.01–0.05.
 - **Ranking agents cheaply.** Waste on a few tasks does not reliably rank agents better than
   resolve rate on the same tasks.
 - **Outliers.** On raw rates, two heavy-wasting configs inflate the SWE-rebench config share (0.62).

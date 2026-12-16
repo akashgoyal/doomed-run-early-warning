@@ -160,7 +160,9 @@ task run under two scaffolds counts once. Share of variance explained:
 
 - **Scope.** The claim is strongest for fixed-scaffold, issue-fixing agents. On Terminal-Bench,
   task and config × task explain as much waste variance as config does, and waste rises on hard
-  tasks. Stuck terminals depend on the task.
+  tasks. Stuck terminals depend on the task. Part of this comes from output_overflow flags, which
+  the label audit showed are not waste. Without them, TB2 Terminus-2 shares become config 0.23 vs
+  task 0.11 (from 0.16 vs 0.19), and TB2 harnesses 0.17 vs 0.07.
 - **Dropped claim:** waste as a cheap substitute for resolve rate when ranking agents from a few
   tasks. It wins at 3–10 tasks on SWE-rebench and multilingual but loses on SWE-bench Verified and
   Terminal-Bench.
@@ -254,7 +256,12 @@ Run before drafting:
    CLIs share tasks with SWE-rebench, so each such task counted twice. Fixing it lowers the task
    share of waste from 0.10 to 0.04 and the benchmark share from 0.05 to 0.002. The claim gets
    stronger.
-2. **Length confound.** Waste rate correlates with log run length (r = 0.21–0.54). After removing
+2. **Detector definition.** Dropping output_overflow, which the audit found is not waste, leaves
+   config ahead of task on every multi-config dataset (rank shares, `robust_rank_no_overflow`).
+   Values: SWE-bench Verified 0.26 vs 0.04, SWE-rebench 0.49 vs 0.04, multilingual 0.69 vs 0.03,
+   CLIs 0.19 vs 0.05, CLIs multilingual 0.59 vs 0.01, TB2 Terminus-2 0.23 vs 0.11, TB2 harnesses
+   0.17 vs 0.07. The OpenHands task share falls from 0.45 to 0.29.
+2b. **Length confound.** Waste rate correlates with log run length (r = 0.21–0.54). After removing
    length, config still dominates task on SWE data (rank shares 0.43 vs 0.05 on SWE-rebench, 0.56 vs
    0.06 multilingual).
 3. **Balanced subsets.** The variance-component subsets drop tasks with missing attempts.
