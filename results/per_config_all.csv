@@ -1,0 +1,108 @@
+benchmark,config,model,runs,tasks,resolve_rate,mean_steps,waste_step_rate,waste_cost_direct,cost_usd,auroc_same_task,auroc_pairs
+swe_rebench,swelike-py/gpt-55-2026-04-23-xhigh-tools-2026,gpt-5.5,550,110,0.6273,44.3709,0.0213,0.0213,1235.2763,0.4302,86
+swe_rebench,swelike-py/claude-opus-5-high-tools-2026,claude-opus-5,550,110,0.6200,48.6200,0.0283,0.0253,0.0000,0.5132,114
+swe_rebench,swelike-py/gpt-55-2026-04-23-medium-tools-2026,gpt-5.5,550,110,0.5891,25.2364,0.0147,0.0149,536.4808,0.4798,124
+swe_rebench,swelike-py/claude-opus-4-8-xhigh-tools-2026,claude-opus-4.8,550,110,0.5655,56.1036,0.0202,0.0190,1111.1536,0.4781,114
+swe_rebench,swelike-py/gpt-54-2026-03-05-medium-tools-2026,gpt-5.4,550,110,0.5491,25.3873,0.0174,0.0168,328.2075,0.5556,198
+swe_rebench,swelike-py/claude-opus-4-7-tools-2026,claude-opus-4.7,550,110,0.5309,43.7400,0.0642,0.0691,724.9761,0.5579,164
+swe_rebench,swelike-py/claude-opus-4-8-tools-2026,claude-opus-4.8,550,110,0.5236,34.2382,0.0221,0.0186,518.1732,0.5342,146
+swe_rebench,swelike-py/claude-sonnet-4-6-tools-2026,claude-sonnet-4.6,550,110,0.5127,62.7364,0.0738,0.0807,708.8198,0.5625,136
+swe_rebench,swelike-py/gemini-31-pro-preview-tools,gemini-3.1-pro-preview,550,110,0.5109,50.8327,0.0281,0.0259,412.9685,0.5583,180
+swe_rebench,swelike-py/glm-52-fix,glm-5.2,550,110,0.5109,73.3127,0.0462,0.0375,0.0000,0.5298,218
+swe_rebench,swelike-py/glm-51-tools-no-demo,glm-5.1,550,110,0.5073,63.2345,0.0348,0.0298,518.5888,0.4367,158
+swe_rebench,swelike-py/gpt-56-sol-medium-tools-2026,gpt-5.6-sol,550,110,0.4964,13.8345,0.0108,0.0102,0.0000,0.4514,72
+swe_rebench,swelike-py/gemini-3-5-flash-tools,gemini-3.5-flash,550,110,0.4945,47.3927,0.0621,0.0501,421.6630,0.4507,142
+swe_rebench,swelike-py/claude-opus-4-6-tools-2026,claude-opus-4.6,550,110,0.4782,48.1436,0.0347,0.0327,840.5726,0.5833,144
+swe_rebench,swelike-py/kimi-k26-tools-no-demo,kimi-k2.6,550,110,0.4655,59.9600,0.0266,0.0252,334.3370,0.4917,180
+swe_rebench,swelike-py/minimax-m3-tools-2026,minimax-m3,550,110,0.4564,129.9873,0.0450,0.0462,585.6908,0.4008,242
+swe_rebench,swelike-py/ds-v4-pro-or,deepseek-v4-pro,550,110,0.4255,56.8564,0.0842,0.0753,0.0000,0.5711,204
+swe_rebench,swelike-py/mimo-v2.5-pro,mimo-v2.5-pro,550,110,0.4236,61.7455,0.0638,0.0690,0.0000,0.5592,228
+swe_rebench,swelike-py/glm-52,mimo-v2.5-pro,549,110,0.4226,60.0200,0.0651,0.0729,0.0000,0.5506,178
+swe_rebench,swelike-py/deepseek-v4-pro-tools-no-demo,deepseek-v4-pro,550,110,0.4091,67.6418,0.0737,0.0698,2601.6203,0.4521,188
+swe_rebench,swelike-py/deepseek-v4-flash,deepseek-v4-flash,550,110,0.3836,75.0855,0.1018,0.0999,0.0000,0.5799,194
+swe_rebench,swelike-py/glm-47-tools-no-demo,glm-4.7,550,110,0.3818,73.5727,0.0762,0.0608,214.1494,0.4832,208
+swe_rebench,swelike-py/qwen35-397b-a17b-tools-no-demo,qwen3.5-397b-a17b,550,110,0.3709,70.4691,0.0740,0.0651,885.7653,0.4761,230
+swe_rebench,swelike-py/laguna-m1-tools-no-demo,laguna-m.1,546,110,0.3700,120.1337,0.1550,0.1330,0.0000,0.6042,216
+swe_rebench,swelike-py/qwen-36-27b,qwen3.6-27b,550,110,0.3655,59.7273,0.1095,0.1066,0.0000,0.4568,162
+swe_rebench,swelike-py/qwen-36-moe-35b,qwen3.6-35b-a3b,550,110,0.3382,60.8600,0.1632,0.1765,0.0000,0.5248,202
+swe_rebench,swelike-py/gemma-4-31B,gemma-4-31b-it,547,110,0.1664,55.0219,0.1619,0.1240,173.1709,0.6381,181
+swe_rebench,swelike-py/deepseek-v32-tools-no-demo,deepseek-v3.2,546,110,0.0073,36.9011,0.4649,0.5852,97.9280,0.7500,16
+swe_rebench_ml,fable-5,claude-fable-5,555,111,0.6450,51.5820,0.0095,0.0093,0.0000,0.4430,158
+swe_rebench_ml,grok-4.5,grok-4.5,555,111,0.6378,47.3838,0.0113,0.0126,0.0000,0.5549,182
+swe_rebench_ml,opus-5,claude-opus-5,555,111,0.6342,64.7315,0.0153,0.0144,0.0000,0.5583,120
+swe_rebench_ml,glm-5.2,glm-5.2,555,111,0.6288,96.3189,0.0342,0.0253,0.0000,0.4913,230
+swe_rebench_ml,gpt-5.6-sol,gpt-5.6-sol,555,111,0.6234,18.4036,0.0339,0.0333,0.0000,0.5126,198
+swe_rebench_ml,sonnet-5,claude-sonnet-5,555,111,0.5676,73.7532,0.0288,0.0338,0.0000,0.5312,192
+swe_rebench_ml,minimax-m3,minimax-m3,555,111,0.4721,182.2144,0.0557,0.0607,0.0000,0.5254,276
+swe_rebench_ml,mimo-v2.5-pro,mimo-v2.5-pro,555,111,0.4649,79.9946,0.0752,0.0733,0.0000,0.5047,212
+swe_rebench_ml,gpt-5.6-luna,gpt-5.6-luna,555,111,0.4360,16.8234,0.0434,0.0481,0.0000,0.4792,192
+swe_rebench_ml,deepseek-v4-pro,deepseek-v4-pro,555,111,0.4018,72.5081,0.0748,0.0722,0.0000,0.5198,278
+swe_rebench_ml,qwen3.6-27b,qwen3.6-27b,555,111,0.3117,76.8505,0.1239,0.1260,0.0000,0.5455,264
+swe_rebench_ml,qwen3.6-35b-a3b,qwen3.6-35b-a3b,555,111,0.2468,76.7477,0.1832,0.1966,0.0000,0.5887,186
+swe_rebench_ml,qwen3.5-35b-a3b,qwen3.5-35b-a3b,555,111,0.1712,128.5784,0.3825,0.3877,0.0000,0.5969,196
+swebench_verified,20260217_mini-v2.0.0_claude-4-5-opus-high,Claude 4.5 Opus,500,500,0.7680,38.5040,0.0487,0.0351,376.9540,,0
+swebench_verified,20260217_mini-v2.0.0_gemini-3-flash-high,Gemini 3 Flash,500,500,0.7580,56.1200,0.0361,0.0329,177.9821,,0
+swebench_verified,20260217_mini-v2.0.0_minimax-2-5-high,MiniMax M2.5,500,500,0.7580,60.4440,0.0550,0.0356,36.6450,,0
+swebench_verified,20260217_mini-v2.0.0_claude-4-6-opus,Claude 4.6 Opus,500,500,0.7560,30.8960,0.0331,0.0235,275.7613,,0
+swebench_verified,20251124_mini-v1.16.0_claude-opus-4-5-20251101,Claude 4.5 Opus,500,500,0.7440,38.4720,0.0519,0.0351,360.6225,,0
+swebench_verified,20251118_mini-v1.15.0_gemini-3-pro-preview-20251118,Gemini 3 Pro Preview,500,500,0.7420,52.4700,0.0571,0.0711,229.9788,,0
+swebench_verified,20260217_mini-v2.0.0_glm-5-high,GLM 5,500,500,0.7280,77.0040,0.1339,0.0738,267.1946,,0
+swebench_verified,20260217_mini-v2.0.0_gpt-5-2-high,GPT 5.2,500,500,0.7280,36.8420,0.0183,0.0114,236.7835,,0
+swebench_verified,20251211_mini-v1.17.2_gpt-5.2-2025-12-11-high,GPT 5.2,500,500,0.7180,19.8200,0.0679,0.0584,260.1295,,0
+swebench_verified,20260217_mini-v2.0.0_claude-4-5-sonnet-high,Claude 4.5 Sonnet,500,500,0.7149,53.4640,0.0318,0.0224,328.9482,,0
+swebench_verified,20260217_mini-v2.0.0_kimi-k2-5-high,Kimi K2.5,500,500,0.7080,53.6460,0.0896,0.0453,73.2769,,0
+swebench_verified,20250929_mini-v1.13.3_sonnet-4-5-20250929,Claude 4.5 Sonnet,500,500,0.7074,52.1580,0.0340,0.0306,279.1674,,0
+swebench_verified,20260226_mini-v2.0.0_gemini-3-pro-high,Gemini 3 Pro,500,500,0.7060,51.4220,0.0434,0.0359,480.0099,,0
+swebench_verified,20260217_mini-v2.0.0_deepseek-3-2-high,DeepSeek V3.2,500,500,0.7000,88.1380,0.0393,0.0246,223.9232,,0
+swebench_verified,20251211_mini-v1.17.2_gpt-5.2-2025-12-11,GPT 5.2,500,500,0.6900,16.2760,0.0680,0.0519,134.8337,,0
+swebench_verified,20250802_mini-v1.0.0_claude-4-opus-20250514,Claude 4 Opus,500,500,0.6760,31.1040,0.0162,0.0100,565.6352,,0
+swebench_verified,20260217_mini-v2.0.0_claude-4-5-haiku-high,Claude 4.5 Haiku,500,500,0.6700,66.1540,0.0368,0.0305,165.4622,,0
+swebench_verified,20251120_mini-v1.15.0_gpt-5.1-2025-11-13,GPT 5.1,500,500,0.6600,21.0000,0.2312,0.1701,153.0777,,0
+swebench_verified,20251124_mini-v1.16.0_gpt-5.1-codex,GPT 5.1 Codex,500,500,0.6600,23.9020,0.0680,0.0488,294.4412,,0
+swebench_verified,20250807_mini-v1.7.0_gpt-5,GPT 5,500,500,0.6500,13.2080,0.1481,0.1136,140.1915,,0
+swebench_verified,20250726_mini-v1.0.0_claude-sonnet-4-20250514,Claude 4 Sonnet,500,500,0.6493,37.2380,0.0314,0.0222,185.7266,,0
+swebench_verified,20251210_mini-v1.17.2_kimi-k2-thinking,Kimi K2 Thinking,500,500,0.6340,46.8640,0.1129,0.0888,219.1536,,0
+swebench_verified,20251124_mini-v1.17.0_minimax-m2,MiniMax M2,500,500,0.6112,74.5800,0.1010,0.0727,214.1281,,0
+swebench_verified,20251201_mini-v1.17.1_deepseek-v3.2-reasoner,DeepSeek V3.2 Reasoner,500,500,0.6085,46.5660,0.1322,0.1298,14.0382,,0
+swebench_verified,20250807_mini-v1.7.0_gpt-5-mini,GPT 5 mini,500,500,0.5980,14.4660,0.1771,0.1330,17.7385,,0
+swebench_verified,20250726_mini-v1.0.0_o3-2025-04-16,o3,500,500,0.5840,24.7000,0.1311,0.1004,166.8264,,0
+swebench_verified,20251209_mini-v1.17.2_devstral-small-2512,Devstral Small (2512),500,500,0.5640,88.5360,0.2195,0.1113,119.0152,,0
+swebench_verified,20260217_mini-v2.0.0_gpt-5-mini,GPT 5 mini,500,500,0.5620,20.3420,0.1146,0.0788,23.6006,,0
+swebench_verified,20251201_mini-v1.17.1_glm-4.6,GLM 4.6,500,500,0.5551,49.6240,0.0474,0.0717,48.3050,,0
+swebench_verified,20250822_mini-v1.9.1_glm-4.5,GLM 4.5,500,500,0.5442,40.6120,0.0423,0.0357,148.5952,,0
+swebench_verified,20250726_mini-v1.0.0_gemini-2.5-pro,Gemini 2.5 Pro,500,500,0.5382,23.3100,0.1471,0.1914,144.1860,,0
+swebench_verified,20251209_mini-v1.17.2_devstral-2512,Devstral (2512),500,500,0.5380,75.9400,0.1954,0.2125,338.0036,,0
+swebench_verified,20250726_mini-v1.0.0_o4-mini-2025-04-16,o4-mini,500,500,0.4509,23.2840,0.0657,0.0570,104.9867,,0
+swebench_verified,20250726_mini-v1.0.0_gpt-4.1-2025-04-14,GPT 4.1,500,500,0.3840,19.5660,0.0180,0.0178,73.1566,,0
+swebench_verified,20250807_mini-v1.7.0_gpt-5-nano,GPT 5 nano,500,500,0.3487,39.7600,0.3413,0.2060,19.0376,,0
+swebench_verified,20250807_mini-v1.7.0_gpt-oss-120b,gpt-oss-120b,500,500,0.2626,27.6520,0.2228,0.1981,28.5595,,0
+tb2_harness,vix__claude-opus-4-7,claude-opus-4-7,440,89,0.9091,20.4455,0.0099,0.0070,0.0000,0.6325,83
+tb2_harness,Wecode__GPT-5.5,gpt-5.5,436,89,0.8830,54.0000,0.0223,0.0167,0.0000,0.4510,51
+tb2_harness,NexAU-AHE__gpt-5.5,gpt-5.5,441,89,0.8526,15.8141,0.0132,0.0093,0.0000,0.5278,90
+tb2_harness,Judy__Gemini-3.1-Pro-Preview,gemini-3.1-pro-preview,441,89,0.8095,68.6259,0.0529,0.0576,0.0000,0.5915,142
+tb2_harness,Meta-Harness__Claude-Opus-4.6,claude-opus-4-6,445,89,0.7640,53.8921,0.1057,0.0521,915.7326,0.5615,122
+tb2_harness,Terminus-KIRA__Claude-Opus-4.6,claude-opus-4-6,442,89,0.7489,39.9299,0.0770,0.0409,713.6698,0.5391,115
+tb2_harness,Terminus-KIRA__Gemini-3.1-Pro-Preview,gemini-3.1-pro-preview,445,89,0.7483,26.2337,0.0369,0.0349,406.6331,0.5294,136
+tb2_harness,Judy__Claude-Opus-4.6,claude-opus-4.6,442,89,0.7240,50.7511,0.0288,0.0366,0.0000,0.4527,148
+tb2_harness,WozCode__Claude-Opus-4.6,claude-opus-4-6,442,89,0.6833,17.5158,0.0288,0.0217,0.0000,0.4500,120
+tb2_harness,Gemini_CLI__Gemini-3.1-Pro-Preview,gemini-3.1-pro-preview,429,89,0.6177,24.2821,0.0535,0.0459,0.0000,0.6169,154
+tb2_harness,ClaudeCode__GLM-4.7,GLM-4.7,438,88,0.3379,48.3973,0.0626,0.0495,0.0000,0.4234,124
+tb2_terminus,Terminus2__GPT-5.3-Codex,gpt-5.3-codex,445,89,0.6472,11.4112,0.1635,0.1185,0.0000,0.4441,152
+tb2_terminus,Terminus2__Claude-Opus-4.6,claude-opus-4-6,445,89,0.6292,14.9730,0.0765,0.0601,293.6081,0.4932,146
+tb2_terminus,Terminus2__GLM-5,glm-5,442,89,0.5226,32.0045,0.0771,0.0483,0.0000,0.5252,139
+tb2_terminus,Terminus2__Kimi-k2.5,kimi-k2.5,435,89,0.4345,30.9655,0.1134,0.0826,0.0000,0.5870,161
+tb2_terminus,Terminus2__Minimax-m2.5,minimax-m2.5,443,89,0.4244,33.0632,0.1232,0.0743,0.0000,0.5181,138
+tb2_terminus,Terminus2__DeepSeek-V3.2,deepseek-v3.2,444,89,0.3964,24.6239,0.0970,0.0729,13.6336,0.5513,156
+tb2_terminus,Terminus2__GLM-4.7,glm-4.7,427,89,0.3443,25.5995,0.0841,0.0693,0.0000,0.5241,145
+tb2_terminus,terminus-2__AfterQuery-GPT-OSS-20B,gpt-oss-20b-rl,429,89,0.1748,27.6457,0.2170,0.2112,0.0000,0.5702,121
+vendor_cli,claude-code-cli/claude-opus-4-8/effort-xhigh,claude-opus-4.8,220,110,0.6318,54.3636,0.0116,0.0116,673.0370,0.5000,13
+vendor_cli,codex-cli/gpt-5.5,gpt-5.5,550,110,0.6036,33.6818,0.0370,0.0311,0.0000,0.4073,124
+vendor_cli,junie/claude-opus-4-8,claude-opus-4.8,550,110,0.6018,31.7818,0.0032,0.0021,1009.5782,0.5400,150
+vendor_cli,claude-code-cli/claude-opus-4-7,claude-opus-4.7,550,110,0.5964,44.1145,0.0195,0.0174,883.5765,0.4750,160
+vendor_cli,claude-code-cli/claude-opus-4-8/effort-high,claude-opus-4.8,220,110,0.5864,39.8409,0.0205,0.0164,344.5047,0.7692,13
+vendor_cli,claude-code-cli/claude-opus-4-8/effort-medium,claude-opus-4.8,220,110,0.5591,35.4591,0.0233,0.0176,274.9228,0.7059,17
+vendor_cli,claude-code-cli/claude-opus-4-8/effort-low,claude-opus-4.8,220,110,0.5364,31.3227,0.0775,0.0200,200.3084,0.3750,16
+vendor_cli,cursor-cli/composer-2.5,composer-2.5,550,110,0.5291,52.2782,0.0596,0.0346,0.0000,0.4568,162
+vendor_cli_ml,claude-code,claude-fable-5,555,111,0.6036,56.2162,0.0633,0.0207,1824.2788,0.4410,144
+vendor_cli_ml,codex,gpt-5.6-sol,555,111,0.5802,24.3315,0.0063,0.0066,0.0000,0.5665,158
+vendor_cli_ml,cursor,composer-2.5,555,111,0.5171,65.6505,0.0904,0.0600,0.0000,0.4905,158
