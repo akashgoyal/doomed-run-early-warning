@@ -18,7 +18,8 @@ B. Benchmark as a factor (the test against arXiv 2611.07238, which pools 5 bench
 C. Agent changes as a quasi-experiment. Pairs of configs run on the same tasks that differ in one
    thing: effort level, scaffold/harness (same model), or a model upgrade within one family on the
    same scaffold. For each pair: change in waste rate and resolve rate with task-bootstrap 95% CIs
-   (1000 draws, seed 0), and the same change on the hard and easy task halves.
+   (1000 draws, seed 0), and the same change on the hard and easy task halves. Placebo: pairs of
+   independent leaderboard entries with the same model, scaffold and effort ("replicate").
 
 Usage: uv run python scripts/agent_experiments.py data results
 """
@@ -133,10 +134,16 @@ def r2(y, keys):
     return float(1 - ((y - m) ** 2).sum() / ((y - y.mean()) ** 2).sum())
 
 
+FAMILY = {"rebench": "swe_python", "cli": "swe_python", "rebench_ml": "swe_multilingual", "cli_ml": "swe_multilingual",
+          "tb2": "terminal_bench", "tb2h": "terminal_bench"}  # datasets that share tasks form one benchmark
+
+
 def benchmark_factor(frames):
-    p = pd.concat([f.assign(benchmark=t) for t, f in frames.items()], ignore_index=True)
+    # benchmark = task family, so a task run under two scaffolds counts once (an earlier version
+    # treated each dataset as a benchmark, which split shared tasks and inflated the task share)
+    p = pd.concat([f.assign(benchmark=FAMILY[t], dataset=t) for t, f in frames.items()], ignore_index=True)
     p["task"] = p.benchmark + "|" + p.instance_id
-    p["config"] = p.benchmark + "|" + p.agent_config_id
+    p["config"] = p.dataset + "|" + p.agent_config_id
     out = dict(runs=len(p), benchmarks=sorted(frames), models=int(p.model.nunique()), configs=int(p.config.nunique()))
     for c in ["waste_rate", "resolved"]:
         y = p[c]
@@ -144,15 +151,15 @@ def benchmark_factor(frames):
         d["task_within_benchmark"] = d["task"] - d["benchmark"]
         d["model_within_benchmark"] = r2(y, [p.benchmark, p.model]) - d["benchmark"]
         out[c] = d
-    cell = p.groupby(["benchmark", "config"]).agg(waste=("waste_rate", "mean"), resolve=("resolved", "mean")).reset_index()
+    cell = p.groupby(["dataset", "config"]).agg(waste=("waste_rate", "mean"), resolve=("resolved", "mean")).reset_index()
     pooled = spearmanr(cell.waste, cell.resolve)
-    within = {b: float(spearmanr(g.waste, g.resolve).statistic) for b, g in cell.groupby("benchmark") if len(g) >= 3}
-    # demeaned by benchmark (removes benchmark difficulty and benchmark waste level)
-    dm = cell.assign(w=cell.waste - cell.groupby("benchmark").waste.transform("mean"),
-                     s=cell.resolve - cell.groupby("benchmark").resolve.transform("mean"))
+    within = {b: float(spearmanr(g.waste, g.resolve).statistic) for b, g in cell.groupby("dataset") if len(g) >= 3}
+    # demeaned by dataset (removes dataset difficulty and dataset waste level)
+    dm = cell.assign(w=cell.waste - cell.groupby("dataset").waste.transform("mean"),
+                     s=cell.resolve - cell.groupby("dataset").resolve.transform("mean"))
     out["waste_vs_resolve_across_configs"] = dict(
         pooled_spearman=float(pooled.statistic), pooled_p=float(pooled.pvalue), n_cells=len(cell),
-        within_benchmark_spearman=within, benchmark_demeaned_spearman=float(spearmanr(dm.w, dm.s).statistic))
+        within_dataset_spearman=within, dataset_demeaned_spearman=float(spearmanr(dm.w, dm.s).statistic))
     # portability: does a model's waste rank carry across benchmarks?
     port = {}
     for b1, b2 in combinations(sorted(frames), 2):
@@ -233,6 +240,10 @@ def agent_changes(frames, rng):
             elif x.scaffold != y.scaffold and (ex == ey or not ex or not ey):
                 kind = "scaffold"
                 lo, hi = x, y
+            elif x.scaffold == y.scaffold and ex == ey and x.dataset == y.dataset:
+                kind = "replicate"  # placebo: same model, scaffold and effort, independent leaderboard entries
+                # (ds-v4-pro-or differs in API provider, OpenRouter vs DeepSeek's own; reported as such)
+                lo, hi = x, y
             else:
                 continue
             seen.add((lo.dataset, lo.cfg, hi.dataset, hi.cfg, kind))
@@ -252,7 +263,7 @@ def agent_changes(frames, rng):
 
 def summarize_changes(ch):
     out = {}
-    for kind, g in list(ch.groupby("kind")) + [("all", ch)]:
+    for kind, g in list(ch.groupby("kind")) + [("all agent changes", ch[ch.kind != "replicate"])]:
         sig = (g.d_waste_lo > 0) | (g.d_waste_hi < 0)
         rho = spearmanr(g.d_waste, g.d_resolve) if len(g) >= 4 else None
         out[kind] = dict(pairs=len(g), share_waste_change_significant=float(sig.mean()),
@@ -326,7 +337,7 @@ def fig_components(VC, path):
 
 
 def fig_changes(ch, path, xlim=(-8, 8)):
-    fig, ax = plt.subplots(figsize=(6.4, 4.6))
+    fig, ax = plt.subplots(figsize=(6.4, 5.3))
     off = ch[(100 * ch.d_waste < xlim[0]) | (100 * ch.d_waste > xlim[1])]
     n_kind = ch.kind.value_counts()
     note = "Off scale (model upgrades):\n" + "\n".join(
@@ -335,7 +346,8 @@ def fig_changes(ch, path, xlim=(-8, 8)):
     if len(off):
         ax.text(0.02, 0.02, note, transform=ax.transAxes, fontsize=7.5, color=INK2, va="bottom")
     ch = ch.drop(off.index)
-    kinds = [("effort", "Effort level"), ("scaffold", "Scaffold / harness"), ("model upgrade", "Model upgrade")]
+    kinds = [("effort", "Effort level"), ("scaffold", "Scaffold / harness"), ("model upgrade", "Model upgrade"),
+             ("replicate", "Same agent, rerun (placebo)")]
     for j, (k, lab) in enumerate(kinds):
         g = ch[ch.kind == k]
         ax.errorbar(100 * g.d_waste, 100 * g.d_resolve, xerr=[100 * (g.d_waste - g.d_waste_lo), 100 * (g.d_waste_hi - g.d_waste)],
@@ -350,7 +362,7 @@ def fig_changes(ch, path, xlim=(-8, 8)):
     ax.tick_params(colors=INK2, labelsize=8.5)
     for s in ["top", "right"]:
         ax.spines[s].set_visible(False)
-    ax.legend(frameon=False, fontsize=8.5, loc="upper right")
+    ax.legend(frameon=False, fontsize=8.5, loc="upper center", bbox_to_anchor=(0.5, -0.13), ncol=2)
     ax.set_title("Changing the agent moves its waste", fontsize=11, color=INK, loc="left")
     fig.tight_layout()
     fig.savefig(path, dpi=200)

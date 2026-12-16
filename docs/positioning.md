@@ -41,7 +41,7 @@ and it is not the hard ones (see "Within one agent" below).
 |---|---|---|
 | Pooled monitors (2608.03222, 2605.06455, 2602.11619) | Waste/behaviour predicts failure (AUROC up to 0.94) | Pooled across agents, waste mostly identifies *which agent*, and weaker agents fail more. That is the source of their signal. |
 | Controlled null (2610.05572, 2610.35971) | Monitors are at chance within task; allocate across tasks instead | We agree at run level and replicate on their corpus (0.500 over 67k runs). We add *where* the signal goes: to the agent, where it is stable and actionable. |
-| Waste cost (2611.07238) | Waste varies more across tasks than models; no waste–success trade-off across models | **Does not replicate on coding benchmarks.** Pooled over 6 datasets and 71 configs, model explains 0.45 of waste variance and task 0.10, half of which is the benchmark. Waste and resolve rate are linked across configs (ρ = −0.69, p = 3e-11). |
+| Waste cost (2611.07238) | Waste varies more across tasks than models; no waste–success trade-off across models | **Does not replicate on coding benchmarks.** Pooled over 6 datasets (3 task families) and 71 configs, model explains 0.45 of waste variance and task 0.04. Waste and resolve rate are linked across configs (ρ = −0.69, p = 3e-11). |
 | Waste cost (2609.30725) | Three inefficient behaviours cost 7–23% | Complementary; their "Claude Code is least wasteful" is an agent-level fact. |
 
 ## Evidence (`scripts/agent_experiments.py`, `scripts/agent_level.py`, `results/agent_level/`)
@@ -104,12 +104,13 @@ Split tasks into a hard and an easy half by mean resolve rate:
 ### 4. The test against 2611.07238
 
 All six multi-attempt datasets are pooled, with benchmark as a factor (`benchmark_factor.json`).
-Share of variance explained:
+A benchmark is a task family: SWE-rebench Python, SWE-rebench multilingual or Terminal-Bench. A
+task run under two scaffolds counts once. Share of variance explained:
 
 | Factor | Waste | Pass/fail |
 |---|---|---|
-| Benchmark | 0.05 | 0.04 |
-| Task within benchmark | 0.05 | 0.44 |
+| Benchmark | 0.002 | 0.01 |
+| Task within benchmark | 0.03 | 0.41 |
 | Model | 0.45 | 0.09 |
 | Config | 0.56 | 0.11 |
 
@@ -132,6 +133,12 @@ Share of variance explained:
 | Effort level | 7 | 5 | ρ = −0.86 (p = 0.01; pairs share configs) |
 | Model upgrade, same scaffold | 10 | 8 | ρ = −0.37, n.s. |
 | Scaffold or harness, same model | 26 | 18 | ρ = −0.21, n.s. |
+| Placebo: same model, scaffold and effort, rerun | 2 | 1 | – |
+
+- The true replicate, two independent leaderboard runs of MiMo-V2.5-Pro, differs by 0.1 points of
+  waste (95% CI −0.8 to +0.5) and 0.2 points of resolve rate.
+- The other pair is DeepSeek V4 Pro through DeepSeek's API versus OpenRouter. It differs by 1.1
+  points [0.6, 1.8], so the serving provider counts as part of the agent.
 
 - Median |Δwaste| is 1.3 points. Within a pair, the change differs between hard and easy tasks by
   only 0.9 points.
@@ -152,6 +159,32 @@ Share of variance explained:
   Terminal-Bench.
 - **Effort ladder.** Its earlier headline (Opus 4.8, 7.7% → 1.2%) is step-weighted. Per-run means
   are 2.2% → 1.2%. Report both.
+
+## Review checks (2026-12-16)
+
+Run before drafting:
+1. **Benchmark grouping bug, fixed.** The first version treated each dataset as a benchmark. Vendor
+   CLIs share tasks with SWE-rebench, so each such task counted twice. Fixing it lowers the task
+   share of waste from 0.10 to 0.04 and the benchmark share from 0.05 to 0.002. The claim gets
+   stronger.
+2. **Length confound.** Waste rate correlates with log run length (r = 0.21–0.54). After removing
+   length, config still dominates task on SWE data (rank shares 0.43 vs 0.05 on SWE-rebench, 0.56 vs
+   0.06 multilingual).
+3. **Balanced subsets.** The variance-component subsets drop tasks with missing attempts.
+   - SWE-rebench keeps 99 of 110 tasks; the dropped ones look like the rest.
+   - Terminal-Bench keeps 60 of 89 (Terminus-2) and 65 of 89 (harnesses). The dropped tasks are
+     harder and waste more (Terminus-2: 36% vs 49% resolved, 12.0% vs 9.1% waste).
+   - So the Terminal-Bench components describe its easier tasks. The unbalanced R² over all tasks
+     (`agent_level.json`) gives the same picture: config 0.11, task 0.16.
+4. **Placebo.** Two independent runs of the same agent give the same waste (MiMo pair above).
+5. **Pass/fail is binary.** Its variance shares are on the 0/1 scale. On a latent (logit) scale
+   both config and task shares would be larger, but task would still dominate. This does not
+   change the comparison with waste.
+6. **Still not done:**
+   - The detector labels were checked by Claude, not a person (precision ≥0.95 for four detectors,
+     recall about 0.5). A human check of a sample remains open.
+   - Agent-change correlations use overlapping pairs and are descriptive.
+   - The effort result rests on one model family plus GPT-5.5.
 
 ## Paper structure (proposed)
 

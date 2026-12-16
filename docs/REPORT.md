@@ -767,9 +767,14 @@ What else holds:
 - **Reliability.** Split-half reliability of config waste is 0.98–0.99 on SWE data.
 - **Within one agent,** tasks explain 0.25–0.45 of waste variance (0.62–0.80 for pass/fail). Which
   tasks trigger waste differs by agent, so the shared task effect is small.
-- **Against 2611.07238** (pooled over six datasets with benchmark as a factor): model explains
-  0.45 of waste variance, benchmark 0.05 and task within benchmark 0.05. Across 71 configs, waste
-  and resolve rate are linked (ρ = −0.69).
+- **Against 2611.07238** (pooled over six datasets, with benchmark as a factor; a benchmark is a
+  task family): model explains 0.45 of waste variance, benchmark 0.002 and task within benchmark
+  0.03. Across 71 configs, waste and resolve rate are linked (ρ = −0.69).
+- **Placebo.** Two independent runs of the same agent (MiMo-V2.5-Pro, same scaffold) differ by 0.1
+  points of waste [−0.8, +0.5]. The same model through a different API provider (DeepSeek V4 Pro,
+  OpenRouter) differs by 1.1 points.
+- **Length control.** Removing log run length leaves config dominant (SWE-rebench rank shares 0.43
+  vs 0.05).
 - **Changing the agent moves its waste.** In 31 of 43 same-task config pairs (effort level, model
   upgrade or scaffold swap), waste changes significantly. Higher effort lowers waste and raises
   success (ρ = −0.86 over 7 pairs). Scaffold swaps move waste both ways, with no consistent link to

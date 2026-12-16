@@ -11,26 +11,26 @@
  "models": 35,
  "configs": 71,
  "waste_rate": {
-  "benchmark": 0.04841893172867262,
-  "task": 0.09823273113419062,
+  "benchmark": 0.0019644707070882728,
+  "task": 0.03591107602421728,
   "model": 0.45203659583054845,
   "config": 0.5644902757566963,
-  "task_within_benchmark": 0.049813799405518,
-  "model_within_benchmark": 0.5145215569177095
+  "task_within_benchmark": 0.03394660531712901,
+  "model_within_benchmark": 0.5558731097833505
  },
  "resolved": {
-  "benchmark": 0.038906805312415305,
-  "task": 0.47960281504414315,
+  "benchmark": 0.01383798231287714,
+  "task": 0.42268783872506044,
   "model": 0.08627820061694835,
   "config": 0.10725141410897843,
-  "task_within_benchmark": 0.44069600973172784,
-  "model_within_benchmark": 0.06695021487739494
+  "task_within_benchmark": 0.4088498564121833,
+  "model_within_benchmark": 0.09123977962875307
  },
  "waste_vs_resolve_across_configs": {
   "pooled_spearman": -0.6891238189697155,
   "pooled_p": 3.052862976857048e-11,
   "n_cells": 71,
-  "within_benchmark_spearman": {
+  "within_dataset_spearman": {
    "cli": -0.523809523809524,
    "cli_ml": -0.5,
    "rebench": -0.782263590191374,
@@ -38,7 +38,7 @@
    "tb2": -0.261904761904762,
    "tb2h": -0.45454545454545453
   },
-  "benchmark_demeaned_spearman": -0.696367340461599
+  "dataset_demeaned_spearman": -0.696367340461599
  },
  "model_waste_portability": {
   "rebench~rebench_ml": {

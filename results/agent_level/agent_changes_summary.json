@@ -19,6 +19,13 @@
    "p": 0.29305007529282234
   }
  },
+ "replicate": {
+  "pairs": 2,
+  "share_waste_change_significant": 0.5,
+  "median_abs_d_waste": 0.006494338991799652,
+  "median_abs_d_waste_hard_minus_easy": 0.008751756103882447,
+  "spearman_d_waste_vs_d_resolve": null
+ },
  "scaffold": {
   "pairs": 26,
   "share_waste_change_significant": 0.6923076923076923,
@@ -29,7 +36,7 @@
    "p": 0.29775968544177966
   }
  },
- "all": {
+ "all agent changes": {
   "pairs": 43,
   "share_waste_change_significant": 0.7209302325581395,
   "median_abs_d_waste": 0.01287451392835709,
