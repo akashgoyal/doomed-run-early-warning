@@ -14,7 +14,7 @@ text.
 | Longer runs succeed more often within task | **Replication.** Also found by 2604.02547. |
 | Waste is mostly a model trait (ρ = −0.84) | **Partly new, and in tension with 2611.07238**, which finds waste "varies more across tasks and agent settings than across models" and "no clear trade-off" with success across 6 models. Their measure differs: LLM-judged removable *tokens*, not wasted actions, across five benchmarks. |
 | Effort level moves waste and success together (Opus 4.8, low → xhigh) | **New as stated.** Complements 2610.34491, which finds higher effort overspends on tasks lower effort already solves. |
-| Waste as a stop rule beats a step cap at matched loss | **Needs a new control.** 2610.35971 shows that a learned stopping rule's gain over random restarts comes almost entirely from *between-task* allocation. 2610.05572 shows abort-only stopping is dominated by task-level allocation unless within-task AUROC reaches about 0.84–0.93. Our stop-rule gain must be decomposed into between- and within-task parts before it can be claimed. |
+| Waste as a stop rule beats a step cap at matched loss | **Dropped after the decomposition: the gain is between-task.** Original reasoning: 2610.35971 shows that a learned stopping rule's gain over random restarts comes almost entirely from *between-task* allocation. 2610.05572 shows abort-only stopping is dominated by task-level allocation unless within-task AUROC reaches about 0.84–0.93. Our stop-rule gain must be decomposed into between- and within-task parts before it can be claimed. |
 
 ## 1. Measuring waste and its cost (closest prior work)
 
@@ -143,5 +143,5 @@ text.
 4. **Two within-model results.** The effort ladder (Opus 4.8: low → xhigh cuts waste 7.7% → 1.2%
    and raises resolution 53.6% → 63.2%). A config-level link between capability and waste
    (ρ = −0.84), which contrasts with 2611.07238.
-5. **The stop rule.** Claimable only after a between-task vs within-task decomposition and a
-   comparison with pre-execution task allocation (the 2610.35971 and 2610.05572 critique).
+5. ~~The stop rule.~~ Decomposed on 2026-12-16 (`results/stop_decomposition.json`). The gain is
+   between-task, and pre-execution task skipping beats it, so it is dropped as a contribution.

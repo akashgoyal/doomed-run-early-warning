@@ -1,0 +1,195 @@
+"""Run the waste-intervention experiment on SWE-rebench Python tasks with mini-SWE-agent.
+
+Each job is (task, arm, run). The agent is `drw.interventions.WasteAwareAgent` with the stock
+mini-SWE-agent SWE-bench config (tool calls, step limit 250, 60 s per command). Arms differ only
+in `arm` ("control" logs detector flags; "intervene" changes what the model sees). The model is
+served by vLLM (OpenAI-compatible API) through litellm.
+
+Common random numbers: the sampling seed depends on (task, run) only, so both arms of a pair
+start from the same seed and stay identical until the first intervention, if serving is
+deterministic.
+
+Each finished job appends one JSON line to <out>/results.jsonl and writes the trajectory to
+<out>/trajs/<task>/<arm>-<run>.traj.json. Finished jobs are skipped on restart.
+
+Usage:
+  uv run python scripts/run_experiment.py --out runs/exp1 --tasks all --runs 5 \
+      --model hosted_vllm/openai/gpt-oss-20b --api-base http://localhost:8000/v1 --workers 8
+  # smoke test without an LLM (scripted actions, one task):
+  uv run python scripts/run_experiment.py --out runs/smoke --tasks tox-dev__tox-3904 --runs 1 --smoke
+"""
+from __future__ import annotations
+
+import argparse
+import concurrent.futures as cf
+import glob
+import hashlib
+import json
+import os
+import subprocess
+import sys
+import threading
+import time
+import traceback
+from pathlib import Path
+
+import pandas as pd
+import yaml
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT / "scripts"))
+
+import minisweagent  # noqa: E402
+from minisweagent.environments.docker import DockerEnvironment  # noqa: E402
+from minisweagent.models import get_model  # noqa: E402
+
+from drw.interventions import WasteAwareAgent  # noqa: E402
+from drw.rebench_eval import evaluate  # noqa: E402
+
+CONFIG = Path(minisweagent.__file__).parent / "config" / "benchmarks" / "swebench.yaml"
+LOCK = threading.Lock()
+
+
+def load_tasks(data: str) -> pd.DataFrame:
+    t = pd.concat([pd.read_parquet(f) for f in glob.glob(os.path.join(data, "rebench_tasks", "*.parquet"))])
+    t = t.drop_duplicates("instance_id").set_index("instance_id")
+    ids = sorted(set(pd.read_parquet(os.path.join(data, "rebench_runs.parquet")).instance_id))
+    return t.loc[ids]
+
+
+def seed_of(task: str, run: int) -> int:
+    return int(hashlib.sha256(f"{task}:{run}".encode()).hexdigest(), 16) % (2**31)
+
+
+def pull(image: str, tries: int = 6):
+    for k in range(tries):
+        r = subprocess.run(["docker", "pull", "-q", image], capture_output=True, text=True)
+        if r.returncode == 0:
+            return
+        wait = 60 * (k + 1) if "429" in r.stderr or "Too Many Requests" in r.stderr else 10 * (k + 1)
+        time.sleep(wait)
+    raise RuntimeError(f"docker pull failed for {image}: {r.stderr[-300:]}")
+
+
+def smoke_model(task: dict):
+    """Scripted run: read a file twice (the second read is an exact repeat), apply the gold patch, submit."""
+    from minisweagent.models.test_models import DeterministicModel, make_toolcall_output
+
+    f = task["patch"].split("diff --git a/")[1].split()[0]
+    cmds = [f"head -n 40 {f}", f"head -n 40 {f}", "cat <<'EOF' > /tmp/gold.patch\n" + task["patch"] + "EOF\ngit apply /tmp/gold.patch && git status --short",
+            "echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT && git add -A && git diff --cached -- . ':(exclude)*.orig'"]
+    outs = []
+    for i, c in enumerate(cmds):
+        tc = [{"id": f"call_{i}", "type": "function", "function": {"name": "bash", "arguments": json.dumps({"command": c})}}]
+        outs.append(make_toolcall_output(f"step {i}", tc, [{"command": c, "tool_call_id": f"call_{i}"}]))
+    return DeterministicModel(outputs=outs, model_name="smoke", cost_per_call=0.0)
+
+
+def run_job(task_id: str, task: dict, arm: str, run: int, args, config: dict) -> dict:
+    out = Path(args.out)
+    traj = out / "trajs" / task_id / f"{arm}-{run}.traj.json"
+    agent_cfg = {**config["agent"], "arm": arm, "output_path": traj, "cost_limit": 0}
+    env_cfg = {k: v for k, v in config["environment"].items() if k != "environment_class"}
+    env = DockerEnvironment(image=task["docker_image"], **env_cfg)
+    if args.smoke:
+        model = smoke_model(task)
+    else:
+        mcfg = dict(config["model"])
+        mcfg.update(model_name=args.model, cost_tracking="ignore_errors")
+        mk = dict(mcfg.get("model_kwargs") or {})
+        mk.update(api_base=args.api_base, seed=seed_of(task_id, run), temperature=args.temperature)
+        mk.pop("parallel_tool_calls", None) if args.no_parallel_tools else None
+        mcfg["model_kwargs"] = mk
+        model = get_model(config=mcfg)
+    t0 = time.time()
+    agent, info, err = None, {}, ""
+    try:
+        agent = WasteAwareAgent(model, env, **agent_cfg)
+        info = agent.run(task["problem_statement"])
+    except Exception as e:  # noqa: BLE001
+        err = f"{type(e).__name__}: {e}\n{traceback.format_exc()[-1500:]}"
+    finally:
+        try:
+            env.cleanup()
+        except Exception:  # noqa: BLE001
+            pass
+    patch = info.get("submission") or ""
+    ev = evaluate(task, patch) if patch.strip() else dict(resolved=False, error="empty submission")
+    msgs = agent.messages if agent else []
+    usage = [m.get("extra", {}).get("response", {}).get("usage") or {} for m in msgs if m.get("role") == "assistant"]
+    drw = [m.get("extra", {}).get("drw") for m in msgs if m.get("extra", {}).get("drw")]
+    return dict(task=task_id, arm=arm, run=run, seed=seed_of(task_id, run), resolved=bool(ev.get("resolved")),
+                exit_status=info.get("exit_status", "") or ("Error" if err else ""), error=err or ev.get("error", ""),
+                n_calls=agent.n_calls if agent else 0, n_steps=len(drw),
+                n_wasted=sum(bool(d["flags"]) and d["flags"] != ["redundant_view_pf"] for d in drw),
+                n_intervened=sum(bool(d.get("intervention")) for d in drw),
+                prompt_tokens=sum(u.get("prompt_tokens") or 0 for u in usage),
+                completion_tokens=sum(u.get("completion_tokens") or 0 for u in usage),
+                true_obs_chars=sum(d.get("true_chars", 0) for d in drw),
+                shown_obs_chars=sum(d.get("shown_chars", 0) for d in drw),
+                f2p=f"{ev.get('f2p_passed')}/{ev.get('f2p_total')}", wall_s=round(time.time() - t0, 1))
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--data", default=str(ROOT / "data"))
+    ap.add_argument("--tasks", default="all", help="'all', 'dev', 'test', a comma list, or @file")
+    ap.add_argument("--limit-tasks", type=int, default=0)
+    ap.add_argument("--arms", default="control,intervene")
+    ap.add_argument("--runs", type=int, default=5)
+    ap.add_argument("--model", default="hosted_vllm/openai/gpt-oss-20b")
+    ap.add_argument("--api-base", default="http://localhost:8000/v1")
+    ap.add_argument("--temperature", type=float, default=1.0)
+    ap.add_argument("--workers", type=int, default=8)
+    ap.add_argument("--no-parallel-tools", action="store_true")
+    ap.add_argument("--prune-images", action="store_true", help="remove a task's image once its jobs are done")
+    ap.add_argument("--smoke", action="store_true")
+    args = ap.parse_args()
+
+    from analyze import split_of
+    tasks = load_tasks(args.data)
+    if args.tasks in ("dev", "test"):
+        ids = [i for i in tasks.index if split_of(i) == args.tasks]
+    elif args.tasks == "all":
+        ids = list(tasks.index)
+    elif args.tasks.startswith("@"):
+        ids = [x.strip() for x in open(args.tasks[1:]) if x.strip()]
+    else:
+        ids = args.tasks.split(",")
+    if args.limit_tasks:
+        ids = ids[: args.limit_tasks]
+    config = yaml.safe_load(CONFIG.read_text())
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    res_path = out / "results.jsonl"
+    done = set()
+    if res_path.exists():
+        for line in res_path.read_text().splitlines():
+            r = json.loads(line)
+            done.add((r["task"], r["arm"], r["run"]))
+    (out / "run_config.json").write_text(json.dumps(dict(vars(args), mini_swe_agent=minisweagent.__version__,
+                                                         n_tasks=len(ids)), indent=1))
+
+    def do_task(tid):
+        task = tasks.loc[tid].to_dict()
+        jobs = [(a, r) for r in range(args.runs) for a in args.arms.split(",") if (tid, a, r) not in done]
+        if not jobs:
+            return
+        pull(task["docker_image"])
+        for a, r in jobs:
+            row = run_job(tid, task, a, r, args, config)
+            with LOCK:
+                with open(res_path, "a") as f:
+                    f.write(json.dumps(row) + "\n")
+            print(json.dumps(row)[:300], flush=True)
+        if args.prune_images:
+            subprocess.run(["docker", "rmi", "-f", task["docker_image"]], capture_output=True)
+
+    with cf.ThreadPoolExecutor(args.workers) as ex:
+        list(ex.map(do_task, ids))
+
+
+if __name__ == "__main__":
+    main()

@@ -43,17 +43,35 @@
   replicates 2610.05572 and 2610.35971. The stop-rule claim needs a between/within-task
   decomposition.
 
+- Stop-rule decomposition (`scripts/stop_decomposition.py`): the gain over a step cap is mostly
+  between-task; within-task about +1 point, n.s. everywhere; pre-execution skipping saves 25–36%
+  of compute at 1% loss. It also found an interpolation bug: the multilingual +5.9 at 1% was an
+  artifact. Fixed in all stop-rule scripts via `analyze.matched_saving`; only stop-rule numbers
+  changed.
+- Methods groundwork:
+  - Interventions in `src/drw/interventions.py` (exact-repeat collapse, per-file re-read
+    compression, repeated-error nudge).
+  - Offline replay: 4.9% of input context removed if behaviour were unchanged; up to 22.7% for
+    loop-prone models.
+  - SWE-rebench scorer `src/drw/rebench_eval.py`: 36/36 agreement with published outcomes,
+    excluding one task that needs internet.
+  - Runner `scripts/run_experiment.py`: smoke-tested end to end, with a scripted model and with
+    litellm against a mock server.
+  - Analysis script and pre-registration (`docs/methods_plan.md`).
+
 ## Headline
 Waste is common (8–9% of actions, 5–8% of spend directly) and mostly a model trait (ρ = −0.84 across
 28 SWE-rebench configs). Among a model's own 5 attempts at a task, waste does not predict which
 one fails (AUROC 0.52 [0.50, 0.54]; early warning ≈ 0.50). Only format errors carry some
-within-model signal. As a stop rule, waste beats a step cap by 3.5–3.9 points of compute at 1–2% of
-resolved runs lost (lower CI bound 0.6–1.2). The null holds for vendor agent CLIs too, which
-waste less, mostly in a few runaway loops.
+within-model signal. The waste stop rule's small gain over a step cap is between-task (the
+within-task part is about 1 point, n.s.); skipping predicted-to-fail tasks before running saves
+far more. The null holds for vendor agent CLIs too, which waste less, mostly in a few runaway
+loops. The paper now goes the methods route: detector-triggered interventions, pre-registered in
+`docs/methods_plan.md`, with code and scorer built and tested. It waits on a GPU.
 
 ## Open / next
 - Human spot-check of both Claude label sets; if confirmed, adopt per-file redundancy and drop
   overflow in the main definition (conclusions unchanged either way).
-- Interventions (format-error feedback, collapsing repeated outputs) need a GPU for live runs.
-- Stop-rule decomposition into between-task and within-task gain, against pre-execution task
-  allocation (needed after the literature check).
+- **Blocked on a GPU:** the pilot and then the confirmatory intervention run (`docs/gpu_runbook.md`).
+  Needs one ≥40 GB GPU with Docker and a Docker Hub login.
+- After Experiment 1: Experiment 2 (keep state on restart vs continue).

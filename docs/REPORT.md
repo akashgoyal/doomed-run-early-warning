@@ -47,13 +47,21 @@ numbers come from the JSON/CSV files in `results/`, produced by the scripts in `
    1.25 per SD on SWE-rebench, 2.1 on the SWE-bench repeats, but none on multilingual). Exact repeats, redundant reads and repeated errors
    carry none. **Within the same model and task, longer runs succeed more often** (odds ratio
    0.63–0.72 per SD). So "this run is dragging on" is not a failure signal either.
-5. **As a stop rule, waste beats a plain step cap at low loss.** On SWE-rebench test tasks, at 1–2% of
-   resolved runs lost it saves **+3.5 to +3.9 more points of compute** (95% CI lower bounds +1.2 and
-   +0.6). Multilingual gives +5.9 [+2.7, +8.7] at 1%, and SWE-bench +2.1 [+0.1, +3.9] at 2%. The gain
-   is consistent only at the lowest loss levels. Measured on pass@5 (does some attempt
-   still solve the task), the gain is significant only for multilingual at 0.5% loss (+5.8 [+1.0, +7.8]). The rule works by cutting runs that pile up
-   waste, which a length cap also catches eventually but later. Agent CLIs on Python show the
-   largest gain (+10.3 [+4.1, +16.8] at 2%), driven by runaway loops; CLIs on multilingual show none.
+5. **The waste stop rule is not a useful method.** Against a plain step cap at matched loss it
+   saves a little more compute:
+   - SWE-rebench: +3.3 [+1.0, +7.0] points at 1% of resolved runs lost.
+   - SWE-bench: +2.1 [+0.1, +3.9] at 2%.
+   - Python CLIs: +10.5 [+4.1, +16.8] at 2%, from runaway loops.
+   - Multilingual and multilingual CLIs: no gain.
+
+   A decomposition (`scripts/stop_decomposition.py`) shows the gain is almost entirely
+   **between-task**. Shuffling each run's stop point among its 5 attempts keeps most of the gain;
+   the within-task part is about +1 point and never significant. Skipping predicted-to-fail
+   (config, task) pairs *before* running saves 25–36% of compute at 1% loss, far more than any stop
+   rule (2–9%). This confirms the critique in arXiv 2610.35971 and 2610.05572.
+   - *Correction:* an earlier version reported +5.9 [+2.7, +8.7] for multilingual at 1% loss. That
+     was an interpolation artifact: the coarsest rule already lost 2.6% of resolved runs, and the
+     code silently extrapolated. It is now fixed in all stop-rule scripts.
 
 This replicates the pattern in recent failure-prediction work (arXiv 2610.05572, 2610.35971):
 signals that look predictive across runs fall to chance once task difficulty and model strength are
@@ -70,10 +78,9 @@ held fixed. A full-text literature check (`docs/related_work.md`) changes what w
   - The effort ladder: Opus 4.8 wastes less and solves more at higher effort.
   - A strong capability–waste link across configs (ρ = −0.84). This contrasts with 2611.07238,
     which sees no clear waste–success trade-off across 6 models.
-- **The stop-rule result is provisional.** 2610.35971 shows such gains can come entirely from
-  between-task allocation, and that continuing a run usually beats restarting it. Our gain over a
-  step cap needs the same between/within-task decomposition and a comparison with pre-execution
-  task allocation.
+- **The stop rule does not survive.** As 2610.35971 found for learned monitors, its gain over a
+  step cap is between-task allocation, and pre-execution task skipping beats it by 13–30 points of
+  compute (see "Where the stop rule's gain comes from").
 
 ## Data
 
@@ -356,11 +363,11 @@ Caveat: the simulation counts tokens only. A stopped run could have been retried
 
 | Matched loss | Difference | 95% CI |
 |---|---|---|
-| 1% of resolved runs | +3.5 pts | [+1.2, +7.4] |
-| 2% of resolved runs | +3.9 pts | [+0.6, +7.5] |
-| 3% of resolved runs | +3.5 pts | [−0.8, +7.1] |
-| 0.5% of pass@5 | +1.8 pts | [−2.0, +9.3] |
-| 1% of pass@5 | +4.7 pts | [−1.6, +9.0] |
+| 1% of resolved runs | +3.3 pts | [+1.0, +7.0] |
+| 2% of resolved runs | +3.9 pts | [+0.3, +7.5] |
+| 3% of resolved runs | +3.5 pts | [−1.3, +7.1] |
+| 0.5% of pass@5 | +2.8 pts | [−1.8, +9.1] |
+| 1% of pass@5 | +4.6 pts | [−1.3, +8.9] |
 
 ![rebench stop rule](../results/fig_rebench_stop_rule.png)
 
@@ -411,10 +418,13 @@ Caveat: the simulation counts tokens only. A stopped run could have been retried
 
 | Matched loss | Difference | 95% CI |
 |---|---|---|
-| 1% of resolved runs | +5.9 pts | [+2.7, +8.7] |
-| 2% of resolved runs | +2.7 pts | [−1.3, +7.0] |
-| 0.5% of pass@5 | +5.8 pts | [+1.0, +7.8] |
-| 2% of pass@5 | −1.3 pts | [−8.4, +2.4] |
+| 1% of resolved runs | +0.5 pts | [−2.2, +4.2] |
+| 2% of resolved runs | +0.8 pts | [−3.9, +5.2] |
+| 0.5% of pass@5 | −1.0 pts | [−6.3, +2.4] |
+| 2% of pass@5 | −4.4 pts | [−10.0, +0.8] |
+
+  (Corrected. The earlier +5.9 [+2.7, +8.7] at 1% was an interpolation artifact; see Bottom
+  line 5.)
 
 ### Replication 3: agentic CLIs (Claude Code, Codex CLI, Cursor CLI, Junie)
 - **Data:** the same SWE-rebench release, but the vendors' own agent CLIs instead of the common
@@ -488,17 +498,49 @@ Caveat: the simulation counts tokens only. A stopped run could have been retried
 
 | Matched loss | Python | Multilingual |
 |---|---|---|
-| 1% of resolved runs | +6.7 pts [+1.8, +15.2] | −3.6 pts [−12.0, +2.8] |
-| 2% of resolved runs | +10.3 pts [+4.1, +16.8] | −2.4 pts [−11.4, +4.6] |
-| 1% of pass@5 | +18.8 pts [+0.4, +26.3] | +18.4 pts [−11.3, +30.8] |
+| 1% of resolved runs | +6.8 pts [+1.8, +15.1] | −5.3 pts [−15.5, +2.4] |
+| 2% of resolved runs | +10.5 pts [+4.1, +16.8] | −3.2 pts [−12.9, +4.4] |
+| 1% of pass@5 | +17.8 pts [+0.2, +24.6] | +3.0 pts [−11.2, +18.8] |
 
-  On Python, the rule saves 13.8% of compute at 2% of resolved runs lost, against 3.5% for a cap.
+  On Python, the rule saves 13.8% of compute at 2% of resolved runs lost, against 3.3% for a cap.
   The rule pays off where waste comes in runaway loops that a cap cuts only late. On multilingual,
   with fewer configs and long, legitimately busy Cursor and Claude Code runs, it does not beat a
   cap.
 
 ![cli same model](../results/fig_cli_same_model.png)
 ![cli stop rule](../results/fig_cli_stop_rule.png)
+
+### Where the stop rule's gain comes from
+
+`scripts/stop_decomposition.py` (`results/stop_decomposition.json`) works on test tasks at matched
+shares of resolved runs lost, with 500 task-bootstrap replicates. It compares:
+- the waste rule;
+- the same rule with its stop points **shuffled among the 5 attempts of each (config, task)**. This
+  keeps everything the rule knows about the group and removes any within-group link to the
+  outcome;
+- a plain step cap;
+- two **pre-execution** policies that skip whole runs:
+  - *skip_task* predicts failure from the task's resolve rate under the other configs and the
+    config's resolve rate on dev tasks. It is deployable on a leaderboard-style setup.
+  - *skip_oracle* uses the run's siblings' outcomes. It is not deployable.
+
+Compute saved at 1% of resolved runs lost (points):
+
+| Dataset | Waste rule | Step cap | Gain over cap | Between-task part | Within-task part | Pre-execution skip (deployable) |
+|---|---|---|---|---|---|---|
+| SWE-rebench Python | 6.7 | 3.4 | +3.3 [+0.2, +6.9] | +2.0 [−0.6, +6.0] | +1.2 [−0.2, +2.9] | **36.1** |
+| SWE-rebench multilingual | 4.6 | 4.1 | +0.5 [−2.1, +4.6] | −0.6 [−3.4, +4.0] | +1.1 [−1.6, +3.1] | **24.6** |
+| CLIs Python | 8.6 | 1.8 | +6.8 [+1.6, +14.4] | +5.6 [+0.6, +13.8] | +1.2 [−1.2, +3.8] | **25.8** |
+| CLIs multilingual | 1.9 | 7.2 | −5.3 [−16.0, +2.6] | −4.9 [−17.1, +4.0] | −0.4 [−11.2, +8.5] | **25.3** |
+
+- The within-task part is at most about 1.5 points at every loss level and on every dataset, and
+  its CI always includes zero.
+- Pre-execution skipping beats the waste rule by 13–30 points. The difference is significant on
+  both SWE-rebench sets; on the CLIs the CI upper bound is near zero.
+
+This is the pattern arXiv 2610.35971 reports for learned stopping monitors. **Waste as a stop
+signal mostly identifies hard (config, task) pairs, which can be found more cheaply before running
+anything.**
 
 ### Reading the four together
 Across four datasets (including vendor CLIs that waste far less than the common scaffold), run-to-run variation in waste within one model says little about which
@@ -569,14 +611,15 @@ uv run python scripts/build_redundancy_pf.py data/raw data/raw_rebench data
 uv run python scripts/sample_cli_labelling.py data/raw data/raw_rebench results/labelling_cli
 uv run python scripts/score_cli_labels.py
 uv run python scripts/waste_sensitivity.py
+# stop-rule decomposition and intervention groundwork
+uv run python scripts/stop_decomposition.py data results
+uv run python scripts/replay_interventions.py data/raw_rebench results --check
+uv run python scripts/validate_rebench_eval.py data results 6 4   # needs Docker
 ```
 
 ## Suggested next steps
 
 1. Have a human spot-check both label sets. If it confirms them, adopt the per-file redundancy
    rule and drop overflow from the main waste definition (neither changes the conclusions).
-2. Decompose the stop-rule gain into between-task and within-task parts and compare it with
-   pre-execution task allocation (the 2610.35971 and 2610.05572 critique). This is needed before
-   the stop rule can be claimed.
-3. Test whether *interventions* (feed format errors back with an example; collapse repeated
-   outputs) cut waste cost without lowering resolve rate.
+2. Run the pre-registered intervention experiment (`docs/methods_plan.md`, runbook in
+   `docs/gpu_runbook.md`). The code and scorer are built and tested; it needs one GPU.

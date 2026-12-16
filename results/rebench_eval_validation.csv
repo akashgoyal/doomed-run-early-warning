@@ -1,0 +1,101 @@
+instance_id,source,published,ours,error,f2p,p2p
+vprusso__toqito-1538,gold,1,0,"container: Unable to find image 'swerebench/sweb.eval.x86_64.vprusso_1776_toqito-1538:latest' locally
+docker: Error response from daemon: unknown: failed to resolve reference ""docker.io/swerebench/sweb.eval.x86_64.vprusso_1776_toqito-1538:latest"": unexpected status from HEAD request to https://registry-1.docker.io/v2/swerebench/sweb.eval.x86_64.vprusso_1776_toqito-1538/manifests/latest: 429 Too Many Requests
+
+Run 'docker run --help' for more information
+",None/None,None/None
+vprusso__toqito-1538,empty,0,0,"container: Unable to find image 'swerebench/sweb.eval.x86_64.vprusso_1776_toqito-1538:latest' locally
+docker: Error response from daemon: unknown: failed to resolve reference ""docker.io/swerebench/sweb.eval.x86_64.vprusso_1776_toqito-1538:latest"": unexpected status from HEAD request to https://registry-1.docker.io/v2/swerebench/sweb.eval.x86_64.vprusso_1776_toqito-1538/manifests/latest: 429 Too Many Requests
+
+Run 'docker run --help' for more information
+",None/None,None/None
+vprusso__toqito-1538,swelike-py/qwen-36-27b,0,0,"container: Unable to find image 'swerebench/sweb.eval.x86_64.vprusso_1776_toqito-1538:latest' locally
+docker: Error response from daemon: unknown: failed to resolve reference ""docker.io/swerebench/sweb.eval.x86_64.vprusso_1776_toqito-1538:latest"": unexpected status from HEAD request to https://registry-1.docker.io/v2/swerebench/sweb.eval.x86_64.vprusso_1776_toqito-1538/manifests/latest: 429 Too Many Requests
+
+Run 'docker run --help' for more information
+",None/None,None/None
+vprusso__toqito-1538,swelike-py/qwen-36-moe-35b,0,0,"container: Unable to find image 'swerebench/sweb.eval.x86_64.vprusso_1776_toqito-1538:latest' locally
+docker: Error response from daemon: unknown: failed to resolve reference ""docker.io/swerebench/sweb.eval.x86_64.vprusso_1776_toqito-1538:latest"": unexpected status from HEAD request to https://registry-1.docker.io/v2/swerebench/sweb.eval.x86_64.vprusso_1776_toqito-1538/manifests/latest: 429 Too Many Requests
+
+Run 'docker run --help' for more information
+",None/None,None/None
+vprusso__toqito-1538,junie/claude-opus-4-8,0,0,"container: Unable to find image 'swerebench/sweb.eval.x86_64.vprusso_1776_toqito-1538:latest' locally
+docker: Error response from daemon: unknown: failed to resolve reference ""docker.io/swerebench/sweb.eval.x86_64.vprusso_1776_toqito-1538:latest"": unexpected status from HEAD request to https://registry-1.docker.io/v2/swerebench/sweb.eval.x86_64.vprusso_1776_toqito-1538/manifests/latest: 429 Too Many Requests
+
+Run 'docker run --help' for more information
+",None/None,None/None
+vprusso__toqito-1538,junie/claude-opus-4-8,0,0,"container: Unable to find image 'swerebench/sweb.eval.x86_64.vprusso_1776_toqito-1538:latest' locally
+docker: Error response from daemon: unknown: failed to resolve reference ""docker.io/swerebench/sweb.eval.x86_64.vprusso_1776_toqito-1538:latest"": unexpected status from HEAD request to https://registry-1.docker.io/v2/swerebench/sweb.eval.x86_64.vprusso_1776_toqito-1538/manifests/latest: 429 Too Many Requests
+
+Run 'docker run --help' for more information
+",None/None,None/None
+vprusso__toqito-1538,codex-cli/gpt-5.5,1,0,"container: Unable to find image 'swerebench/sweb.eval.x86_64.vprusso_1776_toqito-1538:latest' locally
+docker: Error response from daemon: unknown: failed to resolve reference ""docker.io/swerebench/sweb.eval.x86_64.vprusso_1776_toqito-1538:latest"": unexpected status from HEAD request to https://registry-1.docker.io/v2/swerebench/sweb.eval.x86_64.vprusso_1776_toqito-1538/manifests/latest: 429 Too Many Requests
+
+Run 'docker run --help' for more information
+",None/None,None/None
+vprusso__toqito-1538,swelike-py/claude-opus-4-8-xhigh-tools-2026,1,0,"container: Unable to find image 'swerebench/sweb.eval.x86_64.vprusso_1776_toqito-1538:latest' locally
+docker: Error response from daemon: unknown: failed to resolve reference ""docker.io/swerebench/sweb.eval.x86_64.vprusso_1776_toqito-1538:latest"": unexpected status from HEAD request to https://registry-1.docker.io/v2/swerebench/sweb.eval.x86_64.vprusso_1776_toqito-1538/manifests/latest: 429 Too Many Requests
+
+Run 'docker run --help' for more information
+",None/None,None/None
+vprusso__toqito-1538,swelike-py/gpt-55-2026-04-23-xhigh-tools-2026,1,0,"container: Unable to find image 'swerebench/sweb.eval.x86_64.vprusso_1776_toqito-1538:latest' locally
+docker: Error response from daemon: unknown: failed to resolve reference ""docker.io/swerebench/sweb.eval.x86_64.vprusso_1776_toqito-1538:latest"": unexpected status from HEAD request to https://registry-1.docker.io/v2/swerebench/sweb.eval.x86_64.vprusso_1776_toqito-1538/manifests/latest: 429 Too Many Requests
+
+Run 'docker run --help' for more information
+",None/None,None/None
+vprusso__toqito-1538,swelike-py/minimax-m3-tools-2026,1,0,"container: Unable to find image 'swerebench/sweb.eval.x86_64.vprusso_1776_toqito-1538:latest' locally
+docker: Error response from daemon: unknown: failed to resolve reference ""docker.io/swerebench/sweb.eval.x86_64.vprusso_1776_toqito-1538:latest"": unexpected status from HEAD request to https://registry-1.docker.io/v2/swerebench/sweb.eval.x86_64.vprusso_1776_toqito-1538/manifests/latest: 429 Too Many Requests
+
+Run 'docker run --help' for more information
+",None/None,None/None
+ultraplot__ultraplot-696,gold,1,1,,2/2,49/49
+ultraplot__ultraplot-696,empty,0,0,,0/2,49/49
+ultraplot__ultraplot-696,swelike-py/glm-47-tools-no-demo,0,0,,0/2,49/49
+ultraplot__ultraplot-696,swelike-py/deepseek-v32-tools-no-demo,0,0,,0/2,49/49
+ultraplot__ultraplot-696,swelike-py/deepseek-v32-tools-no-demo,0,0,,0/2,49/49
+ultraplot__ultraplot-696,swelike-py/laguna-m1-tools-no-demo,0,0,,0/2,49/49
+ultraplot__ultraplot-696,swelike-py/claude-opus-4-8-xhigh-tools-2026,1,1,,2/2,49/49
+ultraplot__ultraplot-696,claude-code-cli/claude-opus-4-7,1,1,,2/2,49/49
+ultraplot__ultraplot-696,swelike-py/claude-opus-4-6-tools-2026,1,1,,2/2,49/49
+ultraplot__ultraplot-696,junie/claude-opus-4-8,1,1,,2/2,49/49
+apache__iceberg-python-3295,gold,1,1,,7/7,164/164
+apache__iceberg-python-3295,empty,0,0,,0/7,164/164
+apache__iceberg-python-3295,swelike-py/minimax-m3-tools-2026,0,0,,7/7,162/164
+apache__iceberg-python-3295,swelike-py/gemma-4-31B,0,0,,5/7,164/164
+apache__iceberg-python-3295,swelike-py/gpt-54-2026-03-05-medium-tools-2026,0,0,,7/7,162/164
+apache__iceberg-python-3295,swelike-py/claude-opus-4-8-tools-2026,0,0,,7/7,162/164
+apache__iceberg-python-3295,junie/claude-opus-4-8,1,1,,7/7,164/164
+apache__iceberg-python-3295,claude-code-cli/claude-opus-4-8/effort-high,1,1,,7/7,164/164
+apache__iceberg-python-3295,claude-code-cli/claude-opus-4-7,1,1,,7/7,164/164
+apache__iceberg-python-3295,swelike-py/claude-opus-4-8-xhigh-tools-2026,1,1,,7/7,164/164
+alibaba__opensandbox-816,gold,1,1,,1/1,108/108
+alibaba__opensandbox-816,empty,0,0,,0/1,108/108
+alibaba__opensandbox-816,swelike-py/claude-opus-5-high-tools-2026,0,0,,0/1,108/108
+alibaba__opensandbox-816,claude-code-cli/claude-opus-4-7,0,0,,0/1,108/108
+alibaba__opensandbox-816,swelike-py/claude-opus-4-7-tools-2026,0,0,,0/1,108/108
+alibaba__opensandbox-816,swelike-py/claude-opus-4-6-tools-2026,0,0,,0/1,108/108
+alibaba__opensandbox-816,swelike-py/glm-47-tools-no-demo,1,1,,1/1,108/108
+alibaba__opensandbox-816,swelike-py/qwen-36-moe-35b,1,1,,1/1,108/108
+alibaba__opensandbox-816,swelike-py/deepseek-v4-flash,1,1,,1/1,108/108
+alibaba__opensandbox-816,claude-code-cli/claude-opus-4-8/effort-low,1,1,,1/1,108/108
+sqlfluff__sqlfluff-7617,gold,1,1,,1/1,30/30
+sqlfluff__sqlfluff-7617,empty,0,0,,0/1,30/30
+sqlfluff__sqlfluff-7617,swelike-py/deepseek-v4-pro-tools-no-demo,0,0,,0/1,30/30
+sqlfluff__sqlfluff-7617,junie/claude-opus-4-8,0,0,,0/1,30/30
+sqlfluff__sqlfluff-7617,swelike-py/gemini-31-pro-preview-tools,0,0,,0/1,30/30
+sqlfluff__sqlfluff-7617,swelike-py/gemma-4-31B,0,0,,0/1,30/30
+sqlfluff__sqlfluff-7617,swelike-py/gpt-54-2026-03-05-medium-tools-2026,1,1,,1/1,30/30
+sqlfluff__sqlfluff-7617,swelike-py/glm-52-fix,1,1,,1/1,30/30
+sqlfluff__sqlfluff-7617,cursor-cli/composer-2.5,1,1,,1/1,30/30
+sqlfluff__sqlfluff-7617,swelike-py/claude-opus-5-high-tools-2026,1,1,,1/1,30/30
+reframe-hpc__reframe-3660_interface,gold,1,0,,1/1,143/149
+reframe-hpc__reframe-3660_interface,empty,0,0,,0/1,143/149
+reframe-hpc__reframe-3660_interface,swelike-py/qwen35-397b-a17b-tools-no-demo,0,0,,0/1,143/149
+reframe-hpc__reframe-3660_interface,swelike-py/qwen-36-moe-35b,0,0,,0/1,143/149
+reframe-hpc__reframe-3660_interface,claude-code-cli/claude-opus-4-8/effort-low,0,0,,0/1,143/149
+reframe-hpc__reframe-3660_interface,claude-code-cli/claude-opus-4-8/effort-low,0,0,,0/1,143/149
+reframe-hpc__reframe-3660_interface,swelike-py/gpt-55-2026-04-23-xhigh-tools-2026,1,0,,1/1,143/149
+reframe-hpc__reframe-3660_interface,swelike-py/claude-opus-4-7-tools-2026,1,0,,1/1,143/149
+reframe-hpc__reframe-3660_interface,swelike-py/laguna-m1-tools-no-demo,1,0,,1/1,143/149
+reframe-hpc__reframe-3660_interface,junie/claude-opus-4-8,1,0,,1/1,143/149

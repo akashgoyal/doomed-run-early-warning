@@ -40,6 +40,28 @@ def split_of(iid: str) -> str:
     return "test" if h % 10 < 3 else "dev"
 
 
+STOP_M = [1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 25, 30, 40, 50, 75, 100]
+STOP_CAPS = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 125, 150, 175, 200, 250, 300, 400]
+
+
+def matched_saving(lost, saved, target):
+    """Compute saved by a family of stop rules at a given share of resolved runs lost.
+
+    Adds the never-stop point (0, 0), keeps the best saving reachable at or below each loss level
+    (upper envelope) and interpolates linearly (a mix of two thresholds). Returns NaN when the
+    curve does not reach the target, instead of extrapolating: an earlier version clamped to the
+    curve's end point, which overstated savings when the coarsest rule already lost more than
+    the target.
+    """
+    x = np.concatenate([[0.0], np.asarray(lost, float)])
+    y = np.concatenate([[0.0], np.asarray(saved, float)])
+    o = np.argsort(x, kind="stable")
+    x, y = x[o], np.maximum.accumulate(y[o])
+    if target > x.max():
+        return float("nan")
+    return float(np.interp(target, x, y))
+
+
 def same_task_auroc(df, score_col, label_col="failed", group="instance_id"):
     num = 0.0
     den = 0

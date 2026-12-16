@@ -1,0 +1,58 @@
+{
+ "tasks": [
+  "vprusso__toqito-1538",
+  "ultraplot__ultraplot-696",
+  "apache__iceberg-python-3295",
+  "alibaba__opensandbox-816",
+  "sqlfluff__sqlfluff-7617",
+  "reframe-hpc__reframe-3660_interface"
+ ],
+ "published_patches": 48,
+ "agree": 40,
+ "gold_resolved": 4,
+ "empty_resolved": 0,
+ "disagreements": [
+  {
+   "instance_id": "reframe-hpc__reframe-3660_interface",
+   "source": "swelike-py/gpt-55-2026-04-23-xhigh-tools-2026",
+   "published": 1,
+   "ours": 0,
+   "error": "",
+   "f2p": "1/1",
+   "p2p": "143/149"
+  },
+  {
+   "instance_id": "reframe-hpc__reframe-3660_interface",
+   "source": "swelike-py/claude-opus-4-7-tools-2026",
+   "published": 1,
+   "ours": 0,
+   "error": "",
+   "f2p": "1/1",
+   "p2p": "143/149"
+  },
+  {
+   "instance_id": "reframe-hpc__reframe-3660_interface",
+   "source": "swelike-py/laguna-m1-tools-no-demo",
+   "published": 1,
+   "ours": 0,
+   "error": "",
+   "f2p": "1/1",
+   "p2p": "143/149"
+  },
+  {
+   "instance_id": "reframe-hpc__reframe-3660_interface",
+   "source": "junie/claude-opus-4-8",
+   "published": 1,
+   "ours": 0,
+   "error": "",
+   "f2p": "1/1",
+   "p2p": "143/149"
+  }
+ ],
+ "note": "Rows whose image pull was refused (Docker Hub 429) are not evaluations; reframe-hpc__reframe-3660_interface has 6 PASS_TO_PASS tests that git-clone from GitHub, which fail without internet in these containers (gold also fails).",
+ "pull_failed_rows": 10,
+ "evaluated_published_patches": 40,
+ "agree_evaluated": 36,
+ "agree_excluding_network_task": "32/32",
+ "gold_resolved_evaluated": "4/5"
+}

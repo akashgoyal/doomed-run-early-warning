@@ -11,10 +11,10 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, os.path.dirname(__file__))
-from analyze import split_of  # noqa: E402
+from analyze import STOP_CAPS, STOP_M, matched_saving, split_of  # noqa: E402
 
-M = [4, 5, 6, 8, 10, 12, 15, 20, 25]
-CAPS = [50, 60, 70, 80, 90, 100, 110, 125, 150, 175, 200]
+M = STOP_M
+CAPS = STOP_CAPS
 TARGETS = [0.01, 0.02, 0.03, 0.05]
 
 
@@ -44,7 +44,7 @@ def curve(t, keys):
 
 
 def at(x, y, target):
-    return float(np.interp(target, x, y))
+    return matched_saving(x, y, target)
 
 
 def main(data, out):
@@ -73,7 +73,8 @@ def main(data, out):
         boots.append(diff(t.loc[np.concatenate([idx[s] for s in samp])]))
     boots = np.array(boots)
     res = {f"resolved_lost={q}": dict(saved_diff_pp=100 * point[i],
-                                      ci95_pp=[100 * float(np.percentile(boots[:, i], 2.5)), 100 * float(np.percentile(boots[:, i], 97.5))])
+                                      ci95_pp=[100 * float(np.nanpercentile(boots[:, i], 2.5)), 100 * float(np.nanpercentile(boots[:, i], 97.5))],
+                                      replicates_reaching_target=int(np.isfinite(boots[:, i]).sum()))
            for i, q in enumerate(TARGETS)}
     json.dump(res, open(os.path.join(out, "stop_rule_bootstrap.json"), "w"), indent=1)
     print(json.dumps(res, indent=1))

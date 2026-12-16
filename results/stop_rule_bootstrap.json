@@ -4,27 +4,31 @@
   "ci95_pp": [
    -0.19988372465198503,
    3.627635061275429
-  ]
+  ],
+  "replicates_reaching_target": 500
  },
  "resolved_lost=0.02": {
   "saved_diff_pp": 2.094323918951535,
   "ci95_pp": [
    0.1394654866728055,
    3.9243403191369195
-  ]
+  ],
+  "replicates_reaching_target": 500
  },
  "resolved_lost=0.03": {
   "saved_diff_pp": 1.8902790415545518,
   "ci95_pp": [
    0.005559506702422598,
    3.881053128502445
-  ]
+  ],
+  "replicates_reaching_target": 500
  },
  "resolved_lost=0.05": {
   "saved_diff_pp": 1.0037440241122049,
   "ci95_pp": [
    -0.9895695773285329,
    2.9617892831789625
-  ]
+  ],
+  "replicates_reaching_target": 500
  }
 }

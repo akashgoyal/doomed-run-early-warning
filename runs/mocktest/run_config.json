@@ -1,0 +1,17 @@
+{
+ "out": "runs/mocktest",
+ "data": "/home/user/doomed-run-early-warning/data",
+ "tasks": "tox-dev__tox-3904",
+ "limit_tasks": 0,
+ "arms": "control,intervene",
+ "runs": 1,
+ "model": "hosted_vllm/openai/gpt-oss-20b",
+ "api_base": "http://127.0.0.1:8011/v1",
+ "temperature": 1.0,
+ "workers": 1,
+ "no_parallel_tools": false,
+ "prune_images": false,
+ "smoke": false,
+ "mini_swe_agent": "2.4.6",
+ "n_tasks": 1
+}

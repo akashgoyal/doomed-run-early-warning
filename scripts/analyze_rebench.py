@@ -25,7 +25,7 @@ from statsmodels.discrete.conditional_models import ConditionalLogit  # noqa: E4
 
 sys.path.insert(0, os.path.dirname(__file__))
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
-from analyze import boot_ci, same_task_auroc, split_of  # noqa: E402
+from analyze import STOP_CAPS, STOP_M, boot_ci, matched_saving, same_task_auroc, split_of  # noqa: E402
 from drw.waste import WASTE_ORDER  # noqa: E402
 
 K_LIST = [5, 10, 15, 20, 30]
@@ -154,16 +154,15 @@ def main(data, out, tag="rebench"):
                               weight_saved=float(saved / total_w),
                               resolved_runs_lost=float(rr[rr.trajectory_id.isin(stopped)].resolved.sum() / n_res),
                               pass_at_5_lost=float(len(solved_groups - still) / max(len(solved_groups), 1))))
-        for m in [3, 4, 5, 6, 8, 10, 12, 15, 20, 25]:
+        for m in STOP_M:
             record(dd[dd.cum_waste >= m].groupby("trajectory_id").head(1), "waste", m)
-        for L in [30, 40, 50, 60, 70, 80, 100, 120, 150, 200]:
+        for L in STOP_CAPS:
             record(dd[dd.step == L].groupby("trajectory_id").head(1), "cap", L)
     rules = pd.DataFrame(rules)
     rules.to_csv(os.path.join(out, f"{tag}_stop_rule.csv"), index=False)
 
     def interp(df, target, ycol="weight_saved", xcol="resolved_runs_lost"):
-        df = df.sort_values(xcol)
-        return float(np.interp(target, df[xcol], df[ycol]))
+        return matched_saving(df[xcol].values, df[ycol].values, target)
     cmp = {}
     t = rules[rules.split == "test"]
     for target in [0.01, 0.02, 0.03, 0.05]:

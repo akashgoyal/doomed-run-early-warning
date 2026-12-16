@@ -1,0 +1,15 @@
+{
+ "runs": 4619,
+ "steps": 255537,
+ "pct_steps_intervened": {
+  "exact_repeat": 2.214,
+  "redundant_view": 3.668,
+  "repeated_error": 0.184
+ },
+ "pct_input_saved_pooled": 4.922,
+ "pct_input_saved_by_config_median": 3.338,
+ "pct_input_saved_by_config_range": [
+  0.529,
+  22.697
+ ]
+}

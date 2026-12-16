@@ -11,10 +11,10 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, os.path.dirname(__file__))
-from analyze import split_of  # noqa: E402
+from analyze import STOP_CAPS, STOP_M, matched_saving, split_of  # noqa: E402
 
-M = [3, 4, 5, 6, 8, 10, 12, 15, 20, 25, 30]
-CAPS = [20, 30, 40, 50, 60, 70, 80, 100, 120, 150, 200, 250]
+M = STOP_M
+CAPS = STOP_CAPS
 T_RUNS = [0.01, 0.02, 0.03, 0.05]
 T_P5 = [0.005, 0.01, 0.02]
 
@@ -60,11 +60,11 @@ def main(data, out, tag="rebench"):
         c = curves(tt)
         vals = []
         for q in T_RUNS:
-            vals.append(np.interp(q, *zip(*sorted(zip(c["waste"][:, 0], c["waste"][:, 2])))) -
-                        np.interp(q, *zip(*sorted(zip(c["cap"][:, 0], c["cap"][:, 2])))))
+            vals.append(matched_saving(c["waste"][:, 0], c["waste"][:, 2], q) -
+                        matched_saving(c["cap"][:, 0], c["cap"][:, 2], q))
         for q in T_P5:
-            vals.append(np.interp(q, *zip(*sorted(zip(c["waste"][:, 1], c["waste"][:, 2])))) -
-                        np.interp(q, *zip(*sorted(zip(c["cap"][:, 1], c["cap"][:, 2])))))
+            vals.append(matched_saving(c["waste"][:, 1], c["waste"][:, 2], q) -
+                        matched_saving(c["cap"][:, 1], c["cap"][:, 2], q))
         return vals
 
     point = diffs(t)
@@ -81,7 +81,8 @@ def main(data, out, tag="rebench"):
     boots = np.array(boots)
     labels = [f"resolved_runs_lost={q}" for q in T_RUNS] + [f"pass@5_lost={q}" for q in T_P5]
     res = {lab: dict(saved_diff_pp=100 * float(point[i]),
-                     ci95_pp=[100 * float(np.percentile(boots[:, i], 2.5)), 100 * float(np.percentile(boots[:, i], 97.5))])
+                     ci95_pp=[100 * float(np.nanpercentile(boots[:, i], 2.5)), 100 * float(np.nanpercentile(boots[:, i], 97.5))],
+                     replicates_reaching_target=int(np.isfinite(boots[:, i]).sum()))
            for i, lab in enumerate(labels)}
     json.dump(res, open(os.path.join(out, f"{tag}_stop_bootstrap.json"), "w"), indent=1)
     print(json.dumps(res, indent=1))
