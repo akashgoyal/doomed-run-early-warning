@@ -1,0 +1,214 @@
+# ICML 2026 position papers, titles from https://icml.cc/virtual/2026/events/2026-position-papers (fetched 2026-12-16)
+Position: It is Time to Virtualize Foundation Models with a Self-evolving Operating System Layer
+Position: Interestingness is an Inductive Heuristic for Future Compression Progress
+Position: Spatial Fairness: Foundations, Pitfalls, and a Path Forward
+Position: Unlabeled ≠ No Human Supervision in Visual Learning
+Position: Behavioral Systems Require Behavioral Tests
+Position: Virtual Cells Need Context, Not Just Scale
+Position: Video LLMs Must Not Ignore the Pixel Dynamics in Plain Sight
+Position: AI Researchers Must Lead Arms Control to Mitigate Military AI Risks
+Position: AI Must Become Planet-Centered, Not Human-Centered
+Position: Ideas Should be the Center of Machine Learning Research
+Position: Assistive AI requires Personalized Specialists, not Generalists
+Position: *Beyond Text* The Text-Centric Bias in Foundation Models Must Be Revisited for a Speech-First Future
+Position: The Age of AI Agents Demands A New Scientific Paradigm To Sustain Trustworthy Science
+Position: Sycophancy is an Educational Safety Risk: Why LLM Tutors Need Sycophancy Benchmarks
+Position: Certified Correctness in Neural Constraint Reasoning Requires Symbolic Integration
+Position: Invisible Tokens, Visible Bills: The Urgent Need to Audit Hidden Operations in Opaque LLM Services
+Position: Vector Prompt Interfaces Should Be Exposed to Enable Customization of Large Language Models
+Position: LLM Benchmark Datasets should be Contamination-Resistant
+Position: Breaking the Dual Curse of Multilingual AI Requires Socio-Technical Guardrails, Not Post-Hoc Alignment
+Position: Generative Engine Optimization Creates Underexamined Risks, Governance Must Target Concentration, Disclosure, and Academic Blind Spots
+Position: Reasoning After Perception Means Reasoning Without Vision
+Position: Model identity in machine learning is a convention, not a property
+Position: World Models as an Intermediary between Agents and the Real World
+Position: Profiling Game Worlds by Transition Complexity
+Position: `AI Alignment' Encompasses Competing Technical Priorities
+Position: Evidence and Implications of Texture Bias in Deep Neural Networks
+Position: Age Estimation Models Do Not Process Biometric Data
+Position: Assistive Agents Need Accessibility Alignment
+Position: Generative Distributional Integrity against Backdoor Attacks
+Position: Stop Reactively Patching Your Model Every Time and Start Proactive Test-Driven AI Development
+Position: When AI Decides Who Gets an Organ: Multi-Agentic AI Systems in Transplant Medicine Risk Amplifying Disparities Without Targeted Explainability and Deployment Strategies
+Position: Good Embodied Reward Models Need Bad Behavior Data
+Position: Preregister Experiments with AI Agents
+Position: Benchmarks Do Not Measure Deployment Readiness in Clinical AI
+Position: Metaphysical Concepts in AI Should Be Judged by Their Consequences
+Position: AI Capabilities Are Not Increasing Exponentially
+Position: Prioritize Identifying Structure, Not Complex Models, for Scientific Discovery
+Position: Carbon Footprint Reporting Should Be Routine in Machine Learning Research
+Position: We Need AI Efficiency Incentives for Accessibility and Sustainability
+Position: Don't Just "Fix it in Post'': A Science of AI Must Study Learning Dynamics
+Position: RL Researchers Need to Distinguish Between Solving Simulators and Using Simulators as a Proxy
+Position: Web Agents Should Use Typed Actions Instead of Click-Based Browsing
+Position: Beyond Reasoning Zombies — AI Reasoning Requires Process Validity
+Position: The Case for Theory-Level Autoformalization
+Position: Quantum Program Generation Must Prioritize Validity Over Probabilistic Scaling
+Position: AGI Requires a Coordination Layer on Top of Pattern Repositories
+Position: Sustainable Open-Source AI Requires Tracking the Cumulative Footprint of Derivatives
+Position: Evaluation of ML Resource Utilization Requires Model Life Cycle Assessment
+Position: Make Planning Research Rigorous Again!
+Position: LLM for Physics Research Requires Domain-Specialized Training and Tooling
+Position: Temporal Measurement Interval Determines Computational and Model Complexity in Single-Cell Perturbation Analysis
+Position: The Inevitable Transition to Machine Learning in Quantum Chemistry
+Position: Significant impact of numerical precision in scientific machine learning
+Position: Universal Aesthetic Alignment Narrows Artistic Expression
+Position: Vision encoders should be image size agnostic and task driven
+Position: The Systemic Lack of Agency in Visual Reasoning
+Position: Human-Centric Vision Requires Topological Generalization Beyond Fixed Skeletal Topologies
+Position: Your VLM May Not Be Thinking with Interleaved Images
+Position: We need to re-think the concept of “real” images.
+Position: AI for Science Should Treat Measurement-to-Dataset Pipelines as Inference Components
+Position: Stop Chasing the C-index when Evaluating Survival Analysis Models
+Position: Beyond Prediction: Toward Verifiable Physiological Waveform Reasoning with Foundation Models and Agentic LLMs
+Position: Deciphering the Functions of DNAs, RNAs, and Proteins Should Consider Multi-Modal Large Language Models
+Position: Evaluation of ECG Representations Must Be Fixed
+Position: Genomic Model Research Must Move Beyond Anecdotal Evaluation of Interpretability Methods
+Position: Medical AI Neglects Real Treatment Outcomes
+Position: Towards Responsible Evaluation for Text-to-Speech
+Position: Natural Language Should Not Fully Replace Formal Languages
+Position: Text Embeddings Should Capture Implicit Semantics, Not Just Surface Meaning
+Position: Hippocampal Explicit Memory Is a Cornerstone to Human-Level AI
+Position: Modular Safety Guardrails Are Necessary for Foundation-Model-Enabled Robots in the Real World
+Position: Time-Series Foundation Models Require Explicit Domain-Level Benchmarks
+Position: Why a Dynamical Systems Perspective is Needed to Advance Time Series Modeling
+Position: Interpretability in Deep Time Series Models Demands Semantic Alignment
+Position: Current Benchmarking Hinders Real Progress in Deep Learning for Time Series Forecasting
+Position: Weight Space Should Be a First-Class Generative AI Modality
+Position: Quantum Deep Learning Still Needs a Quantum Leap
+Position: Topological Machine Learning Cannot Progress without Experimental Standards
+Position: Graph Condensation Needs a Reset—Move Beyond Full-dataset Training and Model-Dependence
+Position: Self-Play Only Evolves When Self-Synthetic Pipeline Ensures Learnable Information Gain
+Position: Stop Anthropomorphizing Intermediate Tokens as Reasoning/Thinking Traces!
+Position: LLMs can't jump
+Position: Multiplicity is an Inevitable and Inherent Challenge in Multimodal Learning
+Position: Causality is Key for Interpretability Claims to Generalise
+Position: VLM Causal Reasoning Benchmarks Should Probe Temporal Understanding, Not Presume It
+Position: Bridge Human Interpretation and Machine Representation With Explicit Specification For Qualitative Data Analysis In LLM Era
+Position: Peer Review Should Be Calibrated via LLM Scoring
+Position: Benchmarks for Vision–Language Models in Urban Perception Should Be Reliability-Aware and Negotiated
+Position: Agent Evaluation Should Be Agentified for Openness, Standardization, and Reproducibility
+Position: Mechanisms for Aggregated Individual Reporting Should be Established for Post-Deployment Evaluation
+Position: The Open Benchmark Paradox Must Be Resolved through Sovereign Medical Evaluation
+Position: Improved Documentation is Necessary for Benchmarking AI Systems in Geometry
+Position: State-of-the-Art Claims Require State-of-the-Art Evidence
+Position: Adopting AI in Practice Does Not Guarantee the Productivity Boost
+Position: Early-Stage Quality Assurance in Annotation Pipelines Is More Cost-Effective Than Late-Stage Validation
+Position: AI Evaluation Should Work With Humans
+Position: Stop evaluating AI with human tests, develop principled, AI-specific tests instead
+Position: AI Evaluations Should be Grounded on a Theory of Capability
+Position: Code Benchmarks Should Prioritize Rigor, Reliability, and Reproducibility
+Position: There are futures that benchmark-driven AI cannot see
+Position: Let's Develop Data Probes to Fundamentally Understand How Data Affects LLM Performance
+Position: ICML Should Treat Hosted LLM APIs as Versioned Dependencies and Require Drift-Audit Artifacts
+Position: Creating High-Fidelity Synthetic Training Data Should Employ Multi-level Optimization
+Position: Modular Memory is the Key to Continual Learning Agents
+Position: Neural Approximation Is Rarely Justified for Hard Combinatorial Problems
+Position: LLM Serving Needs Mathematical Optimization and Algorithmic Foundations, Not Just Heuristics
+Position: Federated Learning is a Lens towards a Democratized Future for the Scaling Law Era
+Position: Zeroth-Order Optimization in Deep Learning Is Underexplored, Not Underpowered
+Position: Predictive Uncertainty Is Not Enough -- Joint Distribution for Full Uncertainty Representation
+Position: The Time for Sampling Is Now! Charting a New Course for Bayesian Deep Learning
+Position: Epistemic uncertainty estimation methods are fundamentally incomplete
+Position: RL Should Be Used to Adjust Foundation Models, NOT Abused
+Position: Deployed Reinforcement Learning should be Continual
+Position: Agentic AI Is a Foreseeable Pathway to AGI
+Position: Multi-Agent Systems Should Prioritize Concurrency Control
+Position: Multi-Agent Explainability Needs Contracts Before Methods
+Position: Agent Should Invoke External Tools ONLY When Epistemically Necessary
+Position: Collaborative Agentic AI Needs Interoperability Across Ecosystems
+Position: Digital Agents Require Unified Agent-Native Environments
+Position: Agentic AI systems should be making Bayes-consistent decisions
+Position: Agentic Systems Should be General
+Position: Artificial Intelligence Needs Meta Intelligence - the Case for Metacognitive AI
+Position: Solipsistic superintelligence is unlikely to be cooperative
+Position: If open source is to win, it must go public
+Position: Irresponsible AI: big tech’s influence on AI research and associated impacts
+Position: Regulating Algorithms Is Not Enough. A Study of Content Discovery in Online Platforms
+Position: Machine Learning Research Should Be Guided by Explicit, Pluralistic Models of Human Purpose
+Position: The Term “Machine Unlearning” Is Overused in LLMs
+Position: Token Taxes Can Mitigate AI's Economic Risks
+Position: From Crowdsourcing to Crowd-LLM-Sourcing and LLM-Sourcing
+Position: Want Better ML Reviews? Stop Asking Nicely and Start Incentivizing with a Credit System
+Position: The AI Imperative: Scaling High-Quality Peer Review in Machine Learning
+Position: Stop Preaching and Start Practising Data Frugality for Responsible Development of AI
+Position: Stop Automating Peer Review Without Rigorous Evaluation
+Position: Peer Review in ML/AI Conferences Should Separate Publication from Presentation and Offer Non-Anonymous Review Tracks
+Position: Collusion Risks Among AI Reasoning Agents Justify Certification Requirements for Making Market Decisions
+Position: AI/ML Deepfake Research is Misaligned with AI Generated Non-Consensual Intimate Imagery (AIG-NCII)
+Position: Time to Close The Validation Gap in LLM Social Simulations
+Position: Knowing Isn’t Understanding: Re-grounding Generative Proactivity with Epistemic and Behavioral Insight
+Position: the Stochastic Parrot in the Coal Mine. Model Collapse is a Threat to Low-Resource Communities
+Position: Reliable AI Needs to Externalize Implicit Knowledge: A Human–AI Collaboration Perspective
+Position: No Retroactive Cure for Infringement during Training
+Position: Unplugging a Seemingly Sentient Machine Is the Rational Choice — A Metaphysical Perspective
+Position: EU AI Act's Research Exemptions Can Break the Publication Norms of Major AI Conferences
+Position: Robust AI Personalization Will Require a Human Context Protocol
+Position: Predicting AI’s Impact on Labor Is a Core Machine Learning Problem
+Position: Adversarial ML for LLMs Is Not Making Any Progress
+Position: AI Leaderboards Are Underserving the Global South: A Case Study from India
+Position: Multiple Definitions & Unrealistic Assumptions of Model Collapse Distract from Real World Threats
+Position: Prompting Intent Should Be Audited in LLM-Assisted Peer Review
+Position: Generative Models Erode Temporal Learning Through Market Selection
+Position: Evaluating LLMs in Finance Requires Explicit Bias Consideration
+Position: AI Welfare Is Bullshit
+Position: Neglecting the Sustainability of AI is Fuelling a Global AI Arms Race
+Position: AI Usage Policies Should Be Aligned with International Human Rights Law
+Position: In Defense of Information Leakage in Concept-based Models
+Position: Uncertainty Quantification in LLMs is Just Unsupervised Clustering
+Position: Hallucinations Undermine Trust; Metacognition is a Way Forward
+Position: Use Sparse Autoencoders to Discover Unknowns
+Position: Interpretability Can Be Actionable
+Position: The Data Provenance–Parametric Divide in Large Language Models
+Position: Explainability Research Must Prioritize Foundations over Ad-hoc Methods
+Position: Reframing Hallucination: Latent Space Geodesics as a Pathway for Generative Discovery
+Position: Express Your Doubts — Probabilistic World Modeling Should not be Based on Token *logprobs*
+Position: Every Ground Truth is a Human Construction, not an Objective Truth
+Position: Stop Using Culturally Biased Human Cognitive Benchmarks to Evaluate LLMs
+Position: Anthropomorphic Misalignment Research Needs Stronger Evidence
+Position: Scale is a False Promise for Endangered Languages
+Position: We Need A Unified Definition of Hallucination (It’s The World Model, Stupid!)
+Position: We Need Large Language Models Optimized For Our Well-Being
+Position: LLMs Should Incorporate Explicit Mechanisms for Human Empathy
+Position: LLM-Based Social Simulations Require a Boundary
+Position: The Alignment Community is Unintentionally Building a Censor’s Toolkit
+Position: AI Should Facilitate Democratic Deliberation at Scale
+Position: It’s Time to Optimize for Self-Consistency
+Position: Measuring Human Preferences in RLHF is a Social Science Problem
+Position: Large Language Models Should Learn Personalized Rather Than Aggregated Human Preferences
+Position: Agentic Safety is an Epistemic Property, Not a Behavioral One
+Position: Prompts for Public-Sector LLMs Should Be Governed as Commons
+Position: Responsible Practices and Model Performance are Not Competing Goals
+Position: We Need Practical AI Alignment Methods that Mirror Human Reasoning
+Position: Fairness Failure in Generative Models is an Evaluation Problem
+Position: Beyond Sensitive Attributes, ML Fairness Should Quantify Structural Injustice via Social Determinants
+Position: Privacy Is a Claim, Not a Property of Synthetic Data
+Position: Verifiable Data Minimization is a Prerequisite for Responsible, Privacy-Preserving Industrial Vision
+Position: Embodied AI Requires a Privacy-Utility Tradeoff
+Position: The Privacy-Auditability Paradox in Federated Learning: Why We Need Controllable Secure Aggregation
+Position: Trustworthy AI Suffers from Invariance Conflicts and Causality is The Solution
+Position: Explanation Stability Is a Property of the Model–Method Pair, Not the Model
+Position: Accountable Deployment of Agentic AI Demands Layered, System-Level Interpretability
+Position: Child Safety Necessitates New Approaches to AI Safety
+Position: LLM Agents Are the Antidote to Walled Gardens
+Position: Safe Models Do Not Guarantee Safe Societies: The Case for Sociopolitical Risk
+Position: Safe AI Should be Resistant and Resilient in an Evolving World
+Position: Academic Conferences are Potentially Facing Denominator Gaming Caused by Fully Automated Scientific Agents
+Position: Responsible AI for AI companions must actively combat violence toward intimate partners
+Position: Let’s Build a Trustworthy Model Context Protocol!
+Position: Comprehensive AI governance requires addressing non-model capability gains
+Position: Preparing for AI Systems That Deceive Developers
+Position: Safety Must Precede the Deployment of Open-Ended AI Agents
+Position: AI Lock-In Is in Progress, and We Must Be Prepared
+Position: Bridge the Gaps between AI Development and Regulation
+Position: LLM-Safety Evaluations Lack Robustness
+Position: Current Model Cards Are Insufficient for Downstream Governance of Open-Weight Foundation Models
+Position: AI Governance Needs ISO-like Interoperability Protocols, Not Just Laws
+Position: Agent Security Needs Redefinition through a Holistic Framework
+Position: Retire the "Positive Backdoor" Label—Secret Alignment Requires Strict and Systematic Evaluation
+Position: To Defend Against Cyber Attacks, We Must Teach AI Agents to Hack
+Position: Quantum Kernel Machines Should Move Beyond Scalar-Valued Kernels to Realize Their Potential
+Position: The Turing-Completeness of Real-World Autoregressive Transformers Relies Heavily on Context Management
+Position: Machine Learning for Heart Transplant Allocation Policy Optimization Should Account for Incentives
+Position: Uncertainty is a Strategic Signal in Human–AI Decision Making
+Position: Enabling Fair Revenue Sharing for Data Providers in GenAI Systems

@@ -103,6 +103,12 @@
   (`results/oh/label_audit.md`): 4 detectors 6/6, repeated_error 4/6. `data/oh_steps.parquet`
   (205 MB) is not committed; rebuild it with the reproduce block in REPORT.
 
+- Positioning (`docs/positioning.md`, `scripts/agent_level.py`, `results/agent_level/`): new thesis
+  "wasted effort is a property of the agent, not of the run". Config explains 0.29–0.80 of waste
+  variance on SWE data and task 0.02–0.04, while pass/fail is the reverse (task 0.39–0.53). Waste is
+  the same on hard and easy halves (SWE-rebench 7.7% vs 7.6% while resolve is 14% vs 76%). The claim
+  is weaker on Terminal-Bench and vendor CLIs.
+
 ## Headline
 Waste is common (8–9% of actions, 5–8% of spend directly) and mostly a model trait (ρ = −0.84 across
 28 SWE-rebench configs). Among a model's own 5 attempts at a task, waste does not predict which
@@ -117,6 +123,9 @@ controlled studies used (0.500 over 67k runs). Across eight datasets the AUROC f
 `docs/methods_plan.md`, with code and scorer built and tested. It waits on a GPU.
 
 ## Open / next
+- Experiments implied by the new framing (`docs/positioning.md`): decomposition with benchmark as a
+  factor (test against 2611.07238), mixed-effects variance components with bootstrap intervals, and
+  within-model agent changes (effort, harness, model upgrades) as a quasi-experiment.
 - Human spot-check of both Claude label sets; if confirmed, adopt per-file redundancy and drop
   overflow in the main definition (conclusions unchanged either way).
 - **Blocked on a GPU:** the pilot and then the confirmatory intervention run (`docs/gpu_runbook.md`).
