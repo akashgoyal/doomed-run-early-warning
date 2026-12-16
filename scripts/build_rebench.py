@@ -25,7 +25,10 @@ META = ["programming_language", "trajectory_id", "instance_id", "agent_config_id
 
 def process(row):
     traj = json.loads(row["trajectory"])
-    steps = label_run(steps_from_rebench(traj))
+    return summarize(row, traj, label_run(steps_from_rebench(traj)))
+
+
+def summarize(row, traj, steps, meta=META):
     n = len(steps)
     w = [s["prompt_chars"] + OUT_WEIGHT * s["thought_chars"] for s in steps]
     tot_w = sum(w) or 1.0
@@ -41,7 +44,7 @@ def process(row):
     usage = traj.get("usage") or {}
     tok = usage.get("tokens") or {}
     direct = sum(wk for wk, s in zip(w, steps) if s["wasted"]) / tot_w
-    run = {k: row[k] for k in META}
+    run = {k: row[k] for k in meta}
     run.update(n_steps=n, cost=usage.get("cost_usd"), tokens_total=tok.get("total"), model_calls=usage.get("model_calls"),
                n_wasted=sum(s["wasted"] for s in steps), waste_cost_share_direct=direct,
                waste_cost_share_upper=min(1.0, direct + carried / tot_w),
@@ -60,8 +63,10 @@ def main(raw, out, subset="py"):
                 step_rows.extend(srows)
                 run_rows.append(run)
             print(os.path.basename(f), len(run_rows), flush=True)
-    pd.DataFrame(step_rows).to_parquet(os.path.join(out, f"{tag}_steps.parquet"), index=False)
-    runs = pd.DataFrame(run_rows)
+    # imap_unordered returns rows in nondeterministic order; sort so seeded bootstraps reproduce
+    steps = pd.DataFrame(step_rows).sort_values(["trajectory_id", "step"], kind="stable").reset_index(drop=True)
+    steps.to_parquet(os.path.join(out, f"{tag}_steps.parquet"), index=False)
+    runs = pd.DataFrame(run_rows).sort_values(["agent_config_id", "trajectory_id"], kind="stable").reset_index(drop=True)
     runs.to_parquet(os.path.join(out, f"{tag}_runs.parquet"), index=False)
     print("runs", len(runs), "steps", len(step_rows), "configs", runs.agent_config_id.nunique())
 

@@ -1,6 +1,7 @@
 # Wasted effort in coding-agent runs: how much, what it costs, and whether it signals failure
 
-*Status: second pass (2026-12-15), adding a same-model, same-task test on multi-attempt data. All
+*Status: third pass (2026-12-16), adding a same-model, same-task test on multi-attempt data,
+a label audit, and agentic CLIs (Claude Code, Codex, Cursor, Junie). All
 numbers come from the JSON/CSV files in `results/`, produced by the scripts in `scripts/`.*
 
 ## Bottom line
@@ -11,12 +12,17 @@ numbers come from the JSON/CSV files in `results/`, produced by the scripts in `
    - SWE-rebench: 7.9% of actions wasted, **4.9% of spend directly ($600 of $12,250)**, with an upper
      bound of 10%.
    - Three-quarters of runs contain some waste.
+   - Vendor agent CLIs (Claude Code, Codex, Cursor, Junie on SWE-rebench) waste less: 3.2% of
+     actions on Python, 6.7% multilingual, about 2% of spend. Their waste is concentrated in a few
+     runaway loops, such as hundreds of no-op calls while a background job hangs.
    - A blind label audit of 240 steps (labelled by Claude, not a human) finds ≥95% precision for
      format errors, exact repeats, redundant reads and timeouts, but only ~50% recall. These rates
      are lower bounds. Output overflow is not really waste; dropping it changes no conclusion.
 2. **Waste is mostly a model trait.** Stronger models waste less: ρ = −0.45 across 36 models on
    SWE-bench, **ρ = −0.84 across 28 configurations on SWE-rebench**, and ρ = −0.95 across 13 on
-   SWE-rebench multilingual.
+   SWE-rebench multilingual. The same holds across 8 agent-CLI configs (ρ = −0.69). Within one model it
+   holds across effort levels: Claude Opus 4.8 in Claude Code wastes 7.7% at low effort and 1.2% at
+   xhigh, and resolves 53.6% and 63.2%.
 3. **Waste does not predict which of a model's own attempts will fail.** On SWE-rebench (5
    independent runs per model and task), waste rate's AUROC for failure falls as more is held fixed:
 
@@ -28,6 +34,8 @@ numbers come from the JSON/CSV files in `results/`, produced by the scripts in `
 
    Early warning from the first 5–30 actions sits at 0.46–0.52 (chance). Two replications:
    - SWE-rebench multilingual (13 configs, 5 languages): 0.53 [0.50, 0.55].
+   - Agentic CLIs (8 configs Python, 3 multilingual): 0.49 [0.45, 0.53] and 0.50 [0.45, 0.55]. Even
+     format errors carry no signal there.
    - SWE-bench Verified repeat runs (8 models run 2–3 times): 0.58 [0.54, 0.61]. The signal there
      comes almost entirely from format errors, in attempts whose scaffold version produced many of
      them.
@@ -36,11 +44,12 @@ numbers come from the JSON/CSV files in `results/`, produced by the scripts in `
    carry none. **Within the same model and task, longer runs succeed more often** (odds ratio
    0.63–0.72 per SD). So "this run is dragging on" is not a failure signal either.
 5. **As a stop rule, waste beats a plain step cap at low loss.** On SWE-rebench test tasks, at 1–2% of
-   resolved runs lost it saves **+3.5 to +3.9 more points of compute** (95% CI lower bounds +0.6 and
-   +0.0). Multilingual gives +5.9 [+3.0, +8.8] at 1%, and SWE-bench +2.1 [+0.1, +3.9] at 2%. The gain
+   resolved runs lost it saves **+3.5 to +3.9 more points of compute** (95% CI lower bounds +1.2 and
+   +0.6). Multilingual gives +5.9 [+2.7, +8.7] at 1%, and SWE-bench +2.1 [+0.1, +3.9] at 2%. The gain
    is consistent only at the lowest loss levels. Measured on pass@5 (does some attempt
-   still solve the task), the gain is significant only for multilingual at 0.5% loss (+5.8 [+1.0, +7.7]). The rule works by cutting runs that pile up
-   waste, which a length cap also catches eventually but later.
+   still solve the task), the gain is significant only for multilingual at 0.5% loss (+5.8 [+1.0, +7.8]). The rule works by cutting runs that pile up
+   waste, which a length cap also catches eventually but later. Agent CLIs on Python show the
+   largest gain (+10.3 [+4.1, +16.8] at 2%), driven by runaway loops; CLIs on multilingual show none.
 
 This replicates the pattern in recent failure-prediction work: signals that look predictive across
 runs fall to chance once task difficulty and model strength are held fixed. The new contributions:
@@ -235,12 +244,12 @@ Caveat: the simulation counts tokens only. A stopped run could have been retried
 
 | Signal | Pooled | Same task, any model | Same task, same model |
 |---|---|---|---|
-| waste rate | 0.585 | 0.651 | **0.520 [0.501, 0.539]** |
+| waste rate | 0.585 | 0.651 | **0.520 [0.500, 0.540]** |
 | # wasted actions | 0.602 | 0.642 | 0.494 |
 | format-error rate | 0.556 | 0.622 | 0.509 |
 | exact-repeat rate | 0.543 | 0.554 | 0.506 |
 | redundant-view rate | 0.541 | 0.523 | 0.488 |
-| log(#steps) | 0.562 | 0.520 | **0.447 [0.429, 0.468]** |
+| log(#steps) | 0.562 | 0.520 | **0.447 [0.423, 0.467]** |
 
 - **Conditional logit** (strata = config × task, 4,756 runs in mixed groups), odds ratio for
   failure per SD:
@@ -270,11 +279,11 @@ Caveat: the simulation counts tokens only. A stopped run could have been retried
 
 | Matched loss | Difference | 95% CI |
 |---|---|---|
-| 1% of resolved runs | +3.5 pts | [+0.6, +7.5] |
-| 2% of resolved runs | +3.9 pts | [+0.0, +7.6] |
-| 3% of resolved runs | +3.5 pts | [−0.8, +7.2] |
-| 0.5% of pass@5 | +1.8 pts | [−2.2, +9.4] |
-| 1% of pass@5 | +4.7 pts | [−2.1, +9.5] |
+| 1% of resolved runs | +3.5 pts | [+1.2, +7.4] |
+| 2% of resolved runs | +3.9 pts | [+0.6, +7.5] |
+| 3% of resolved runs | +3.5 pts | [−0.8, +7.1] |
+| 0.5% of pass@5 | +1.8 pts | [−2.0, +9.3] |
+| 1% of pass@5 | +4.7 pts | [−1.6, +9.0] |
 
 ![rebench stop rule](../results/fig_rebench_stop_rule.png)
 
@@ -315,9 +324,9 @@ Caveat: the simulation counts tokens only. A stopped run could have been retried
 |---|---|
 | Pooled | 0.641 |
 | Same task, any model | 0.733 |
-| Same task, same model | **0.527 [0.501, 0.553]** |
+| Same task, same model | **0.527 [0.500, 0.552]** |
 
-  For log #steps, same model and task: 0.487 [0.459, 0.513].
+  For log #steps, same model and task: 0.487 [0.463, 0.511].
 - **Conditional logit** (config × task strata): nothing significant. Waste rate gives an odds ratio
   of 1.08 (p = 0.43). Every waste type is n.s.; format errors give 0.91 (p = 0.49).
 - **Early warning:** 0.49–0.55 at k = 5–30.
@@ -325,13 +334,97 @@ Caveat: the simulation counts tokens only. A stopped run could have been retried
 
 | Matched loss | Difference | 95% CI |
 |---|---|---|
-| 1% of resolved runs | +5.9 pts | [+3.0, +8.8] |
-| 2% of resolved runs | +2.7 pts | [−0.8, +6.5] |
-| 0.5% of pass@5 | +5.8 pts | [+1.0, +7.7] |
-| 2% of pass@5 | −1.3 pts | [−6.9, +2.7] |
+| 1% of resolved runs | +5.9 pts | [+2.7, +8.7] |
+| 2% of resolved runs | +2.7 pts | [−1.3, +7.0] |
+| 0.5% of pass@5 | +5.8 pts | [+1.0, +7.8] |
+| 2% of pass@5 | −1.3 pts | [−8.4, +2.4] |
 
-### Reading the three together
-Across three datasets, run-to-run variation in waste within one model says little about which
+### Replication 3: agentic CLIs (Claude Code, Codex CLI, Cursor CLI, Junie)
+- **Data:** the same SWE-rebench release, but the vendors' own agent CLIs instead of the common
+  scaffold. Each config runs each task 5 times.
+  - Python (`python_spring2026`): **8 configs × 110 tasks = 3,080 runs, 124k actions**.
+    - Claude Code: Claude Opus 4.7, plus Claude Opus 4.8 at four effort levels (low, medium,
+      high, xhigh).
+    - Codex CLI: GPT-5.5.
+    - Cursor CLI: Composer 2.5.
+    - Junie: Claude Opus 4.8.
+  - Multilingual (`multilingual_2026_07`): **Claude Code, Codex and Cursor × 111 tasks × 5 =
+    1,665 runs, 81k actions**.
+  - CLI runs are much more consistent than common-scaffold runs: only 184 of 880 groups (Python)
+    and 96 of 333 (multilingual) have mixed outcomes.
+  - Converted by `src/drw/cli.py` (`scripts/build_cli.py`), labelled by the same six detectors and
+    analysed by the same script (`scripts/analyze_rebench.py data results cli|cli_ml`).
+- **How the CLI traces map onto the detectors** (all logged in `docs/decisions.md`):
+  - Each tool call is one action. Shell commands keep their text. Other tools become
+    `@Tool {sorted JSON input}`, so an exact repeat means the same tool with the same arguments.
+  - Reads (Read, `read`, Junie "Opened file") count as views. For the redundancy rule, a read of
+    lines a–b counts as seeing those lines.
+  - Format error = a call the harness rejected: Claude Code `<tool_use_error>`, Cursor
+    `{"error": …}`. Codex and Junie expose no such rejections.
+  - Timeout = exit code 124/137/143 or a timeout marker. Overflow = output truncated by the tool.
+  - Junie logs only step summaries, with no outputs or exit codes. Repeated errors and overflow
+    cannot fire there, so its waste rate is a stronger lower bound than the others'.
+  - Codex and Cursor report no cost, so dollar figures cover Claude Code and Junie only.
+- **Prevalence:** CLIs waste less than the common scaffold. **3.2% of actions (Python) and 6.7%
+  (multilingual)**, vs 7.9% and 10.5%.
+  - Direct cost: $37 of the $3,386 paid by Claude Code and Junie (2.0% of spend per run on
+    average; upper bound 3.8%).
+  - Per config (`results/cli_per_config.csv`):
+    - Junie: 0.3%.
+    - Claude Opus 4.8: 1.2% (xhigh) to 7.7% (low).
+    - Codex: 3.7%, almost all redundant reads.
+    - Cursor: 6.0%, mainly rejected calls and truncated grep/read output.
+  - Config-level ρ (resolve rate vs waste) = −0.69 (p = 0.06, 8 configs).
+  - **Within one model, effort level moves waste and success together.** Opus 4.8 under Claude
+    Code, from low to xhigh:
+
+    | Effort | Waste | Resolved |
+    |---|---|---|
+    | low | 7.7% | 53.6% |
+    | medium | 2.3% | 55.9% |
+    | high | 2.1% | 58.6% |
+    | xhigh | 1.2% | 63.2% |
+
+- **Waste is concentrated in runaway loops.** The top 1% of runs hold 22% (Python) and 33%
+  (multilingual) of all wasted actions.
+  - The biggest pattern is a CLI-specific one. While a background test hangs, Claude Code issues the
+    no-op `true` hundreds of times instead of waiting (532 in one run). This happens in 10
+    multilingual runs, of which 2 were resolved.
+  - One Opus 4.8 low-effort run re-ran the same pytest command 205 times and the same process scan
+    188 times.
+- **Same-model, same-task AUROC for failure** (`results/cli_results.json`,
+  `results/cli_ml_results.json`):
+
+| Signal | Python: pooled | Python: same task, any config | Python: same task, same config | Multilingual: same task, same config |
+|---|---|---|---|---|
+| waste rate | 0.527 | 0.533 | **0.489 [0.449, 0.525]** | **0.500 [0.451, 0.547]** |
+| log(#steps) | 0.568 | 0.506 | 0.477 [0.421, 0.524] | 0.499 [0.438, 0.564] |
+
+  - Without overflow: 0.480 [0.44, 0.52] (Python) and 0.482 [0.44, 0.53] (multilingual).
+  - With only the four validated types: 0.489 and 0.475 (`results/waste_sensitivity.json`).
+- **Conditional logit** (config × task strata; 742 and 480 runs): nothing significant. Waste rate
+  gives an odds ratio of 0.96 (p = 0.74) on Python and 1.18 (p = 0.40) on multilingual. Every type
+  is n.s., format errors included (0.88 and 0.97).
+- **Early warning:** 0.50–0.57 for waste at k = 5–30 on Python test tasks, and 0.48–0.52 on
+  multilingual. Pair counts are small (74–205).
+- **Stop rule vs step cap** (`results/cli_stop_bootstrap.json`, `results/cli_ml_stop_bootstrap.json`):
+
+| Matched loss | Python | Multilingual |
+|---|---|---|
+| 1% of resolved runs | +6.8 pts [+1.8, +15.2] | −3.4 pts [−12.0, +2.4] |
+| 2% of resolved runs | +10.3 pts [+4.1, +16.8] | −2.6 pts [−11.3, +4.2] |
+| 1% of pass@5 | +18.8 pts [+0.4, +27.3] | +17.9 pts [−12.0, +29.4] |
+
+  On Python, the rule saves 13.8% of compute at 2% of resolved runs lost, against 3.5% for a cap.
+  The rule pays off where waste comes in runaway loops that a cap cuts only late. On multilingual,
+  with fewer configs and long, legitimately busy Cursor and Claude Code runs, it does not beat a
+  cap.
+
+![cli same model](../results/fig_cli_same_model.png)
+![cli stop rule](../results/fig_cli_stop_rule.png)
+
+### Reading the four together
+Across four datasets (including vendor CLIs that waste far less than the common scaffold), run-to-run variation in waste within one model says little about which
 attempt fails. The partial exception is format errors: an attempt that keeps failing to issue valid actions is more likely to
 fail. That effect is larger where a scaffold version makes format errors common (the SWE-bench v1
 text-action attempts). Behaviours that look like "spinning" (repeats, re-reading, repeating an
@@ -353,6 +446,11 @@ error) don't separate a model's failed attempts from its successful ones.
   `results/labelling/labels_reviewed.jsonl` is the obvious next validation.
 - **Scaffold versions.** Versions differ (v1 text actions vs v2 tool calls). v2 hides rejected
   replies, so its format-error counts come only from the scaffold's error messages.
+- **Agent-CLI traces.** The CLI converters (`src/drw/cli.py`) map each vendor's tool events onto the
+  same detectors. The label audit did not cover CLI steps. Junie logs no tool outputs and Codex logs
+  no rejected calls, so their waste rates undercount by construction. Spot checks of flagged CLI
+  steps per type looked right, but they are not a labelled audit. CLI runs have few mixed-outcome
+  groups (184 and 96), so their CIs are wide.
 - **Literature.** The related-work notes (`docs/related_work.md`) were checked from abstracts only
   and need full-text verification.
 
@@ -376,6 +474,10 @@ uv run python scripts/analyze_swebench_repeats.py data results
 uv run python scripts/build_rebench.py data/raw_rebench data ml
 uv run python scripts/analyze_rebench.py data results rebench_ml
 uv run python scripts/rebench_stop_bootstrap.py data results rebench_ml
+# agentic CLIs (Claude Code, Codex, Cursor, Junie), same raw files:
+uv run python scripts/build_cli.py data/raw_rebench data            # and: ... data ml
+uv run python scripts/analyze_rebench.py data results cli           # and: ... cli_ml
+uv run python scripts/rebench_stop_bootstrap.py data results cli    # and: ... cli_ml
 # label audit (labels themselves are in results/labelling/)
 uv run python scripts/sample_for_labelling.py data/raw data/raw_rebench results/labelling
 uv run python scripts/score_labels.py
@@ -385,10 +487,8 @@ uv run python scripts/waste_sensitivity.py
 
 ## Suggested next steps
 
-1. Repeat the same-model test on agentic CLIs (Claude Code, Codex, Cursor in SWE-rebench), which
-   need their own event converters.
-2. Make the redundancy rule reset per file (the main source of misses in the label audit), drop
+1. Make the redundancy rule reset per file (the main source of misses in the label audit), drop
    overflow from the waste definition, and have a human spot-check the labels.
-3. Re-check the literature gap against full texts.
-4. Test whether *interventions* (feed format errors back with an example; collapse repeated
+2. Re-check the literature gap against full texts.
+3. Test whether *interventions* (feed format errors back with an example; collapse repeated
    outputs) cut waste cost without lowering resolve rate.

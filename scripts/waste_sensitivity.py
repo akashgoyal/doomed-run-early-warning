@@ -81,7 +81,8 @@ def main():
     assert (lab.v_all == lab.n_wasted).all()
     lab = lab.reset_index(drop=True)
     R["swebench_same_task"] = score(lab, "instance_id")
-    for tag, f in [("rebench_py", "data/rebench_runs.parquet"), ("rebench_ml", "data/rebench_ml_runs.parquet")]:
+    for tag, f in [("rebench_py", "data/rebench_runs.parquet"), ("rebench_ml", "data/rebench_ml_runs.parquet"),
+                   ("cli_py", "data/cli_runs.parquet"), ("cli_ml", "data/cli_ml_runs.parquet")]:
         r = pd.read_parquet(f)
         r = r[r.resolved.notna() & (r.n_steps > 0)].copy()
         r["failed"] = (~r.resolved.astype(bool)).astype(int)

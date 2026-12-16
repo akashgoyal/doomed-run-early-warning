@@ -85,5 +85,63 @@
    "pairs": 2684,
    "step_rate": 0.1021
   }
+ },
+ "cli_py_same_task_same_model": {
+  "all": {
+   "auroc": 0.489,
+   "ci": [
+    0.451,
+    0.531
+   ],
+   "pairs": 654,
+   "step_rate": 0.0319
+  },
+  "no_overflow": {
+   "auroc": 0.48,
+   "ci": [
+    0.44,
+    0.52
+   ],
+   "pairs": 654,
+   "step_rate": 0.0269
+  },
+  "validated": {
+   "auroc": 0.489,
+   "ci": [
+    0.456,
+    0.53
+   ],
+   "pairs": 654,
+   "step_rate": 0.025
+  }
+ },
+ "cli_ml_same_task_same_model": {
+  "all": {
+   "auroc": 0.5,
+   "ci": [
+    0.45,
+    0.548
+   ],
+   "pairs": 460,
+   "step_rate": 0.0673
+  },
+  "no_overflow": {
+   "auroc": 0.482,
+   "ci": [
+    0.435,
+    0.529
+   ],
+   "pairs": 460,
+   "step_rate": 0.0537
+  },
+  "validated": {
+   "auroc": 0.475,
+   "ci": [
+    0.427,
+    0.521
+   ],
+   "pairs": 460,
+   "step_rate": 0.053
+  }
  }
 }
