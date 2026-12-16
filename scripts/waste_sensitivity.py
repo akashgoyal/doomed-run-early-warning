@@ -96,7 +96,7 @@ def main():
     R["swebench_same_task"] = score(lab, "instance_id")
     for tag, f in [("rebench_py", "data/rebench_runs.parquet"), ("rebench_ml", "data/rebench_ml_runs.parquet"),
                    ("cli_py", "data/cli_runs.parquet"), ("cli_ml", "data/cli_ml_runs.parquet"),
-                   ("tb2", "data/tb2_runs.parquet")]:
+                   ("tb2", "data/tb2_runs.parquet"), ("tb2h", "data/tb2h_runs.parquet")]:
         r = pd.read_parquet(f)
         r = r[r.resolved.notna() & (r.n_steps > 0)].copy()
         r["failed"] = (~r.resolved.astype(bool)).astype(int)

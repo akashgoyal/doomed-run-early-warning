@@ -280,5 +280,52 @@
    "pairs": 1154,
    "step_rate": 0.0795
   }
+ },
+ "tb2h_same_task_same_model": {
+  "all": {
+   "auroc": 0.53,
+   "ci": [
+    0.496,
+    0.568
+   ],
+   "pairs": 1280,
+   "step_rate": 0.0508
+  },
+  "no_overflow": {
+   "auroc": 0.53,
+   "ci": [
+    0.497,
+    0.563
+   ],
+   "pairs": 1280,
+   "step_rate": 0.0475
+  },
+  "validated": {
+   "auroc": 0.534,
+   "ci": [
+    0.504,
+    0.563
+   ],
+   "pairs": 1280,
+   "step_rate": 0.044
+  },
+  "per_file": {
+   "auroc": 0.522,
+   "ci": [
+    0.491,
+    0.557
+   ],
+   "pairs": 1280,
+   "step_rate": 0.0533
+  },
+  "per_file_validated": {
+   "auroc": 0.525,
+   "ci": [
+    0.493,
+    0.557
+   ],
+   "pairs": 1280,
+   "step_rate": 0.0466
+  }
  }
 }

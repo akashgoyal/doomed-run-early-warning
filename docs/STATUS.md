@@ -67,6 +67,15 @@
   Spot-check of 32 flags: exact_repeat 8/8, redundant_view 7/8, timeout 8/8, repeated_error 2/8
   (`results/tb2/label_audit.md`).
 
+- Terminal-Bench 2.0, other harnesses: 11 configs whose trajectories are ATIF tool calls
+  (Claude Code ×2, Gemini CLI, Judy ×2, NexAU, Wecode, vix, Terminus-KIRA ×2, Meta-Harness),
+  4,832 runs, 185k actions (`src/drw/tb2_tools.py`, `scripts/build_tb2.py ... harness`,
+  `results/tb2h/`). Waste 5.1% of actions; same-config AUROC 0.53 [0.50, 0.57]; ρ = −0.53 across
+  configs; stop rule no better than a cap. Same model, different harness moves success by 13–19
+  points with no consistent link to waste. Simple-Codex and Deep-Agents excluded (16–22% missing
+  trajectories, mostly failures); 55 other submissions log bespoke formats. Spot-check found two
+  converter bugs (wait expiry counted as timeout; NexAU error trailer), fixed and rerun.
+
 ## Headline
 Waste is common (8–9% of actions, 5–8% of spend directly) and mostly a model trait (ρ = −0.84 across
 28 SWE-rebench configs). Among a model's own 5 attempts at a task, waste does not predict which
@@ -74,8 +83,8 @@ one fails (AUROC 0.52 [0.50, 0.54]; early warning ≈ 0.50). Only format errors 
 within-model signal. The waste stop rule's small gain over a step cap is between-task (the
 within-task part is about 1 point, n.s.); skipping predicted-to-fail tasks before running saves
 far more. The null holds for vendor agent CLIs too, which waste less, mostly in a few runaway
-loops, and on a second benchmark family, Terminal-Bench 2.0 (AUROC 0.53), where the stop rule
-does worse than a cap. The paper now goes the methods route: detector-triggered interventions, pre-registered in
+loops, and on a second benchmark family, Terminal-Bench 2.0 (AUROC 0.53 with Terminus-2 and with 11
+other harnesses), where the stop rule does no better than a cap. The paper now goes the methods route: detector-triggered interventions, pre-registered in
 `docs/methods_plan.md`, with code and scorer built and tested. It waits on a GPU.
 
 ## Open / next
@@ -83,6 +92,6 @@ does worse than a cap. The paper now goes the methods route: detector-triggered 
   overflow in the main definition (conclusions unchanged either way).
 - **Blocked on a GPU:** the pilot and then the confirmatory intervention run (`docs/gpu_runbook.md`).
   Needs one ≥40 GB GPU with Docker and a Docker Hub login.
-- Optional: other Terminal-Bench harnesses (68 submissions with their own agents) for a CLI-style
-  replication; each needs its own trace converter.
+- Optional: the 55 Terminal-Bench submissions with bespoke logs (Mux, Forge, OpenCode, Droid, ...)
+  each need their own parser; not planned.
 - After Experiment 1: Experiment 2 (keep state on restart vs continue).

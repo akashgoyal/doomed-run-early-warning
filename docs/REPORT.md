@@ -19,7 +19,7 @@ numbers come from the JSON/CSV files in `results/`, produced by the scripts in `
    - Terminal-Bench 2.0 (8 models, one scaffold, terminal tasks): **11.8% of agent turns wasted,
      9.2% of spend per run directly** ($19 of $307 for the two models that report cost), upper bound 24%. Here much of the waste
      is a stuck terminal: a hung command, an unclosed heredoc or an interactive prompt the agent
-     has to kill.
+     has to kill. Across 11 other Terminal-Bench harnesses waste is lower, 5.1% of actions.
    - A blind label audit of 240 steps (labelled by Claude, not a human) finds ≥95% precision for
      format errors, exact repeats, redundant reads and timeouts, but only ~50% recall. These rates
      are lower bounds. Output overflow is not really waste; dropping it changes no conclusion.
@@ -32,7 +32,9 @@ numbers come from the JSON/CSV files in `results/`, produced by the scripts in `
    SWE-rebench multilingual. The same holds across 8 agent-CLI configs (ρ = −0.69). It is weaker on
    Terminal-Bench 2.0 (ρ = −0.29, 8 models, n.s.): the two strongest models print long outputs that
    get truncated and kill long commands. Counting only error-type waste (format errors, repeats,
-   repeated errors, re-reads) gives ρ = −0.64 (p = 0.09). Within one model it
+   repeated errors, re-reads) gives ρ = −0.64 (p = 0.09). Across 11 other Terminal-Bench harnesses,
+   ρ = −0.53 (p = 0.10). There, the harness matters more than the model: Claude Opus 4.6 resolves
+   62.9–76.4% and wastes 2.9–10.6% depending on the harness, with no consistent link between the two. Within one model it
    holds across effort levels: Claude Opus 4.8 in Claude Code wastes 7.7% at low effort and 1.2% at
    xhigh, and resolves 53.6% and 63.2%.
 3. **Waste does not predict which of a model's own attempts will fail.** On SWE-rebench (5
@@ -50,6 +52,8 @@ numbers come from the JSON/CSV files in `results/`, produced by the scripts in `
      format errors carry no signal there.
    - Terminal-Bench 2.0 (8 models × 89 tasks × 5 attempts, a different task family): 0.53
      [0.49, 0.57], and 0.52–0.53 under every waste definition in the sensitivity analysis.
+   - Terminal-Bench 2.0 with 11 other harnesses (Claude Code, Gemini CLI, Judy, NexAU, Wecode, vix,
+     Terminus-KIRA, Meta-Harness): 0.53 [0.50, 0.57].
    - SWE-bench Verified repeat runs (8 models run 2–3 times): 0.58 [0.54, 0.61]. The signal there
      comes almost entirely from format errors, in attempts whose scaffold version produced many of
      them.
@@ -63,7 +67,8 @@ numbers come from the JSON/CSV files in `results/`, produced by the scripts in `
    - SWE-bench: +2.1 [+0.1, +3.9] at 2%.
    - Python CLIs: +10.5 [+4.1, +16.8] at 2%, from runaway loops.
    - Multilingual and multilingual CLIs: no gain.
-   - Terminal-Bench 2.0: **worse than a cap**, −9.5 [−20.4, −2.3] points at 1%.
+   - Terminal-Bench 2.0: **worse than a cap**, −9.5 [−20.4, −2.3] points at 1%; with the other
+     harnesses, −2.0 [−11.3, +2.8].
 
    A decomposition (`scripts/stop_decomposition.py`) shows the gain is almost entirely
    **between-task**. Shuffling each run's stop point among its 5 attempts keeps most of the gain;
@@ -80,7 +85,7 @@ held fixed. A full-text literature check (`docs/related_work.md`) changes what w
 - **Not first.** Two 2026 papers already measure wasted effort and its cost in coding agents:
   arXiv 2609.30725 (3 behaviours, 1,200 trajectories, 4 configs, up to 22.75% of cost) and
   2611.07238 (LLM-judged token waste, about 18% of output tokens).
-  - Our contribution is breadth and validation: about 48k runs, 96 configs, two benchmark families
+  - Our contribution is breadth and validation: about 53k runs, 107 configs, two benchmark families
     (SWE-style issue fixing and Terminal-Bench terminal tasks) and vendor CLIs, with cheap online-computable detectors and a blind label audit.
 - **A replication, extended.** The within-task null for waste replicates on frontier leaderboard
   configs, 5 languages, vendor CLIs and a non-SWE benchmark (Terminal-Bench 2.0), broken down by waste type. The two concurrent papers used
@@ -602,6 +607,86 @@ Caveat: the simulation counts tokens only. A stopped run could have been retried
 ![tb2 same model](../results/tb2/fig_tb2_same_model.png)
 ![tb2 stop rule](../results/tb2/fig_tb2_stop_rule.png)
 
+### Replication 5: Terminal-Bench 2.0, other harnesses
+- **Data:** the other 68 Terminal-Bench 2.0 submissions use their own harnesses. 19 log a standard
+  ATIF `trajectory.json` with tool calls; the rest log only a raw CLI transcript in a format of
+  their own (Mux, Forge, OpenCode, Droid and others), which would need one parser each. Of the 19:
+  - **Used (11 configs, 4,832 runs, 185k actions, 89 tasks × 5 attempts):** Claude Code (GLM-4.7,
+    and WozCode with Claude Opus 4.6), Gemini CLI (Gemini 3.1 Pro), Judy (Claude Opus 4.6, Gemini 3.1
+    Pro), NexAU (GPT-5.5), Wecode (GPT-5.5), vix (Claude Opus 4.7), and two tmux keystroke
+    harnesses, Terminus-KIRA (Claude Opus 4.6, Gemini 3.1 Pro) and Meta-Harness (Claude Opus 4.6).
+    Resolve rate 74%; 270 of 978 (config, task) groups have mixed outcomes.
+  - **Excluded:**
+    - Simple-Codex and Deep-Agents. Their trajectories are missing or empty for 22% and 16% of
+      trials, and the missing ones are mostly failures: in Simple-Codex 63 failed vs 28 solved;
+      in Deep-Agents, 70 agent timeouts. Keeping the rest would bias them. The rule (exclude a
+      config above 10% missing) is in `scripts/build_tb2.py`; every other config is at or below 2%.
+    - JJAgent: its model is "Multiple" and it ran two separate jobs.
+    - CodeBrain: a non-ATIF event log.
+    - hookele: no tool calls logged.
+    - Gemini CLI on Gemini 3 Flash: different trajectory file.
+  - Converted by `src/drw/tb2_tools.py` (tool-call harnesses) and `src/drw/tb2.py` (keystroke
+    harnesses), built by `scripts/build_tb2.py data/raw_tb2 data harness`, analysed with tag
+    `tb2h` (outputs in `results/tb2h/`).
+- **How tool calls map onto the detectors.** One tool call is one action, as for the SWE-rebench
+  CLIs.
+  - Exit codes come from each harness's own marker, for example `Exit code N` (Claude Code),
+    `Exit Code: N` (Gemini CLI, NexAU), `<exit_code>N</exit_code>` (Judy) and `[exit code: N]`
+    (vix).
+  - Format error = the harness rejected the call (`<tool_use_error>`, `ToolRuntimeError`, invalid
+    arguments).
+  - Timeout = the harness's own timeout on an executed command, or a command reported still
+    running that the agent then killed. An expired wait is not a timeout.
+  - Calls logged with no arguments and no result (Wecode's web searches) are not compared for
+    repeats.
+  - **Spot-check** (`results/tb2h/label_audit.md`, Claude): format errors 6/6 waste, exact repeats
+    5/6, redundant reads 6/6. It found two bugs, now fixed: expired waits counted as timeouts, and a
+    NexAU error trailer that gave every failure the same signature. After the fixes, timeouts are
+    6/6; repeated errors are 2/12, weak as everywhere else.
+- **Prevalence: 5.1% of actions wasted**, 3.4% of spend per run directly (upper bound 6.6%); 43%
+  of runs contain some waste. Three configs report dollars: $143 of $2,036 directly. Timeouts are
+  the largest type (2.4% of actions, almost all in the two keystroke harnesses), then exact repeats
+  (1.2%).
+  - Per config (`results/tb2h/tb2h_per_config.csv`):
+
+    | Config | Model | Resolved | Waste |
+    |---|---|---|---|
+    | Claude Code | GLM-4.7 | 33.8% | 6.3% |
+    | Gemini CLI | Gemini 3.1 Pro | 62.1% | 5.3% |
+    | WozCode (Claude Code) | Claude Opus 4.6 | 68.3% | 2.9% |
+    | Judy | Claude Opus 4.6 | 72.9% | 2.9% |
+    | Terminus-KIRA | Gemini 3.1 Pro | 74.8% | 3.7% |
+    | Terminus-KIRA | Claude Opus 4.6 | 74.9% | 7.7% |
+    | Meta-Harness | Claude Opus 4.6 | 76.4% | 10.6% |
+    | Judy | Gemini 3.1 Pro | 81.0% | 5.3% |
+    | NexAU | GPT-5.5 | 85.3% | 1.3% |
+    | Wecode | GPT-5.5 | 89.1% | 2.2% |
+    | vix | Claude Opus 4.7 | 90.9% | 1.0% |
+
+  - Config-level ρ (resolve rate vs waste) = −0.53 (p = 0.10, 11 configs).
+  - **Same model, different harness.** Claude Opus 4.6 appears in five harnesses (counting
+    Terminus-2) and resolves 62.9–76.4%, while its waste ranges from 2.9% to 10.6%. Gemini 3.1 Pro
+    spans 62.1–81.0% across three. The harness moves success by 13–19 points, and waste does not
+    track it: the two highest-resolving Opus 4.6 harnesses (Terminus-KIRA, Meta-Harness) waste the
+    most, mostly through killed long commands in the tmux shell.
+- **Same-model, same-task result: the null replicates again.** AUROC of waste rate for failure:
+
+  | Comparison | AUROC |
+  |---|---|
+  | Pooled | 0.58 |
+  | Same task, any config | 0.57 |
+  | Same task, same config | **0.53 [0.50, 0.57]** |
+
+  - Under every waste definition (`results/waste_sensitivity.json`, key `tb2h`): 0.52–0.53. The
+    `validated` variant gives 0.534 [0.504, 0.563], the only CI here that excludes 0.5, and still
+    a tiny effect.
+  - Conditional logit: waste rate OR 1.22 per SD (p = 0.02), driven by timeouts (OR 1.28,
+    p = 0.007). Run length carries nothing within a (config, task) here (OR 0.96).
+  - Early warning from the first k actions (test tasks): 0.50–0.52 for k = 5 to 30.
+- **Stop rule:** no better than a step cap. −2.0 [−11.3, +2.8] points at 1% of resolved runs lost,
+  −7.7 [−14.2, −0.8] at 5%. The within-task part is +0.9 [−0.7, +3.2]. Pre-execution task skipping
+  saves 9.5% at 1% loss.
+
 ### Where the stop rule's gain comes from
 
 `scripts/stop_decomposition.py` (`results/stop_decomposition.json`) works on test tasks at matched
@@ -625,10 +710,11 @@ Compute saved at 1% of resolved runs lost (points):
 | CLIs Python | 8.6 | 1.8 | +6.8 [+1.6, +14.4] | +5.6 [+0.6, +13.8] | +1.2 [−1.2, +3.8] | **25.8** |
 | CLIs multilingual | 1.9 | 7.2 | −5.3 [−16.0, +2.6] | −4.9 [−17.1, +4.0] | −0.4 [−11.2, +8.5] | **25.3** |
 | Terminal-Bench 2.0 | 11.1 | 20.5 | −9.5 [−20.4, −2.3] | −11.1 [−28.7, −0.7] | +1.7 [−5.5, +11.1] | **24.8** |
+| Terminal-Bench 2.0, other harnesses | 3.6 | 5.6 | −2.0 [−11.8, +2.7] | −2.9 [−13.0, +1.4] | +0.9 [−0.7, +3.2] | **9.5** |
 
 - The within-task part is at most about 1.5 points at every loss level on the SWE-style datasets
   (up to 3.8 on Terminal-Bench 2.0, with wide CIs), and its CI always includes zero. Terminal-Bench
-  numbers are in `results/tb2/stop_decomposition.json`.
+  numbers are in `results/tb2/stop_decomposition.json` and `results/tb2h/stop_decomposition.json`.
 - Pre-execution skipping beats the waste rule by 13–30 points. The difference is significant on
   both SWE-rebench sets; on the CLIs the CI upper bound is near zero.
 
@@ -636,8 +722,8 @@ This is the pattern arXiv 2610.35971 reports for learned stopping monitors. **Wa
 signal mostly identifies hard (config, task) pairs, which can be found more cheaply before running
 anything.**
 
-### Reading the five together
-Across five datasets, two benchmark families (including vendor CLIs that waste far less than the common scaffold), run-to-run variation in waste within one model says little about which
+### Reading the six together
+Across six datasets, two benchmark families and 15 different agent harnesses (including vendor CLIs that waste far less than the common scaffold), run-to-run variation in waste within one model says little about which
 attempt fails. The partial exception is format errors: an attempt that keeps failing to issue valid actions is more likely to
 fail. That effect is larger where a scaffold version makes format errors common (the SWE-bench v1
 text-action attempts). Behaviours that look like "spinning" (repeats, re-reading, repeating an
@@ -666,6 +752,10 @@ error) don't separate a model's failed attempts from its successful ones.
   redundant reads. The CLI timeout stratum now has only one audited survivor. Junie logs no tool
   outputs and Codex logs no rejected calls, so their waste rates undercount by construction. CLI
   runs have few mixed-outcome groups (184 and 96), so their CIs are wide.
+- **Terminal-Bench harness coverage.** Only 13 of 76 submissions are used: the others log
+  formats that would each need a parser, and two were excluded for outcome-dependent missing
+  trajectories. The 11 extra harnesses were converted by one generic mapper
+  (`src/drw/tb2_tools.py`); its spot-check found and fixed two bugs.
 - **Terminal-Bench traces.** Terminus-2 logs no exit codes, so "failed command" (and with it
   repeated_error) is inferred from error text, and its spot-check precision is 2/8. The timeout
   mapping (a command still running at the end of its turn, then killed) has no fixed limit behind
@@ -716,6 +806,14 @@ uv run python scripts/build_tb2.py data/raw_tb2 data
 uv run python scripts/analyze_rebench.py data results/tb2 tb2
 uv run python scripts/rebench_stop_bootstrap.py data results/tb2 tb2
 uv run python scripts/stop_decomposition.py data results/tb2 tb2
+# Terminal-Bench 2.0, 11 other harnesses (~3.6 GB more)
+uv run python scripts/download_tb2.py "Terminus-KIRA__*" "Meta-Harness__*" "ClaudeCode__*" "WozCode__*" \
+  "Gemini_CLI__Gemini-3.1-Pro-Preview" "Judy__*" "NexAU-AHE__*" "Simple-Codex__*" "Wecode__*" "Deep-Agents__*" "vix__*"
+uv run python scripts/build_tb2.py data/raw_tb2 data harness
+uv run python scripts/analyze_rebench.py data results/tb2h tb2h
+uv run python scripts/rebench_stop_bootstrap.py data results/tb2h tb2h
+uv run python scripts/stop_decomposition.py data results/tb2h tb2h
+uv run python scripts/waste_sensitivity.py
 # stop-rule decomposition and intervention groundwork
 uv run python scripts/stop_decomposition.py data results
 uv run python scripts/replay_interventions.py data/raw_rebench results --check
