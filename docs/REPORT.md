@@ -780,6 +780,9 @@ What else holds:
   success (ρ = −0.86 over 7 pairs). Scaffold swaps move waste both ways, with no consistent link to
   success.
 
+- **Pass/fail on the latent scale.** A logistic mixed model (crossed config, task and config ×
+  task intercepts, variational Bayes; `scripts/latent_passfail.py`) gives task shares of 0.50–0.81
+  and config shares of 0.01–0.16 on all 7 datasets, the same contrast as the 0/1 ANOVA.
 - **Run-level signal needs same-task references and the full run** (`scripts/reference_signal.py`,
   `results/agent_level/reference_signal.json`). Within (config, task) groups, task-agnostic waste
   gives AUROC 0.48–0.53 on all 7 datasets. A complete run's similarity to the same group's

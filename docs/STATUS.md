@@ -136,8 +136,10 @@ controlled studies used (0.500 over 67k runs). Across eight datasets the AUROC f
 - Reference-signal boundary (`scripts/reference_signal.py`): full-run same-task references beat a
   permutation null on 6 of 7 datasets; early prefixes and task-agnostic waste do not.
 
+- Latent-scale pass/fail shares (`scripts/latent_passfail.py`): task 0.50–0.81, config 0.01–0.16;
+  the waste vs pass/fail contrast holds. TB2 other-task placebo explained by wall-clock timeouts.
+
 ## Open / next
-- Latent-scale pass/fail shares (`scripts/latent_passfail.py`): running (slow VB fit).
 - Draft the position paper from `docs/positioning.md` (structure at its end).
 - Human spot-check of both Claude label sets; if confirmed, adopt per-file redundancy and drop
   overflow in the main definition (conclusions unchanged either way).

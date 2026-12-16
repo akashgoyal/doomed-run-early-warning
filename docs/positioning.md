@@ -257,9 +257,13 @@ Run before drafting:
    - So the Terminal-Bench components describe its easier tasks. The unbalanced R² over all tasks
      (`agent_level.json`) gives the same picture: config 0.11, task 0.16.
 4. **Placebo.** Two independent runs of the same agent give the same waste (MiMo pair above).
-5. **Pass/fail is binary.** Its variance shares are on the 0/1 scale. On a latent (logit) scale
-   both config and task shares would be larger, but task would still dominate. This does not
-   change the comparison with waste.
+5. **Pass/fail is binary.** The ANOVA shares are on the 0/1 scale. A logistic mixed model with
+   crossed config, task and config × task intercepts (variational Bayes, all runs,
+   `scripts/latent_passfail.py`, `results/agent_level/latent_passfail.json`) gives latent-scale
+   shares of task 0.50–0.81 and config 0.01–0.16. Values: SWE-bench Verified 0.68 / 0.10,
+   SWE-rebench 0.65 / 0.14, multilingual 0.57 / 0.14, vendor CLIs 0.81 / 0.01, CLIs multilingual
+   0.75 / 0.01, TB2 Terminus-2 0.59 / 0.14, TB2 harnesses 0.50 / 0.16. The mirror image with waste
+   holds on the latent scale.
 6. **Still not done:**
    - The detector labels were checked by Claude, not a person (precision ≥0.95 for four detectors,
      recall about 0.5). A human check of a sample remains open.

@@ -1,2 +1,8 @@
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 SWE-bench Verified {'config': 0.096, 'task': 0.675, 'residual_latent': 0.228}
+SWE-rebench {'config': 0.138, 'task': 0.649, 'config_x_task': 0.086, 'residual_latent': 0.128}
+SWE-rebench multilingual {'config': 0.14, 'task': 0.567, 'config_x_task': 0.1, 'residual_latent': 0.192}
+Vendor CLIs {'config': 0.006, 'task': 0.807, 'config_x_task': 0.056, 'residual_latent': 0.131}
+Vendor CLIs multilingual {'config': 0.013, 'task': 0.751, 'config_x_task': 0.079, 'residual_latent': 0.157}
+TB2 Terminus-2 {'config': 0.137, 'task': 0.594, 'config_x_task': 0.084, 'residual_latent': 0.185}
+TB2 harnesses {'config': 0.164, 'task': 0.495, 'config_x_task': 0.16, 'residual_latent': 0.182}

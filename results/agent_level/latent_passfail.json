@@ -11,5 +11,95 @@
    "task": 0.675056143366238,
    "residual_latent": 0.2284584004159724
   }
+ },
+ "rebench": {
+  "label": "SWE-rebench",
+  "runs": 15388,
+  "variances": {
+   "config": 3.541025330542282,
+   "task": 16.69371501359693,
+   "config_x_task": 2.211347859081036
+  },
+  "shares": {
+   "config": 0.13759058665571686,
+   "task": 0.6486533779842791,
+   "config_x_task": 0.08592444866363833,
+   "residual_latent": 0.12783158669636585
+  }
+ },
+ "rebench_ml": {
+  "label": "SWE-rebench multilingual",
+  "runs": 7215,
+  "variances": {
+   "config": 2.4011860653014265,
+   "task": 9.706304706281646,
+   "config_x_task": 1.7086594010979137
+  },
+  "shares": {
+   "config": 0.1403708345387553,
+   "task": 0.567420455914218,
+   "config_x_task": 0.0998864475937626,
+   "residual_latent": 0.19232226195326407
+  }
+ },
+ "cli": {
+  "label": "Vendor CLIs",
+  "runs": 3080,
+  "variances": {
+   "config": 0.16186599592098985,
+   "task": 20.26722125205898,
+   "config_x_task": 1.4006414732691874
+  },
+  "shares": {
+   "config": 0.006443813443969396,
+   "task": 0.8068290812584725,
+   "config_x_task": 0.05575891529459103,
+   "residual_latent": 0.13096819000296717
+  }
+ },
+ "cli_ml": {
+  "label": "Vendor CLIs multilingual",
+  "runs": 1665,
+  "variances": {
+   "config": 0.2623689866451011,
+   "task": 15.767939151530246,
+   "config_x_task": 1.6657678315245221
+  },
+  "shares": {
+   "config": 0.01250212929913598,
+   "task": 0.7513571499972878,
+   "config_x_task": 0.07937540590584809,
+   "residual_latent": 0.15676531479772823
+  }
+ },
+ "tb2": {
+  "label": "TB2 Terminus-2",
+  "runs": 3510,
+  "variances": {
+   "config": 2.4353835245304998,
+   "task": 10.591950813957112,
+   "config_x_task": 1.5026797816636777
+  },
+  "shares": {
+   "config": 0.13666664514602175,
+   "task": 0.5943894950074687,
+   "config_x_task": 0.08432602192639141,
+   "residual_latent": 0.1846178379201182
+  }
+ },
+ "tb2h": {
+  "label": "TB2 harnesses",
+  "runs": 4841,
+  "variances": {
+   "config": 2.9578755268044272,
+   "task": 8.950210910451283,
+   "config_x_task": 2.884703539001147
+  },
+  "shares": {
+   "config": 0.16357526138130724,
+   "task": 0.4949610204444878,
+   "config_x_task": 0.15952873308008342,
+   "residual_latent": 0.18193498509412165
+  }
  }
 }
