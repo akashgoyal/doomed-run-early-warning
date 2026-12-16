@@ -1,0 +1,26 @@
+abs:"failure prediction" AND abs:agent AND abs:LLM
+abs:"predict" AND abs:"agent" AND abs:"trajectory" AND abs:"failure"
+abs:"early stopping" AND abs:agent AND abs:LLM
+abs:"early termination" AND abs:agent AND abs:LLM
+abs:"agent monitoring" AND abs:trajectories
+abs:monitor AND abs:"LLM agents" AND abs:failure AND abs:detect
+abs:"stuck" AND abs:"LLM agents" AND abs:detect
+abs:"loop detection" AND abs:agent AND abs:LLM
+abs:"restart" AND abs:agent AND abs:LLM AND abs:failure
+abs:"abort" AND abs:agent AND abs:LLM
+abs:"process reward" AND abs:agent AND abs:"failure"
+abs:"success prediction" AND abs:agent
+abs:"doomed" AND abs:LLM
+abs:"self-verification" AND abs:"coding agent"
+abs:"uncertainty" AND abs:"LLM agents" AND abs:"failure"
+abs:"confidence" AND abs:"agent" AND abs:"trajectory" AND abs:"success"
+abs:"hidden states" AND abs:agent AND abs:"failure" AND abs:probe
+abs:"behavioral signals" AND abs:agent AND abs:failure
+abs:"wasted" AND abs:agent AND abs:LLM
+abs:"redundant" AND abs:"tool calls" AND abs:agent
+abs:"inefficient" AND abs:"coding agents"
+abs:"token waste" AND abs:agent
+abs:"SWE-bench" AND abs:"failure" AND abs:"trajectories"
+abs:"agent" AND abs:"trajectory" AND abs:"anomaly detection" AND abs:LLM
+abs:"runtime monitoring" AND abs:"LLM agent"
+abs:"compute" AND abs:"agent" AND abs:"stop" AND abs:"budget" AND abs:LLM

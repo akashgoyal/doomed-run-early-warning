@@ -1,0 +1,22 @@
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+SWE-rebench signatures for 14800 runs
+   permutation null: {'ref_same_agent': 'obs 0.592 null 0.483 excess +0.109 p 0.000', 'ref_same_agent_first10': 'obs 0.495 null 0.468 excess +0.026 p 0.055', 'ref_same_agent_first20': 'obs 0.495 null 0.476 excess +0.020 p 0.135'}
+SWE-rebench 952 groups | {'waste_rate': '0.520 [0.498,0.543]', 'ref_same_agent': '0.592 [0.551,0.631]', 'ref_same_agent_first10': '0.495 [0.461,0.529]', 'ref_same_agent_first20': '0.495 [0.460,0.528]', 'ref_other_agents': '0.629 [0.595,0.662]', 'ref_other_tasks': '0.507 [0.489,0.528]', 'log_steps': '0.447 [0.414,0.479]'}
+SWE-rebench multilingual signatures for 7022 runs
+   permutation null: {'ref_same_agent': 'obs 0.557 null 0.488 excess +0.069 p 0.000', 'ref_same_agent_first10': 'obs 0.475 null 0.468 excess +0.007 p 0.380', 'ref_same_agent_first20': 'obs 0.491 null 0.483 excess +0.008 p 0.355'}
+SWE-rebench multilingual 537 groups | {'waste_rate': '0.527 [0.502,0.554]', 'ref_same_agent': '0.557 [0.516,0.599]', 'ref_same_agent_first10': '0.475 [0.434,0.513]', 'ref_same_agent_first20': '0.491 [0.449,0.533]', 'ref_other_agents': '0.575 [0.541,0.613]', 'ref_other_tasks': '0.500 [0.476,0.524]', 'log_steps': '0.487 [0.457,0.521]'}
+Vendor CLIs signatures for 2863 runs
+   permutation null: {'ref_same_agent': 'obs 0.438 null 0.471 excess -0.033 p 0.770', 'ref_same_agent_first10': 'obs 0.472 null 0.469 excess +0.004 p 0.485', 'ref_same_agent_first20': 'obs 0.483 null 0.472 excess +0.010 p 0.420'}
+Vendor CLIs 184 groups | {'waste_rate': '0.483 [0.443,0.526]', 'ref_same_agent': '0.438 [0.330,0.545]', 'ref_same_agent_first10': '0.472 [0.384,0.563]', 'ref_same_agent_first20': '0.483 [0.386,0.587]', 'ref_other_agents': '0.555 [0.483,0.622]', 'ref_other_tasks': '0.547 [0.499,0.595]', 'log_steps': '0.477 [0.413,0.542]'}
+Vendor CLIs multilingual signatures for 1468 runs
+   permutation null: {'ref_same_agent': 'obs 0.605 null 0.468 excess +0.137 p 0.010', 'ref_same_agent_first10': 'obs 0.570 null 0.462 excess +0.108 p 0.015', 'ref_same_agent_first20': 'obs 0.522 null 0.490 excess +0.032 p 0.305'}
+Vendor CLIs multilingual 96 groups | {'waste_rate': '0.501 [0.454,0.546]', 'ref_same_agent': '0.605 [0.487,0.722]', 'ref_same_agent_first10': '0.570 [0.471,0.672]', 'ref_same_agent_first20': '0.522 [0.407,0.634]', 'ref_other_agents': '0.634 [0.540,0.724]', 'ref_other_tasks': '0.533 [0.473,0.601]', 'log_steps': '0.499 [0.428,0.572]'}
+TB2 Terminus-2 signatures for 3405 runs
+   permutation null: {'ref_same_agent': 'obs 0.531 null 0.474 excess +0.057 p 0.045', 'ref_same_agent_first10': 'obs 0.464 null 0.466 excess -0.002 p 0.590', 'ref_same_agent_first20': 'obs 0.502 null 0.471 excess +0.031 p 0.180'}
+TB2 Terminus-2 243 groups | {'waste_rate': '0.526 [0.484,0.568]', 'ref_same_agent': '0.531 [0.471,0.587]', 'ref_same_agent_first10': '0.464 [0.394,0.535]', 'ref_same_agent_first20': '0.502 [0.437,0.569]', 'ref_other_agents': '0.649 [0.582,0.709]', 'ref_other_tasks': '0.620 [0.574,0.664]', 'log_steps': '0.564 [0.515,0.608]'}
+TB2 harnesses signatures for 4497 runs
+   permutation null: {'ref_same_agent': 'obs 0.586 null 0.482 excess +0.103 p 0.000', 'ref_same_agent_first10': 'obs 0.511 null 0.476 excess +0.035 p 0.145', 'ref_same_agent_first20': 'obs 0.523 null 0.486 excess +0.037 p 0.120'}
+TB2 harnesses 271 groups | {'waste_rate': '0.530 [0.496,0.564]', 'ref_same_agent': '0.586 [0.527,0.645]', 'ref_same_agent_first10': '0.511 [0.443,0.589]', 'ref_same_agent_first20': '0.523 [0.459,0.591]', 'ref_other_agents': '0.556 [0.502,0.610]', 'ref_other_tasks': '0.508 [0.465,0.552]', 'log_steps': '0.504 [0.450,0.556]'}
+OpenHands corpus signatures for 19769 runs
+   permutation null: {'ref_same_agent': 'obs 0.645 null 0.488 excess +0.156 p 0.000', 'ref_same_agent_first10': 'obs 0.448 null 0.444 excess +0.004 p 0.315', 'ref_same_agent_first20': 'obs 0.477 null 0.468 excess +0.009 p 0.135'}
+OpenHands corpus 1736 groups | {'waste_rate': '0.500 [0.488,0.512]', 'ref_same_agent': '0.645 [0.627,0.662]', 'ref_same_agent_first10': '0.448 [0.432,0.464]', 'ref_same_agent_first20': '0.477 [0.461,0.494]', 'ref_other_agents': None, 'ref_other_tasks': '0.518 [0.507,0.529]', 'log_steps': '0.557 [0.541,0.571]'}

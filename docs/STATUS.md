@@ -129,7 +129,15 @@ controlled studies used (0.500 over 67k runs). Across eight datasets the AUROC f
 (same task) to 0.48–0.53 (same model and task), which reconciles the two literatures. The paper now goes the methods route: detector-triggered interventions, pre-registered in
 `docs/methods_plan.md`, with code and scorer built and tested. It waits on a GPU.
 
+- Landscape analysis (`docs/landscape_protocol.md`, `results/landscape/`): 849 → 203 → 31 papers;
+  21 evaluate pooled, 5 within agent and task; none reports waste per agent.
+- ICML 2026 award position papers analysed (`docs/icml_position_analysis.md`): title pattern,
+  devices, evidence types.
+- Reference-signal boundary (`scripts/reference_signal.py`): full-run same-task references beat a
+  permutation null on 6 of 7 datasets; early prefixes and task-agnostic waste do not.
+
 ## Open / next
+- Latent-scale pass/fail shares (`scripts/latent_passfail.py`): running (slow VB fit).
 - Draft the position paper from `docs/positioning.md` (structure at its end).
 - Human spot-check of both Claude label sets; if confirmed, adopt per-file redundancy and drop
   overflow in the main definition (conclusions unchanged either way).

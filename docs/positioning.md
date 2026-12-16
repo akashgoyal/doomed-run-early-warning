@@ -160,6 +160,81 @@ task run under two scaffolds counts once. Share of variance explained:
 - **Effort ladder.** Its earlier headline (Opus 4.8, 7.7% → 1.2%) is step-weighted. Per-run means
   are 2.2% → 1.2%. Report both.
 
+## Landscape analysis: how the field evaluates run-level failure signals
+
+Protocol: `docs/landscape_protocol.md`. Data: `results/landscape/` (`coding.csv` lists all 31
+papers). The pipeline ran 26 fixed arXiv queries plus the related-work pool (849 papers), a
+rule-based prefilter (203) and a manual screen, leaving 31 papers that evaluate a run-level failure
+signal for LLM agents.
+
+| Unit of the main evaluation | Papers |
+|---|---|
+| Pooled across tasks (and agents) | 21 |
+| Pooled, held-out tasks | 1 |
+| Difficulty-stratified, or a task-level signal | 3 |
+| Within task, any agent | 1 (2611.08285) |
+| Within agent and task | 5 |
+
+- **11 of the 31 have repeated attempts per task in their data. Only 5 use them** for a within
+  agent-and-task test.
+- **Of those 5, the 3 with task-agnostic signals find nothing:** behavioural counts, monitors,
+  probes, verbalized confidence (2610.05572, 2610.35971, 2610.18614).
+- **The 2 positive results both compare the run against other runs of the same task:**
+  - 2602.19008: deviation from the canonical path of successful same-task runs;
+  - 2610.19614: per-task discriminators trained on same-task rollouts.
+- **None reports how its signal's level varies by agent.**
+- **Reading:** the field mostly measures pooled discrimination, which on our data is mostly agent
+  identification. Where it does test within agent and task, generic signals fail. Signal appears
+  only with a task-specific reference, which a new task does not have (2608.03222 says so
+  explicitly).
+
+**Novelty update.** 2611.08285 ("Hard Issue, Weak Model, or Bad Run?") shows on SWE-bench Verified
+(one attempt per model and issue) that predictors mostly reproduce issue difficulty and model
+ability. Our "pooled signal = agent identification" overlaps with it, and it must be cited in the
+"How is this new?" box. What we add:
+- repeated attempts, so the run-level part can be measured;
+- waste specifically, with its variance decomposition and difficulty invariance;
+- the agent-change quasi-experiment;
+- the reference-signal boundary below;
+- the prescription to report waste per agent.
+
+2611.41619 fits a variance partition of *ability* into model and scaffold, a methodological
+precedent for our decomposition of *waste*.
+
+## Reference-signal boundary (`scripts/reference_signal.py`, `results/agent_level/reference_signal.json`)
+
+The landscape's two positive within-(agent, task) results both compare a run with other runs of the
+same task. We test that on our data. Each run's score is its mean Jaccard similarity of coarse
+action signatures to the same group's successful runs minus that to its failed runs,
+leave-one-out. AUROC for failure is computed within (config, task) groups.
+
+**Estimator check.** Leave-one-out scores are biased under the null. Shuffling outcomes within
+groups gives AUROCs of 0.44–0.49, not 0.5 (a first, max-based score was worse: 0.30–0.44 on real
+data). Same-agent signals are therefore reported against a 200-draw within-group permutation null.
+
+| Dataset | Waste rate | Same agent, full run: observed / null / p | First 10 steps: excess over null | Other agents' runs | Other tasks (placebo) |
+|---|---|---|---|---|---|
+| SWE-rebench | 0.52 | 0.59 / 0.48 / <0.005 | +0.03 (p 0.06) | 0.63 | 0.51 |
+| SWE-rebench multilingual | 0.53 | 0.56 / 0.49 / <0.005 | +0.01 | 0.58 | 0.50 |
+| Vendor CLIs | 0.48 | 0.44 / 0.47 / 0.77 | +0.00 | 0.56 | 0.55 |
+| Vendor CLIs multilingual | 0.50 | 0.61 / 0.47 / 0.01 | +0.11 (p 0.02, 96 groups) | 0.63 | 0.53 |
+| TB2 Terminus-2 | 0.53 | 0.53 / 0.47 / 0.05 | −0.00 | 0.65 | **0.62** |
+| TB2 harnesses | 0.53 | 0.59 / 0.48 / <0.005 | +0.04 | 0.56 | 0.51 |
+| OpenHands corpus | 0.50 | 0.65 / 0.49 / <0.005 | +0.00 | — | 0.52 |
+
+- **Task-agnostic waste carries no within-group signal anywhere** (0.48–0.53).
+- **A complete run compared with same-task references does** (excess +0.06 to +0.16 on 6 of 7
+  datasets). This replicates 2602.19008 and 2610.19614 on repeated-attempt data.
+- **Early in the run it is gone.** After 10 or 20 steps the excess over null is ≤0.04 on 6 of 7
+  datasets. The only exception is the smallest set (96 groups). So the signal is a description of
+  how the run ended, not an early warning.
+- **It needs references from the same task.** References from other tasks carry nothing, except
+  on TB2 Terminus-2 (0.62). There a task-agnostic full-run pattern separates failures, consistent
+  with Terminal-Bench being the scope exception above.
+- **Consequence for the position:** the only run-level signal we find requires solved runs of the
+  same task and the full trajectory. A monitor on a new task, early in the run, has neither. What
+  stays measurable and actionable is the agent's waste level.
+
 ## Review checks (2026-12-16)
 
 Run before drafting:
@@ -185,6 +260,8 @@ Run before drafting:
      recall about 0.5). A human check of a sample remains open.
    - Agent-change correlations use overlapping pairs and are descriptive.
    - The effort result rests on one model family plus GPT-5.5.
+7. **Leave-one-out null bias** in the reference score: found by a permutation check and fixed by
+   reporting excess over a permutation null (above).
 
 ## Paper structure (proposed)
 

@@ -780,6 +780,18 @@ What else holds:
   success (ρ = −0.86 over 7 pairs). Scaffold swaps move waste both ways, with no consistent link to
   success.
 
+- **Run-level signal needs same-task references and the full run** (`scripts/reference_signal.py`,
+  `results/agent_level/reference_signal.json`). Within (config, task) groups, task-agnostic waste
+  gives AUROC 0.48–0.53 on all 7 datasets. A complete run's similarity to the same group's
+  successful vs failed runs beats a 200-draw permutation null on 6 of 7 (excess +0.06 to +0.16;
+  leave-one-out scores have a null below 0.5, hence the calibration). After 10 or 20 steps the
+  excess is ≤0.04 on 6 of 7. References from other tasks carry nothing except on TB2 Terminus-2
+  (0.62).
+- **Landscape** (`docs/landscape_protocol.md`, `results/landscape/coding.csv`): of 31 papers that
+  evaluate run-level failure signals for LLM agents, 21 evaluate pooled across tasks and agents and
+  5 within agent and task. Of those 5, the 3 with task-agnostic signals report nulls; the 2
+  positives use same-task references. None reports waste per agent.
+
 What did not hold or is limited:
 - **Terminal-Bench is the limit.** Task and config × task matter as much as config, and waste rises
   on hard tasks (11.5% vs 8.6%).
@@ -1123,6 +1135,12 @@ uv run python scripts/sample_oh_audit.py
 # agent-level analyses (the paper's claim)
 uv run python scripts/agent_level.py data results
 uv run python scripts/agent_experiments.py data results
+uv run python scripts/reference_signal.py data results            # ~4 min
+uv run python scripts/latent_passfail.py data results
+# landscape: arXiv search, abstracts, rule prefilter (manual screen in results/landscape/included.txt)
+uv run python scripts/landscape_search.py results/landscape/queries.txt results/landscape/seen.json
+uv run python scripts/landscape_fetch_abstracts.py results/landscape/seen.json
+uv run python scripts/landscape_screen.py results/landscape
 # control-level fade (all eight datasets)
 uv run python scripts/control_levels.py data results
 # stop-rule decomposition and intervention groundwork
