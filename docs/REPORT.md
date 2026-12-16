@@ -769,7 +769,8 @@ What else holds:
   tasks trigger waste differs by agent, so the shared task effect is small.
 - **Against 2611.07238** (pooled over six datasets, with benchmark as a factor; a benchmark is a
   task family): model explains 0.45 of waste variance, benchmark 0.002 and task within benchmark
-  0.03. Across 71 configs, waste and resolve rate are linked (ρ = −0.69).
+  0.03. Across 71 configs, waste and resolve rate are linked (ρ = −0.69). The link is negative within
+  each of the 6 datasets, and −0.72 across 35 models once configs are collapsed by model.
 - **Placebo.** Two independent runs of the same agent (MiMo-V2.5-Pro, same scaffold) differ by 0.1
   points of waste [−0.8, +0.5]. The same model through a different API provider (DeepSeek V4 Pro,
   OpenRouter) differs by 1.1 points.

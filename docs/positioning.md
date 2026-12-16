@@ -41,7 +41,7 @@ and it is not the hard ones (see "Within one agent" below).
 |---|---|---|
 | Pooled monitors (2608.03222, 2605.06455, 2602.11619) | Waste/behaviour predicts failure (AUROC up to 0.94) | Pooled across agents, waste mostly identifies *which agent*, and weaker agents fail more. That is the source of their signal. |
 | Controlled null (2610.05572, 2610.35971) | Monitors are at chance within task; allocate across tasks instead | We agree at run level and replicate on their corpus (0.500 over 67k runs). We add *where* the signal goes: to the agent, where it is stable and actionable. |
-| Waste cost (2611.07238) | Waste varies more across tasks than models; no waste–success trade-off across models | **Does not replicate on coding benchmarks.** Pooled over 6 datasets (3 task families) and 71 configs, model explains 0.45 of waste variance and task 0.04. Waste and resolve rate are linked across configs (ρ = −0.69, p = 3e-11). |
+| Waste cost (2611.07238) | Waste varies more across tasks than models; no waste–success trade-off across models | **Does not replicate on coding benchmarks.** Pooled over 6 datasets (3 task families) and 71 configs, model explains 0.45 of waste variance and task 0.04. Waste and resolve rate are linked across configs (ρ = −0.69, p = 3e-11), negative within each dataset and −0.72 across 35 models. |
 | Waste cost (2609.30725) | Three inefficient behaviours cost 7–23% | Complementary; their "Claude Code is least wasteful" is an agent-level fact. |
 
 ## Evidence (`scripts/agent_experiments.py`, `scripts/agent_level.py`, `results/agent_level/`)

@@ -160,6 +160,14 @@ def benchmark_factor(frames):
     out["waste_vs_resolve_across_configs"] = dict(
         pooled_spearman=float(pooled.statistic), pooled_p=float(pooled.pvalue), n_cells=len(cell),
         within_dataset_spearman=within, dataset_demeaned_spearman=float(spearmanr(dm.w, dm.s).statistic))
+    # configs of one model are not independent: collapse to (dataset, model), demean by dataset
+    mc = p.groupby(["dataset", "model"]).agg(waste=("waste_rate", "mean"), resolve=("resolved", "mean")).reset_index()
+    mc = mc.assign(w=mc.waste - mc.groupby("dataset").waste.transform("mean"),
+                   s=mc.resolve - mc.groupby("dataset").resolve.transform("mean"))
+    mm = mc.groupby("model")[["w", "s"]].mean()
+    rho_m = spearmanr(mm.w, mm.s)
+    out["waste_vs_resolve_across_configs"]["model_level"] = dict(
+        n_models=len(mm), spearman=float(rho_m.statistic), p=float(rho_m.pvalue))
     # portability: does a model's waste rank carry across benchmarks?
     port = {}
     for b1, b2 in combinations(sorted(frames), 2):

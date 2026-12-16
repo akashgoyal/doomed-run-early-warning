@@ -38,7 +38,12 @@
    "tb2": -0.261904761904762,
    "tb2h": -0.45454545454545453
   },
-  "dataset_demeaned_spearman": -0.696367340461599
+  "dataset_demeaned_spearman": -0.696367340461599,
+  "model_level": {
+   "n_models": 35,
+   "spearman": -0.7165266106442578,
+   "p": 1.2919810214627686e-06
+  }
  },
  "model_waste_portability": {
   "rebench~rebench_ml": {
