@@ -783,6 +783,105 @@ Price weights: uncached input 1, cached input 0.1, output 5.
   (server-side conversation state). Its input tokens are not comparable with other configs; its
   shares agree with the estimate (11.9% exact vs 12.2% estimated).
 
+## Links to recent agent-trajectory work
+
+Three analyses connect this study to recent work on failure attribution, credit assignment,
+template collapse and context compression. The papers, checked on arXiv, are listed in
+`docs/related_work.md`.
+- Code: `scripts/trajectory_extras.py`.
+- Outputs: `results/extras/` (`trajectory_extras.json`, `peak_context_per_config.csv`,
+  `fig_waste_gap_by_position.png`).
+
+### 1. How much can removing waste shrink the context? (cf. ACON, ICLR-compression)
+Per run, from characters: the text each step adds to later prompts is the growth of the next prompt.
+A context reset (summary or truncation) ends the carry.
+- **mask:** each wasted step's output is replaced by a 150-character notice, which is what the
+  planned intervention does.
+- **drop:** wasted steps are removed entirely (an oracle bound).
+
+| Dataset | Peak context, mask: mean / median | Total input, mask | Peak context, drop | Total input, drop | Runs with peak cut ≥10% (mask) |
+|---|---|---|---|---|---|
+| SWE-bench Verified | 12.0% / 3.9% | 13.9% | 16.3% | 23.3% | 43% |
+| SWE-rebench | 4.7% / 1.4% | 4.6% | 8.0% | 13.1% | 11% |
+| SWE-rebench multilingual | 5.7% / 1.5% | 5.6% | 9.8% | 15.6% | 16% |
+| Vendor CLIs | 1.4% / 0.0% | 1.7% | 1.8% | 3.9% | 3% |
+| Vendor CLIs, multilingual | 1.4% / 0.0% | 2.2% | 1.7% | 5.2% | 3% |
+| Terminal-Bench, Terminus-2 | 7.7% / 0.3% | 8.7% | 14.5% | 21.6% | 29% |
+| Terminal-Bench, other harnesses | 2.7% / 0.0% | 2.7% | 4.1% | 6.9% | 7% |
+
+- Masking waste would cut peak context by 1–12% on average. Most of that comes from a minority of
+  runs: the median is 0–4%.
+- Even the oracle that drops every wasted step stays at 2–16%. ACON reports 26–54% peak-token
+  reductions from learned compression of all history.
+- So waste masking is a cheap but small lever. The intervention experiment should be judged against
+  this ceiling, not against general-purpose compression.
+- Reasoning removal (arXiv 2609.29875) is complementary. It drops old reasoning and keeps
+  observations; masking drops repeated observations and keeps reasoning. Its "trajectory
+  amplification" finding is why the effect of our intervention has to be measured live, not by
+  offline replay.
+
+### 2. When do failed attempts start to waste more? (cf. Who&When)
+Within each (config, task) group with both outcomes, every failed attempt is paired with every
+solved one.
+- **Exact first divergence isn't usable.** Attempts rarely share a prefix: 63–78% of pairs differ
+  at the very first command. Unlike tree rollouts (Tree-GRPO), independent attempts leave no
+  common prefix to attribute from. The divergent step is not more often wasted in the failed
+  attempt (gap −1.5 to +2.4 points).
+- **Two coarser anchors** are used instead:
+
+| Dataset | Pairs | Waste gap before the first edit (pts) | Waste gap after the first edit (pts) | Failed attempt never edits (gap, pts) | Gap, first 10% of run | Gap, last 10% of run |
+|---|---|---|---|---|---|---|
+| SWE-rebench | 4,625 | +0.4 [−0.2, +1.0] | **+0.8** [+0.4, +1.2] | **+1.4** [+0.4, +2.4] | +0.0 [−0.6, +0.7] | **+3.1** [+2.2, +4.2] |
+| SWE-rebench multilingual | 2,684 | −0.1 [−0.6, +0.4] | +0.3 [−0.1, +0.8] | +0.5 [−0.3, +1.2] | −0.2 [−0.7, +0.4] | +0.5 [−0.4, +1.4] |
+| Vendor CLIs | 654 | −0.0 [−0.8, +0.6] | +0.1 [−0.4, +0.5] | −0.1 [−1.3, +0.8] | +0.7 [−0.6, +2.1] | +0.1 [−1.5, +2.0] |
+| Vendor CLIs, multilingual | 460 | +0.7 [−0.0, +1.6] | +0.3 [−0.3, +0.8] | 0.0 | +0.3 [−1.0, +1.7] | +1.2 [−0.3, +3.0] |
+| Terminal-Bench, Terminus-2 | 1,154 | +1.1 [−0.9, +3.5] | +1.3 [−0.7, +3.1] | **+3.0** [+0.9, +5.5] | +1.8 [−0.7, +4.2] | +1.9 [−0.1, +4.3] |
+| Terminal-Bench, other harnesses | 1,280 | +0.4 [−0.5, +1.3] | +0.6 [−0.2, +1.5] | **+2.7** [+0.8, +4.7] | +0.4 [−1.0, +1.8] | +0.5 [−0.9, +2.0] |
+
+Gaps are failed minus solved, with 95% task-bootstrap CIs. The "never edits" gap is in percentage
+points of attempts.
+
+- Before the agent commits to a fix (its first edit), failed and solved attempts waste the same:
+  no dataset shows a gap.
+- Where a gap appears, it is late. On SWE-rebench it rises from 0.0 points in the first tenth of
+  the run to 3.1 in the last tenth (`fig_waste_gap_by_position.png`).
+- On Terminal-Bench the clearer difference is that failed attempts more often never edit anything
+  (+2.7 to +3.0 points).
+- Waste therefore looks like a symptom of an attempt that has already gone wrong, not an early
+  decisive error. This fits Who&When's finding that step-level attribution is hard, and it
+  explains why prefix-based early warning stays at chance (RQ3).
+
+### 3. Are attempts collapsed, and does it matter? (cf. RAGEN-2)
+Exact commands almost never repeat across attempts: Jaccard similarity is 0.04–0.10. Similarity
+here uses action signatures instead (action kind plus the file names it touches): 0.28–0.42 between
+a config's attempts on the same task.
+- **Within-task similarity (RAGEN-2's "entropy" side).** It does not predict pass@5 once task
+  difficulty (other configs' resolve rate), run length and config are controlled:
+  - odds ratio per SD 0.82–1.26, every CI including 1;
+  - without the length control the sign flips between datasets (SWE-rebench 0.81 [0.70, 0.93];
+    Terminus-2 1.55 [1.07, 2.27]).
+  - Groups with more solves are slightly *more* alike (OLS, three of six datasets). Attempts
+    converge on the same files once the fix is found, so similarity follows success rather than
+    collapse causing failure.
+- **Cross-task proxy (RAGEN-2's "mutual information" side).** Compare how alike a config's
+  attempts are on the same task versus on different tasks, using action-kind trigrams with no file
+  names.
+  - All configs are task-dependent: within 0.27–0.43, across 0.08–0.34.
+  - Configs that are more task-dependent resolve more in SWE-rebench multilingual (Spearman 0.72,
+    p = 0.006, 13 configs) and Terminus-2 (0.79, p = 0.02, 8 configs).
+  - The link is absent elsewhere (−0.43 to 0.50, not significant), and within-task similarity alone
+    is never significant.
+- This is a weak, small-n echo of RAGEN-2's point that input-dependence matters more than
+  diversity, seen in frozen models rather than during RL training. It is reported as suggestive.
+
+### What this adds to the paper
+The core claim is unchanged: waste is a model and harness trait, not a within-task predictor of
+failure. The three analyses sharpen it:
+- waste appears late in failed attempts, so it is a symptom (relevant to failure attribution and
+  step-reward design);
+- removing waste bounds context savings at 1–12% on average (relevant to compression);
+- within-task diversity is not the issue; task-dependence may be (relevant to template collapse).
+
 ## Threats to validity
 
 - **Multi-attempt coverage.** In the main SWE-bench analysis each model ran each task once. The
@@ -870,6 +969,8 @@ uv run python scripts/stop_decomposition.py data results/tb2h tb2h
 uv run python scripts/waste_sensitivity.py
 # wasted tokens (exact on Terminal-Bench, estimated elsewhere; downloads the gpt-oss tokenizer)
 uv run python scripts/wasted_tokens.py data results
+# links to recent trajectory work: peak context, divergence, attempt diversity
+uv run python scripts/trajectory_extras.py data results
 # stop-rule decomposition and intervention groundwork
 uv run python scripts/stop_decomposition.py data results
 uv run python scripts/replay_interventions.py data/raw_rebench results --check

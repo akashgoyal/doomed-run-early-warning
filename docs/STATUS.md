@@ -83,6 +83,15 @@
   Spearman 0.99, pooled ratio 1.01–1.09). Upper bounds are loose (up to +27%). 14 SWE-bench
   Verified submissions without logged usage are lower bounds (hidden reasoning).
 
+- Links to recent trajectory work (`scripts/trajectory_extras.py`, `results/extras/`,
+  `docs/related_work.md`, 14 papers checked on arXiv):
+  - Masking wasted outputs cuts peak context by 1–12% on average (oracle drop 2–16%), far below
+    ACON's 26–54%.
+  - Failed and solved attempts waste the same before the first edit; the gap appears late
+    (SWE-rebench: 0 to +3.1 points over the run), so waste is a symptom, not a decisive early error.
+  - Within-task attempt similarity does not predict pass@5. A cross-task (RAGEN-2-style) proxy is
+    linked to resolve rate in 2 of 6 datasets (suggestive).
+
 ## Headline
 Waste is common (8–9% of actions, 5–8% of spend directly) and mostly a model trait (ρ = −0.84 across
 28 SWE-rebench configs). Among a model's own 5 attempts at a task, waste does not predict which

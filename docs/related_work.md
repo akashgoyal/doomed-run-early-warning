@@ -145,3 +145,27 @@ text.
    (ρ = −0.84), which contrasts with 2611.07238.
 5. ~~The stop rule.~~ Decomposed on 2026-12-16 (`results/stop_decomposition.json`). The gain is
    between-task, and pre-execution task skipping beats it, so it is dropped as a contribution.
+
+## Addendum: recent agent-trajectory papers (abstract-level check, 2026-12-16)
+
+These 14 papers came from a list the user supplied. Each was checked on arXiv by title, and the
+id and abstract are saved in `results/lit/trajectory_papers.json`. A venue is given only where the
+arXiv comment states it. Venues from the user's list that arXiv doesn't confirm are marked
+"(unconfirmed)".
+
+| Paper | arXiv | Venue | What it does | How it relates to this study |
+|---|---|---|---|---|
+| Who&When: Which Agent Causes Task Failures and When? | 2505.00212 | ICML 2025 (unconfirmed; arXiv: camera-ready) | Failure-attribution benchmark for multi-agent systems; best method 53.5% agent-level, 14.2% step-level accuracy | Our detectors are a cheap step-level attribution signal. Within a task they do not pick the failing attempt, and the failed-vs-solved waste gap is near zero early in the run and grows late (see REPORT, "Links to recent work"): waste behaves like a symptom, not the decisive step. |
+| Tree-GRPO: Tree Search for LLM Agent RL | 2509.21240 | ICLR 2026 | Tree rollouts sharing prefixes give step-level preference signals from outcome rewards | Our 5-attempt groups are independent rollouts, not trees: 63–78% of failed/solved pairs differ at the first command, so prefix-based credit has little to share. Waste would be a poor step reward: it does not separate a model's failed from solved attempts. |
+| iStar: Agentic RL with Implicit Step Rewards | 2509.19199 | ICLR 2026 (unconfirmed) | Implicit PRM learned alongside the policy gives step rewards | Same caution as Tree-GRPO for a rule-based "waste penalty": within-task it is not aligned with the outcome. |
+| SPA-RL: Stepwise Progress Attribution | 2505.20732 | not stated | Splits the final reward into per-step progress | Our flagged steps are "no progress" by construction, yet their rate barely differs between failed and solved attempts; progress attribution needs more than repetition signals. |
+| SENTINEL: Weakness-Targeted Task Evolution | 2606.12908 | not stated | Tracks outcomes per training task and generates tasks at the policy's weak spots | Matches our stop-rule decomposition: the useful signal is between tasks (which tasks a model fails), not within a run. |
+| DR Tulu (RLER: RL with Evolving Rubrics) | 2511.19399 | ICML 2026 | Rubric rewards that co-evolve with the policy for deep research | Background only (rewards for long-form research, not coding agents). |
+| RAGEN-2: Reasoning Collapse in Agentic RL | 2604.06268 | ICML 2026 (unconfirmed) | Entropy (within-input diversity) misses template collapse; cross-input mutual information tracks performance | We test both on frozen models: within-task attempt similarity does not predict pass@5. The cross-task proxy (same-task minus different-task similarity) is related to config resolve rate in 2 of 6 datasets: a weak replication outside RL training. |
+| AgentProcessBench | 2603.14465 | not stated | 1,000 trajectories, 8,509 human step labels for tool agents; LLM judges lean positive | Closest resource. Ours is larger but rule-labelled (about 53k runs and 2.8M labelled steps), with a Claude-labelled audit; a human audit is pending. |
+| Agent World Model | 2602.10090 | ICML 2026 | 1,000 synthetic code-driven environments for agent RL | Background (environments). |
+| Scaling Agent Learning via Experience Synthesis (DreamGym) | 2511.03773 | ICLR 2026 (unconfirmed) | Reasoning-based experience model synthesises rollouts for RL | Background (experience data). |
+| Trace2Skill | 2603.25158 | not stated | Distils lessons from many trajectories into reusable skills | Possible third arm for the GPU intervention: a hint mined from common waste patterns. |
+| ACON: Optimizing Context Compression for Long-horizon Agents | 2510.00615 | ICML 2026 | Learned compression guidelines for observations and history; 26–54% peak-token reduction | Our peak-context ceiling puts waste-only compression on the same footing: masking wasted outputs cuts peak context by 1–12% on average (dropping wasted steps entirely: 2–16%). Rule-based waste masking is a cheap but much smaller lever. |
+| When Can Agents Forget Their Reasoning? (ICLR compression) | 2609.29875 | not stated | Training-free removal of old reasoning blocks; −25.5% input tokens, slightly higher reward | Complementary: they drop reasoning and keep observations; waste masking drops repeated observations and keeps reasoning. Their "trajectory amplification" is why our intervention needs a live run, not offline replay. |
+| Imagine-then-Plan | 2601.08955 | EMNLP 2026 | World-model lookahead for agent planning | Background only. |
