@@ -59,6 +59,14 @@
     litellm against a mock server.
   - Analysis script and pre-registration (`docs/methods_plan.md`).
 
+- Terminal-Bench 2.0 (second benchmark family, terminal tasks): 8 Terminus-2 models × 89 tasks × 5
+  attempts, 3,507 runs, 87.7k turns (`scripts/download_tb2.py`, `src/drw/tb2.py`,
+  `scripts/build_tb2.py`, outputs in `results/tb2/`). Waste 11.8% of turns, 9.2% of spend per run.
+  Same-model AUROC 0.53 [0.49, 0.57] (0.52–0.53 under every waste definition). Cross-model link
+  weaker (ρ = −0.29; −0.64 for error-type waste only). Stop rule worse than a cap (−9.5 at 1%).
+  Spot-check of 32 flags: exact_repeat 8/8, redundant_view 7/8, timeout 8/8, repeated_error 2/8
+  (`results/tb2/label_audit.md`).
+
 ## Headline
 Waste is common (8–9% of actions, 5–8% of spend directly) and mostly a model trait (ρ = −0.84 across
 28 SWE-rebench configs). Among a model's own 5 attempts at a task, waste does not predict which
@@ -66,7 +74,8 @@ one fails (AUROC 0.52 [0.50, 0.54]; early warning ≈ 0.50). Only format errors 
 within-model signal. The waste stop rule's small gain over a step cap is between-task (the
 within-task part is about 1 point, n.s.); skipping predicted-to-fail tasks before running saves
 far more. The null holds for vendor agent CLIs too, which waste less, mostly in a few runaway
-loops. The paper now goes the methods route: detector-triggered interventions, pre-registered in
+loops, and on a second benchmark family, Terminal-Bench 2.0 (AUROC 0.53), where the stop rule
+does worse than a cap. The paper now goes the methods route: detector-triggered interventions, pre-registered in
 `docs/methods_plan.md`, with code and scorer built and tested. It waits on a GPU.
 
 ## Open / next
@@ -74,4 +83,6 @@ loops. The paper now goes the methods route: detector-triggered interventions, p
   overflow in the main definition (conclusions unchanged either way).
 - **Blocked on a GPU:** the pilot and then the confirmatory intervention run (`docs/gpu_runbook.md`).
   Needs one ≥40 GB GPU with Docker and a Docker Hub login.
+- Optional: other Terminal-Bench harnesses (68 submissions with their own agents) for a CLI-style
+  replication; each needs its own trace converter.
 - After Experiment 1: Experiment 2 (keep state on restart vs continue).

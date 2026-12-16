@@ -4,3 +4,4 @@ data/raw/*.parquet
 __pycache__/
 *.pyc
 data/raw_rebench/
+data/raw_tb2/

@@ -10,4 +10,8 @@ git clone https://github.com/SWE-bench/experiments && git -C experiments checkou
 uv run python scripts/download.py experiments data/raw
 ```
 
+Also used: SWE-rebench leaderboard trajectories (common scaffold and vendor CLIs, 5 runs per task;
+`scripts/download_rebench.sh`) and Terminal-Bench 2.0 Terminus-2 trajectories (8 models, 5 runs per
+task; `uv run python scripts/download_tb2.py`). Full rebuild steps are in `docs/REPORT.md` ("Reproduce").
+
 See `docs/decisions.md` and `docs/STATUS.md`.

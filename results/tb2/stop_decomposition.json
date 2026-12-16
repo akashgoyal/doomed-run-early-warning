@@ -1,0 +1,175 @@
+{
+ "tb2": {
+  "dataset": "tb2",
+  "test_runs": 1060,
+  "groups": 216,
+  "mixed_groups": 72,
+  "skip_task_logit_weights": [
+   0.264,
+   1.063,
+   2.138
+  ],
+  "levels": {
+   "resolved_runs_lost=0.01": {
+    "waste": 11.08,
+    "cap": 20.53,
+    "waste_perm": 9.42,
+    "skip_task": 24.81,
+    "skip_oracle": 9.23,
+    "gain_vs_cap": -9.45,
+    "gain_vs_cap_ci": [
+     -20.43,
+     -2.25
+    ],
+    "between_task_part": -11.1,
+    "between_task_part_ci": [
+     -28.65,
+     -0.67
+    ],
+    "within_task_part": 1.65,
+    "within_task_part_ci": [
+     -5.52,
+     11.08
+    ],
+    "waste_minus_skip_task": -13.74,
+    "waste_minus_skip_task_ci": [
+     -41.08,
+     0.18
+    ],
+    "waste_minus_skip_oracle": 1.85,
+    "waste_minus_skip_oracle_ci": [
+     -31.45,
+     10.85
+    ]
+   },
+   "resolved_runs_lost=0.02": {
+    "waste": 15.49,
+    "cap": 29.95,
+    "waste_perm": 12.83,
+    "skip_task": 32.32,
+    "skip_oracle": 25.12,
+    "gain_vs_cap": -14.45,
+    "gain_vs_cap_ci": [
+     -21.72,
+     -2.52
+    ],
+    "between_task_part": -17.12,
+    "between_task_part_ci": [
+     -31.16,
+     -3.81
+    ],
+    "within_task_part": 2.66,
+    "within_task_part_ci": [
+     -5.01,
+     11.42
+    ],
+    "waste_minus_skip_task": -16.82,
+    "waste_minus_skip_task_ci": [
+     -41.81,
+     -1.98
+    ],
+    "waste_minus_skip_oracle": -9.63,
+    "waste_minus_skip_oracle_ci": [
+     -42.94,
+     4.81
+    ]
+   },
+   "resolved_runs_lost=0.03": {
+    "waste": 19.8,
+    "cap": 34.48,
+    "waste_perm": 16.41,
+    "skip_task": 32.85,
+    "skip_oracle": 55.57,
+    "gain_vs_cap": -14.68,
+    "gain_vs_cap_ci": [
+     -22.51,
+     -2.08
+    ],
+    "between_task_part": -18.07,
+    "between_task_part_ci": [
+     -31.49,
+     -3.94
+    ],
+    "within_task_part": 3.4,
+    "within_task_part_ci": [
+     -5.08,
+     11.36
+    ],
+    "waste_minus_skip_task": -13.05,
+    "waste_minus_skip_task_ci": [
+     -40.88,
+     0.48
+    ],
+    "waste_minus_skip_oracle": -35.76,
+    "waste_minus_skip_oracle_ci": [
+     -51.26,
+     -0.34
+    ]
+   },
+   "resolved_runs_lost=0.05": {
+    "waste": 25.72,
+    "cap": 38.31,
+    "waste_perm": 21.91,
+    "skip_task": 34.0,
+    "skip_oracle": 59.86,
+    "gain_vs_cap": -12.59,
+    "gain_vs_cap_ci": [
+     -22.56,
+     -1.34
+    ],
+    "between_task_part": -16.41,
+    "between_task_part_ci": [
+     -31.97,
+     -2.74
+    ],
+    "within_task_part": 3.81,
+    "within_task_part_ci": [
+     -3.18,
+     12.05
+    ],
+    "waste_minus_skip_task": -8.28,
+    "waste_minus_skip_task_ci": [
+     -41.98,
+     5.79
+    ],
+    "waste_minus_skip_oracle": -34.14,
+    "waste_minus_skip_oracle_ci": [
+     -54.35,
+     -13.53
+    ]
+   },
+   "resolved_runs_lost=0.1": {
+    "waste": 35.72,
+    "cap": 46.61,
+    "waste_perm": 33.01,
+    "skip_task": 49.49,
+    "skip_oracle": 68.05,
+    "gain_vs_cap": -10.89,
+    "gain_vs_cap_ci": [
+     -22.84,
+     0.57
+    ],
+    "between_task_part": -13.6,
+    "between_task_part_ci": [
+     -28.65,
+     0.82
+    ],
+    "within_task_part": 2.71,
+    "within_task_part_ci": [
+     -4.44,
+     9.68
+    ],
+    "waste_minus_skip_task": -13.77,
+    "waste_minus_skip_task_ci": [
+     -42.58,
+     11.76
+    ],
+    "waste_minus_skip_oracle": -32.33,
+    "waste_minus_skip_oracle_ci": [
+     -54.47,
+     -21.2
+    ]
+   }
+  }
+ }
+}

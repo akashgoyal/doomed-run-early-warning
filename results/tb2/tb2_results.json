@@ -1,0 +1,292 @@
+{
+ "dataset": {
+  "runs": 3507,
+  "configs": 8,
+  "tasks": 89,
+  "steps": 87728,
+  "resolve_rate": 0.4488166524094668,
+  "groups": 712,
+  "mixed_groups": 242,
+  "runs_in_mixed_groups": 1200,
+  "runs_per_group": 4.925561797752809
+ },
+ "prevalence": {
+  "step_waste_rate": 0.11761353273755243,
+  "step_rate_by_type": {
+   "format_error": 0.03758207185847164,
+   "exact_repeat": 0.0063947656392485865,
+   "repeated_error": 0.009290078424220317,
+   "redundant_view": 0.006030001823819077,
+   "timeout": 0.030377986503738828,
+   "output_overflow": 0.030754149188400512
+  },
+  "primary_share": {
+   "format_error": 0.31953867028493893,
+   "output_overflow": 0.2542159333204109,
+   "timeout": 0.24394262453963947,
+   "repeated_error": 0.07811591393680946,
+   "exact_repeat": 0.054371002132196165,
+   "redundant_view": 0.04981585578600504
+  },
+  "runs_with_any_waste": 0.6498431708012546,
+  "cost_share_direct_mean": 0.09188562598207164,
+  "cost_share_upper_mean": 0.23558496776100393,
+  "dollars_total_paid_configs": 307.24165073,
+  "dollars_wasted_direct": 19.447682223428746,
+  "dollars_wasted_upper": 58.460338092895924,
+  "waste_rate_resolved": 0.08651903497999446,
+  "waste_rate_failed": 0.13017524205809394,
+  "config_level_spearman_resolve_vs_waste": {
+   "rho": -0.28571428571428575,
+   "p": 0.49272624501695717,
+   "n": 8
+  }
+ },
+ "whole_run": {
+  "waste_rate": {
+   "pooled": 0.6014635130755795,
+   "same_task_any_model": 0.5848289252728799,
+   "same_config_same_task": 0.5264298093587522,
+   "same_config_same_task_ci95": [
+    0.4882350811495243,
+    0.5675601741468299
+   ]
+  },
+  "n_wasted": {
+   "pooled": 0.6606603951564185,
+   "same_task_any_model": 0.6474338790931989,
+   "same_config_same_task": 0.5506932409012132
+  },
+  "log_steps": {
+   "pooled": 0.6997346297931137,
+   "same_task_any_model": 0.681255247691016,
+   "same_config_same_task": 0.5636915077989602,
+   "same_config_same_task_ci95": [
+    0.5209298979215349,
+    0.6038729937539923
+   ]
+  },
+  "rate_format_error": {
+   "pooled": 0.6004622121896757,
+   "same_task_any_model": 0.6360988664987406,
+   "same_config_same_task": 0.5238301559792028
+  },
+  "rate_exact_repeat": {
+   "pooled": 0.5132047478720095,
+   "same_task_any_model": 0.5153232577665827,
+   "same_config_same_task": 0.5099653379549394
+  },
+  "rate_repeated_error": {
+   "pooled": 0.5444112193028066,
+   "same_task_any_model": 0.5471505037783375,
+   "same_config_same_task": 0.5212305025996534
+  },
+  "rate_redundant_view": {
+   "pooled": 0.5215883626257254,
+   "same_task_any_model": 0.5088685978169606,
+   "same_config_same_task": 0.4883015597920277
+  },
+  "rate_timeout": {
+   "pooled": 0.5415126561934067,
+   "same_task_any_model": 0.5399349286314021,
+   "same_config_same_task": 0.5264298093587522
+  },
+  "rate_output_overflow": {
+   "pooled": 0.5225492367895004,
+   "same_task_any_model": 0.45644416456759024,
+   "same_config_same_task": 0.4809358752166378
+  },
+  "waste_rate_pct_in_cfg": {
+   "same_task_any_model": 0.5133816120906801
+  }
+ },
+ "clogit_same_config_same_task": {
+  "waste_rate": {
+   "waste_rate": {
+    "odds_ratio_per_sd": 1.3128439280238409,
+    "p": 0.002761834680931151
+   }
+  },
+  "waste_rate_log1p": {
+   "waste_rate_log1p": {
+    "odds_ratio_per_sd": 1.1061450800552601,
+    "p": 0.27373332072946355
+   }
+  },
+  "log_steps": {
+   "log_steps": {
+    "odds_ratio_per_sd": 1.696916457223675,
+    "p": 5.878558681104231e-05
+   }
+  },
+  "waste_and_length": {
+   "waste_rate": {
+    "odds_ratio_per_sd": 1.2777768172612987,
+    "p": 0.008613031287092562
+   },
+   "log_steps": {
+    "odds_ratio_per_sd": 1.6391147069388052,
+    "p": 0.00019908716447418723
+   }
+  },
+  "by_type": {
+   "rate_format_error": {
+    "odds_ratio_per_sd": 1.2284326154572096,
+    "p": 0.02303815728219521
+   },
+   "rate_exact_repeat": {
+    "odds_ratio_per_sd": 1.2095142246200339,
+    "p": 0.18115975908343396
+   },
+   "rate_repeated_error": {
+    "odds_ratio_per_sd": 1.2321938545338587,
+    "p": 0.061788571719371084
+   },
+   "rate_redundant_view": {
+    "odds_ratio_per_sd": 0.9528315177837984,
+    "p": 0.5702284346674042
+   },
+   "rate_timeout": {
+    "odds_ratio_per_sd": 1.1697189800522492,
+    "p": 0.07567455815802283
+   },
+   "rate_output_overflow": {
+    "odds_ratio_per_sd": 1.0453896954030157,
+    "p": 0.6766905227244882
+   }
+  },
+  "n": 1200
+ },
+ "early_warning": {
+  "5": {
+   "runs": 3174,
+   "excluded_share": 0.0949529512403764,
+   "fail_rate": 0.5645872715816005,
+   "raw_pk_wasted": {
+    "same_config_same_task_all": 0.5159045725646123
+   },
+   "waste": {
+    "same_config_same_task_test": 0.5146579804560261,
+    "pairs": 307
+   },
+   "activity": {
+    "same_config_same_task_test": 0.46742671009771986,
+    "pairs": 307
+   },
+   "waste+activity": {
+    "same_config_same_task_test": 0.5,
+    "pairs": 307
+   }
+  },
+  "10": {
+   "runs": 2406,
+   "excluded_share": 0.3139435414884517,
+   "fail_rate": 0.6354945968412302,
+   "raw_pk_wasted": {
+    "same_config_same_task_all": 0.5468956406869221
+   },
+   "waste": {
+    "same_config_same_task_test": 0.5541666666666667,
+    "pairs": 240
+   },
+   "activity": {
+    "same_config_same_task_test": 0.44583333333333336,
+    "pairs": 240
+   },
+   "waste+activity": {
+    "same_config_same_task_test": 0.5041666666666667,
+    "pairs": 240
+   }
+  },
+  "15": {
+   "runs": 1864,
+   "excluded_share": 0.46849158825206727,
+   "fail_rate": 0.6904506437768241,
+   "raw_pk_wasted": {
+    "same_config_same_task_all": 0.5611854684512428
+   },
+   "waste": {
+    "same_config_same_task_test": 0.5581395348837209,
+    "pairs": 172
+   },
+   "activity": {
+    "same_config_same_task_test": 0.48255813953488375,
+    "pairs": 172
+   },
+   "waste+activity": {
+    "same_config_same_task_test": 0.5290697674418605,
+    "pairs": 172
+   }
+  },
+  "20": {
+   "runs": 1431,
+   "excluded_share": 0.5919589392643285,
+   "fail_rate": 0.7323549965059399,
+   "raw_pk_wasted": {
+    "same_config_same_task_all": 0.5658263305322129
+   },
+   "waste": {
+    "same_config_same_task_test": 0.6547619047619048,
+    "pairs": 126
+   },
+   "activity": {
+    "same_config_same_task_test": 0.42063492063492064,
+    "pairs": 126
+   },
+   "waste+activity": {
+    "same_config_same_task_test": 0.626984126984127,
+    "pairs": 126
+   }
+  },
+  "30": {
+   "runs": 861,
+   "excluded_share": 0.7544910179640718,
+   "fail_rate": 0.818815331010453,
+   "raw_pk_wasted": {
+    "same_config_same_task_all": 0.5691823899371069
+   },
+   "waste": {
+    "same_config_same_task_test": 0.6056338028169014,
+    "pairs": 71
+   },
+   "activity": {
+    "same_config_same_task_test": 0.38028169014084506,
+    "pairs": 71
+   },
+   "waste+activity": {
+    "same_config_same_task_test": 0.5352112676056338,
+    "pairs": 71
+   }
+  }
+ },
+ "stop_rule_test_matched": {
+  "resolved_runs_lost=0.01": {
+   "waste": 0.11075672777945968,
+   "cap": 0.20528125571044045
+  },
+  "resolved_runs_lost=0.02": {
+   "waste": 0.15494610515768117,
+   "cap": 0.2994898010383888
+  },
+  "resolved_runs_lost=0.03": {
+   "waste": 0.19802886321122995,
+   "cap": 0.3447857624758072
+  },
+  "resolved_runs_lost=0.05": {
+   "waste": 0.25720767701712893,
+   "cap": 0.38311079037846435
+  },
+  "pass@5_lost=0.005": {
+   "waste": 0.09126675568944882,
+   "cap": 0.19035580802962807
+  },
+  "pass@5_lost=0.01": {
+   "waste": 0.13130562056743708,
+   "cap": 0.24070182297026943
+  },
+  "pass@5_lost=0.02": {
+   "waste": 0.25010458033281097,
+   "cap": 0.2692620606416011
+  }
+ }
+}

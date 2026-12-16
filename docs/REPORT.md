@@ -1,7 +1,8 @@
 # Wasted effort in coding-agent runs: how much, what it costs, and whether it signals failure
 
-*Status: third pass (2026-12-16), adding a same-model, same-task test on multi-attempt data,
-a label audit, and agentic CLIs (Claude Code, Codex, Cursor, Junie). All
+*Status: fourth pass (2026-12-16), adding a same-model, same-task test on multi-attempt data,
+a label audit, agentic CLIs (Claude Code, Codex, Cursor, Junie) and a second benchmark family,
+Terminal-Bench 2.0 (terminal tasks, not issue fixing). All
 numbers come from the JSON/CSV files in `results/`, produced by the scripts in `scripts/`.*
 
 ## Bottom line
@@ -15,6 +16,10 @@ numbers come from the JSON/CSV files in `results/`, produced by the scripts in `
    - Vendor agent CLIs (Claude Code, Codex, Cursor, Junie on SWE-rebench) waste less: 3.2% of
      actions on Python, 6.6% multilingual, about 2% of spend. Their waste is concentrated in a few
      runaway loops, such as hundreds of no-op calls while a background job hangs.
+   - Terminal-Bench 2.0 (8 models, one scaffold, terminal tasks): **11.8% of agent turns wasted,
+     9.2% of spend per run directly** ($19 of $307 for the two models that report cost), upper bound 24%. Here much of the waste
+     is a stuck terminal: a hung command, an unclosed heredoc or an interactive prompt the agent
+     has to kill.
    - A blind label audit of 240 steps (labelled by Claude, not a human) finds ≥95% precision for
      format errors, exact repeats, redundant reads and timeouts, but only ~50% recall. These rates
      are lower bounds. Output overflow is not really waste; dropping it changes no conclusion.
@@ -24,7 +29,10 @@ numbers come from the JSON/CSV files in `results/`, produced by the scripts in `
      and raises recall to about 0.7–0.8. Neither changes a conclusion.
 2. **Waste is mostly a model trait.** Stronger models waste less: ρ = −0.45 across 36 models on
    SWE-bench, **ρ = −0.84 across 28 configurations on SWE-rebench**, and ρ = −0.95 across 13 on
-   SWE-rebench multilingual. The same holds across 8 agent-CLI configs (ρ = −0.69). Within one model it
+   SWE-rebench multilingual. The same holds across 8 agent-CLI configs (ρ = −0.69). It is weaker on
+   Terminal-Bench 2.0 (ρ = −0.29, 8 models, n.s.): the two strongest models print long outputs that
+   get truncated and kill long commands. Counting only error-type waste (format errors, repeats,
+   repeated errors, re-reads) gives ρ = −0.64 (p = 0.09). Within one model it
    holds across effort levels: Claude Opus 4.8 in Claude Code wastes 7.7% at low effort and 1.2% at
    xhigh, and resolves 53.6% and 63.2%.
 3. **Waste does not predict which of a model's own attempts will fail.** On SWE-rebench (5
@@ -40,6 +48,8 @@ numbers come from the JSON/CSV files in `results/`, produced by the scripts in `
    - SWE-rebench multilingual (13 configs, 5 languages): 0.53 [0.50, 0.55].
    - Agentic CLIs (8 configs Python, 3 multilingual): 0.48 [0.44, 0.52] and 0.50 [0.45, 0.55]. Even
      format errors carry no signal there.
+   - Terminal-Bench 2.0 (8 models × 89 tasks × 5 attempts, a different task family): 0.53
+     [0.49, 0.57], and 0.52–0.53 under every waste definition in the sensitivity analysis.
    - SWE-bench Verified repeat runs (8 models run 2–3 times): 0.58 [0.54, 0.61]. The signal there
      comes almost entirely from format errors, in attempts whose scaffold version produced many of
      them.
@@ -53,6 +63,7 @@ numbers come from the JSON/CSV files in `results/`, produced by the scripts in `
    - SWE-bench: +2.1 [+0.1, +3.9] at 2%.
    - Python CLIs: +10.5 [+4.1, +16.8] at 2%, from runaway loops.
    - Multilingual and multilingual CLIs: no gain.
+   - Terminal-Bench 2.0: **worse than a cap**, −9.5 [−20.4, −2.3] points at 1%.
 
    A decomposition (`scripts/stop_decomposition.py`) shows the gain is almost entirely
    **between-task**. Shuffling each run's stop point among its 5 attempts keeps most of the gain;
@@ -69,10 +80,10 @@ held fixed. A full-text literature check (`docs/related_work.md`) changes what w
 - **Not first.** Two 2026 papers already measure wasted effort and its cost in coding agents:
   arXiv 2609.30725 (3 behaviours, 1,200 trajectories, 4 configs, up to 22.75% of cost) and
   2611.07238 (LLM-judged token waste, about 18% of output tokens).
-  - Our contribution is breadth and validation: about 45k runs, 88 configs, two benchmarks and
-    vendor CLIs, with cheap online-computable detectors and a blind label audit.
+  - Our contribution is breadth and validation: about 48k runs, 96 configs, two benchmark families
+    (SWE-style issue fixing and Terminal-Bench terminal tasks) and vendor CLIs, with cheap online-computable detectors and a blind label audit.
 - **A replication, extended.** The within-task null for waste replicates on frontier leaderboard
-  configs, 5 languages and vendor CLIs, broken down by waste type. The two concurrent papers used
+  configs, 5 languages, vendor CLIs and a non-SWE benchmark (Terminal-Bench 2.0), broken down by waste type. The two concurrent papers used
   open-weight OpenHands/SWE-agent corpora.
 - **Possibly new within-model results.**
   - The effort ladder: Opus 4.8 wastes less and solves more at higher effort.
@@ -510,6 +521,87 @@ Caveat: the simulation counts tokens only. A stopped run could have been retried
 ![cli same model](../results/fig_cli_same_model.png)
 ![cli stop rule](../results/fig_cli_stop_rule.png)
 
+### Replication 4: Terminal-Bench 2.0 (terminal tasks, Terminus-2 scaffold)
+- **Data:** the Terminal-Bench 2.0 leaderboard (`harborframework/terminal-bench-2-leaderboard` on
+  HuggingFace, pinned in `data/tb2_commit.txt`). It covers 76 submissions; we use the 8 that share
+  one scaffold, Terminus-2, so that only the model varies: Claude Opus 4.6, GPT-5.3-Codex, GLM-5,
+  GLM-4.7, Kimi K2.5, MiniMax M2.5, DeepSeek V3.2 and an RL-tuned GPT-OSS-20B.
+  - Each model ran each of 89 tasks 5 times: **3,507 runs, 87.7k agent turns**. 242 of 712
+    (model, task) groups have mixed outcomes.
+  - The tasks are terminal work, not issue fixing: building software, configuring services,
+    cracking a hash, running a VM, data processing. Resolve rate 45%.
+  - Dropped: 13 trials with no trajectory and 37 that ended in infrastructure errors (sandbox,
+    verifier or test-copy failures). Agent timeouts with no verifier run count as failures, as on
+    the leaderboard. Counts in `data/tb2_dropped.csv`.
+  - Downloaded by `scripts/download_tb2.py` (trajectories and results only, ~0.8 GB), converted by
+    `src/drw/tb2.py` (`scripts/build_tb2.py`), and analysed by the unchanged scripts with tag
+    `tb2` (outputs in `results/tb2/`).
+- **How Terminus-2 maps onto the detectors.** Terminus-2 types keystrokes into a tmux shell, often
+  several commands per turn, and sees one screen capture per turn, with no exit codes.
+  - One turn = one action; its keystrokes joined form the command. Turns that only wait are
+    actions the detectors never flag.
+  - The capture is cleaned of harness headers, prompt lines that echo the command and heredoc
+    echoes. When the harness sends the whole screen instead of new output, lines already on the
+    previous screen are dropped.
+  - Format error = a turn the harness could not parse ("Previous response had parsing errors").
+  - Timeout = a command still running at the end of its turn, followed only by waiting, and then
+    killed with C-c. This also catches a stuck terminal (an unclosed heredoc, a password prompt,
+    a QEMU monitor). The launching turn and the wait turns are flagged.
+  - Overflow = Terminus-2's own "output limited to N bytes" notice.
+  - Failed command (for repeated_error) = the cleaned output matches an error pattern (traceback,
+    `...Error:`, "command not found", "No such file or directory", and similar). This is a proxy.
+  - **Spot-check** (32 flagged turns, `results/tb2/label_audit.md`, labelled by Claude): exact
+    repeats 8/8 waste, redundant reads 7/8 (one unsure), timeouts 8/8, repeated errors 2/8. The
+    weak detector is the same as on SWE-rebench; the `validated` variant drops it.
+- **Prevalence: 11.8% of turns are wasted**, the highest of any dataset, and 65% of runs contain
+  some waste. Format errors are 3.8% of turns, overflow 3.1%, timeouts 3.0%, repeated errors 0.9%,
+  exact repeats 0.6% and redundant reads 0.6%.
+  - Direct cost: 9.2% of a run's spend on average (upper bound 24%). Two models report dollars (Claude Opus 4.6
+    and DeepSeek V3.2): $19 of $307 directly.
+  - Per model (`results/tb2/tb2_per_config.csv`):
+
+    | Model | Resolved | Waste | Main types |
+    |---|---|---|---|
+    | GPT-OSS-20B (RL) | 17.5% | 22.0% | format errors 11.8% |
+    | GLM-4.7 | 34.4% | 8.5% | timeouts, overflow |
+    | DeepSeek V3.2 | 39.6% | 9.9% | timeouts 5.6% |
+    | MiniMax M2.5 | 42.4% | 12.4% | format errors 8.8% |
+    | Kimi K2.5 | 43.4% | 11.4% | format errors 4.0% |
+    | GLM-5 | 52.3% | 8.6% | exact repeats 2.3% |
+    | Claude Opus 4.6 | 62.9% | 7.8% | overflow 4.0% |
+    | GPT-5.3-Codex | 64.7% | 16.9% | overflow 9.7%, timeouts 6.3% |
+
+  - **The capability–waste link is weaker here:** ρ = −0.29 (p = 0.49, 8 models). GPT-5.3-Codex is
+    the strongest model and wastes 17% of turns, almost all of it truncated output and killed
+    long-running commands. Those look like an aggressive working style, not confusion. Error-type
+    waste alone (format errors, exact repeats, repeated errors, redundant reads) gives ρ = −0.64
+    (p = 0.09).
+- **Same-model, same-task result: the null replicates.** AUROC of waste rate for failure:
+
+  | Comparison | AUROC |
+  |---|---|
+  | Pooled | 0.60 |
+  | Same task, any model | 0.58 |
+  | Same task, same model | **0.53 [0.49, 0.57]** |
+
+  - Under every waste definition (`results/waste_sensitivity.json`, key `tb2`): all 0.526, no
+    overflow 0.534 [0.502, 0.567], validated 0.527 [0.497, 0.557], per-file 0.523.
+  - Conditional logit within (model, task): waste rate OR 1.31 per SD (p = 0.003); with run length
+    in the model, 1.28 (p = 0.009). Format errors carry the only per-type signal (OR 1.23, p = 0.02).
+    The size is like SWE-rebench's (1.25), and small: the AUROC stays at 0.53.
+  - **Unlike on SWE-rebench, longer runs fail more within a (model, task)** (OR 1.70 per SD).
+    Terminal-Bench has a wall-clock limit per task, and 27% of runs hit it, so a long run here is
+    often one that ran out of time.
+  - Early warning from the first k turns (test tasks): 0.51 at k = 5, 0.55 at k = 10 and 0.56 at
+    k = 15, on 307, 240 and 172 pairs. At k = 20 and 30 it is 0.65 and 0.61, but only on 126 and 71
+    pairs, after most runs have already ended.
+- **Stop rule:** worse than a plain step cap at every loss level, by −9.5 [−20.4, −2.3] points at
+  1% of resolved runs lost (`results/tb2/tb2_stop_bootstrap.json`). Pre-execution task skipping
+  again saves the most (24.8%).
+
+![tb2 same model](../results/tb2/fig_tb2_same_model.png)
+![tb2 stop rule](../results/tb2/fig_tb2_stop_rule.png)
+
 ### Where the stop rule's gain comes from
 
 `scripts/stop_decomposition.py` (`results/stop_decomposition.json`) works on test tasks at matched
@@ -532,9 +624,11 @@ Compute saved at 1% of resolved runs lost (points):
 | SWE-rebench multilingual | 4.6 | 4.1 | +0.5 [−2.1, +4.6] | −0.6 [−3.4, +4.0] | +1.1 [−1.6, +3.1] | **24.6** |
 | CLIs Python | 8.6 | 1.8 | +6.8 [+1.6, +14.4] | +5.6 [+0.6, +13.8] | +1.2 [−1.2, +3.8] | **25.8** |
 | CLIs multilingual | 1.9 | 7.2 | −5.3 [−16.0, +2.6] | −4.9 [−17.1, +4.0] | −0.4 [−11.2, +8.5] | **25.3** |
+| Terminal-Bench 2.0 | 11.1 | 20.5 | −9.5 [−20.4, −2.3] | −11.1 [−28.7, −0.7] | +1.7 [−5.5, +11.1] | **24.8** |
 
-- The within-task part is at most about 1.5 points at every loss level and on every dataset, and
-  its CI always includes zero.
+- The within-task part is at most about 1.5 points at every loss level on the SWE-style datasets
+  (up to 3.8 on Terminal-Bench 2.0, with wide CIs), and its CI always includes zero. Terminal-Bench
+  numbers are in `results/tb2/stop_decomposition.json`.
 - Pre-execution skipping beats the waste rule by 13–30 points. The difference is significant on
   both SWE-rebench sets; on the CLIs the CI upper bound is near zero.
 
@@ -542,8 +636,8 @@ This is the pattern arXiv 2610.35971 reports for learned stopping monitors. **Wa
 signal mostly identifies hard (config, task) pairs, which can be found more cheaply before running
 anything.**
 
-### Reading the four together
-Across four datasets (including vendor CLIs that waste far less than the common scaffold), run-to-run variation in waste within one model says little about which
+### Reading the five together
+Across five datasets, two benchmark families (including vendor CLIs that waste far less than the common scaffold), run-to-run variation in waste within one model says little about which
 attempt fails. The partial exception is format errors: an attempt that keeps failing to issue valid actions is more likely to
 fail. That effect is larger where a scaffold version makes format errors common (the SWE-bench v1
 text-action attempts). Behaviours that look like "spinning" (repeats, re-reading, repeating an
@@ -572,6 +666,11 @@ error) don't separate a model's failed attempts from its successful ones.
   redundant reads. The CLI timeout stratum now has only one audited survivor. Junie logs no tool
   outputs and Codex logs no rejected calls, so their waste rates undercount by construction. CLI
   runs have few mixed-outcome groups (184 and 96), so their CIs are wide.
+- **Terminal-Bench traces.** Terminus-2 logs no exit codes, so "failed command" (and with it
+  repeated_error) is inferred from error text, and its spot-check precision is 2/8. The timeout
+  mapping (a command still running at the end of its turn, then killed) has no fixed limit behind
+  it. The spot-check (32 turns) was done by Claude, not a human. Only the 8 Terminus-2 submissions
+  are used; the other 68 use their own harnesses.
 - **Literature.** The 35 closest papers were checked in full text on 2026-12-16
   (`docs/related_work.md`, queries in `results/lit/`). The search used arXiv only, so venue-only
   papers may be missing.
@@ -611,6 +710,12 @@ uv run python scripts/build_redundancy_pf.py data/raw data/raw_rebench data
 uv run python scripts/sample_cli_labelling.py data/raw data/raw_rebench results/labelling_cli
 uv run python scripts/score_cli_labels.py
 uv run python scripts/waste_sensitivity.py
+# Terminal-Bench 2.0 (Terminus-2, 8 models): ~0.8 GB from HuggingFace
+uv run python scripts/download_tb2.py
+uv run python scripts/build_tb2.py data/raw_tb2 data
+uv run python scripts/analyze_rebench.py data results/tb2 tb2
+uv run python scripts/rebench_stop_bootstrap.py data results/tb2 tb2
+uv run python scripts/stop_decomposition.py data results/tb2 tb2
 # stop-rule decomposition and intervention groundwork
 uv run python scripts/stop_decomposition.py data results
 uv run python scripts/replay_interventions.py data/raw_rebench results --check
