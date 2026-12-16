@@ -1,0 +1,293 @@
+# Position: Agent Failure Monitors Are Watching the Wrong Unit — Wasted Effort Belongs to the Agent, Not the Run
+
+*Draft v1, 2026-12-16. Numbers are from `docs/positioning.md` and `docs/REPORT.md`; every number
+has a script and a results file listed there.*
+
+## Abstract
+
+LLM coding agents waste a lot of effort: repeated commands, re-reading files they have just read,
+malformed tool calls, hung terminals. A growing literature treats this waste as a warning signal
+about the run in hand, to be monitored, used to predict failure, or used to stop the run early.
+**This position paper argues that the community is watching the wrong unit. Wasted effort is a
+property of the agent (its model, scaffold, effort setting and serving provider), not of the run.**
+
+We support this with 8 public trajectory datasets: 71 agent configurations, three task families,
+and about 125,000 runs, most with repeated attempts per task. We find:
+- The agent explains 0.23–0.67 of the variance in run waste, and the task 0.01–0.06 on SWE-style
+  data. Pass/fail is the mirror image: task 0.24–0.62, agent 0.00–0.13.
+- Hard and easy tasks get the same waste.
+- Changing the agent moves its waste, while independent reruns of the same agent do not.
+- What remains per run does not predict failure in any dataset.
+
+A landscape analysis of 31 papers that evaluate run-level failure signals finds that 21 evaluate
+pooled across tasks and agents. Pooled evaluation mostly measures which agent produced the run.
+None of the 31 reports waste per agent.
+
+We recommend reporting waste per agent next to resolve rate, evaluating monitors within (agent,
+task), and spending engineering effort on the agent rather than on run-level waste alarms.
+
+> **In a nutshell.** We do not argue that wasted effort is harmless, nor that run monitoring is
+> useless. Waste costs 5–11% of tokens on open leaderboards, and monitors can catch
+> infrastructure failures. Our claim is narrower. As a *signal*, waste tells you which agent you
+> are running, not whether this run will fail. So the fix for waste is a better agent, and the
+> evaluation of a monitor must hold the agent and the task fixed.
+
+> **How is this new?**
+> - Pooled studies (e.g. 2611.07238, 2602.11619) find waste and behaviour signals predict failure.
+> - Controlled studies (2610.05572, 2610.35971) find they do not, once task and model are fixed.
+> - 2611.08285 shows on SWE-bench Verified that failure predictors largely reproduce issue
+>   difficulty and model ability.
+>
+> We reconcile these with one variance decomposition on repeated-attempt data, so the run-level
+> part can be measured directly. We show that *waste specifically* is an agent trait that does not
+> follow difficulty, test it with an agent-change quasi-experiment and placebo reruns, and map
+> where run-level signal does exist: only with same-task references and the full run. We also
+> measure how the field evaluates such signals.
+
+## 1. Introduction
+
+Agent leaderboards now publish full trajectories at scale: SWE-rebench, the Terminal-Bench 2.0
+leaderboard, and the Nebius OpenHands corpus. A typical failed run on them is not a short miss. It
+is a long sequence of loops, retries and re-reads. It is natural to read that waste as a symptom of
+a run going wrong and to build monitors that watch for it. Several 2026 papers do exactly this, and
+they disagree. Pooled across agents and tasks, waste predicts failure. Within a task and a model,
+it does not.
+
+We argue that both results are right, and that together they point to a different target. Waste
+is set by the agent. The task barely moves it, its level does not follow difficulty, and the
+run-level remainder is noise with respect to the outcome. Pass/fail is the opposite: it is set by
+the task. A pooled monitor therefore learns to recognise weak agents, a thing the operator already
+knows, and fails at the thing it is sold for, flagging the bad run of a given agent on a given
+task.
+
+**Contributions.**
+1. A variance decomposition of run waste and of pass/fail into agent, task, agent × task and run,
+   on 8 datasets with repeated attempts (Section 3.1).
+2. Three tests that the agent, not the run, sets waste: difficulty invariance, an agent-change
+   quasi-experiment with placebo reruns, and a run-level null for failure prediction (Sections
+   3.2–3.4).
+3. A boundary on run-level signal. It exists only when a run is compared with solved runs of the
+   same task, and only after the run has ended (Section 3.5).
+4. A landscape analysis of 31 papers showing how the field evaluates run-level signals
+   (Section 4).
+5. Recommendations R1–R5 to named actors (Section 6).
+
+## 2. Setup
+
+**Data.** All data are public leaderboard or corpus trajectories:
+
+| Dataset | Configs | Tasks | Attempts |
+|---|---|---|---|
+| SWE-bench Verified (mini-SWE-agent) | 36 | 476 | 1 |
+| SWE-rebench | 28 | 110 | 5 |
+| SWE-rebench multilingual | 13 | 111 | 5 |
+| Vendor CLIs (Claude Code, Codex, Cursor, Junie), Python | 8 | 110 | 2–5 |
+| Vendor CLIs, multilingual | 3 | 111 | 5 |
+| Terminal-Bench 2.0, Terminus-2 | 8 | 89 | 5 |
+| Terminal-Bench 2.0, 11 other harnesses | 11 | 89 | 5 |
+| Nebius OpenHands corpus | 1 | 6,306 | about 10.6 |
+
+A *config* (agent) is a model with a scaffold, effort setting and serving provider.
+
+**Waste.** Six causal, rule-based detectors flag a step using only the current and earlier steps:
+- format errors;
+- exact repeats;
+- repeated errors;
+- redundant views;
+- timeouts;
+- output overflow.
+
+Run waste rate = flagged steps / steps. A blind audit of 413 steps finds precision ≥0.95 for four
+detectors and recall of about 0.5, so prevalence is a lower bound. The audit also found that
+output-overflow flags are not waste; every result below holds without them.
+
+**Variance components.** Random-effects ANOVA on balanced config × task × attempt cubes. Waste is
+rank-transformed, and intervals come from 500 half-samples. Pass/fail is also fitted on the logit
+scale with a crossed-effects logistic GLMM.
+
+## 3. Evidence
+
+### 3.1 Waste is the mirror image of pass/fail
+
+| Dataset | Waste: agent | Waste: task | Pass/fail: agent | Pass/fail: task |
+|---|---|---|---|---|
+| SWE-bench Verified | 0.36 [0.24, 0.47] | 0.06 | 0.06 | 0.51 |
+| SWE-rebench | 0.47 [0.31, 0.63] | 0.04 | 0.06 | 0.47 |
+| SWE-rebench multilingual | 0.65 [0.38, 0.93] | 0.03 | 0.10 | 0.37 |
+| Vendor CLIs | 0.23 [0.00, 0.47] | 0.06 | 0.00 | 0.62 |
+| Vendor CLIs multilingual | 0.67 [0.10, 1.00] | 0.01 | 0.01 | 0.52 |
+| TB2 Terminus-2 | 0.16 [0.00, 0.36] | 0.19 | 0.07 | 0.46 |
+| TB2 harnesses | 0.17 [0.01, 0.32] | 0.10 | 0.13 | 0.24 |
+
+*Figure 1: `results/agent_level/fig_variance_components.png`.*
+
+The pattern survives each robustness check:
+- **Logit scale:** pass/fail task share 0.50–0.81, agent share 0.01–0.16.
+- **Run length removed:** agent 0.43 vs task 0.05 on SWE-rebench.
+- **Heavy-wasting outlier configs dropped:** agent 0.25 vs task 0.04.
+- **Output-overflow flags dropped:** agent ahead of task on every dataset, including Terminal-Bench
+  (0.23 vs 0.11).
+- **Benchmark as a factor:** pooled over six datasets with benchmark as a task family, model
+  explains 0.45 of waste variance, benchmark 0.002 and task within benchmark 0.03.
+
+**Split-half reliability** of agent waste is 0.98–0.99 on SWE data.
+
+### 3.2 Waste does not follow difficulty
+
+- **SWE-rebench:** tasks that agents resolve 14% of the time and tasks they resolve 76% of the
+  time get the same waste, 7.7% vs 7.6%.
+- **SWE-bench Verified:** 8.7% vs 8.2%.
+- **Agent ranks:** the ranking of agents by waste agrees across the hard and easy halves
+  (ρ = 0.97–0.995).
+- **Within one agent,** tasks do explain 0.25–0.45 of waste variance. But which tasks trigger
+  waste differs by agent, so the shared task effect is small. Waste depends on how an agent meets
+  a task, not on how hard the task is.
+
+### 3.3 Changing the agent moves its waste; rerunning it does not
+
+We compare 43 config pairs that ran on the same tasks and differ in one thing: effort, a
+same-scaffold model upgrade, or a scaffold swap with the same model. Intervals come from a
+task-paired bootstrap.
+
+- **31 of the 43 pairs change waste significantly.**
+  - Model upgrades can cut it by tens of points: DeepSeek V3.2 → V4 Pro, −42 points of waste and
+    +40 of resolve.
+  - Effort moves it in a model-dependent direction. Along the Opus 4.8 ladder, waste falls at each
+    step. For GPT-5.5, medium → xhigh adds 0.75 points.
+  - Scaffold swaps move it both ways.
+- **Placebo.** Two independent leaderboard runs of the same agent (MiMo-V2.5-Pro, same scaffold)
+  differ by 0.1 points [−0.8, +0.5].
+- **The serving provider is part of the agent.** The same model served through a different
+  provider differs by 1.1 points.
+- **Waste and capability are linked across agents:** ρ = −0.69 over 71 configs, negative within
+  every dataset, and −0.72 over 35 models.
+
+*Figure 2: `results/agent_level/fig_agent_changes.png`.*
+
+### 3.4 The run-level remainder does not predict failure
+
+Waste-rate AUROC for failure, at four levels of control:
+
+| Dataset | Pooled | Same agent | Same task | Same agent and task |
+|---|---|---|---|---|
+| SWE-rebench | 0.59 | 0.52 | 0.65 | 0.52 |
+| SWE-rebench multilingual | 0.64 | 0.53 | 0.73 | 0.53 |
+| TB2 Terminus-2 | 0.60 | 0.58 | 0.59 | 0.53 |
+| OpenHands corpus (1 agent) | 0.49 | = pooled | 0.50 | 0.50 |
+
+- **The "same task, any agent" signal is agent identification.** On a fixed task, the failing run
+  is usually the weaker agent's, and weaker agents waste more. Once agent and task are both held
+  fixed, every dataset is at 0.48–0.53.
+- **Prefixes carry nothing either:** on the OpenHands corpus, waste in the first 5–30 actions gives
+  0.49–0.51.
+- **Waste-based stop rules gain only between tasks.** A stop rule's advantage over a step cap
+  survives shuffling its stop points among a group's attempts, so it is a between-task gain. Its
+  within-task part is about one point and never significant.
+- **Skipping predicted failures saves more.** Skipping predicted-to-fail (agent, task) pairs
+  before running saves 10–36% of compute at 1% loss, more than any stop rule (2–11%).
+
+### 3.5 Where run-level signal does exist
+
+The landscape (Section 4) finds two positive within-(agent, task) results, and both compare the
+run with other runs of the same task. We reproduce that. A run's mean action-signature similarity
+to its group's solved vs failed runs is scored leave-one-out against a 200-draw permutation null.
+Leave-one-out scores have a null below 0.5.
+
+- **The full run beats the null on 6 of 7 datasets** (AUROC excess +0.06 to +0.16).
+- **After 10 or 20 steps the excess is ≤0.04** on 6 of 7.
+- **References from other tasks carry nothing.** The one exception, Terminal-Bench, comes from
+  runs that hit the harness wall-clock limit.
+- **Part of the full-run signal is how the run ended.** Dropping abnormal endings weakens it.
+
+So run-level signal requires solved runs of the same task and the finished trajectory. A monitor
+on a new task, mid-run, has neither.
+
+## 4. How the field evaluates run-level failure signals
+
+Following the landscape method of recent position papers:
+- **Pool:** 26 fixed arXiv queries plus a related-work pool, 849 papers.
+- **Prefilter:** a stated rule, keeping 203. A recall check against 7 known papers led to one fix.
+- **Screen:** manual, keeping 31 papers that evaluate a run-level failure signal for LLM agents.
+- **Coding:** each paper's unit of evaluation, use of repeated attempts, and agent-level
+  reporting. Protocol and coding sheet: `docs/landscape_protocol.md`,
+  `results/landscape/coding.csv`.
+
+| Unit of the main evaluation | Papers |
+|---|---|
+| Pooled across tasks (and agents) | 21 |
+| Pooled, held-out tasks | 1 |
+| Difficulty-stratified, or a task-level signal | 3 |
+| Within task, any agent | 1 |
+| Within agent and task | 5 |
+
+- 11 of 31 have repeated attempts in their data; only 5 use them for a within-(agent, task) test.
+- Of those 5, the three with task-agnostic signals report nulls. The two positives use same-task
+  references.
+- **None of the 31 reports how its signal's level varies by agent.**
+
+## 5. Alternative views
+
+**AV1: "Waste varies more across tasks than across models" (2611.07238).**
+*Response.* We agree that within one agent, tasks matter (0.25–0.45 of variance). But the shared
+task effect is small, and with benchmark modelled as a factor over 71 configs, model dominates
+(0.45 vs 0.03). The disagreement is about the unit of analysis, which our decomposition makes
+explicit.
+
+**AV2: "On Terminal-Bench waste does depend on the task."**
+*Response.* Partly conceded. Stuck terminals are task-triggered, and waste rises on hard tasks
+there (11.5% vs 8.6%). Much of that task dependence, however, comes from output-overflow flags,
+which are not waste. Without them, the agent leads (0.23 vs 0.11). We scope the claim to the
+agents and benchmarks studied.
+
+**AV3: "A better detector would find run-level signal."**
+*Response.* Possible, and our detectors' recall is about 0.5. But:
+- a per-file redundancy rule that lifts recall to about 0.75 moves no within-group AUROC by more
+  than 0.01;
+- learned monitors in the landscape also report nulls within (agent, task);
+- the only positive signal requires same-task references.
+
+The burden is on a proposed monitor to show signal within (agent, task).
+
+**AV4: "Pooled AUROC is what a deployer sees."**
+*Response.* A deployer runs one agent. Pooled AUROC rewards recognising the agent, which the
+deployer already knows. The relevant number is the same-agent level, which is near chance.
+
+**AV5: "This is just 2611.08285."**
+*Response.* That work shows failure predictors reproduce difficulty and model ability, on
+single-attempt data. We add:
+- repeated attempts, so the run-level part is measured rather than inferred;
+- waste specifically, with its difficulty invariance and agent-change evidence;
+- the reference-signal boundary;
+- the landscape measurement.
+
+## 6. Recommendations
+
+- **R1 (leaderboard operators).** Report waste rate and wasted tokens per agent next to resolve
+  rate. It is reliable (split-half 0.98–0.99) and costs nothing to compute from published
+  trajectories.
+- **R2 (monitor and failure-predictor authors).** Report AUROC within (agent, task) on
+  repeated-attempt data, calibrated against a permutation null, alongside any pooled number.
+- **R3 (benchmark maintainers).** Publish at least 3–5 attempts per (agent, task), so that the
+  run-level part can be separated from agent and task.
+- **R4 (agent developers).** Treat waste as an agent defect to engineer out, through model,
+  scaffold, effort setting and provider choice. It moves by up to tens of points across agents,
+  and not with the task.
+- **R5 (practitioners seeking compute savings).** Prefer pre-execution triage of (agent, task)
+  pairs over run-level stop rules. On our data it saves 2–13× more compute at matched loss.
+
+## 7. Limitations
+
+- Detector labels were audited by a model, not a person.
+- SWE-bench Verified has one attempt per agent.
+- Terminal-Bench balanced subsets cover its easier tasks.
+- Agent-change pairs share configs, so their correlations are descriptive.
+- The effort evidence rests on two model families.
+- We do not test interventions that reduce waste, so the causal claim rests on observational
+  agent changes.
+
+## 8. Conclusion
+
+Wasted effort in LLM coding agents is real and costly, but it is a property of the agent. Measured
+at the run, it reflects which agent you ran, not whether this run will fail. The community's
+monitoring effort should move to the unit where waste lives: report it per agent, evaluate
+monitors with the agent and task held fixed, and fix the agent.

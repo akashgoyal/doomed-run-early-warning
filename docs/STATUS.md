@@ -140,7 +140,8 @@ controlled studies used (0.500 over 67k runs). Across eight datasets the AUROC f
   the waste vs pass/fail contrast holds. TB2 other-task placebo explained by wall-clock timeouts.
 
 ## Open / next
-- Draft the position paper from `docs/positioning.md` (structure at its end).
+- Position-paper draft v1: `docs/paper/draft.md` (award-paper structure: nutshell and novelty
+  boxes, AV1–AV5, R1–R5). Next: figures into the draft, LaTeX in the ICML template.
 - Human spot-check of both Claude label sets; if confirmed, adopt per-file redundancy and drop
   overflow in the main definition (conclusions unchanged either way).
 - **Blocked on a GPU:** the pilot and then the confirmatory intervention run (`docs/gpu_runbook.md`).
