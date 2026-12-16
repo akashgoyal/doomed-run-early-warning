@@ -5,3 +5,5 @@ __pycache__/
 *.pyc
 data/raw_rebench/
 data/raw_tb2/
+data/raw_openhands/
+data/oh_steps.parquet

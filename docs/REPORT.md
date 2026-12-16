@@ -54,6 +54,8 @@ numbers come from the JSON/CSV files in `results/`, produced by the scripts in `
      [0.49, 0.57], and 0.52–0.53 under every waste definition in the sensitivity analysis.
    - Terminal-Bench 2.0 with 11 other harnesses (Claude Code, Gemini CLI, Judy, NexAU, Wecode, vix,
      Terminus-KIRA, Meta-Harness): 0.53 [0.50, 0.57].
+   - The Nebius OpenHands corpus (1 open-weights model, 6,306 tasks, about 10.6 attempts each,
+     67k runs), the corpus used by the controlled studies: **0.500 [0.489, 0.514]**.
    - SWE-bench Verified repeat runs (8 models run 2–3 times): 0.58 [0.54, 0.61]. The signal there
      comes almost entirely from format errors, in attempts whose scaffold version produced many of
      them.
@@ -81,7 +83,9 @@ numbers come from the JSON/CSV files in `results/`, produced by the scripts in `
 
 This replicates the pattern in recent failure-prediction work (arXiv 2610.05572, 2610.35971):
 signals that look predictive across runs fall to chance once task difficulty and model strength are
-held fixed. A full-text literature check (`docs/related_work.md`) changes what we can claim:
+held fixed. A table across all eight datasets ("Why the two literatures disagree")
+shows the fade directly: same task, any model 0.53–0.73; same model 0.52–0.58; same model and task
+0.48–0.53. A full-text literature check (`docs/related_work.md`) changes what we can claim:
 - **Not first.** Two 2026 papers already measure wasted effort and its cost in coding agents:
   arXiv 2609.30725 (3 behaviours, 1,200 trajectories, 4 configs, up to 22.75% of cost) and
   2611.07238 (LLM-judged token waste, about 18% of output tokens).
@@ -729,6 +733,90 @@ fail. That effect is larger where a scaffold version makes format errors common 
 text-action attempts). Behaviours that look like "spinning" (repeats, re-reading, repeating an
 error) don't separate a model's failed attempts from its successful ones.
 
+## Why the two literatures disagree: the signal fades as more is held fixed
+
+Papers that find waste predicts failure pool runs across models and tasks (for example arXiv
+2611.07238, 2602.11619). Papers that find it doesn't hold the task, and often the model, fixed
+(2610.05572, 2610.35971). `scripts/control_levels.py` computes both kinds of number on the same
+runs. It reports the waste-rate AUROC for failure at four levels: pooled; same model, any task;
+same task, any model; same model, same task. Each is pair-weighted within groups with a 300-draw
+task-cluster bootstrap (seed 0). Output: `results/extras/control_levels.json`,
+`results/extras/fig_control_levels.png`.
+
+| Dataset | Pooled | Same model, any task | Same task, any model | Same model, same task |
+|---|---|---|---|---|
+| SWE-bench Verified (36 models, 1 attempt) | 0.572 [0.560, 0.584] | 0.534 [0.518, 0.547] | 0.623 [0.610, 0.636] | – |
+| SWE-rebench (28 configs × 5) | 0.585 [0.568, 0.606] | 0.519 [0.493, 0.542] | 0.651 [0.633, 0.673] | 0.520 [0.501, 0.544] |
+| SWE-rebench multilingual (13 × 5) | 0.641 [0.617, 0.665] | 0.528 [0.502, 0.555] | 0.733 [0.705, 0.761] | 0.527 [0.500, 0.556] |
+| Vendor CLIs, Python (8) | 0.527 [0.497, 0.556] | 0.523 [0.496, 0.553] | 0.532 [0.490, 0.574] | 0.483 [0.439, 0.527] |
+| Vendor CLIs, multilingual (3) | 0.549 [0.517, 0.580] | 0.524 [0.489, 0.558] | 0.579 [0.508, 0.649] | 0.501 [0.456, 0.543] |
+| Terminal-Bench 2.0, Terminus-2 (8) | 0.601 [0.559, 0.645] | 0.576 [0.526, 0.630] | 0.585 [0.551, 0.626] | 0.526 [0.486, 0.569] |
+| Terminal-Bench 2.0, 11 harnesses | 0.583 [0.555, 0.623] | 0.549 [0.510, 0.585] | 0.572 [0.551, 0.595] | 0.530 [0.500, 0.571] |
+| OpenHands corpus (1 model × ~10.6) | 0.494 [0.484, 0.503] | = pooled | 0.500 [0.488, 0.513] | 0.500 [0.489, 0.514] |
+
+How to read it:
+- **"Same task, any model" is the highest column.** On a fixed task, the run that fails is
+  usually the weaker model's, and weaker models waste more. That is the capability–waste link
+  (ρ = −0.84 on SWE-rebench), not a property of the run.
+- **Holding the model fixed takes most of it away** (0.52–0.58), and **holding both fixed takes
+  the rest** (0.48–0.53, every interval touches or covers 0.5).
+- With one model (OpenHands), there is nothing to separate, and every level is at chance.
+- So the two literatures measure different things. Pooled studies measure "waste marks weak
+  models"; controlled studies measure "waste marks a model's bad attempt". Both are right. Waste is
+  a trait of the model and scaffold, not a warning about the run in hand.
+- Run length behaves differently: on the OpenHands corpus it keeps some within-task signal (0.557
+  [0.540, 0.574]), because runs that hit the 100-iteration cap or the stuck-in-loop guard fail.
+
+## Replication 6: the Nebius OpenHands corpus
+
+This is the open trajectory corpus that one of the "it doesn't" papers builds on, so our detectors
+can be checked on their data directly. Source: `nebius/SWE-rebench-openhands-trajectories`
+(revision pinned in `data/openhands_commit.txt`). One model (Qwen3-Coder-480B-A35B) on OpenHands
+v0.54, SWE-rebench tasks.
+
+- **Conversion** (`src/drw/openhands.py`, `scripts/build_openhands.py`): one step per tool call.
+  Bash exit codes come from the OpenHands footer. Editor views become `@view path [range]`.
+  Rejected calls (bad or missing parameters) and replies with no tool call that OpenHands answers
+  with "Please continue working" count as format errors. A soft timeout followed by empty waits
+  and a C-c counts as a timeout. Runs that ended on an infrastructure error (80) are dropped; runs
+  that submitted, hit max iterations or tripped `AgentStuckInLoopError` are kept.
+- **Size:** 66,994 runs, 6,306 tasks, about 10.6 attempts per task, 4.31M steps, resolve rate
+  48.0%. 1,736 tasks are mixed (some attempts pass, some fail), with 19,501 runs.
+- **Label spot-check** (`results/oh/label_audit.md`, 6 flags per detector, by Claude, not a
+  human): format errors, exact repeats, redundant views and timeouts are 6/6 waste. Repeated errors
+  are 4/6, with the same digit-blurred-signature problem seen elsewhere.
+
+Results (`results/oh/oh_results.json`):
+
+| Measure | Value |
+|---|---|
+| Actions wasted | 5.0% (overflow 2.2, redundant view 1.4, format error 0.9, exact repeat 0.2, repeated error 0.2, timeout 0.2) |
+| Runs with any waste | 92% |
+| Cost share, direct / upper | 4.5% / 20.7% |
+| Waste rate, resolved vs failed runs | 5.11% vs 4.97% |
+| Same-task AUROC, waste rate | **0.500 [0.489, 0.514]** |
+| Same-task AUROC, by type | format error 0.514, exact repeat 0.518, overflow 0.476, others 0.49–0.50 |
+| Early warning (first 5–30 actions) | 0.49–0.51 |
+| Conditional logit (same task), waste rate | OR 1.07 per SD (p = 0.003); 1.12 with length in the model |
+| Conditional logit, length | OR 1.36 per SD (longer runs *fail* more here, unlike the leaderboard data) |
+| Conditional logit by type | exact repeat 1.26 (p ≈ 1e-27), format error 1.10, overflow 0.88; others n.s. |
+| Stop rule vs step cap, test split | +0.25 [+0.07, +0.44] pp of compute at 1% resolved runs lost; +1.15 pp at 5%; +2.3 [+0.7, +4.2] pp at 1% pass@5 lost |
+
+What it adds:
+- **The within-task null replicates on the corpus the controlled papers used**: 0.500, the
+  tightest interval in the study because of the 10.6 attempts per task.
+- **Exact repeats carry a small real signal** (OR 1.26 per SD) with this much data. With
+  19,501 runs in mixed groups the logit detects effects that are invisible in AUROC (0.518). It is
+  a weak effect, not a usable warning.
+- **The stop rule's gain is statistically real but tiny**: at 1% loss it saves 0.83% of compute
+  against 0.59% for a cap.
+- **Extras** (`results/extras/trajectory_extras.json`, key `oh`): masking stale tool outputs
+  would cut peak context by 17% on average (64% of runs by ≥10%), more than on the leaderboard
+  data, because OpenHands keeps long clipped outputs in context. At the first point where a passing
+  and a failing attempt diverge, waste is the same (3.9% vs 4.1%); failing attempts waste more only
+  in the last tenth of the run (+1.9 points). The diversity model needs more than one config, so it
+  is descriptive only here (mean action-signature similarity between attempts 0.36).
+
 ## Wasted tokens
 
 `scripts/wasted_tokens.py` turns the waste labels into token counts. Outputs:
@@ -971,6 +1059,14 @@ uv run python scripts/waste_sensitivity.py
 uv run python scripts/wasted_tokens.py data results
 # links to recent trajectory work: peak context, divergence, attempt diversity
 uv run python scripts/trajectory_extras.py data results
+# Nebius OpenHands corpus (~2 GB parquet, CC BY 4.0), pinned revision
+uv run python -c "from huggingface_hub import snapshot_download as d; d('nebius/SWE-rebench-openhands-trajectories', repo_type='dataset', revision=open('data/openhands_commit.txt').read().strip(), local_dir='data/raw_openhands')"
+uv run python scripts/build_openhands.py data/raw_openhands data
+uv run python scripts/analyze_rebench.py data results/oh oh
+uv run python scripts/rebench_stop_bootstrap.py data results/oh oh
+uv run python scripts/sample_oh_audit.py
+# control-level fade (all eight datasets)
+uv run python scripts/control_levels.py data results
 # stop-rule decomposition and intervention groundwork
 uv run python scripts/stop_decomposition.py data results
 uv run python scripts/replay_interventions.py data/raw_rebench results --check

@@ -1,0 +1,2 @@
+agent_config_id,resolve_rate,mean_steps,cost,waste_step_rate
+openhands/qwen3-coder-480b-a35b,0.4796399677583067,64.3869301728513,0,0.05029606786818616

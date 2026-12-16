@@ -92,6 +92,17 @@
   - Within-task attempt similarity does not predict pass@5. A cross-task (RAGEN-2-style) proxy is
     linked to resolve rate in 2 of 6 datasets (suggestive).
 
+- Why the two literatures disagree (`scripts/control_levels.py`, `results/extras/control_levels.json`,
+  `fig_control_levels.png`): waste-rate AUROC at four control levels for all eight datasets. Same
+  task, any model 0.53–0.73; same model, any task 0.52–0.58; same model and task 0.48–0.53. Pooled
+  studies measure "waste marks weak models"; controlled studies measure "waste marks a bad attempt".
+- Replication 6, the Nebius OpenHands corpus used by the controlled studies (`src/drw/openhands.py`,
+  `scripts/build_openhands.py`, `results/oh/`): 66,994 runs, 6,306 tasks, ~10.6 attempts each, one
+  model. Waste 5.0% of actions; same-task AUROC 0.500 [0.489, 0.514]; exact repeats OR 1.26 per SD
+  (real but weak); stop rule +0.25 pp of compute over a cap at 1% loss. Spot-check by Claude
+  (`results/oh/label_audit.md`): 4 detectors 6/6, repeated_error 4/6. `data/oh_steps.parquet`
+  (205 MB) is not committed; rebuild it with the reproduce block in REPORT.
+
 ## Headline
 Waste is common (8–9% of actions, 5–8% of spend directly) and mostly a model trait (ρ = −0.84 across
 28 SWE-rebench configs). Among a model's own 5 attempts at a task, waste does not predict which
@@ -100,7 +111,9 @@ within-model signal. The waste stop rule's small gain over a step cap is between
 within-task part is about 1 point, n.s.); skipping predicted-to-fail tasks before running saves
 far more. The null holds for vendor agent CLIs too, which waste less, mostly in a few runaway
 loops, and on a second benchmark family, Terminal-Bench 2.0 (AUROC 0.53 with Terminus-2 and with 11
-other harnesses), where the stop rule does no better than a cap. The paper now goes the methods route: detector-triggered interventions, pre-registered in
+other harnesses), where the stop rule does no better than a cap, and on the OpenHands corpus the
+controlled studies used (0.500 over 67k runs). Across eight datasets the AUROC fades from 0.53–0.73
+(same task) to 0.48–0.53 (same model and task), which reconciles the two literatures. The paper now goes the methods route: detector-triggered interventions, pre-registered in
 `docs/methods_plan.md`, with code and scorer built and tested. It waits on a GPU.
 
 ## Open / next

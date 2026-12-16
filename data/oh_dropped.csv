@@ -1,0 +1,81 @@
+trajectory_id,instance_id,reason
+chatcmpl-2648c900654252e8af8cb3cc76ee6fc4,CSCfi__swift-browser-ui-20,unknown
+chatcmpl-56872b8badac810bce3dc4a322dec0de,Duke-GCB__DukeDSClient-230,Timeout: litellm.Timeout: APITimeoutError - Request timed out. Error_str: Reques
+chatcmpl-67d779777a377c076260b65ac2261485,LLNL__hatchet-39,AttributeError: 'str' object has no attribute 'get'
+chatcmpl-b6c7818ffbc51b9f5f067d811bf6545d,MatterMiners__lapis-69,unknown
+chatcmpl-dd7d06ee0612e9ddc10c01b69023602a,MatterMiners__tardis-77,RuntimeError: There was an unexpected error while running the agent: ServiceUnav
+chatcmpl-d709bd8654545d12446742ed1aae0999,MechanicalSoup__MechanicalSoup-290,Timeout: litellm.Timeout: APITimeoutError - Request timed out. Error_str: Reques
+chatcmpl-b4e5a451bd9c4dede3a60399223da524,NeuralEnsemble__python-neo-664,RuntimeError: There was an unexpected error while running the agent: ServiceUnav
+chatcmpl-04093939f6fd8f7b337a324d1d3d3b7b,OpenMined__PySyft-2560,RuntimeError: There was an unexpected error while running the agent: ServiceUnav
+chatcmpl-f9bf56f54e308d3630bfb6962e8ed8b0,Pylons__colander-324,RuntimeError: There was an unexpected error while running the agent: ServiceUnav
+chatcmpl-209c06060b01d275ba3c66435354cb15,QuantStack__py2vega-9,RuntimeError: There was an unexpected error while running the agent: ServiceUnav
+chatcmpl-b37b446d1ce02deffa6c7d6f5f22cb78,Scille__umongo-190,RuntimeError: There was an unexpected error while running the agent: ServiceUnav
+chatcmpl-425f95f6043ba75b8383c6cd915f4e95,alerta__python-alerta-client-219,Timeout: litellm.Timeout: APITimeoutError - Request timed out. Error_str: Reques
+chatcmpl-7eae024b023d0caa00125a766339b51b,bimpression__sosw-88,unknown
+chatcmpl-839656ef489e1eb6d30b5e0a4715f81d,cloudevents__sdk-python-98,Timeout: litellm.Timeout: APITimeoutError - Request timed out. Error_str: Reques
+chatcmpl-43c123dbe3a093bd166c51d559334456,conan-io__conan-5220,unknown
+chatcmpl-95a3d6df94abf68d6763bf8c9f03d4de,coverahealth__dataspec-83,Timeout: litellm.Timeout: APITimeoutError - Request timed out. Error_str: Reques
+chatcmpl-94ed6a6db3390c2538e36e21517f1c51,d0c-s4vage__lookatme-62,unknown
+chatcmpl-5165456d82ce85c72a61a309e735ff8e,dwavesystems__dimod-331,Timeout: litellm.Timeout: APITimeoutError - Request timed out. Error_str: Reques
+chatcmpl-6e322ccdad1aaff74a95f9f64b769fec,dwavesystems__dimod-331,Timeout: litellm.Timeout: APITimeoutError - Request timed out. Error_str: Reques
+chatcmpl-96490575ec586a49d108a51af7583d22,dwavesystems__dimod-331,Timeout: litellm.Timeout: APITimeoutError - Request timed out. Error_str: Reques
+chatcmpl-11fab85a189e261a3595688d467d9539,dwavesystems__dwave-cloud-client-309,unknown
+chatcmpl-c13b1322497fb686c3ef8ec48bd1cb84,einsteinpy__einsteinpy-357,AttributeError: 'str' object has no attribute 'get'
+chatcmpl-054dfdb1044d85a5bdc819d382f290a1,encode__httpx-324,RuntimeError: There was an unexpected error while running the agent: ServiceUnav
+chatcmpl-c88d1993086f2c566f3fa9558f204abe,encode__starlette-291,RuntimeError: There was an unexpected error while running the agent: ServiceUnav
+chatcmpl-e1c46373f371d9e35562b05ad3c99bcf,facelessuser__soupsieve-131,RuntimeError: There was an unexpected error while running the agent: ServiceUnav
+chatcmpl-833221077f90df8f04ed55562f74c1dd,facultyai__marshmallow-dataframe-19,RuntimeError: There was an unexpected error while running the agent: ServiceUnav
+chatcmpl-68c59f0304113b56a9eb6e6b6ea69921,fatiando__pooch-180,Timeout: litellm.Timeout: APITimeoutError - Request timed out. Error_str: Reques
+chatcmpl-86d837058f092fce90735fb9dae69e43,fatiando__pooch-180,Timeout: litellm.Timeout: APITimeoutError - Request timed out. Error_str: Reques
+chatcmpl-43bead015ef1663a436081e2ab970707,glotzerlab__signac-169,RuntimeError: There was an unexpected error while running the agent: ServiceUnav
+chatcmpl-1a38df102681dfd0124fb1b8c5b37420,glotzerlab__signac-323,Timeout: litellm.Timeout: APITimeoutError - Request timed out. Error_str: Reques
+chatcmpl-2902b68e16c58ab442ce163a872d339f,glotzerlab__signac-323,Timeout: litellm.Timeout: APITimeoutError - Request timed out. Error_str: Reques
+chatcmpl-5211c351169baf943f4a9dc7c2d45029,googleapis__python-storage-267,Timeout: litellm.Timeout: APITimeoutError - Request timed out. Error_str: Reques
+chatcmpl-e57c7765401f11bcea196f5eb2c45139,iterative__dvc-1992,RuntimeError: There was an unexpected error while running the agent: ServiceUnav
+chatcmpl-c308bc4d726448edb3e6892363c7f7c3,iterative__dvc-2353,RuntimeError: There was an unexpected error while running the agent: ServiceUnav
+chatcmpl-651dcb1b3bbe361ce915d81b666cd8d9,ithaka__apiron-40,RuntimeError: There was an unexpected error while running the agent: ServiceUnav
+chatcmpl-4d51c42553d83f05f3fbbcfc62930dd4,jabesq__netatmo-api-python-67,unknown
+chatcmpl-bc91a1c9c17113804331efc5861a61b0,juanifioren__django-oidc-provider-329,RuntimeError: There was an unexpected error while running the agent: ServiceUnav
+chatcmpl-003e4994f778766f3f81c51a5dadc2be,just-work__fffw-70,Timeout: litellm.Timeout: APITimeoutError - Request timed out. Error_str: Reques
+chatcmpl-3a89c1367249305f98804244a8d5efde,keras-team__keras-nlp-566,Timeout: litellm.Timeout: APITimeoutError - Request timed out. Error_str: Reques
+chatcmpl-7855518d6a2c23b00abe4a1c8e0fd304,keras-team__keras-nlp-566,Timeout: litellm.Timeout: APITimeoutError - Request timed out. Error_str: Reques
+chatcmpl-75a2eafbeb01d899ae2135d2e199a143,koaning__clumper-53,Timeout: litellm.Timeout: APITimeoutError - Request timed out. Error_str: Reques
+chatcmpl-f10fb057c23567e20d679d58ffbb36f9,locustio__locust-1088,Timeout: litellm.Timeout: APITimeoutError - Request timed out. Error_str: Reques
+chatcmpl-d952ce2d1c443a5bdb4b1ed3ea3e9dd4,lundberg__respx-23,RuntimeError: There was an unexpected error while running the agent: ServiceUnav
+chatcmpl-88be2329b22a33ad5fbc9335095ff4e2,marshmallow-code__apispec-424,Timeout: litellm.Timeout: APITimeoutError - Request timed out. Error_str: Reques
+chatcmpl-7d288bbc076084cb4e6031fba5d9b28e,marshmallow-code__marshmallow-1252,RuntimeError: There was an unexpected error while running the agent: ServiceUnav
+chatcmpl-ab58153330e9c93429f93e14f1deb8f6,matrix-org__synapse-5256,RuntimeError: There was an unexpected error while running the agent: ServiceUnav
+chatcmpl-4907f4cb1adbf4139fff5b62a79cb3bd,matrix-org__synapse-5415,Timeout: litellm.Timeout: APITimeoutError - Request timed out. Error_str: Reques
+chatcmpl-17abfb91b02e6b517ff5a8e0e7a042e1,mopidy__mopidy-local-32,Timeout: litellm.Timeout: APITimeoutError - Request timed out. Error_str: Reques
+chatcmpl-620e2dfebcbdf92b59abbacc1c081ccc,mozilla__bleach-429,Timeout: litellm.Timeout: APITimeoutError - Request timed out. Error_str: Reques
+chatcmpl-d78b486ce7c47f61ce0e4b191e072cfb,mwouts__jupytext-368,RuntimeError: There was an unexpected error while running the agent: ServiceUnav
+chatcmpl-0d53633f924bb53b8e41acc60449e939,neogeny__TatSu-102,RuntimeError: There was an unexpected error while running the agent: ServiceUnav
+chatcmpl-b49988d3a1dfea76e6436461e4ba49f4,nipype__pydra-186,AttributeError: 'str' object has no attribute 'get'
+chatcmpl-0f4fc61a4510e7e26d18da07d5aaba80,oasis-open__cti-python-stix2-354,Timeout: litellm.Timeout: APITimeoutError - Request timed out. Error_str: Reques
+chatcmpl-f7b861f26e208cb74ff3632d441f42a8,oasis-open__cti-python-stix2-354,Timeout: litellm.Timeout: APITimeoutError - Request timed out. Error_str: Reques
+chatcmpl-09fff8fd4af7971195c124ad0c3d04e4,peterbe__premailer-218,RuntimeError: There was an unexpected error while running the agent: ServiceUnav
+chatcmpl-a694680ab683bef8c52f7346a186b33a,pydicom__pydicom-965,RuntimeError: There was an unexpected error while running the agent: ServiceUnav
+chatcmpl-714c48e31bbba991b946b32b7fe57468,pypa__build-177,Timeout: litellm.Timeout: APITimeoutError - Request timed out. Error_str: Reques
+chatcmpl-5b3ce7ed665bcfcdb2c69cf7993a1538,pypa__virtualenv-1758,Timeout: litellm.Timeout: APITimeoutError - Request timed out. Error_str: Reques
+chatcmpl-31d1e053338ac7527fca5fb5c8e6e663,python-adaptive__adaptive-160,Timeout: litellm.Timeout: APITimeoutError - Request timed out. Error_str: Reques
+chatcmpl-625aa69de66be52340bd05a1877b46cb,python-adaptive__adaptive-160,Timeout: litellm.Timeout: APITimeoutError - Request timed out. Error_str: Reques
+chatcmpl-8487981bc6f8316ee5d2a185592a2d61,pytorch__ignite-1155,Timeout: litellm.Timeout: APITimeoutError - Request timed out. Error_str: Reques
+chatcmpl-aea5906c9896aa3b36e74662a03b4725,pytorch__ignite-1155,Timeout: litellm.Timeout: APITimeoutError - Request timed out. Error_str: Reques
+chatcmpl-6fcc9f2690cb1b08df7dc25a35f10067,pyupio__safety-293,Timeout: litellm.Timeout: APITimeoutError - Request timed out. Error_str: Reques
+chatcmpl-7ccd01f126c10e03e3c668522c68da8b,repobee__repobee-316,RuntimeError: There was an unexpected error while running the agent: ServiceUnav
+chatcmpl-28c2924afe89503d576264bee0110a1c,sdepy__sdepy-13,Timeout: litellm.Timeout: APITimeoutError - Request timed out. Error_str: Reques
+chatcmpl-5f48b824d74d588b70f44a205474dcde,shinichi-takii__ddlparse-47,unknown
+chatcmpl-82351bb7f887d645da9a61acf74b3c06,slarse__labelbot-26,RuntimeError: There was an unexpected error while running the agent: ServiceUnav
+chatcmpl-570a184f61a5e738628d2f34beef7032,spacetelescope__jwst-3629,RuntimeError: There was an unexpected error while running the agent: ServiceUnav
+chatcmpl-f08cabe253da4d38250af60acda0026f,spacetx__starfish-1525,RuntimeError: There was an unexpected error while running the agent: ServiceUnav
+chatcmpl-e55a7c8c4f345cb73973c4478e30f77a,speedyturkey__porthole-44,RuntimeError: There was an unexpected error while running the agent: ServiceUnav
+chatcmpl-3f2c9ae68d072ce98047c25f9d843d25,sphinx-gallery__sphinx-gallery-480,RuntimeError: There was an unexpected error while running the agent: ServiceUnav
+chatcmpl-b2bd53d7a61b5c2af61187ca3b8d4b46,sphinx-gallery__sphinx-gallery-625,Timeout: litellm.Timeout: APITimeoutError - Request timed out. Error_str: Reques
+chatcmpl-73d5e7499084cb12275775a5c970233d,stfc__fparser-234,unknown
+chatcmpl-2cb0eed475711f6a96226a486f7626f5,timvink__mkdocs-git-authors-plugin-40,Timeout: litellm.Timeout: APITimeoutError - Request timed out. Error_str: Reques
+chatcmpl-8ed871a96e808121526578700387b4fe,timvink__mkdocs-table-reader-plugin-10,AttributeError: 'str' object has no attribute 'get'
+chatcmpl-60ab8280667a2c3a918aab554e7c65a3,tinosulzer__PyBaMM-183,Timeout: litellm.Timeout: APITimeoutError - Request timed out. Error_str: Reques
+chatcmpl-2e4500bb8264c4185519413e5990a041,ucfopen__canvasapi-228,unknown
+chatcmpl-d9d277591cefca50374d21973814b76f,wearewhys__magnivore-10,AttributeError: 'str' object has no attribute 'get'
+chatcmpl-f9c9f8c974ce881c31e7a63c402aa85e,xlab-si__xopera-opera-52,Timeout: litellm.Timeout: APITimeoutError - Request timed out. Error_str: Reques
+chatcmpl-bb9efaf72cb6eb208f117e67a2cecfd6,zopefoundation__zope.publisher-46,RuntimeError: There was an unexpected error while running the agent: ServiceUnav

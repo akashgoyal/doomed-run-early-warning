@@ -42,7 +42,7 @@ from drw.waste import PATHLIKE_RE  # noqa: E402
 
 NOTICE_CHARS = 150
 RESET = 0.7
-MULTI = ["rebench", "rebench_ml", "cli", "cli_ml", "tb2", "tb2h"]
+MULTI = ["rebench", "rebench_ml", "cli", "cli_ml", "tb2", "tb2h", "oh"]
 ALL = ["swebench_verified"] + MULTI
 RNG = np.random.default_rng(0)
 
@@ -348,7 +348,11 @@ def main(data, out):
               "gaps", [round(gaps[i]["mean"], 3) for i in range(10)])
         # 3. diversity
         dv = diversity(runs, R)
-        R_all["diversity"][tag] = diversity_model(dv)
+        if dv.cfg.nunique() < 2:  # task difficulty comes from the other configs: not available with one model
+            R_all["diversity"][tag] = dict(note="one config: no difficulty control, descriptive only",
+                                           mean_similarity=float(dv.sim.mean()), mean_same_first5=float(dv.same_first5.mean()))
+        else:
+            R_all["diversity"][tag] = diversity_model(dv)
         R_all["diversity"][tag]["input_dependence"] = input_dependence(runs, R)
         print(tag, "div5", json.dumps(R_all["diversity"][tag])[:400])
     pd.concat(peak_cfg).to_csv(os.path.join(od, "peak_context_per_config.csv"), index=False, float_format="%.4f")
@@ -362,7 +366,7 @@ def figure(R, od):
     import matplotlib.pyplot as plt
     fig, ax = plt.subplots(figsize=(6.5, 3.8))
     names = dict(rebench="SWE-rebench", rebench_ml="SWE-rebench ML", cli="CLIs", cli_ml="CLIs ML",
-                 tb2="TB2 Terminus-2", tb2h="TB2 harnesses")
+                 tb2="TB2 Terminus-2", tb2h="TB2 harnesses", oh="OpenHands corpus")
     x = (np.arange(10) + 0.5) * 10
     for tag, d in R["divergence"].items():
         dg = d["decile_gap_failed_minus_solved"]
