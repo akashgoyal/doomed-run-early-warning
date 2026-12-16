@@ -1,0 +1,155 @@
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+SWE-bench Verified 36 cfgs 476 tasks 1 att
+     robust_rank {'config': '0.36 [0.24,0.47]', 'task': '0.06 [0.03,0.08]', 'interaction_plus_residual': '0.59 [0.48,0.69]'}
+    waste_rate {'config': '0.30 [0.18,0.42]', 'task': '0.02 [0.01,0.04]', 'interaction_plus_residual': '0.68 [0.56,0.79]'}
+    resolved {'config': '0.06 [0.02,0.10]', 'task': '0.51 [0.44,0.58]', 'interaction_plus_residual': '0.43 [0.38,0.47]'}
+SWE-rebench 28 cfgs 99 tasks 5 att
+     robust_rank {'config': '0.47 [0.31,0.63]', 'task': '0.04 [0.01,0.07]', 'interaction': '0.12 [0.08,0.17]', 'residual': '0.36 [0.25,0.47]'}
+     robust_drop_heavy {'config': '0.25 [0.08,0.43]', 'task': '0.04 [0.00,0.07]', 'interaction': '0.21 [0.12,0.31]', 'residual': '0.50 [0.33,0.66]'}
+    waste_rate {'config': '0.62 [0.14,1.00]', 'task': '0.02 [0.00,0.05]', 'interaction': '0.10 [0.00,0.26]', 'residual': '0.26 [0.00,0.58]'}
+    resolved {'config': '0.06 [0.00,0.13]', 'task': '0.47 [0.37,0.58]', 'interaction': '0.16 [0.12,0.21]', 'residual': '0.30 [0.24,0.36]'}
+SWE-rebench multilingual 13 cfgs 111 tasks 5 att
+     robust_rank {'config': '0.65 [0.38,0.93]', 'task': '0.03 [0.00,0.07]', 'interaction': '0.09 [0.02,0.17]', 'residual': '0.22 [0.04,0.40]'}
+     robust_drop_heavy {'config': '0.54 [0.24,0.85]', 'task': '0.04 [0.00,0.08]', 'interaction': '0.13 [0.03,0.22]', 'residual': '0.29 [0.06,0.51]'}
+    waste_rate {'config': '0.81 [0.38,1.00]', 'task': '0.02 [0.00,0.06]', 'interaction': '0.05 [0.00,0.18]', 'residual': '0.12 [0.00,0.41]'}
+    resolved {'config': '0.10 [0.02,0.19]', 'task': '0.37 [0.26,0.48]', 'interaction': '0.16 [0.11,0.22]', 'residual': '0.37 [0.30,0.44]'}
+Vendor CLIs 8 cfgs 110 tasks 2 att
+     robust_rank {'config': '0.23 [0.00,0.47]', 'task': '0.06 [0.00,0.17]', 'interaction': '0.21 [0.05,0.37]', 'residual': '0.49 [0.24,0.74]'}
+    waste_rate {'config': '0.14 [0.00,0.38]', 'task': '0.14 [0.00,0.39]', 'interaction': '0.32 [0.05,0.58]', 'residual': '0.41 [0.13,0.68]'}
+    resolved {'config': '0.00 [0.00,0.01]', 'task': '0.62 [0.50,0.74]', 'interaction': '0.09 [0.00,0.18]', 'residual': '0.29 [0.20,0.38]'}
+Vendor CLIs multilingual 3 cfgs 111 tasks 5 att
+     robust_rank {'config': '0.67 [0.10,1.00]', 'task': '0.01 [0.00,0.06]', 'interaction': '0.11 [0.00,0.29]', 'residual': '0.21 [0.00,0.62]'}
+    waste_rate {'config': '0.41 [0.00,0.92]', 'task': '0.00 [0.00,0.02]', 'interaction': '0.19 [0.02,0.36]', 'residual': '0.40 [0.00,0.88]'}
+    resolved {'config': '0.01 [0.00,0.02]', 'task': '0.52 [0.37,0.67]', 'interaction': '0.20 [0.07,0.32]', 'residual': '0.28 [0.21,0.35]'}
+TB2 Terminus-2 8 cfgs 60 tasks 5 att
+     robust_rank {'config': '0.16 [0.00,0.36]', 'task': '0.19 [0.06,0.31]', 'interaction': '0.21 [0.10,0.31]', 'residual': '0.45 [0.31,0.59]'}
+    waste_rate {'config': '0.15 [0.00,0.33]', 'task': '0.10 [0.01,0.19]', 'interaction': '0.22 [0.08,0.36]', 'residual': '0.53 [0.37,0.69]'}
+    resolved {'config': '0.07 [0.00,0.17]', 'task': '0.46 [0.31,0.60]', 'interaction': '0.13 [0.06,0.21]', 'residual': '0.34 [0.26,0.41]'}
+TB2 harnesses 11 cfgs 65 tasks 5 att
+     robust_rank {'config': '0.17 [0.01,0.32]', 'task': '0.10 [0.01,0.18]', 'interaction': '0.21 [0.12,0.30]', 'residual': '0.52 [0.41,0.64]'}
+    waste_rate {'config': '0.08 [0.00,0.17]', 'task': '0.09 [0.01,0.17]', 'interaction': '0.28 [0.10,0.46]', 'residual': '0.55 [0.36,0.75]'}
+    resolved {'config': '0.13 [0.00,0.31]', 'task': '0.24 [0.07,0.40]', 'interaction': '0.29 [0.19,0.39]', 'residual': '0.34 [0.20,0.49]'}
+OpenHands corpus 1 cfgs 5702 tasks 7 att
+     robust_rank {'task': '0.45 [0.44,0.46]', 'residual': '0.55 [0.54,0.56]'}
+    waste_rate {'task': '0.45 [0.43,0.47]', 'residual': '0.55 [0.53,0.57]'}
+    resolved {'task': '0.80 [0.79,0.81]', 'residual': '0.20 [0.19,0.21]'}
+within-config task share {'rebench': {'waste_rate': 0.29, 'waste_no_overflow': 0.28, 'waste_error_types': 0.25, 'output_overflow': 0.38, 'resolved': 0.67}, 'rebench_ml': {'waste_rate': 0.31, 'waste_no_overflow': 0.32, 'waste_error_types': 0.21, 'output_overflow': 0.45, 'resolved': 0.62}, 'cli': {'waste_rate': 0.43, 'waste_no_overflow': 0.38, 'waste_error_types': 0.37, 'output_overflow': 0.49, 'resolved': 0.71}, 'cli_ml': {'waste_rate': 0.25, 'waste_no_overflow': 0.25, 'waste_error_types': 0.25, 'output_overflow': 0.33, 'resolved': 0.72}, 'tb2': {'waste_rate': 0.38, 'waste_no_overflow': 0.33, 'waste_error_types': 0.2, 'output_overflow': 0.53, 'resolved': 0.63}, 'tb2h': {'waste_rate': 0.32, 'waste_no_overflow': 0.28, 'waste_error_types': 0.19, 'output_overflow': 0.41, 'resolved': 0.61}, 'oh': {'waste_rate': 0.45, 'waste_no_overflow': 0.29, 'waste_error_types': 0.27, 'output_overflow': 0.62, 'resolved': 0.8}}
+benchmark factor {
+"waste_rate": {
+"benchmark": 0.04841893172867262,
+"task": 0.09823273113419062,
+"model": 0.45203659583054845,
+"config": 0.5644902757566963,
+"task_within_benchmark": 0.049813799405518,
+"model_within_benchmark": 0.5145215569177095
+},
+"resolved": {
+"benchmark": 0.038906805312415305,
+"task": 0.47960281504414315,
+"model": 0.08627820061694835,
+"config": 0.10725141410897843,
+"task_within_benchmark": 0.44069600973172784,
+"model_within_benchmark": 0.06695021487739494
+},
+"waste_vs_resolve_across_configs": {
+"pooled_spearman": -0.6891238189697155,
+"pooled_p": 3.052862976857048e-11,
+"n_cells": 71,
+"within_benchmark_spearman": {
+"cli": -0.523809523809524,
+"cli_ml": -0.5,
+"rebench": -0.782263590191374,
+"rebench_ml": -0.9615384615384615,
+"tb2": -0.261904761904762,
+"tb2h": -0.45454545454545453
+},
+"benchmark_demeaned_spearman": -0.696367340461599
+}
+}
+portability {'rebench~rebench_ml': 0.95, 'rebench~tb2h': -0.1}
+         kind                                       config_a                                       config_b  tasks  waste_a  waste_b  d_waste_lo  d_waste_hi  d_resolve  d_waste_hard  d_waste_easy
+     scaffold                claude-code-cli/claude-opus-4-7          swelike-py/claude-opus-4-7-tools-2026    110    0.018    0.079       0.052       0.069     -0.065         0.053         0.068
+       effort    claude-code-cli/claude-opus-4-8/effort-high   claude-code-cli/claude-opus-4-8/effort-xhigh    110    0.016    0.012      -0.009      -0.000      0.045        -0.005        -0.005
+     scaffold    claude-code-cli/claude-opus-4-8/effort-high                          junie/claude-opus-4-8    110    0.016    0.003      -0.020      -0.008      0.015        -0.015        -0.012
+     scaffold    claude-code-cli/claude-opus-4-8/effort-high          swelike-py/claude-opus-4-8-tools-2026    110    0.016    0.021      -0.003       0.011     -0.063         0.011        -0.002
+       effort     claude-code-cli/claude-opus-4-8/effort-low    claude-code-cli/claude-opus-4-8/effort-high    110    0.022    0.016      -0.012      -0.000      0.050        -0.002        -0.010
+       effort     claude-code-cli/claude-opus-4-8/effort-low  claude-code-cli/claude-opus-4-8/effort-medium    110    0.022    0.017      -0.010       0.001      0.023        -0.006        -0.003
+       effort     claude-code-cli/claude-opus-4-8/effort-low   claude-code-cli/claude-opus-4-8/effort-xhigh    110    0.022    0.012      -0.017      -0.004      0.095        -0.009        -0.012
+     scaffold     claude-code-cli/claude-opus-4-8/effort-low          swelike-py/claude-opus-4-8-tools-2026    110    0.022    0.021      -0.012       0.007     -0.013         0.009        -0.012
+       effort  claude-code-cli/claude-opus-4-8/effort-medium    claude-code-cli/claude-opus-4-8/effort-high    110    0.017    0.016      -0.006       0.003      0.027         0.001        -0.004
+       effort  claude-code-cli/claude-opus-4-8/effort-medium   claude-code-cli/claude-opus-4-8/effort-xhigh    110    0.017    0.012      -0.012      -0.001      0.073        -0.003        -0.009
+     scaffold  claude-code-cli/claude-opus-4-8/effort-medium          swelike-py/claude-opus-4-8-tools-2026    110    0.017    0.021      -0.008       0.011     -0.035         0.015        -0.008
+     scaffold   claude-code-cli/claude-opus-4-8/effort-xhigh          swelike-py/claude-opus-4-8-tools-2026    110    0.012    0.021       0.003       0.015     -0.108         0.016         0.002
+     scaffold   claude-code-cli/claude-opus-4-8/effort-xhigh    swelike-py/claude-opus-4-8-xhigh-tools-2026    110    0.012    0.021       0.003       0.015     -0.066         0.013         0.006
+     scaffold                              codex-cli/gpt-5.5 swelike-py/gpt-55-2026-04-23-medium-tools-2026    110    0.036    0.015      -0.027      -0.016     -0.015        -0.031        -0.012
+     scaffold                          junie/claude-opus-4-8          swelike-py/claude-opus-4-8-tools-2026    110    0.003    0.021       0.014       0.022     -0.078         0.022         0.014
+     scaffold                                    claude-code                                        fable-5    111    0.019    0.009      -0.020      -0.002      0.041        -0.018        -0.002
+     scaffold                                          codex                                    gpt-5.6-sol    111    0.005    0.033       0.021       0.035      0.043         0.026         0.029
+model upgrade          swelike-py/claude-opus-4-6-tools-2026          swelike-py/claude-opus-4-7-tools-2026    110    0.034    0.079       0.036       0.052      0.053         0.034         0.054
+model upgrade          swelike-py/claude-opus-4-7-tools-2026          swelike-py/claude-opus-4-8-tools-2026    110    0.079    0.021      -0.067      -0.050     -0.007        -0.049        -0.067
+model upgrade          swelike-py/claude-opus-4-8-tools-2026       swelike-py/claude-opus-5-high-tools-2026    110    0.021    0.025      -0.003       0.011      0.096        -0.002         0.010
+model upgrade          swelike-py/deepseek-v32-tools-no-demo       swelike-py/deepseek-v4-pro-tools-no-demo    110    0.495    0.078      -0.430      -0.405      0.402        -0.424        -0.412
+model upgrade                swelike-py/glm-47-tools-no-demo                swelike-py/glm-51-tools-no-demo    110    0.076    0.032      -0.049      -0.037      0.125        -0.036        -0.051
+model upgrade                swelike-py/glm-51-tools-no-demo                          swelike-py/glm-52-fix    110    0.032    0.054       0.014       0.029      0.004         0.019         0.024
+model upgrade swelike-py/gpt-54-2026-03-05-medium-tools-2026 swelike-py/gpt-55-2026-04-23-medium-tools-2026    110    0.018    0.015      -0.008       0.001      0.040        -0.009         0.002
+       effort swelike-py/gpt-55-2026-04-23-medium-tools-2026  swelike-py/gpt-55-2026-04-23-xhigh-tools-2026    110    0.015    0.022       0.004       0.011      0.038         0.010         0.005
+model upgrade swelike-py/gpt-55-2026-04-23-medium-tools-2026        swelike-py/gpt-56-sol-medium-tools-2026    110    0.015    0.011      -0.008      -0.000     -0.093        -0.000        -0.008
+model upgrade                                qwen3.5-35b-a3b                                qwen3.6-35b-a3b    111    0.389    0.183      -0.215      -0.196      0.076        -0.210        -0.202
+     scaffold                     Terminus2__Claude-Opus-4.6                          Judy__Claude-Opus-4.6     89    0.075    0.030      -0.068      -0.024      0.090        -0.066        -0.024
+     scaffold                     Terminus2__Claude-Opus-4.6                  Meta-Harness__Claude-Opus-4.6     89    0.075    0.064      -0.037       0.015      0.135        -0.011        -0.010
+     scaffold                     Terminus2__Claude-Opus-4.6                 Terminus-KIRA__Claude-Opus-4.6     89    0.075    0.042      -0.057      -0.011      0.118        -0.053        -0.012
+     scaffold                     Terminus2__Claude-Opus-4.6                       WozCode__Claude-Opus-4.6     89    0.075    0.024      -0.074      -0.031      0.052        -0.063        -0.038
+model upgrade                             Terminus2__GLM-4.7                               Terminus2__GLM-5     89    0.078    0.056      -0.038      -0.006      0.190        -0.023        -0.021
+     scaffold                             Terminus2__GLM-4.7                            ClaudeCode__GLM-4.7     88    0.076    0.046      -0.050      -0.012      0.008        -0.037        -0.022
+     scaffold             Gemini_CLI__Gemini-3.1-Pro-Preview                   Judy__Gemini-3.1-Pro-Preview     89    0.050    0.050      -0.012       0.013      0.197        -0.004         0.005
+     scaffold             Gemini_CLI__Gemini-3.1-Pro-Preview          Terminus-KIRA__Gemini-3.1-Pro-Preview     89    0.050    0.037      -0.028       0.002      0.143        -0.021        -0.005
+     scaffold                          Judy__Claude-Opus-4.6                  Meta-Harness__Claude-Opus-4.6     89    0.030    0.064       0.017       0.050      0.045         0.038         0.030
+     scaffold                          Judy__Claude-Opus-4.6                 Terminus-KIRA__Claude-Opus-4.6     89    0.030    0.042      -0.002       0.028      0.028         0.017         0.007
+     scaffold                          Judy__Claude-Opus-4.6                       WozCode__Claude-Opus-4.6     89    0.030    0.024      -0.015       0.002     -0.038         0.009        -0.021
+     scaffold                   Judy__Gemini-3.1-Pro-Preview          Terminus-KIRA__Gemini-3.1-Pro-Preview     89    0.050    0.037      -0.024      -0.000     -0.054        -0.012        -0.014
+     scaffold                  Meta-Harness__Claude-Opus-4.6                 Terminus-KIRA__Claude-Opus-4.6     89    0.064    0.042      -0.035      -0.008     -0.017        -0.035        -0.009
+     scaffold                  Meta-Harness__Claude-Opus-4.6                       WozCode__Claude-Opus-4.6     89    0.064    0.024      -0.059      -0.023     -0.083        -0.041        -0.039
+     scaffold                             NexAU-AHE__gpt-5.5                                Wecode__GPT-5.5     89    0.009    0.017       0.004       0.013      0.030         0.010         0.007
+     scaffold                 Terminus-KIRA__Claude-Opus-4.6                       WozCode__Claude-Opus-4.6     89    0.042    0.024      -0.032      -0.005     -0.066        -0.020        -0.017
+{
+ "effort": {
+  "pairs": 7,
+  "share_waste_change_significant": 0.7142857142857143,
+  "median_abs_d_waste": 0.005810987815160649,
+  "median_abs_d_waste_hard_minus_easy": 0.004343433354895915,
+  "spearman_d_waste_vs_d_resolve": {
+   "rho": -0.8571428571428573,
+   "p": 0.013697326615325618
+  }
+ },
+ "model upgrade": {
+  "pairs": 10,
+  "share_waste_change_significant": 0.8,
+  "median_abs_d_waste": 0.03285478041335873,
+  "median_abs_d_waste_hard_minus_easy": 0.011324566390476232,
+  "spearman_d_waste_vs_d_resolve": {
+   "rho": -0.3696969696969697,
+   "p": 0.29305007529282234
+  }
+ },
+ "scaffold": {
+  "pairs": 26,
+  "share_waste_change_significant": 0.6923076923076923,
+  "median_abs_d_waste": 0.013300376537542942,
+  "median_abs_d_waste_hard_minus_easy": 0.013666662580809293,
+  "spearman_d_waste_vs_d_resolve": {
+   "rho": -0.21230769230769228,
+   "p": 0.29775968544177966
+  }
+ },
+ "all": {
+  "pairs": 43,
+  "share_waste_change_significant": 0.7209302325581395,
+  "median_abs_d_waste": 0.01287451392835709,
+  "median_abs_d_waste_hard_minus_easy": 0.009254703161846109,
+  "spearman_d_waste_vs_d_resolve": {
+   "rho": -0.29205678042887345,
+   "p": 0.057383911738517986
+  }
+ }
+}

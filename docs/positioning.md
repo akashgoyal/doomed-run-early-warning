@@ -1,96 +1,169 @@
-# Positioning (2026-12-16)
+# Positioning (2026-12-16, adopted)
 
 ## Why the old framing had to change
 
-The old framing, "reconcile the two literatures", is not distinct enough. arXiv 2610.05572 already
+The old framing, "reconcile the two literatures", was not distinct enough. arXiv 2610.05572 already
 makes the methodological point: pooled AUROC is dominated by cross-task pairs, and failure monitors
 must be judged within task. Our control-level table restates their argument with more data.
 
 The accepted ICML 2026 position papers (213 titles, `results/lit/icml2026_position_titles.txt`)
-each state **one claim that no camp already owns**. They often use the form "X is a property of Y,
-not Z", for example:
+each state **one claim that no camp already owns**, often as "X is a property of Y, not Z", for
+example:
 - "Explanation Stability Is a Property of the Model–Method Pair, Not the Model"
-- "Model identity in machine learning is a convention, not a property"
 - "Privacy Is a Claim, Not a Property of Synthetic Data"
 - "Agentic Safety is an Epistemic Property, Not a Behavioral One"
 
-## The new claim
+## The claim
 
-**Title (recommended):** *Position: Wasted Effort Is a Property of the Agent, Not of the Run*
+**Title:** *Position: Wasted Effort Is a Property of the Agent, Not of the Run*
 
-Alternatives:
-- *Position: Success Belongs to the Task; Waste Belongs to the Agent*
-- *Position: Report Agent Waste as an Agent Property, Not a Failure Signal*
+**Thesis.**
+- How much a coding agent wastes is set by the agent: the model, its scaffold and its effort
+  setting.
+- It does not follow task difficulty. Hard and easy tasks get the same waste.
+- What is left at the level of a single run is noise around the agent's level, and that noise
+  says nothing about whether the run will fail.
+- Pass/fail is the mirror image: it is set mostly by the task.
 
-**Thesis.** On common scaffolds, how much an agent wastes is set by the model–scaffold pair. It
-barely depends on the task, and it carries no information about the run in hand. Pass/fail is the
-mirror image: it is set mostly by the task. Two prescriptions follow:
-1. Report waste per agent, next to resolve rate, as a task-mix-invariant efficiency measure.
-2. Spend effort on fixing the agent (model, scaffold, effort setting), not on run-level monitors
-   built from waste.
+**Prescriptions.**
+1. Report waste per agent, next to resolve rate. It is a stable, difficulty-invariant efficiency
+   measure.
+2. Reduce it by changing the agent (model, scaffold, effort setting), which moves it, not by
+   run-level monitors, which cannot use it.
 
-## How it differs from each existing camp
+**Wording to avoid.** Do not say "waste does not depend on the task". Within one agent, tasks still
+explain about a third of waste variance. Which tasks trigger waste differs from agent to agent,
+and it is not the hard ones (see "Within one agent" below).
+
+## How it differs from each camp
 
 | Camp | Their claim | Our relation |
 |---|---|---|
-| Pooled monitors (2608.03222, 2605.06455, 2602.11619) | Waste/behaviour predicts failure (AUROC up to 0.94) | Their signal is mostly *which agent*: waste is an agent label, so pooled AUROC measures agent identity. |
-| Controlled null (2610.05572, 2610.35971) | Monitors are at chance within task; allocate across tasks instead | We agree at run level and replicate on their corpus (0.500). They do not explain *why*; our answer is that waste lives at the agent level, and what lives there can still be used. |
-| Waste cost (2611.07238) | About 18% of tokens wasted; waste varies more across tasks than models; no waste–success trade-off | **Direct disagreement, testable.** On the three common-scaffold SWE datasets, config explains 7–32× more waste variance than task (1.6× on vendor CLIs; less than task on Terminal-Bench), in their unit (wasted-token share) as well as ours. Their result pools 5 different benchmarks, where "task" includes the benchmark. |
-| Waste cost (2609.30725) | Three inefficient behaviours cost 7–23% | Complementary; they note Claude Code is least wasteful, which is an agent-level fact. |
+| Pooled monitors (2608.03222, 2605.06455, 2602.11619) | Waste/behaviour predicts failure (AUROC up to 0.94) | Pooled across agents, waste mostly identifies *which agent*, and weaker agents fail more. That is the source of their signal. |
+| Controlled null (2610.05572, 2610.35971) | Monitors are at chance within task; allocate across tasks instead | We agree at run level and replicate on their corpus (0.500 over 67k runs). We add *where* the signal goes: to the agent, where it is stable and actionable. |
+| Waste cost (2611.07238) | Waste varies more across tasks than models; no waste–success trade-off across models | **Does not replicate on coding benchmarks.** Pooled over 6 datasets and 71 configs, model explains 0.45 of waste variance and task 0.10, half of which is the benchmark. Waste and resolve rate are linked across configs (ρ = −0.69, p = 3e-11). |
+| Waste cost (2609.30725) | Three inefficient behaviours cost 7–23% | Complementary; their "Claude Code is least wasteful" is an agent-level fact. |
 
-## Evidence we already have (`scripts/agent_level.py`, `results/agent_level/agent_level.json`)
+## Evidence (`scripts/agent_experiments.py`, `scripts/agent_level.py`, `results/agent_level/`)
 
-Variance in the run-level waste rate explained by config versus task, against the same for pass/fail:
+### 1. Variance components
+
+Random-effects ANOVA on balanced subsets. Intervals come from half-sampling of configs and tasks.
+Waste is rank-transformed so that two configs wasting 39–50% of actions cannot drive it.
 
 | Dataset | Waste: config | Waste: task | Pass/fail: config | Pass/fail: task |
 |---|---|---|---|---|
-| SWE-bench Verified (36 configs) | 0.29 | 0.04 | 0.06 | 0.53 |
-| SWE-rebench (28) | 0.62 | 0.02 | 0.07 | 0.48 |
-| SWE-rebench multilingual (13) | 0.80 | 0.03 | 0.10 | 0.39 |
-| Vendor CLIs (8) | 0.18 | 0.11 | 0.00 | 0.64 |
-| TB2 Terminus-2 (8) | 0.11 | 0.16 | 0.08 | 0.44 |
-| TB2 harnesses (11) | 0.07 | 0.13 | 0.11 | 0.33 |
+| SWE-bench Verified (36 configs, 1 attempt) | 0.36 [0.24, 0.47] | 0.06 [0.03, 0.08] | 0.06 | 0.51 |
+| SWE-rebench (28 × 5) | 0.47 [0.31, 0.63] | 0.04 [0.01, 0.07] | 0.06 | 0.47 |
+| SWE-rebench multilingual (13 × 5) | 0.65 [0.38, 0.93] | 0.03 [0.00, 0.07] | 0.10 | 0.37 |
+| Vendor CLIs (8 × 2) | 0.23 [0.00, 0.47] | 0.06 [0.00, 0.17] | 0.00 | 0.62 |
+| Vendor CLIs multilingual (3 × 5) | 0.67 [0.10, 1.00] | 0.01 [0.00, 0.06] | 0.01 | 0.52 |
+| TB2 Terminus-2 (8 × 5) | 0.16 [0.00, 0.36] | 0.19 [0.06, 0.31] | 0.07 | 0.46 |
+| TB2 harnesses (11 × 5) | 0.17 [0.01, 0.32] | 0.10 [0.01, 0.18] | 0.13 | 0.24 |
 
-Further checks:
-- **Difficulty invariance.** Split tasks into a hard and an easy half by mean resolve rate.
-  - SWE-rebench: resolve rate is 14% vs 76%, but waste is 7.7% vs 7.6%.
-  - SWE-bench Verified: 35% vs 92% resolved; 8.7% vs 8.3% waste.
-  - Config waste ranks agree across halves (Spearman 0.97–0.995 on SWE data), more than resolve
-    ranks do (0.84–0.92).
-- **Reliability.** Split-half reliability of config waste is 0.98–0.99 on SWE data and 0.81–0.91
-  elsewhere.
-- **Same result in tokens.** In wasted-token share, the unit of 2611.07238, the decomposition is
-  the same (SWE-rebench: config 0.62, task 0.02).
-- **Run level.** Within a model and task, AUROC is 0.48–0.53 on all 8 datasets, including 0.500 on
-  67k OpenHands runs.
-- **Waste moves when the agent changes:**
-  - effort ladder: Opus 4.8 drops from 7.7% to 1.2% waste from low to xhigh effort;
-  - same model, different harness on TB2: Opus 4.6 wastes 2.9–10.6%.
+Notes on robustness:
+- **Raw waste rates** give larger config shares on SWE-rebench (0.62) and multilingual (0.81),
+  driven by the two heavy wasters.
+- **Dropping configs that waste over 25% of actions** gives 0.25 [0.08, 0.43] and 0.54. The task
+  share stays at 0.04 either way.
+- **Attempt-to-attempt noise** is the other large part of waste variance (0.22–0.55). It is the
+  "run" part, and it does not predict failure (same-model, same-task AUROC 0.48–0.53 on all 8
+  datasets).
 
-**Scope limit (state it in the paper):** on Terminal-Bench and vendor CLIs, task and config ×
-task interactions matter more. Stuck terminals and runaway loops depend on the task, and waste is
-higher on hard TB2 tasks (11.5% vs 8.6%). The claim is strongest for fixed-scaffold, issue-fixing
-agents.
+### 2. Within one agent
 
-**What did not hold up:** waste is *not* a general cheap substitute for resolve rate when ranking
-agents from a few tasks. It beats resolve rate at 3–10 tasks on SWE-rebench and multilingual, but
-loses on SWE-bench Verified and Terminal-Bench. We will not claim it.
+The task share against attempt noise, inside each config (median over configs;
+`within_config_task_share.json`):
 
-## How the experiments change
+| | SWE-rebench | Multilingual | CLIs | TB2 | TB2 harnesses | OpenHands |
+|---|---|---|---|---|---|---|
+| Waste | 0.29 | 0.31 | 0.43 | 0.38 | 0.32 | 0.45 |
+| Waste, error types only | 0.25 | 0.21 | 0.37 | 0.20 | 0.19 | 0.27 |
+| Pass/fail | 0.67 | 0.62 | 0.71 | 0.63 | 0.61 | 0.80 |
 
-- **Promote to the main results:**
-  - the variance decomposition (new headline figure: waste vs pass/fail, config vs task);
-  - difficulty invariance;
-  - reliability;
-  - the agent-change evidence (effort ladder, harness).
-- **Add:**
-  1. A formal test against 2611.07238: rerun the decomposition with benchmark as a factor (SWE
-     plus TB2 together) to show their "task" effect is a benchmark effect.
-  2. Mixed-effects variance components with bootstrap intervals in place of the R² shares.
-  3. Within-model agent changes as a quasi-experiment. This means effort levels and harnesses for
-     the same model, and model upgrades within one family.
-- **Demote to supporting sections:**
-  - the control-level table, early warning and stop rule (they now follow from the thesis);
-  - wasted-token totals, peak context, divergence and diversity.
-- **GPU intervention:** reframe it as changing the agent, a scaffold-level fix measured across
-  tasks, rather than a run-level monitor. It stays optional.
+- Tasks matter for waste inside an agent, but half as much as for success.
+- Output clipping is the most task-driven part, because it depends on repository size.
+- Across agents the shared task effect is tiny (0.01–0.06 on SWE data). So the tasks that make
+  one agent waste are not the tasks that make another waste, and they are not the hard tasks.
+
+### 3. Difficulty invariance
+
+Split tasks into a hard and an easy half by mean resolve rate:
+
+| Dataset | Resolve, hard vs easy | Waste, hard vs easy |
+|---|---|---|
+| SWE-rebench | 14% vs 76% | 7.7% vs 7.6% |
+| SWE-bench Verified | 35% vs 92% | 8.7% vs 8.2% |
+| TB2 (the exception) | | 11.5% vs 8.6% |
+
+- Config waste ranks agree across the two halves (Spearman 0.97–0.995 on SWE data, 0.83–0.93
+  elsewhere). On SWE data and CLIs they agree more than resolve ranks do (0.55–0.92); on
+  Terminal-Bench, resolve ranks agree more (0.97 vs 0.93).
+- Split-half reliability of config waste is 0.98–0.99 on SWE data.
+
+### 4. The test against 2611.07238
+
+All six multi-attempt datasets are pooled, with benchmark as a factor (`benchmark_factor.json`).
+Share of variance explained:
+
+| Factor | Waste | Pass/fail |
+|---|---|---|
+| Benchmark | 0.05 | 0.04 |
+| Task within benchmark | 0.05 | 0.44 |
+| Model | 0.45 | 0.09 |
+| Config | 0.56 | 0.11 |
+
+- **Waste–resolve link across configs:** ρ = −0.69 pooled. Within each dataset it ranges from
+  −0.26 (TB2) to −0.96 (multilingual).
+- **Model waste carries across languages** (SWE-rebench vs multilingual, 8 shared models,
+  ρ = 0.95).
+- **It does not carry to Terminal-Bench harnesses** (5 shared models, ρ = −0.10), where the
+  scaffold differs. The unit is the agent (model + scaffold), not the model.
+- **Caveat:** their 5 benchmarks span non-coding tasks and use an LLM-judged token measure, so
+  this is "does not replicate on coding agents", not a refutation.
+
+### 5. Changing the agent moves its waste
+
+43 pairs of configs run on the same tasks that differ in one thing (`agent_changes.csv`,
+`fig_agent_changes.png`):
+
+| Change | Pairs | Waste moved significantly | Δwaste vs Δresolve |
+|---|---|---|---|
+| Effort level | 7 | 5 | ρ = −0.86 (p = 0.01; pairs share configs) |
+| Model upgrade, same scaffold | 10 | 8 | ρ = −0.37, n.s. |
+| Scaffold or harness, same model | 26 | 18 | ρ = −0.21, n.s. |
+
+- Median |Δwaste| is 1.3 points. Within a pair, the change differs between hard and easy tasks by
+  only 0.9 points.
+- **Big upgrades:**
+  - DeepSeek V3.2 → V4 Pro: waste −42 points, resolve +40.
+  - Qwen3.5 → 3.6 35B: waste −21, resolve +8.
+  - GLM 4.7 → 5.1: waste −4.3, resolve +12.5.
+- **Counterexample:** Opus 4.6 → 4.7 wastes 4.4 points more and resolves 5.3 more.
+- Scaffold swaps move waste in both directions with no consistent link to success.
+
+## Scope and what did not hold up
+
+- **Scope.** The claim is strongest for fixed-scaffold, issue-fixing agents. On Terminal-Bench,
+  task and config × task explain as much waste variance as config does, and waste rises on hard
+  tasks. Stuck terminals depend on the task.
+- **Dropped claim:** waste as a cheap substitute for resolve rate when ranking agents from a few
+  tasks. It wins at 3–10 tasks on SWE-rebench and multilingual but loses on SWE-bench Verified and
+  Terminal-Bench.
+- **Effort ladder.** Its earlier headline (Opus 4.8, 7.7% → 1.2%) is step-weighted. Per-run means
+  are 2.2% → 1.2%. Report both.
+
+## Paper structure (proposed)
+
+1. **The disagreement:** pooled vs controlled papers, stated as a question about the unit of
+   analysis.
+2. **Claim and evidence:** variance components (main figure), difficulty invariance, reliability,
+   and the agent-change quasi-experiment (second figure).
+3. **Consequences:**
+   - run-level null on all 8 datasets, including the OpenHands corpus;
+   - early warning and stop rule fail, and their gain is between-task;
+   - pooled AUROC is agent identification (control-level table).
+4. **Alternative views:** 2611.07238 (tasks dominate), Terminal-Bench (task-dependent waste), and
+   "waste could still help inside a run with a better detector" (label audit, recall about 0.5).
+5. **Call to action:** report waste per agent with resolve rate; evaluate monitors within
+   (agent, task); spend effort on the agent.

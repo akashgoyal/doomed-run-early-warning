@@ -46,6 +46,7 @@ def load(data, results, tag):
     tid = "trajectory_id" if "trajectory_id" in r else "instance_id"
     r = r.merge(tok.rename(columns=dict(trajectory_id=tid)), on=["agent_config_id", tid], how="left") if tid == "trajectory_id" else r.assign(share_direct=np.nan)
     r = r[["agent_config_id", "instance_id", "resolved", "n_wasted", "n_steps", "share_direct"]].copy()
+    r = r[r.resolved.notna()].copy()  # 24 SWE-bench Verified runs have no label, as in analyze.py
     r["resolved"] = r.resolved.astype(float)
     r["waste_rate"] = r.n_wasted / r.n_steps.clip(lower=1)
     # keep tasks every config attempted, so configs are compared on the same tasks

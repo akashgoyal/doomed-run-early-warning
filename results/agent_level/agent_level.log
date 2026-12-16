@@ -1,0 +1,52 @@
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+SWE-bench Verified 36 cfgs 476 tasks | waste R2 cfg/task/add/cells {'config': 0.296, 'task': 0.041, 'config_plus_task': 0.338} | resolved {'config': 0.061, 'task': 0.523, 'config_plus_task': 0.584}
+   easy/hard {'hard_half_resolve': 0.35, 'easy_half_resolve': 0.916, 'hard_half_waste': 0.087, 'easy_half_waste': 0.082, 'spearman_waste_easy_vs_hard': 0.971, 'spearman_resolve_easy_vs_hard': 0.846}
+   split-half {'waste_rate': 0.989, 'resolved': 0.959}
+   k=3 {'waste': 0.415, 'resolve': 0.498, 'waste_rank_plus_resolve_rank': 0.555} diff -0.083 [-0.45609647145587073, 0.4056125254748508]
+   k=5 {'waste': 0.442, 'resolve': 0.577, 'waste_rank_plus_resolve_rank': 0.619} diff -0.136 [-0.4604480328333229, 0.30829508095321045]
+   k=10 {'waste': 0.47, 'resolve': 0.695, 'waste_rank_plus_resolve_rank': 0.702} diff -0.225 [-0.4528205607356212, 0.03810506572981609]
+   k=20 {'waste': 0.495, 'resolve': 0.803, 'waste_rank_plus_resolve_rank': 0.767} diff -0.308 [-0.4786560217047357, -0.09222603279214163]
+   k=40 {'waste': 0.51, 'resolve': 0.883, 'waste_rank_plus_resolve_rank': 0.809} diff -0.373 [-0.4844651747257668, -0.26259329561682276]
+SWE-rebench 28 cfgs 110 tasks | waste R2 cfg/task/add/cells {'config': 0.617, 'task': 0.022, 'config_plus_task': 0.639, 'config_x_task_cells': 0.796} | resolved {'config': 0.066, 'task': 0.478, 'config_plus_task': 0.543, 'config_x_task_cells': 0.757}
+   wasted-token share R2 {'config': 0.618, 'task': 0.017, 'config_plus_task': 0.634, 'config_x_task_cells': 0.787}
+   easy/hard {'hard_half_resolve': 0.137, 'easy_half_resolve': 0.756, 'hard_half_waste': 0.077, 'easy_half_waste': 0.076, 'spearman_waste_easy_vs_hard': 0.967, 'spearman_resolve_easy_vs_hard': 0.853}
+   split-half {'waste_rate': 0.983, 'resolved': 0.907}
+   k=3 {'waste': 0.626, 'resolve': 0.454, 'waste_rank_plus_resolve_rank': 0.659} diff 0.172 [-0.16670477345232773, 0.7119759201670718]
+   k=5 {'waste': 0.677, 'resolve': 0.535, 'waste_rank_plus_resolve_rank': 0.713} diff 0.141 [-0.2085320770998962, 0.6255402600697357]
+   k=10 {'waste': 0.734, 'resolve': 0.67, 'waste_rank_plus_resolve_rank': 0.796} diff 0.064 [-0.17433214624012294, 0.3954352540172399]
+   k=20 {'waste': 0.767, 'resolve': 0.757, 'waste_rank_plus_resolve_rank': 0.839} diff 0.01 [-0.16075209653383177, 0.2856712323331068]
+   k=40 {'waste': 0.776, 'resolve': 0.835, 'waste_rank_plus_resolve_rank': 0.869} diff -0.058 [-0.17132443689507118, 0.09717419096416534]
+SWE-rebench multilingual 13 cfgs 111 tasks | waste R2 cfg/task/add/cells {'config': 0.802, 'task': 0.025, 'config_plus_task': 0.827, 'config_x_task_cells': 0.898} | resolved {'config': 0.096, 'task': 0.386, 'config_plus_task': 0.483, 'config_x_task_cells': 0.702}
+   wasted-token share R2 {'config': 0.768, 'task': 0.029, 'config_plus_task': 0.797, 'config_x_task_cells': 0.878}
+   easy/hard {'hard_half_resolve': 0.209, 'easy_half_resolve': 0.746, 'hard_half_waste': 0.085, 'easy_half_waste': 0.083, 'spearman_waste_easy_vs_hard': 0.995, 'spearman_resolve_easy_vs_hard': 0.921}
+   split-half {'waste_rate': 0.988, 'resolved': 0.9}
+   k=3 {'waste': 0.855, 'resolve': 0.556, 'waste_rank_plus_resolve_rank': 0.818} diff 0.298 [-0.07212114432347105, 0.8964029944484851]
+   k=5 {'waste': 0.885, 'resolve': 0.655, 'waste_rank_plus_resolve_rank': 0.849} diff 0.231 [-0.07359438070371145, 0.7326168818368051]
+   k=10 {'waste': 0.907, 'resolve': 0.762, 'waste_rank_plus_resolve_rank': 0.888} diff 0.144 [-0.07053565307144292, 0.5137499379019844]
+   k=20 {'waste': 0.914, 'resolve': 0.838, 'waste_rank_plus_resolve_rank': 0.907} diff 0.076 [-0.059021647463399336, 0.32816617341890547]
+   k=40 {'waste': 0.91, 'resolve': 0.883, 'waste_rank_plus_resolve_rank': 0.916} diff 0.027 [-0.0921609232411137, 0.1483393601570674]
+Vendor CLIs 8 cfgs 110 tasks | waste R2 cfg/task/add/cells {'config': 0.183, 'task': 0.111, 'config_plus_task': 0.294, 'config_x_task_cells': 0.699} | resolved {'config': 0.004, 'task': 0.638, 'config_plus_task': 0.643, 'config_x_task_cells': 0.802}
+   wasted-token share R2 {'config': 0.138, 'task': 0.07, 'config_plus_task': 0.207, 'config_x_task_cells': 0.589}
+   easy/hard {'hard_half_resolve': 0.226, 'easy_half_resolve': 0.935, 'hard_half_waste': 0.021, 'easy_half_waste': 0.024, 'spearman_waste_easy_vs_hard': 0.833, 'spearman_resolve_easy_vs_hard': 0.554}
+   split-half {'waste_rate': 0.892, 'resolved': 0.583}
+   k=3 {'waste': 0.314, 'resolve': 0.127, 'waste_rank_plus_resolve_rank': 0.313} diff 0.195 [-0.5847208333823204, 1.0765517404133726]
+   k=5 {'waste': 0.367, 'resolve': 0.173, 'waste_rank_plus_resolve_rank': 0.37} diff 0.196 [-0.6402425516977127, 1.1390213547774275]
+   k=10 {'waste': 0.372, 'resolve': 0.223, 'waste_rank_plus_resolve_rank': 0.394} diff 0.149 [-0.5338251863458993, 0.9546653768244189]
+   k=20 {'waste': 0.467, 'resolve': 0.334, 'waste_rank_plus_resolve_rank': 0.503} diff 0.133 [-0.6242476764851507, 0.9962800715041097]
+   k=40 {'waste': 0.461, 'resolve': 0.453, 'waste_rank_plus_resolve_rank': 0.559} diff 0.008 [-0.5614289369633264, 0.7411280297543934]
+TB2 Terminus-2 8 cfgs 89 tasks | waste R2 cfg/task/add/cells {'config': 0.106, 'task': 0.162, 'config_plus_task': 0.268, 'config_x_task_cells': 0.549} | resolved {'config': 0.084, 'task': 0.441, 'config_plus_task': 0.526, 'config_x_task_cells': 0.732}
+   easy/hard {'hard_half_resolve': 0.148, 'easy_half_resolve': 0.737, 'hard_half_waste': 0.115, 'easy_half_waste': 0.086, 'spearman_waste_easy_vs_hard': 0.929, 'spearman_resolve_easy_vs_hard': 0.97}
+   split-half {'waste_rate': 0.811, 'resolved': 0.935}
+   k=3 {'waste': 0.204, 'resolve': 0.578, 'waste_rank_plus_resolve_rank': 0.448} diff -0.372 [-1.1355085096589257, 0.7320750997467169]
+   k=5 {'waste': 0.184, 'resolve': 0.702, 'waste_rank_plus_resolve_rank': 0.511} diff -0.518 [-1.1767211920906502, 0.25369214581836114]
+   k=10 {'waste': 0.217, 'resolve': 0.815, 'waste_rank_plus_resolve_rank': 0.6} diff -0.598 [-1.091941098837928, -0.04420560525330772]
+   k=20 {'waste': 0.207, 'resolve': 0.876, 'waste_rank_plus_resolve_rank': 0.634} diff -0.669 [-1.0745978286536437, -0.17054823442937864]
+   k=40 {'waste': 0.255, 'resolve': 0.914, 'waste_rank_plus_resolve_rank': 0.707} diff -0.658 [-1.006136484555946, -0.3121729109912435]
+TB2 harnesses 11 cfgs 88 tasks | waste R2 cfg/task/add/cells {'config': 0.069, 'task': 0.129, 'config_plus_task': 0.197, 'config_x_task_cells': 0.536} | resolved {'config': 0.114, 'task': 0.33, 'config_plus_task': 0.443, 'config_x_task_cells': 0.725}
+   easy/hard {'hard_half_resolve': 0.539, 'easy_half_resolve': 0.923, 'hard_half_waste': 0.037, 'easy_half_waste': 0.031, 'spearman_waste_easy_vs_hard': 0.909, 'spearman_resolve_easy_vs_hard': 0.761}
+   split-half {'waste_rate': 0.91, 'resolved': 0.915}
+   k=3 {'waste': 0.326, 'resolve': 0.527, 'waste_rank_plus_resolve_rank': 0.516} diff -0.201 [-0.8170513756220954, 0.5335237595886094]
+   k=5 {'waste': 0.361, 'resolve': 0.623, 'waste_rank_plus_resolve_rank': 0.586} diff -0.262 [-0.7870851030760446, 0.3272509918729952]
+   k=10 {'waste': 0.43, 'resolve': 0.729, 'waste_rank_plus_resolve_rank': 0.68} diff -0.299 [-0.6964505742448481, 0.14149274044066779]
+   k=20 {'waste': 0.466, 'resolve': 0.82, 'waste_rank_plus_resolve_rank': 0.725} diff -0.354 [-0.6555066873285541, -0.021522734702755487]
+   k=40 {'waste': 0.5, 'resolve': 0.87, 'waste_rank_plus_resolve_rank': 0.744} diff -0.37 [-0.5878583109289456, -0.10228417132048027]

@@ -7,6 +7,12 @@ numbers come from the JSON/CSV files in `results/`, produced by the scripts in `
 
 ## Bottom line
 
+**Paper claim (adopted 2026-12-16, `docs/positioning.md`): wasted effort is a property of the agent,
+not of the run.** Model, scaffold and effort setting explain 0.36–0.65 of the variance in run waste
+on SWE-style data, while the task explains 0.03–0.06, the mirror image of pass/fail. Hard and easy
+tasks get the same waste. What is left per run is noise that does not predict failure. See "Waste is
+a property of the agent" below. The findings that follow are its evidence and consequences.
+
 1. **Waste is common and costs real money, but it's not the main cost.** Measured on two datasets:
    - SWE-bench Verified: 9.4% of agent actions are wasted. They directly cost **7.5% of spend ($530
      of $6,918)**, with an upper bound of 25%.
@@ -733,6 +739,50 @@ fail. That effect is larger where a scaffold version makes format errors common 
 text-action attempts). Behaviours that look like "spinning" (repeats, re-reading, repeating an
 error) don't separate a model's failed attempts from its successful ones.
 
+## Waste is a property of the agent, not of the run (the paper's claim)
+
+Adopted framing (`docs/positioning.md`). Code: `scripts/agent_experiments.py` and
+`scripts/agent_level.py`. Outputs: `results/agent_level/` (`variance_components.json`,
+`within_config_task_share.json`, `benchmark_factor.json`, `agent_changes.csv`,
+`agent_changes_summary.json`, `agent_level.json`, `fig_variance_components.png`,
+`fig_agent_changes.png`).
+
+**Variance components.** Random-effects ANOVA on balanced subsets, with half-sample 95% intervals.
+Waste is rank-transformed to resist outliers.
+
+| Dataset | Waste: config | Waste: task | Pass/fail: config | Pass/fail: task |
+|---|---|---|---|---|
+| SWE-bench Verified | 0.36 [0.24, 0.47] | 0.06 [0.03, 0.08] | 0.06 | 0.51 |
+| SWE-rebench | 0.47 [0.31, 0.63] | 0.04 [0.01, 0.07] | 0.06 | 0.47 |
+| SWE-rebench multilingual | 0.65 [0.38, 0.93] | 0.03 [0.00, 0.07] | 0.10 | 0.37 |
+| Vendor CLIs | 0.23 [0.00, 0.47] | 0.06 [0.00, 0.17] | 0.00 | 0.62 |
+| Vendor CLIs multilingual | 0.67 [0.10, 1.00] | 0.01 [0.00, 0.06] | 0.01 | 0.52 |
+| TB2 Terminus-2 | 0.16 [0.00, 0.36] | 0.19 [0.06, 0.31] | 0.07 | 0.46 |
+| TB2 harnesses | 0.17 [0.01, 0.32] | 0.10 [0.01, 0.18] | 0.13 | 0.24 |
+
+What else holds:
+- **Difficulty invariance.** On SWE-rebench, hard tasks resolve at 14% and easy ones at 76%, yet
+  waste is 7.7% vs 7.6%. Config waste ranks agree across the two halves (ρ = 0.97–0.995 on SWE
+  data).
+- **Reliability.** Split-half reliability of config waste is 0.98–0.99 on SWE data.
+- **Within one agent,** tasks explain 0.25–0.45 of waste variance (0.62–0.80 for pass/fail). Which
+  tasks trigger waste differs by agent, so the shared task effect is small.
+- **Against 2611.07238** (pooled over six datasets with benchmark as a factor): model explains
+  0.45 of waste variance, benchmark 0.05 and task within benchmark 0.05. Across 71 configs, waste
+  and resolve rate are linked (ρ = −0.69).
+- **Changing the agent moves its waste.** In 31 of 43 same-task config pairs (effort level, model
+  upgrade or scaffold swap), waste changes significantly. Higher effort lowers waste and raises
+  success (ρ = −0.86 over 7 pairs). Scaffold swaps move waste both ways, with no consistent link to
+  success.
+
+What did not hold or is limited:
+- **Terminal-Bench is the limit.** Task and config × task matter as much as config, and waste rises
+  on hard tasks (11.5% vs 8.6%).
+- **Ranking agents cheaply.** Waste on a few tasks does not reliably rank agents better than
+  resolve rate on the same tasks.
+- **Outliers.** On raw rates, two heavy-wasting configs inflate the SWE-rebench config share (0.62).
+  Without them it is 0.25 [0.08, 0.43]; the task share stays at 0.04.
+
 ## Why the two literatures disagree: the signal fades as more is held fixed
 
 Papers that find waste predicts failure pool runs across models and tasks (for example arXiv
@@ -1065,6 +1115,9 @@ uv run python scripts/build_openhands.py data/raw_openhands data
 uv run python scripts/analyze_rebench.py data results/oh oh
 uv run python scripts/rebench_stop_bootstrap.py data results/oh oh
 uv run python scripts/sample_oh_audit.py
+# agent-level analyses (the paper's claim)
+uv run python scripts/agent_level.py data results
+uv run python scripts/agent_experiments.py data results
 # control-level fade (all eight datasets)
 uv run python scripts/control_levels.py data results
 # stop-rule decomposition and intervention groundwork

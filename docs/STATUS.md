@@ -109,7 +109,14 @@
   the same on hard and easy halves (SWE-rebench 7.7% vs 7.6% while resolve is 14% vs 76%). The claim
   is weaker on Terminal-Bench and vendor CLIs.
 
+- Framing adopted, and its experiments run (`scripts/agent_experiments.py`, `results/agent_level/`):
+  variance components with half-sample intervals, robust to outliers (rank-transformed waste,
+  heavy-waster drop); within-config task share; the benchmark-factor test against 2611.07238
+  (does not replicate on coding agents); 43 same-task agent-change pairs (72% move waste
+  significantly; effort ρ = −0.86 between Δwaste and Δresolve). Terminal-Bench is the stated limit.
+
 ## Headline
+Paper claim: wasted effort is a property of the agent, not of the run (`docs/positioning.md`).
 Waste is common (8–9% of actions, 5–8% of spend directly) and mostly a model trait (ρ = −0.84 across
 28 SWE-rebench configs). Among a model's own 5 attempts at a task, waste does not predict which
 one fails (AUROC 0.52 [0.50, 0.54]; early warning ≈ 0.50). Only format errors carry some
@@ -123,9 +130,7 @@ controlled studies used (0.500 over 67k runs). Across eight datasets the AUROC f
 `docs/methods_plan.md`, with code and scorer built and tested. It waits on a GPU.
 
 ## Open / next
-- Experiments implied by the new framing (`docs/positioning.md`): decomposition with benchmark as a
-  factor (test against 2611.07238), mixed-effects variance components with bootstrap intervals, and
-  within-model agent changes (effort, harness, model upgrades) as a quasi-experiment.
+- Draft the position paper from `docs/positioning.md` (structure at its end).
 - Human spot-check of both Claude label sets; if confirmed, adopt per-file redundancy and drop
   overflow in the main definition (conclusions unchanged either way).
 - **Blocked on a GPU:** the pilot and then the confirmatory intervention run (`docs/gpu_runbook.md`).

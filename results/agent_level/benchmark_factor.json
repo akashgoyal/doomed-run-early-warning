@@ -1,0 +1,68 @@
+{
+ "runs": 35699,
+ "benchmarks": [
+  "cli",
+  "cli_ml",
+  "rebench",
+  "rebench_ml",
+  "tb2",
+  "tb2h"
+ ],
+ "models": 35,
+ "configs": 71,
+ "waste_rate": {
+  "benchmark": 0.04841893172867262,
+  "task": 0.09823273113419062,
+  "model": 0.45203659583054845,
+  "config": 0.5644902757566963,
+  "task_within_benchmark": 0.049813799405518,
+  "model_within_benchmark": 0.5145215569177095
+ },
+ "resolved": {
+  "benchmark": 0.038906805312415305,
+  "task": 0.47960281504414315,
+  "model": 0.08627820061694835,
+  "config": 0.10725141410897843,
+  "task_within_benchmark": 0.44069600973172784,
+  "model_within_benchmark": 0.06695021487739494
+ },
+ "waste_vs_resolve_across_configs": {
+  "pooled_spearman": -0.6891238189697155,
+  "pooled_p": 3.052862976857048e-11,
+  "n_cells": 71,
+  "within_benchmark_spearman": {
+   "cli": -0.523809523809524,
+   "cli_ml": -0.5,
+   "rebench": -0.782263590191374,
+   "rebench_ml": -0.9615384615384615,
+   "tb2": -0.261904761904762,
+   "tb2h": -0.45454545454545453
+  },
+  "benchmark_demeaned_spearman": -0.696367340461599
+ },
+ "model_waste_portability": {
+  "rebench~rebench_ml": {
+   "models": [
+    "claude-opus-5",
+    "deepseek-v4-pro",
+    "glm-5.2",
+    "gpt-5.6-sol",
+    "mimo-v2.5-pro",
+    "minimax-m3",
+    "qwen3.6.27b",
+    "qwen3.6.35b-a3b"
+   ],
+   "spearman": 0.9523809523809524
+  },
+  "rebench~tb2h": {
+   "models": [
+    "claude-opus-4.6",
+    "claude-opus-4.7",
+    "gemini-3.1-pro-preview",
+    "glm-4.7",
+    "gpt-5.5"
+   ],
+   "spearman": -0.09999999999999999
+  }
+ }
+}

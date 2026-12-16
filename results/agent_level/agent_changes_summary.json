@@ -1,0 +1,42 @@
+{
+ "effort": {
+  "pairs": 7,
+  "share_waste_change_significant": 0.7142857142857143,
+  "median_abs_d_waste": 0.005810987815160649,
+  "median_abs_d_waste_hard_minus_easy": 0.004343433354895915,
+  "spearman_d_waste_vs_d_resolve": {
+   "rho": -0.8571428571428573,
+   "p": 0.013697326615325618
+  }
+ },
+ "model upgrade": {
+  "pairs": 10,
+  "share_waste_change_significant": 0.8,
+  "median_abs_d_waste": 0.03285478041335873,
+  "median_abs_d_waste_hard_minus_easy": 0.011324566390476232,
+  "spearman_d_waste_vs_d_resolve": {
+   "rho": -0.3696969696969697,
+   "p": 0.29305007529282234
+  }
+ },
+ "scaffold": {
+  "pairs": 26,
+  "share_waste_change_significant": 0.6923076923076923,
+  "median_abs_d_waste": 0.013300376537542942,
+  "median_abs_d_waste_hard_minus_easy": 0.013666662580809293,
+  "spearman_d_waste_vs_d_resolve": {
+   "rho": -0.21230769230769228,
+   "p": 0.29775968544177966
+  }
+ },
+ "all": {
+  "pairs": 43,
+  "share_waste_change_significant": 0.7209302325581395,
+  "median_abs_d_waste": 0.01287451392835709,
+  "median_abs_d_waste_hard_minus_easy": 0.009254703161846109,
+  "spearman_d_waste_vs_d_resolve": {
+   "rho": -0.29205678042887345,
+   "p": 0.057383911738517986
+  }
+ }
+}

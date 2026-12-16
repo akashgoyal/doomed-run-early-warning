@@ -1,0 +1,156 @@
+{
+ "rebench": {
+  "waste_rate": {
+   "median": 0.29128322480381813,
+   "configs": 28
+  },
+  "waste_no_overflow": {
+   "median": 0.27614292536617424,
+   "configs": 28
+  },
+  "waste_error_types": {
+   "median": 0.2502791093654767,
+   "configs": 28
+  },
+  "output_overflow": {
+   "median": 0.3818720335736474,
+   "configs": 28
+  },
+  "resolved": {
+   "median": 0.6716246688516817,
+   "configs": 28
+  }
+ },
+ "rebench_ml": {
+  "waste_rate": {
+   "median": 0.3077212480454593,
+   "configs": 13
+  },
+  "waste_no_overflow": {
+   "median": 0.3248652072495685,
+   "configs": 13
+  },
+  "waste_error_types": {
+   "median": 0.21111507997693654,
+   "configs": 13
+  },
+  "output_overflow": {
+   "median": 0.45255388219518977,
+   "configs": 13
+  },
+  "resolved": {
+   "median": 0.6185254011045097,
+   "configs": 13
+  }
+ },
+ "cli": {
+  "waste_rate": {
+   "median": 0.42554107036368416,
+   "configs": 8
+  },
+  "waste_no_overflow": {
+   "median": 0.377870780659861,
+   "configs": 8
+  },
+  "waste_error_types": {
+   "median": 0.37280989823076516,
+   "configs": 8
+  },
+  "output_overflow": {
+   "median": 0.4910289722740643,
+   "configs": 8
+  },
+  "resolved": {
+   "median": 0.7136465109885768,
+   "configs": 8
+  }
+ },
+ "cli_ml": {
+  "waste_rate": {
+   "median": 0.24733201420756956,
+   "configs": 3
+  },
+  "waste_no_overflow": {
+   "median": 0.24661551336661397,
+   "configs": 3
+  },
+  "waste_error_types": {
+   "median": 0.24693541402424277,
+   "configs": 3
+  },
+  "output_overflow": {
+   "median": 0.33298677349586975,
+   "configs": 3
+  },
+  "resolved": {
+   "median": 0.7169676124964172,
+   "configs": 3
+  }
+ },
+ "tb2": {
+  "waste_rate": {
+   "median": 0.3785707390349764,
+   "configs": 8
+  },
+  "waste_no_overflow": {
+   "median": 0.33203161248497437,
+   "configs": 8
+  },
+  "waste_error_types": {
+   "median": 0.19504952821719657,
+   "configs": 8
+  },
+  "output_overflow": {
+   "median": 0.5298429481403566,
+   "configs": 8
+  },
+  "resolved": {
+   "median": 0.6322883664442444,
+   "configs": 8
+  }
+ },
+ "tb2h": {
+  "waste_rate": {
+   "median": 0.31926189835925983,
+   "configs": 11
+  },
+  "waste_no_overflow": {
+   "median": 0.2770625466579987,
+   "configs": 11
+  },
+  "waste_error_types": {
+   "median": 0.18927610889932056,
+   "configs": 11
+  },
+  "output_overflow": {
+   "median": 0.4143576940710666,
+   "configs": 11
+  },
+  "resolved": {
+   "median": 0.6052109163675878,
+   "configs": 11
+  }
+ },
+ "oh": {
+  "waste_rate": {
+   "median": 0.4542331775670043,
+   "configs": 1
+  },
+  "waste_no_overflow": {
+   "median": 0.28565714769445316,
+   "configs": 1
+  },
+  "waste_error_types": {
+   "median": 0.2692009022291967,
+   "configs": 1
+  },
+  "output_overflow": {
+   "median": 0.6175160064516265,
+   "configs": 1
+  },
+  "resolved": {
+   "median": 0.7971358111723352,
+   "configs": 1
+  }
+ }
+}
