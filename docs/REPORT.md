@@ -102,7 +102,7 @@ shows the fade directly: same task, any model 0.53–0.73; same model 0.52–0.5
   open-weight OpenHands/SWE-agent corpora.
 - **Possibly new within-model results.**
   - The effort ladder: Opus 4.8 wastes less and solves more at higher effort.
-  - A strong capability–waste link across configs (ρ = −0.84). This contrasts with 2611.07238,
+  - A strong capability–waste link across configs (ρ = −0.84 on SWE-rebench with step-weighted waste; −0.78 with per-run means, the measure used in the agent-level section). This contrasts with 2611.07238,
     which sees no clear waste–success trade-off across 6 models.
 - **The stop rule does not survive.** As 2610.35971 found for learned monitors, its gain over a
   step cap is between-task allocation, and pre-execution task skipping beats it by 13–30 points of
