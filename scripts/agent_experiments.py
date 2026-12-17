@@ -319,8 +319,10 @@ def fig_components(VC, path):
     keys = [k for k, *_ in DATASETS if k in VC and VC[k]["configs"] > 1]
     labels = {k: lab for k, _, lab in DATASETS}
     comp = [("config", "Config (model + scaffold)"), ("task", "Task"), ("interaction", "Config × task"), ("residual", "Attempt-to-attempt")]
-    fig, axes = plt.subplots(1, 2, figsize=(10.5, 0.52 * len(keys) + 1.6), sharey=True)
-    for ax, (var, title) in zip(axes, [("robust_rank", "Waste rate (rank-transformed)"), ("resolved", "Pass / fail")]):
+    panels = [("robust_rank", "Waste, v1 detectors"), ("robust_rank_v2", "Waste, v2 detectors"), ("resolved", "Pass / fail")]
+    panels = [pn for pn in panels if all(pn[0] in VC[k] for k in keys)]
+    fig, axes = plt.subplots(1, len(panels), figsize=(4.6 * len(panels) + 1.5, 0.52 * len(keys) + 1.6), sharey=True)
+    for ax, (var, title) in zip(axes, panels):
         for i, k in enumerate(keys):
             p = VC[k][var]["point"]
             if "interaction_plus_residual" in p:
@@ -340,7 +342,7 @@ def fig_components(VC, path):
             ax.spines[s].set_visible(False)
         for s in ["left", "bottom"]:
             ax.spines[s].set_color("#cccccc")
-        ax.set_xlabel("share of run-level variance", fontsize=9, color=INK2)
+        ax.set_xlabel("share of variance (waste rank-transformed)" if var != "resolved" else "share of variance", fontsize=9, color=INK2)
     axes[0].set_yticks(range(len(keys)))
     axes[0].set_yticklabels([labels[k] + ("\n(1 attempt: last two merged)" if VC[k]["attempts_per_cell"] == 1 else "") for k in keys],
                             fontsize=9, color=INK)

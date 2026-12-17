@@ -1,4 +1,4 @@
-# Status (2026-12-16)
+# Status (2026-12-17)
 
 ## Done
 - Data: 36 mini-SWE-agent submissions on SWE-bench Verified, 17,965 labelled runs, 767k actions
@@ -115,6 +115,20 @@
   (does not replicate on coding agents); 43 same-task agent-change pairs (72% move waste
   significantly; effort moves waste, down for Opus 4.8 and up for GPT-5.5). Terminal-Bench is the stated limit.
 
+- 2026-12-17 review loop (all in `results/agent_level/`, logged in `docs/decisions.md`):
+  - pooled within-(agent, task) AUROC over 7 datasets: v1 0.505 [0.494, 0.514], v2 0.515
+    [0.504, 0.526]; 5 and 4 of 62 agents significant at p < 0.05 (~3 by chance)
+    (`run_level_null.py`);
+  - recall attenuation bound: a perfect-recall detector would reach at most 0.53–0.54, assuming
+    misses at random; the 20 held-out misses are all within the detector families
+    (`recall_ceiling.py`);
+  - difficulty under v2 / high-precision rules: small but significant hard-task excess on 3–4
+    datasets (≤0.3 SD of agent spread) → claim weakened to "barely follows" (`difficulty_v2.py`);
+  - agent changes under v2: 29/43 pairs significant; upgrades and scaffold swaps robust, effort
+    drops to 1/7 → effort demoted to weakest lever (`agent_changes_v2.py`);
+  - paper: v2 columns in Table 4.1, three-panel Figure 1 (v1, v2, pass/fail), abstract and AV2/AV3
+    updated, consistency pass (draft v2).
+
 ## Headline
 Paper claim: wasted effort is a property of the agent, not of the run (`docs/positioning.md`).
 Waste is common (8–9% of actions, 5–8% of spend directly) and mostly a model trait (ρ = −0.84 across
@@ -148,7 +162,7 @@ controlled studies used (0.500 over 67k runs). Across eight datasets the AUROC f
   0.47–0.52). Paper has a related-work section (definitions table, for/against camps).
 
 ## Open / next
-- Position-paper draft v1: `docs/paper/draft.md` (award-paper structure: nutshell and novelty
+- Position-paper draft v2: `docs/paper/draft.md` (award-paper structure: nutshell and novelty
   boxes, AV1–AV5, R1–R5). Next: figures into the draft, LaTeX in the ICML template.
 - Human spot-check of both Claude label sets; if confirmed, adopt per-file redundancy and drop
   overflow in the main definition (conclusions unchanged either way).
