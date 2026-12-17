@@ -763,7 +763,11 @@ Waste is rank-transformed to resist outliers.
 What else holds:
 - **Difficulty invariance.** On SWE-rebench, hard tasks resolve at 14% and easy ones at 76%, yet
   waste is 7.7% vs 7.6%. Config waste ranks agree across the two halves (ρ = 0.97–0.995 on SWE
-  data).
+  data). Under v2 and the two high-precision rules (`scripts/difficulty_v2.py`), hard tasks
+  waste a little more on SWE-bench Verified, TB2 Terminus-2, CLI multilingual and OpenHands
+  (ρ of task ease with agent-adjusted waste −0.15 to −0.40), but the hard−easy gap is at most
+  0.3 SD of agent mean waste everywhere except v1 on TB2 (0.65). "Invariance" is therefore
+  approximate: difficulty is a minor, not zero, driver.
 - **Reliability.** Split-half reliability of config waste is 0.98–0.99 on SWE data.
 - **Within one agent,** tasks explain 0.25–0.45 of waste variance (0.62–0.80 for pass/fail). Which
   tasks trigger waste differs by agent, so the shared task effect is small.

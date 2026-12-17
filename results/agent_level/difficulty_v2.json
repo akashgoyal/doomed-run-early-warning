@@ -1,0 +1,458 @@
+{
+ "swebench_verified": {
+  "label": "SWE-bench Verified",
+  "v1": {
+   "hard_half_waste": 0.08725097599220202,
+   "easy_half_waste": 0.08262411355159743,
+   "hard_minus_easy": 0.00462686244060459,
+   "hard_minus_easy_ci95": [
+    0.00021871678025495555,
+    0.008055143619586274
+   ],
+   "relative_diff": 0.05447370127109344,
+   "spearman_task_ease_vs_agent_adjusted_waste": -0.18028369095669497,
+   "spearman_ci95": [
+    -0.27369798333228607,
+    -0.08772669118469277
+   ],
+   "agent_rank_rho_hard_vs_easy": 0.9734877734877735,
+   "configs": 36,
+   "tasks": 500
+  },
+  "high_precision": {
+   "hard_half_waste": 0.036330293282071796,
+   "easy_half_waste": 0.03118536902700387,
+   "hard_minus_easy": 0.005144924255067927,
+   "hard_minus_easy_ci95": [
+    0.0022968558700677197,
+    0.007279147728257681
+   ],
+   "relative_diff": 0.15240683655046752,
+   "spearman_task_ease_vs_agent_adjusted_waste": -0.25958269542688,
+   "spearman_ci95": [
+    -0.3385838790751171,
+    -0.17205279706762472
+   ],
+   "agent_rank_rho_hard_vs_easy": 0.9711711711711712,
+   "configs": 36,
+   "tasks": 500
+  },
+  "v2_final": {
+   "hard_half_waste": 0.05966241288387627,
+   "easy_half_waste": 0.0526738171590216,
+   "hard_minus_easy": 0.00698859572485467,
+   "hard_minus_easy_ci95": [
+    0.0032324655386792244,
+    0.009638508965327693
+   ],
+   "relative_diff": 0.12442282818616814,
+   "spearman_task_ease_vs_agent_adjusted_waste": -0.27229942519030154,
+   "spearman_ci95": [
+    -0.3479434916122726,
+    -0.18258636144205057
+   ],
+   "agent_rank_rho_hard_vs_easy": 0.9595881595881596,
+   "configs": 36,
+   "tasks": 500
+  }
+ },
+ "rebench": {
+  "label": "SWE-rebench",
+  "v1": {
+   "hard_half_waste": 0.07638717852922738,
+   "easy_half_waste": 0.07611749185382641,
+   "hard_minus_easy": 0.00026968667540097635,
+   "hard_minus_easy_ci95": [
+    -0.005851870317861731,
+    0.008180442264109973
+   ],
+   "relative_diff": 0.003536766116389623,
+   "spearman_task_ease_vs_agent_adjusted_waste": -0.08734619248051771,
+   "spearman_ci95": [
+    -0.25949773694295597,
+    0.09411535504449298
+   ],
+   "agent_rank_rho_hard_vs_easy": 0.967159277504105,
+   "configs": 28,
+   "tasks": 110
+  },
+  "high_precision": {
+   "hard_half_waste": 0.05045306127126954,
+   "easy_half_waste": 0.05053445978868288,
+   "hard_minus_easy": -8.139851741333776e-05,
+   "hard_minus_easy_ci95": [
+    -0.0051230246040668646,
+    0.0040103021180842155
+   ],
+   "relative_diff": -0.0016120510050942744,
+   "spearman_task_ease_vs_agent_adjusted_waste": 0.07816349362750054,
+   "spearman_ci95": [
+    -0.08602487443827894,
+    0.26245440383078505
+   ],
+   "agent_rank_rho_hard_vs_easy": 0.9905570094130801,
+   "configs": 28,
+   "tasks": 110
+  },
+  "v2_final": {
+   "hard_half_waste": 0.08260568783796451,
+   "easy_half_waste": 0.08124011736670829,
+   "hard_minus_easy": 0.001365570471256225,
+   "hard_minus_easy_ci95": [
+    -0.005292935082747627,
+    0.009413735552897014
+   ],
+   "relative_diff": 0.016668970799104472,
+   "spearman_task_ease_vs_agent_adjusted_waste": -0.1056980530383658,
+   "spearman_ci95": [
+    -0.2830815728361399,
+    0.08270251406590177
+   ],
+   "agent_rank_rho_hard_vs_easy": 0.9737274220032841,
+   "configs": 28,
+   "tasks": 110
+  }
+ },
+ "rebench_ml": {
+  "label": "SWE-rebench multilingual",
+  "v1": {
+   "hard_half_waste": 0.0842861439991184,
+   "easy_half_waste": 0.08336271535008745,
+   "hard_minus_easy": 0.0009234286490309579,
+   "hard_minus_easy_ci95": [
+    -0.0049680973604823465,
+    0.009289783235762747
+   ],
+   "relative_diff": 0.01101622346391863,
+   "spearman_task_ease_vs_agent_adjusted_waste": -0.09217363179315578,
+   "spearman_ci95": [
+    -0.3051632909616711,
+    0.10146692505188355
+   ],
+   "agent_rank_rho_hard_vs_easy": 1.0,
+   "configs": 13,
+   "tasks": 111
+  },
+  "high_precision": {
+   "hard_half_waste": 0.04829644956315289,
+   "easy_half_waste": 0.04870672013599875,
+   "hard_minus_easy": -0.00041027057284585833,
+   "hard_minus_easy_ci95": [
+    -0.0027639261685071894,
+    0.002927560083427234
+   ],
+   "relative_diff": -0.00845891065453393,
+   "spearman_task_ease_vs_agent_adjusted_waste": -0.02944392772852392,
+   "spearman_ci95": [
+    -0.21185662590265883,
+    0.13544253908284445
+   ],
+   "agent_rank_rho_hard_vs_easy": 0.9931233604247167,
+   "configs": 13,
+   "tasks": 111
+  },
+  "v2_final": {
+   "hard_half_waste": 0.08245403344700646,
+   "easy_half_waste": 0.08001308118572964,
+   "hard_minus_easy": 0.002440952261276816,
+   "hard_minus_easy_ci95": [
+    -0.0020614485279487824,
+    0.009401740117894396
+   ],
+   "relative_diff": 0.030048570343539284,
+   "spearman_task_ease_vs_agent_adjusted_waste": -0.16868130263561468,
+   "spearman_ci95": [
+    -0.3482894777100698,
+    0.013406498492982189
+   ],
+   "agent_rank_rho_hard_vs_easy": 1.0,
+   "configs": 13,
+   "tasks": 111
+  }
+ },
+ "cli": {
+  "label": "Vendor CLIs",
+  "v1": {
+   "hard_half_waste": 0.02098100961925979,
+   "easy_half_waste": 0.02378474238108097,
+   "hard_minus_easy": -0.002803732761821179,
+   "hard_minus_easy_ci95": [
+    -0.011113519203470923,
+    0.006774922503907848
+   ],
+   "relative_diff": -0.1252623997827552,
+   "spearman_task_ease_vs_agent_adjusted_waste": -0.04078024607578356,
+   "spearman_ci95": [
+    -0.2440713862856503,
+    0.14135305972569312
+   ],
+   "agent_rank_rho_hard_vs_easy": 0.8333333333333335,
+   "configs": 8,
+   "tasks": 110
+  },
+  "high_precision": {
+   "hard_half_waste": 0.008591806940096326,
+   "easy_half_waste": 0.012268817987346635,
+   "hard_minus_easy": -0.0036770110472503087,
+   "hard_minus_easy_ci95": [
+    -0.01075270522960563,
+    0.00498306171963802
+   ],
+   "relative_diff": -0.35253124583176393,
+   "spearman_task_ease_vs_agent_adjusted_waste": 0.07661432544755051,
+   "spearman_ci95": [
+    -0.1228029971056672,
+    0.2718436434391444
+   ],
+   "agent_rank_rho_hard_vs_easy": 0.880952380952381,
+   "configs": 8,
+   "tasks": 110
+  },
+  "v2_final": {
+   "hard_half_waste": 0.019184696787955195,
+   "easy_half_waste": 0.021795463387103982,
+   "hard_minus_easy": -0.0026107665991487866,
+   "hard_minus_easy_ci95": [
+    -0.010255625235731425,
+    0.0063498253158094115
+   ],
+   "relative_diff": -0.1274161246806311,
+   "spearman_task_ease_vs_agent_adjusted_waste": -0.07943519647634813,
+   "spearman_ci95": [
+    -0.2788296237787939,
+    0.1172072548026362
+   ],
+   "agent_rank_rho_hard_vs_easy": 0.8571428571428572,
+   "configs": 8,
+   "tasks": 110
+  }
+ },
+ "cli_ml": {
+  "label": "Vendor CLIs multilingual",
+  "v1": {
+   "hard_half_waste": 0.03976185977530081,
+   "easy_half_waste": 0.03557893693949357,
+   "hard_minus_easy": 0.0041829228358072415,
+   "hard_minus_easy_ci95": [
+    -0.003021493707880655,
+    0.013426685192001395
+   ],
+   "relative_diff": 0.1110400478413273,
+   "spearman_task_ease_vs_agent_adjusted_waste": -0.11457737697104446,
+   "spearman_ci95": [
+    -0.2895118551650783,
+    0.06447480757014601
+   ],
+   "agent_rank_rho_hard_vs_easy": 1.0,
+   "configs": 3,
+   "tasks": 111
+  },
+  "high_precision": {
+   "hard_half_waste": 0.020678594351044476,
+   "easy_half_waste": 0.015577291252269828,
+   "hard_minus_easy": 0.005101303098774648,
+   "hard_minus_easy_ci95": [
+    -0.0012700161043648758,
+    0.012765251252284983
+   ],
+   "relative_diff": 0.2814055160361779,
+   "spearman_task_ease_vs_agent_adjusted_waste": -0.21475459096517133,
+   "spearman_ci95": [
+    -0.389105075863287,
+    -0.03924033213981784
+   ],
+   "agent_rank_rho_hard_vs_easy": 1.0,
+   "configs": 3,
+   "tasks": 111
+  },
+  "v2_final": {
+   "hard_half_waste": 0.03281470614681957,
+   "easy_half_waste": 0.026212988002160126,
+   "hard_minus_easy": 0.006601718144659444,
+   "hard_minus_easy_ci95": [
+    -9.162608413229171e-07,
+    0.014070096717203481
+   ],
+   "relative_diff": 0.2236820611016043,
+   "spearman_task_ease_vs_agent_adjusted_waste": -0.20397583564613458,
+   "spearman_ci95": [
+    -0.378113618184204,
+    -0.02500131088065413
+   ],
+   "agent_rank_rho_hard_vs_easy": 1.0,
+   "configs": 3,
+   "tasks": 111
+  }
+ },
+ "tb2": {
+  "label": "TB2 Terminus-2",
+  "v1": {
+   "hard_half_waste": 0.114795540124105,
+   "easy_half_waste": 0.08601460555954485,
+   "hard_minus_easy": 0.028780934564560157,
+   "hard_minus_easy_ci95": [
+    0.00775431464832215,
+    0.05062766010533758
+   ],
+   "relative_diff": 0.28664821158887815,
+   "spearman_task_ease_vs_agent_adjusted_waste": -0.27398291915776296,
+   "spearman_ci95": [
+    -0.4731643252793806,
+    -0.055161640116043
+   ],
+   "agent_rank_rho_hard_vs_easy": 0.9047619047619048,
+   "configs": 8,
+   "tasks": 89
+  },
+  "high_precision": {
+   "hard_half_waste": 0.030099064797727816,
+   "easy_half_waste": 0.020139980157408803,
+   "hard_minus_easy": 0.009959084640319013,
+   "hard_minus_easy_ci95": [
+    0.0045837435308978105,
+    0.015748842188843922
+   ],
+   "relative_diff": 0.3964679125255052,
+   "spearman_task_ease_vs_agent_adjusted_waste": -0.34567093950860567,
+   "spearman_ci95": [
+    -0.5195356688948335,
+    -0.15403000302690334
+   ],
+   "agent_rank_rho_hard_vs_easy": 0.9761904761904763,
+   "configs": 8,
+   "tasks": 89
+  },
+  "v2_final": {
+   "hard_half_waste": 0.03578381880200028,
+   "easy_half_waste": 0.025118687911061074,
+   "hard_minus_easy": 0.010665130890939206,
+   "hard_minus_easy_ci95": [
+    0.004891010941161185,
+    0.018169700254541624
+   ],
+   "relative_diff": 0.3502361878530667,
+   "spearman_task_ease_vs_agent_adjusted_waste": -0.39865699592963283,
+   "spearman_ci95": [
+    -0.5708916109524308,
+    -0.21869357224060323
+   ],
+   "agent_rank_rho_hard_vs_easy": 0.9285714285714287,
+   "configs": 8,
+   "tasks": 89
+  }
+ },
+ "tb2h": {
+  "label": "TB2 harnesses",
+  "v1": {
+   "hard_half_waste": 0.036884811505493796,
+   "easy_half_waste": 0.03137168840180316,
+   "hard_minus_easy": 0.005513123103690634,
+   "hard_minus_easy_ci95": [
+    -0.006514671886955801,
+    0.0150556143090896
+   ],
+   "relative_diff": 0.16154133631751763,
+   "spearman_task_ease_vs_agent_adjusted_waste": -0.18993450238279969,
+   "spearman_ci95": [
+    -0.4043556401248468,
+    0.02009212174530796
+   ],
+   "agent_rank_rho_hard_vs_easy": 0.9454545454545454,
+   "configs": 11,
+   "tasks": 89
+  },
+  "high_precision": {
+   "hard_half_waste": 0.00991988076534742,
+   "easy_half_waste": 0.009435198871254444,
+   "hard_minus_easy": 0.0004846818940929757,
+   "hard_minus_easy_ci95": [
+    -0.002098605162753185,
+    0.003054867431131524
+   ],
+   "relative_diff": 0.05008317229306636,
+   "spearman_task_ease_vs_agent_adjusted_waste": 0.037419219380715824,
+   "spearman_ci95": [
+    -0.1874953065319877,
+    0.26645294527721797
+   ],
+   "agent_rank_rho_hard_vs_easy": 0.961278120390013,
+   "configs": 11,
+   "tasks": 89
+  },
+  "v2_final": {
+   "hard_half_waste": 0.016549935078313933,
+   "easy_half_waste": 0.018186790558352102,
+   "hard_minus_easy": -0.0016368554800381685,
+   "hard_minus_easy_ci95": [
+    -0.00787426293814014,
+    0.002863915398115123
+   ],
+   "relative_diff": -0.09424351029277213,
+   "spearman_task_ease_vs_agent_adjusted_waste": 0.15319718221631107,
+   "spearman_ci95": [
+    -0.07369581239443829,
+    0.36670427720275695
+   ],
+   "agent_rank_rho_hard_vs_easy": 0.9545454545454546,
+   "configs": 11,
+   "tasks": 89
+  }
+ },
+ "oh": {
+  "label": "OpenHands corpus",
+  "v1": {
+   "hard_half_waste": 0.05089178517414505,
+   "easy_half_waste": 0.05224410371009799,
+   "hard_minus_easy": -0.00135231853595294,
+   "hard_minus_easy_ci95": [
+    -0.0025112978792876327,
+    -0.00012913339179924677
+   ],
+   "relative_diff": -0.026224014755343722,
+   "spearman_task_ease_vs_agent_adjusted_waste": 0.00948086996202348,
+   "spearman_ci95": [
+    -0.014834402806215693,
+    0.032408563284908536
+   ],
+   "agent_rank_rho_hard_vs_easy": NaN,
+   "configs": 1,
+   "tasks": 6306
+  },
+  "high_precision": {
+   "hard_half_waste": 0.011643447232148161,
+   "easy_half_waste": 0.009829145801773184,
+   "hard_minus_easy": 0.0018143014303749778,
+   "hard_minus_easy_ci95": [
+    0.0013699663412009265,
+    0.002282101108354617
+   ],
+   "relative_diff": 0.1689876418287101,
+   "spearman_task_ease_vs_agent_adjusted_waste": -0.1622061481296422,
+   "spearman_ci95": [
+    -0.18737821418104972,
+    -0.13888016464789785
+   ],
+   "agent_rank_rho_hard_vs_easy": NaN,
+   "configs": 1,
+   "tasks": 6306
+  },
+  "v2_final": {
+   "hard_half_waste": 0.0452731601915929,
+   "easy_half_waste": 0.04050451704829513,
+   "hard_minus_easy": 0.0047686431432977724,
+   "hard_minus_easy_ci95": [
+    0.0038058914440551534,
+    0.005697786229443727
+   ],
+   "relative_diff": 0.11118611034340938,
+   "spearman_task_ease_vs_agent_adjusted_waste": -0.15005110373083316,
+   "spearman_ci95": [
+    -0.1744307249973177,
+    -0.12745020071333477
+   ],
+   "agent_rank_rho_hard_vs_easy": NaN,
+   "configs": 1,
+   "tasks": 6306
+  }
+ }
+}

@@ -20,7 +20,8 @@ example:
 **Thesis.**
 - How much a coding agent wastes is set by the agent: the model, its scaffold and its effort
   setting.
-- It does not follow task difficulty. Hard and easy tasks get the same waste.
+- It barely follows task difficulty. Hard tasks get at most a little more waste: at most 0.3
+  standard deviations of agent mean waste under v2 (`results/agent_level/difficulty_v2.json`).
 - What is left at the level of a single run is noise around the agent's level, and that noise
   says nothing about whether the run will fail.
 - Pass/fail is the mirror image: it is set mostly by the task.

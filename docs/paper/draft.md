@@ -39,8 +39,8 @@ task), and spending engineering effort on the agent rather than on run-level was
 >   difficulty and model ability.
 >
 > We reconcile these with one variance decomposition on repeated-attempt data, so the run-level
-> part can be measured directly. We show that *waste specifically* is an agent trait that does not
-> follow difficulty, test it with an agent-change quasi-experiment and placebo reruns, and map
+> part can be measured directly. We show that *waste specifically* is an agent trait that barely
+> follows difficulty, test it with an agent-change quasi-experiment and placebo reruns, and map
 > where run-level signal does exist: only with same-task references and the full run. We also
 > measure how the field evaluates such signals.
 
@@ -54,7 +54,7 @@ they disagree. Pooled across agents and tasks, waste predicts failure. Within a 
 it does not.
 
 We argue that both results are right, and that together they point to a different target. Waste
-is set by the agent. The task barely moves it, its level does not follow difficulty, and the
+is set by the agent. The task barely moves it, its level barely follows difficulty, and the
 run-level remainder is noise with respect to the outcome. Pass/fail is the opposite: it is set by
 the task. A pooled monitor therefore learns to recognise weak agents, a thing the operator already
 knows, and fails at the thing it is sold for, flagging the bad run of a given agent on a given
@@ -195,13 +195,20 @@ The pattern survives each robustness check:
 
 **Split-half reliability** of agent waste is 0.98–0.99 on SWE data.
 
-### 4.2 Waste does not follow difficulty
+### 4.2 Waste barely follows difficulty
 
 - **SWE-rebench:** tasks that agents resolve 14% of the time and tasks they resolve 76% of the
   time get the same waste, 7.7% vs 7.6%.
 - **SWE-bench Verified:** 8.7% vs 8.2%.
 - **Agent ranks:** the ranking of agents by waste agrees across the hard and easy halves
   (ρ = 0.97–0.995).
+- **Under the stricter definitions, hard tasks get a little more waste.** With v2 or with the two
+  high-precision rules, the hard half wastes more on SWE-bench Verified (+0.7 points), TB2
+  Terminus-2 (+1.1) and the OpenHands corpus (+0.5). Task ease and agent-adjusted waste
+  correlate at ρ = −0.15 to −0.40 there, and not significantly on SWE-rebench, the CLIs or the
+  TB2 harnesses. The gap is small next to agent differences: at most 0.3 standard deviations of
+  agent mean waste on every dataset and definition, apart from v1 on TB2 (0.65, driven by
+  timeouts). Agent ranks still agree across halves (ρ = 0.86–1.0).
 - **Within one agent,** tasks do explain 0.25–0.45 of waste variance. But which tasks trigger
   waste differs by agent, so the shared task effect is small. Waste depends on how an agent meets
   a task, not on how hard the task is.
