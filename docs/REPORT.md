@@ -815,6 +815,13 @@ What else holds:
     then shifted by delta SD for failed runs. Planted alone → M1 recovered: 0.495 → 0.496 (delta 0),
     0.515 → 0.503, 0.536 → 0.520, 0.577 → 0.568. (A first version without jitter leaked through
     err_share's discrete grid, giving 0.999; fixed.)
+- **Order-aware monitors (N1b)** (`scripts/sequence_monitor.py`,
+  `results/learned_monitor/sequence_summary.json`, `sequence.log`; pre-specified): k × 16 ordered
+  per-step inputs and hashed (kind, error) bigrams/trigrams. Within-(agent, task) pooled:
+  k = 20 (primary) S1 GBM-sequence 0.504 [0.495, 0.513], S2 MLP 0.502 [0.492, 0.511], S3 GBM-ngram
+  0.491 [0.481, 0.500], S4 pairwise-ngram 0.503 [0.493, 0.512]; k = 10 0.497–0.507. Per-dataset
+  within values 0.42–0.60 on small datasets (TB2 S1 0.60 at k = 20 on 1,431 runs), 0.49–0.52 on
+  SWE-rebench and OpenHands. Pooled AUROC 0.47–0.63.
 - **Pooled run-level null** (`scripts/run_level_null.py`, `results/agent_level/run_level_null.json`):
   within-(agent, task) AUROC pooled over 7 datasets with a (dataset, task) cluster bootstrap is
   0.505 [0.494, 0.514] (v1) and 0.515 [0.504, 0.526] (v2). Per agent (62 with ≥20 mixed groups):

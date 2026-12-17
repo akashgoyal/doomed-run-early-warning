@@ -308,6 +308,14 @@ bootstrap. Prefix rows use runs still running at that step.*
 - **The monitors would have found a real signal.** In a positive control, we plant a within-group
   signal in one real feature. M1 recovers a planted 0.536 as 0.520 and a planted 0.577 as 0.568,
   well outside the null band of ±0.01.
+- **Order-aware monitors do no better.** Aggregate features discard order, so we also train
+  monitors on the ordered per-step sequence of the first k steps (16 inputs per step: action kind,
+  exit status, waste flag, output and thought size, context growth, repeated and first-use
+  commands) with gradient boosting (S1) and a two-layer perceptron (S2), and on step bigrams and
+  trigrams with gradient boosting (S3) and a within-pair pairwise model (S4). Design fixed in
+  advance. Within (agent, task) at 20 steps: S1 0.504 [0.495, 0.513], S2 0.502 [0.492, 0.511],
+  S3 0.491 [0.481, 0.500], S4 0.503 [0.493, 0.512]; at 10 steps 0.497–0.507. Pooled, the same
+  models reach 0.52–0.63. (Sequence models are sklearn; no recurrent or transformer model was run.)
 
 ### 4.5 Where run-level signal does exist
 
