@@ -1,6 +1,6 @@
 # Position: Agent Failure Monitors Are Watching the Wrong Unit — Wasted Effort Belongs to the Agent, Not the Run
 
-*Draft v1, 2026-12-16. Numbers are from `docs/positioning.md` and `docs/REPORT.md`; every number
+*Draft v2, 2026-12-17. Numbers are from `docs/positioning.md` and `docs/REPORT.md`; every number
 has a script and a results file listed there.*
 
 ## Abstract
@@ -65,8 +65,8 @@ task.
 
 **Contributions.**
 1. A variance decomposition of run waste and of pass/fail into agent, task, agent × task and run,
-   on 8 datasets with repeated attempts (Section 4.1).
-2. Three tests that the agent, not the run, sets waste: difficulty invariance, an agent-change
+   on 8 datasets, 7 of them with repeated attempts (Section 4.1).
+2. Three tests that the agent, not the run, sets waste: a difficulty check, an agent-change
    quasi-experiment with placebo reruns, and a run-level null for failure prediction (Sections
    4.2–4.4).
 3. A boundary on run-level signal. It exists only when a run is compared with solved runs of the
@@ -159,8 +159,9 @@ A *config* (agent) is a model with a scaffold, effort setting and serving provid
 Run waste rate = flagged steps / steps. Two blind label passes cover 413 steps: a windowed pass,
 and a full-run pass at higher reasoning effort, which agree at κ = 0.79. Under both, format errors
 and exact repeats have precision ≥0.94. Timeouts and redundant views are less reliable, and
-output-overflow flags are not waste. Recall is 0.25–0.5, so prevalence is a lower bound. Every
-result below also holds under two stricter definitions:
+output-overflow flags are not waste. Recall is about 0.3 (0.25–0.36 by pass), so prevalence is a
+lower bound. The main results also hold under two stricter definitions; Sections 4.2 and 4.3 say
+where details change:
 - **Format errors and exact repeats only:** the agent explains 0.16–0.77 of waste variance and the
   task 0.00–0.07, Terminal-Bench included.
 - **A revised v2 rule set:** checked on a fresh held-out sample of 314 steps, its precision is
@@ -262,6 +263,7 @@ Waste-rate AUROC for failure, at four levels of control:
   fixed, every dataset is at 0.48–0.53.
 - **Pooled, the bound is tight.** Pooling all seven datasets with a task-cluster bootstrap, the
   within-(agent, task) AUROC is 0.505 [0.494, 0.514] with v1 and 0.515 [0.504, 0.526] with v2.
+  The v2 interval just excludes 0.5; whatever run-level signal exists is at most 0.03 above chance.
   Of 62 agents with at least 20 mixed groups, 5 (v1) and 4 (v2) differ from 0.5 at p < 0.05,
   about the 3 expected by chance, and in both directions. Run length, for comparison, gives 0.54
   [0.53, 0.55] pooled and 10 of 62 agents.
@@ -339,8 +341,8 @@ and benchmarks studied.
   searches (8), reruns on an unchanged state (5), non-actions (4) and repeated failed edits (3),
   the same families caught with finer state tracking. Waste outside these families, such as a
   wrong overall approach, is not covered by this bound;
-- a per-file redundancy rule that lifts recall to about 0.75 moves no within-group AUROC by more
-  than 0.01;
+- a per-file redundancy rule, whose extra flags are 93% waste and which fixed half of the first
+  audit's misses, moves no within-group AUROC by more than 0.01;
 - learned monitors in the landscape also report nulls within (agent, task);
 - the only positive signal requires same-task references.
 
