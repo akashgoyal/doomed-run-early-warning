@@ -782,6 +782,10 @@ What else holds:
   medium → xhigh (+0.75 points [0.41, 1.11]). Resolve rises in both. Scaffold swaps move waste both ways, with no consistent link to
   success.
 
+- **v2 detectors, held-out** (`results/labelling_v2/README.md`): on 314 fresh steps, precision
+  0.79 (v1) → 0.87 (v2 as specified) → 0.91 (v2 final, optimistic); recall stays about 0.3.
+  With v2, agent 0.18–0.75 vs task 0.01–0.06 on every multi-config dataset (Terminal-Bench 0.40 vs
+  0.05). Within-(agent, task) AUROC is 0.47–0.52.
 - **Second label pass** (`results/labelling_recheck/README.md`): 413 steps relabelled with full run
   context at higher reasoning effort. κ = 0.79 with the first pass. Only format errors (0.94) and
   exact repeats (1.00) keep high precision; timeouts drop to 0.32 and redundant views to 0.66.

@@ -157,8 +157,12 @@ Run waste rate = flagged steps / steps. Two blind label passes cover 413 steps: 
 and a full-run pass at higher reasoning effort, which agree at κ = 0.79. Under both, format errors
 and exact repeats have precision ≥0.94. Timeouts and redundant views are less reliable, and
 output-overflow flags are not waste. Recall is 0.25–0.5, so prevalence is a lower bound. Every
-result below holds when waste is restricted to format errors and exact repeats. On that definition
-the agent explains 0.16–0.77 of waste variance and the task 0.00–0.07, Terminal-Bench included.
+result below also holds under two stricter definitions:
+- **Format errors and exact repeats only:** the agent explains 0.16–0.77 of waste variance and the
+  task 0.00–0.07, Terminal-Bench included.
+- **A revised v2 rule set:** checked on a fresh held-out sample of 314 steps, its precision is
+  0.87–0.91 against 0.79 for v1, with the same recall of about 0.3. It gives agent 0.18–0.75 and
+  task 0.01–0.06, with within-(agent, task) AUROC 0.47–0.52.
 
 **Variance components.** Random-effects ANOVA on balanced config × task × attempt cubes. Waste is
 rank-transformed, and intervals come from 500 half-samples. Pass/fail is also fitted on the logit

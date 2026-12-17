@@ -143,6 +143,10 @@ controlled studies used (0.500 over 67k runs). Across eight datasets the AUROC f
   repeats ≥0.94 precision, timeouts 0.32, redundant views 0.66; recall 0.25–0.36. Headline holds,
   and is stronger, on the high-precision types only.
 
+- v2 detectors (`results/labelling_v2/`): held-out precision 0.87–0.91 vs 0.79 for v1, recall about
+  0.3 for both; headline holds under v2 (agent 0.18–0.75, task 0.01–0.06; within-group AUROC
+  0.47–0.52). Paper has a related-work section (definitions table, for/against camps).
+
 ## Open / next
 - Position-paper draft v1: `docs/paper/draft.md` (award-paper structure: nutshell and novelty
   boxes, AV1–AV5, R1–R5). Next: figures into the draft, LaTeX in the ICML template.

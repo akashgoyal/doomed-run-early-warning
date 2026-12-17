@@ -285,7 +285,10 @@ Run before drafting:
      timeouts (0.32) and redundant views (0.66) drop, and recall falls to 0.25–0.36. Restricted to
      the two high-precision types, the agent share of waste is 0.16–0.77 and the task share
      0.00–0.07 on every multi-config dataset, Terminal-Bench included. Within-(agent, task) AUROC is
-     0.47–0.53. A human check of a sample remains open.
+     0.47–0.53. Improved v2 detectors, evaluated on a fresh held-out sample of 314 steps
+     (`results/labelling_v2/`), raise precision to 0.87–0.91; recall stays about 0.3. Under v2
+     the agent share is 0.18–0.75 and the task share 0.01–0.06 everywhere. A human check of a
+     sample remains open.
    - Agent-change correlations use overlapping pairs and are descriptive.
    - The effort result rests on one model family plus GPT-5.5.
 7. **Leave-one-out null bias** in the reference score: found by a permutation check and fixed by
