@@ -212,3 +212,116 @@ def label_run(steps: list[dict]) -> list[dict]:
         s["wasted"] = s["waste_primary"] is not None
         s["state"] = state
     return steps
+
+
+# ---------------------------------------------------------------------------------------------
+# v2 rule set (2026-12-17). Designed on the 413 audited steps (results/labelling and
+# results/labelling_cli, second pass in results/labelling_recheck) and evaluated on a fresh,
+# separately drawn label sample (results/labelling_v2). v1 above stays the pre-specified
+# definition; v2 is reported alongside it.
+#   format_error       as v1
+#   exact_repeat       as v1, but the workspace version only advances on edits that took effect
+#   rerun_unchanged    a test/script run whose exact command already ran with no effective edit
+#                      or environment change since (2609.30725's "test re-execution")
+#   repeated_error     a failing command that (a) fails with the same error signature as an
+#                      earlier failure and (b) is near-identical to that failing command (token
+#                      Jaccard >= 0.6), with no effective edit or environment change in between
+#   redundant_view     per-file reset (v1's w_redundant_view_pf), with failed edits not resetting;
+#                      commands that run tests are not reads
+# Near-identical means token Jaccard >= 0.6, except that commands carrying inline code (heredoc,
+# python -c, cat >) or writing a file must be identical: a rewritten script is a change.
+#   timeout            only a timeout of a command near-identical to an earlier timed-out command,
+#                      with no effective edit or environment change in between (a first timeout
+#                      tells the agent the command is slow)
+# output_overflow is dropped: both label passes found 0/35 of its flags were waste.
+WASTE_ORDER_V2 = ["format_error", "exact_repeat", "rerun_unchanged", "repeated_error", "redundant_view", "timeout"]
+
+FAILED_EDIT_RE = re.compile(
+    r"(no replacement was performed|did not appear verbatim|string to replace not found|old_str.{0,40}not found|"
+    r"could not find (the )?(string|text|match)|no match(es)? found for|patch does not apply|hunk #\d+ failed|"
+    r"can't find file to patch|patch failed|failed to apply|error applying|is not unique|multiple occurrences|"
+    r"pattern not found|no such file or directory|permission denied|syntaxerror|edit (was )?rejected|"
+    r"invalid (edit|patch)|unable to (apply|edit))", re.I)
+
+
+def _toks(cmd: str) -> set[str]:
+    return set(re.findall(r"[\w./-]+", cmd or ""))
+
+
+def _similar(a: str, b: str, thr: float = 0.6) -> bool:
+    A, B = _toks(a), _toks(b)
+    return bool(A | B) and len(A & B) / len(A | B) >= thr
+
+
+INLINE_CODE_RE = re.compile(r"(<<-?\s*['\"]?\w+|python3?\s+-c\s|node\s+-e\s|\bcat\s*>|\btee\s)")
+TESTLIKE_RE = re.compile(r"(pytest|unittest|\btox\b|cargo\s+(test|check|build)|go\s+test|npm\s+(run\s+)?test|"
+                         r"yarn\s+(run\s+)?test|pnpm\s+(run\s+)?test|\bjest\b|vitest|make\s+(test|check)|mvn\s|gradle)")
+
+
+def _same_attempt(a: str, b: str) -> bool:
+    """Near-identical retry. Commands that carry inline code or write a file count only if identical."""
+    if INLINE_CODE_RE.search(a) or INLINE_CODE_RE.search(b) or EDIT_RE.search(a) or ENV_RE.search(a):
+        return a == b
+    return _similar(a, b)
+
+
+def edit_took_effect(s: dict, cmd: str) -> bool:
+    if s.get("returncode") not in (0, None):
+        return False
+    return not FAILED_EDIT_RE.search((s.get("obs") or "")[:3000])
+
+
+def label_run_v2(steps: list[dict]) -> list[dict]:
+    """Add v2 flags (w2_*, waste2_primary, wasted2) to steps already processed by label_run."""
+    state = 0
+    seen_cmd: dict[str, tuple[int, str]] = {}
+    ran_at: dict[str, int] = {}
+    failures: list[tuple[int, str, str]] = []   # (state, signature, cmd)
+    timeouts: list[tuple[int, str]] = []        # (state, cmd)
+    seen_pf: dict[str | None, set[str]] = {}
+    for s in steps:
+        cmd = norm_cmd(s["cmd"])
+        kind = s["kind"]
+        f = {k: False for k in WASTE_ORDER_V2}
+        f["format_error"] = bool(s["format_error"])
+        if cmd is not None and kind != "submit":
+            nobs = norm_obs(s["obs"])
+            if seen_cmd.get(cmd) == (state, nobs):
+                f["exact_repeat"] = True
+            testlike = kind == "run" or bool(TESTLIKE_RE.search(cmd))
+            if testlike and ran_at.get(cmd) == state and not f["exact_repeat"]:
+                f["rerun_unchanged"] = True
+            if kind in ("view", "search") and not TESTLIKE_RE.search(cmd):
+                L = _lines(s["obs"])
+                if len(L) >= 5 and sum(any(l in b for b in seen_pf.values()) for l in L) / len(L) >= 0.8:
+                    f["redundant_view"] = True
+            rc = s.get("returncode")
+            if rc not in (None, 0):
+                sig = error_signature(s["obs"])
+                if sig and any(st == state and sg == sig and _same_attempt(cmd, c) for st, sg, c in failures):
+                    f["repeated_error"] = True
+                failures.append((state, sig, cmd))
+            if s["timeout"]:
+                if any(st == state and _same_attempt(cmd, c) for st, c in timeouts):
+                    f["timeout"] = True
+                timeouts.append((state, cmd))
+            seen_cmd[cmd] = (state, nobs)
+            if testlike:
+                ran_at[cmd] = state
+            env = bool(ENV_RE.search(cmd))
+            if (kind == "edit" or env) and edit_took_effect(s, cmd):
+                state += 1
+                tg = None if env else edit_targets(cmd)
+                if tg is None:
+                    seen_pf = {}
+                else:
+                    for k in list(seen_pf):
+                        if k is None or k in tg:
+                            del seen_pf[k]
+        if s.get("obs"):
+            src = read_source(cmd, kind) if cmd is not None else None
+            seen_pf.setdefault(src, set()).update(_lines(s["obs"]))
+        s.update({f"w2_{k}": v for k, v in f.items()})
+        s["waste2_primary"] = next((k for k in WASTE_ORDER_V2 if f[k]), None)
+        s["wasted2"] = s["waste2_primary"] is not None
+    return steps
