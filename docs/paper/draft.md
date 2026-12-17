@@ -227,12 +227,16 @@ We compare 43 config pairs that ran on the same tasks and differ in one thing: e
 same-scaffold model upgrade, or a scaffold swap with the same model. Intervals come from a
 task-paired bootstrap.
 
-- **31 of the 43 pairs change waste significantly.**
+- **31 of the 43 pairs change waste significantly** (29 under v2, 32 with only the two
+  high-precision rules).
   - Model upgrades can cut it by tens of points: DeepSeek V3.2 → V4 Pro, −42 points of waste and
-    +40 of resolve.
-  - Effort moves it in a model-dependent direction. Along the Opus 4.8 ladder, waste falls at each
-    step. For GPT-5.5, medium → xhigh adds 0.75 points.
-  - Scaffold swaps move it both ways.
+    +40 of resolve. 8–9 of 10 upgrades are significant under every definition.
+  - Scaffold swaps move it both ways: 18 of 26 under v1, 20 under v2 and under the high-precision
+    rules.
+  - Effort moves waste by less than one point, and whether it does so significantly depends on the
+    definition. Along the Opus 4.8 ladder every step lowers the point estimate, but only 1 of the 6
+    steps stays significant under v2. GPT-5.5 medium → xhigh adds 0.75 points under v1 and v2, and
+    nothing with only the high-precision rules. Effort is the weakest of the three levers.
 - **Placebo.** Two independent leaderboard runs of the same agent (MiMo-V2.5-Pro, same scaffold)
   differ by 0.1 points [−0.8, +0.5].
 - **The serving provider is part of the agent.** The same model served through a different

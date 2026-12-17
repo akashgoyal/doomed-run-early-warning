@@ -786,6 +786,12 @@ What else holds:
   medium → xhigh (+0.75 points [0.41, 1.11]). Resolve rises in both. Scaffold swaps move waste both ways, with no consistent link to
   success.
 
+- **Agent changes under v2** (`scripts/agent_changes_v2.py`, `results/agent_level/agent_changes_v2.json`):
+  significant pairs 31/43 (v1), 29/43 (v2 final), 32/43 (high-precision rules). Model upgrades
+  8/10, 8/10, 9/10; scaffold swaps 18/26, 20/26, 20/26; effort 5/7, 1/7, 3/7. Effort effects are
+  all under one point; the Opus 4.8 ladder keeps negative point estimates under every definition.
+  Placebo replicate (MiMo-V2.5-Pro twice) stays null under all three; the provider pair stays
+  significant under all three.
 - **Pooled run-level null** (`scripts/run_level_null.py`, `results/agent_level/run_level_null.json`):
   within-(agent, task) AUROC pooled over 7 datasets with a (dataset, task) cluster bootstrap is
   0.505 [0.494, 0.514] (v1) and 0.515 [0.504, 0.526] (v2). Per agent (62 with ≥20 mixed groups):

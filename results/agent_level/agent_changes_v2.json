@@ -1,0 +1,197 @@
+{
+ "v1": {
+  "effort": {
+   "pairs": 7,
+   "share_waste_change_significant": 0.7142857142857143,
+   "median_abs_d_waste": 0.005810987815160649,
+   "median_abs_d_waste_hard_minus_easy": 0.004343433354895915,
+   "spearman_d_waste_vs_d_resolve": {
+    "rho": -0.8571428571428573,
+    "p": 0.013697326615325618
+   }
+  },
+  "model upgrade": {
+   "pairs": 10,
+   "share_waste_change_significant": 0.8,
+   "median_abs_d_waste": 0.03285478041335873,
+   "median_abs_d_waste_hard_minus_easy": 0.011324566390476232,
+   "spearman_d_waste_vs_d_resolve": {
+    "rho": -0.3696969696969697,
+    "p": 0.29305007529282234
+   }
+  },
+  "replicate": {
+   "pairs": 2,
+   "share_waste_change_significant": 0.5,
+   "median_abs_d_waste": 0.006494338991799652,
+   "median_abs_d_waste_hard_minus_easy": 0.008751756103882447,
+   "spearman_d_waste_vs_d_resolve": null
+  },
+  "scaffold": {
+   "pairs": 26,
+   "share_waste_change_significant": 0.6923076923076923,
+   "median_abs_d_waste": 0.013300376537542942,
+   "median_abs_d_waste_hard_minus_easy": 0.013666662580809293,
+   "spearman_d_waste_vs_d_resolve": {
+    "rho": -0.21230769230769228,
+    "p": 0.29775968544177966
+   }
+  },
+  "all agent changes": {
+   "pairs": 43,
+   "share_waste_change_significant": 0.7209302325581395,
+   "median_abs_d_waste": 0.01287451392835709,
+   "median_abs_d_waste_hard_minus_easy": 0.009254703161846109,
+   "spearman_d_waste_vs_d_resolve": {
+    "rho": -0.29205678042887345,
+    "p": 0.057383911738517986
+   }
+  },
+  "replicate_pairs": [
+   {
+    "config_a": "swelike-py/deepseek-v4-pro-tools-no-demo",
+    "config_b": "swelike-py/ds-v4-pro-or",
+    "d_waste": 0.011636581921100467,
+    "d_waste_lo": 0.005654397135051006,
+    "d_waste_hi": 0.017622592271681642
+   },
+   {
+    "config_a": "swelike-py/glm-52",
+    "config_b": "swelike-py/mimo-v2.5-pro",
+    "d_waste": -0.0013520960624988367,
+    "d_waste_lo": -0.008027402042974958,
+    "d_waste_hi": 0.004782644107555234
+   }
+  ]
+ },
+ "v2_final": {
+  "effort": {
+   "pairs": 7,
+   "share_waste_change_significant": 0.14285714285714285,
+   "median_abs_d_waste": 0.0033656363054280465,
+   "median_abs_d_waste_hard_minus_easy": 0.004946030359592575,
+   "spearman_d_waste_vs_d_resolve": {
+    "rho": -0.7142857142857144,
+    "p": 0.07134356146753766
+   }
+  },
+  "model upgrade": {
+   "pairs": 10,
+   "share_waste_change_significant": 0.8,
+   "median_abs_d_waste": 0.04039382373282164,
+   "median_abs_d_waste_hard_minus_easy": 0.009470010371105958,
+   "spearman_d_waste_vs_d_resolve": {
+    "rho": -0.22424242424242422,
+    "p": 0.5334005612725947
+   }
+  },
+  "replicate": {
+   "pairs": 2,
+   "share_waste_change_significant": 0.5,
+   "median_abs_d_waste": 0.005946222019386145,
+   "median_abs_d_waste_hard_minus_easy": 0.009433770934706265,
+   "spearman_d_waste_vs_d_resolve": null
+  },
+  "scaffold": {
+   "pairs": 26,
+   "share_waste_change_significant": 0.7692307692307693,
+   "median_abs_d_waste": 0.011885676309372505,
+   "median_abs_d_waste_hard_minus_easy": 0.006937592234130195,
+   "spearman_d_waste_vs_d_resolve": {
+    "rho": -0.08786324786324784,
+    "p": 0.6695180334275163
+   }
+  },
+  "all agent changes": {
+   "pairs": 43,
+   "share_waste_change_significant": 0.6744186046511628,
+   "median_abs_d_waste": 0.010195412225327681,
+   "median_abs_d_waste_hard_minus_easy": 0.00780366402115848,
+   "spearman_d_waste_vs_d_resolve": {
+    "rho": -0.1543340380549683,
+    "p": 0.3230787064754886
+   }
+  },
+  "replicate_pairs": [
+   {
+    "config_a": "swelike-py/deepseek-v4-pro-tools-no-demo",
+    "config_b": "swelike-py/ds-v4-pro-or",
+    "d_waste": 0.009597269108830832,
+    "d_waste_lo": 0.0033714076867545385,
+    "d_waste_hi": 0.01582904782142386
+   },
+   {
+    "config_a": "swelike-py/glm-52",
+    "config_b": "swelike-py/mimo-v2.5-pro",
+    "d_waste": -0.002295174929941457,
+    "d_waste_lo": -0.009110032747905174,
+    "d_waste_hi": 0.003995406762683411
+   }
+  ]
+ },
+ "high_precision": {
+  "effort": {
+   "pairs": 7,
+   "share_waste_change_significant": 0.42857142857142855,
+   "median_abs_d_waste": 0.004627140217886134,
+   "median_abs_d_waste_hard_minus_easy": 0.005937500681222191,
+   "spearman_d_waste_vs_d_resolve": {
+    "rho": -0.8214285714285715,
+    "p": 0.0234488083456915
+   }
+  },
+  "model upgrade": {
+   "pairs": 10,
+   "share_waste_change_significant": 0.9,
+   "median_abs_d_waste": 0.03022865061557677,
+   "median_abs_d_waste_hard_minus_easy": 0.006869753597569214,
+   "spearman_d_waste_vs_d_resolve": {
+    "rho": -0.29696969696969694,
+    "p": 0.40470167127015705
+   }
+  },
+  "replicate": {
+   "pairs": 2,
+   "share_waste_change_significant": 0.5,
+   "median_abs_d_waste": 0.009154485954151978,
+   "median_abs_d_waste_hard_minus_easy": 0.005153175707450149,
+   "spearman_d_waste_vs_d_resolve": null
+  },
+  "scaffold": {
+   "pairs": 26,
+   "share_waste_change_significant": 0.7692307692307693,
+   "median_abs_d_waste": 0.007054120694676095,
+   "median_abs_d_waste_hard_minus_easy": 0.004163346021973019,
+   "spearman_d_waste_vs_d_resolve": {
+    "rho": 0.14393162393162393,
+    "p": 0.48300259035624493
+   }
+  },
+  "all agent changes": {
+   "pairs": 43,
+   "share_waste_change_significant": 0.7441860465116279,
+   "median_abs_d_waste": 0.006381042071836509,
+   "median_abs_d_waste_hard_minus_easy": 0.005391484496124916,
+   "spearman_d_waste_vs_d_resolve": {
+    "rho": -0.03835699184536394,
+    "p": 0.807074576705337
+   }
+  },
+  "replicate_pairs": [
+   {
+    "config_a": "swelike-py/deepseek-v4-pro-tools-no-demo",
+    "config_b": "swelike-py/ds-v4-pro-or",
+    "d_waste": 0.017141680919456653,
+    "d_waste_lo": 0.012336570799927773,
+    "d_waste_hi": 0.021546272114745878
+   },
+   {
+    "config_a": "swelike-py/glm-52",
+    "config_b": "swelike-py/mimo-v2.5-pro",
+    "d_waste": 0.0011672909888473043,
+    "d_waste_lo": -0.004188918583501406,
+    "d_waste_hi": 0.005448795129879503
+   }
+  ]
+ }
+}

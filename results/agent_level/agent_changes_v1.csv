@@ -1,0 +1,46 @@
+kind,dataset_a,config_a,dataset_b,config_b,model,tasks,waste_a,waste_b,resolve_a,resolve_b,d_waste,d_waste_lo,d_waste_hi,d_resolve,d_resolve_lo,d_resolve_hi,d_waste_hard,d_waste_easy
+scaffold,cli,claude-code-cli/claude-opus-4-7,rebench,swelike-py/claude-opus-4-7-tools-2026,claude-opus-4.7,110,0.0181,0.0786,0.5964,0.5309,0.0605,0.0523,0.0687,-0.0655,-0.1182,-0.0109,0.0535,0.0675
+effort,cli,claude-code-cli/claude-opus-4-8/effort-high,cli,claude-code-cli/claude-opus-4-8/effort-xhigh,claude-opus-4.8,110,0.0160,0.0115,0.5864,0.6318,-0.0045,-0.0089,-0.0004,0.0455,0.0045,0.0909,-0.0046,-0.0045
+scaffold,cli,claude-code-cli/claude-opus-4-8/effort-high,cli,junie/claude-opus-4-8,claude-opus-4.8,110,0.0160,0.0025,0.5864,0.6018,-0.0135,-0.0202,-0.0084,0.0155,-0.0309,0.0664,-0.0148,-0.0123
+scaffold,cli,claude-code-cli/claude-opus-4-8/effort-high,rebench,swelike-py/claude-opus-4-8-tools-2026,claude-opus-4.8,110,0.0160,0.0205,0.5864,0.5236,0.0045,-0.0031,0.0109,-0.0627,-0.1319,0.0100,0.0111,-0.0021
+effort,cli,claude-code-cli/claude-opus-4-8/effort-low,cli,claude-code-cli/claude-opus-4-8/effort-high,claude-opus-4.8,110,0.0219,0.0160,0.5364,0.5864,-0.0058,-0.0117,-0.0002,0.0500,-0.0045,0.1045,-0.0020,-0.0096
+effort,cli,claude-code-cli/claude-opus-4-8/effort-low,cli,claude-code-cli/claude-opus-4-8/effort-medium,claude-opus-4.8,110,0.0219,0.0175,0.5364,0.5591,-0.0044,-0.0099,0.0006,0.0227,-0.0318,0.0818,-0.0057,-0.0031
+effort,cli,claude-code-cli/claude-opus-4-8/effort-low,cli,claude-code-cli/claude-opus-4-8/effort-xhigh,claude-opus-4.8,110,0.0219,0.0115,0.5364,0.6318,-0.0104,-0.0173,-0.0041,0.0955,0.0364,0.1591,-0.0087,-0.0121
+scaffold,cli,claude-code-cli/claude-opus-4-8/effort-low,rebench,swelike-py/claude-opus-4-8-tools-2026,claude-opus-4.8,110,0.0219,0.0205,0.5364,0.5236,-0.0013,-0.0124,0.0073,-0.0127,-0.0800,0.0591,0.0091,-0.0118
+effort,cli,claude-code-cli/claude-opus-4-8/effort-medium,cli,claude-code-cli/claude-opus-4-8/effort-high,claude-opus-4.8,110,0.0175,0.0160,0.5591,0.5864,-0.0014,-0.0063,0.0026,0.0273,-0.0182,0.0728,0.0007,-0.0036
+effort,cli,claude-code-cli/claude-opus-4-8/effort-medium,cli,claude-code-cli/claude-opus-4-8/effort-xhigh,claude-opus-4.8,110,0.0175,0.0115,0.5591,0.6318,-0.0060,-0.0124,-0.0009,0.0727,0.0273,0.1227,-0.0032,-0.0088
+scaffold,cli,claude-code-cli/claude-opus-4-8/effort-medium,rebench,swelike-py/claude-opus-4-8-tools-2026,claude-opus-4.8,110,0.0175,0.0205,0.5591,0.5236,0.0031,-0.0079,0.0110,-0.0355,-0.1045,0.0355,0.0146,-0.0084
+scaffold,cli,claude-code-cli/claude-opus-4-8/effort-xhigh,rebench,swelike-py/claude-opus-4-8-tools-2026,claude-opus-4.8,110,0.0115,0.0205,0.6318,0.5236,0.0090,0.0029,0.0151,-0.1082,-0.1682,-0.0436,0.0162,0.0019
+scaffold,cli,claude-code-cli/claude-opus-4-8/effort-xhigh,rebench,swelike-py/claude-opus-4-8-xhigh-tools-2026,claude-opus-4.8,110,0.0115,0.0211,0.6318,0.5655,0.0096,0.0034,0.0148,-0.0664,-0.1255,-0.0064,0.0133,0.0058
+scaffold,cli,codex-cli/gpt-5.5,rebench,swelike-py/gpt-55-2026-04-23-medium-tools-2026,gpt-5.5,110,0.0364,0.0150,0.6036,0.5891,-0.0214,-0.0272,-0.0158,-0.0145,-0.0709,0.0437,-0.0305,-0.0123
+scaffold,cli,junie/claude-opus-4-8,rebench,swelike-py/claude-opus-4-8-tools-2026,claude-opus-4.8,110,0.0025,0.0205,0.6018,0.5236,0.0180,0.0144,0.0221,-0.0782,-0.1382,-0.0145,0.0217,0.0143
+scaffold,cli_ml,claude-code,rebench_ml,fable-5,claude-fable-5,111,0.0187,0.0089,0.6036,0.6450,-0.0098,-0.0200,-0.0024,0.0414,-0.0036,0.0901,-0.0178,-0.0019
+scaffold,cli_ml,codex,rebench_ml,gpt-5.6-sol,gpt-5.6-sol,111,0.0052,0.0326,0.5802,0.6234,0.0274,0.0209,0.0350,0.0432,-0.0036,0.0901,0.0261,0.0288
+model upgrade,rebench,swelike-py/claude-opus-4-6-tools-2026,rebench,swelike-py/claude-opus-4-7-tools-2026,claude-opus-4.6,110,0.0343,0.0786,0.4782,0.5309,0.0443,0.0364,0.0520,0.0527,-0.0055,0.1164,0.0342,0.0544
+model upgrade,rebench,swelike-py/claude-opus-4-7-tools-2026,rebench,swelike-py/claude-opus-4-8-tools-2026,claude-opus-4.7,110,0.0786,0.0205,0.5309,0.5236,-0.0581,-0.0667,-0.0499,-0.0073,-0.0509,0.0345,-0.0490,-0.0671
+model upgrade,rebench,swelike-py/claude-opus-4-8-tools-2026,rebench,swelike-py/claude-opus-5-high-tools-2026,claude-opus-4.8,110,0.0205,0.0248,0.5236,0.6200,0.0043,-0.0028,0.0112,0.0964,0.0473,0.1509,-0.0017,0.0102
+model upgrade,rebench,swelike-py/deepseek-v32-tools-no-demo,rebench,swelike-py/deepseek-v4-pro-tools-no-demo,deepseek-v3.2,110,0.4951,0.0776,0.0073,0.4091,-0.4176,-0.4301,-0.4049,0.4018,0.3290,0.4855,-0.4236,-0.4115
+replicate,rebench,swelike-py/deepseek-v4-pro-tools-no-demo,rebench,swelike-py/ds-v4-pro-or,deepseek-v4-pro,110,0.0776,0.0892,0.4091,0.4255,0.0116,0.0057,0.0176,0.0164,-0.0218,0.0545,0.0078,0.0155
+model upgrade,rebench,swelike-py/glm-47-tools-no-demo,rebench,swelike-py/glm-51-tools-no-demo,glm-4.7,110,0.0755,0.0321,0.3818,0.5073,-0.0434,-0.0493,-0.0373,0.1255,0.0491,0.2000,-0.0362,-0.0506
+model upgrade,rebench,swelike-py/glm-51-tools-no-demo,rebench,swelike-py/glm-52-fix,glm-5.1,110,0.0321,0.0538,0.5073,0.5109,0.0216,0.0144,0.0288,0.0036,-0.0509,0.0564,0.0194,0.0239
+replicate,rebench,swelike-py/glm-52,rebench,swelike-py/mimo-v2.5-pro,mimo-v2.5-pro,110,0.0620,0.0607,0.4218,0.4236,-0.0014,-0.0080,0.0048,0.0018,-0.0273,0.0309,0.0035,-0.0062
+model upgrade,rebench,swelike-py/gpt-54-2026-03-05-medium-tools-2026,rebench,swelike-py/gpt-55-2026-04-23-medium-tools-2026,gpt-5.4,110,0.0184,0.0150,0.5491,0.5891,-0.0034,-0.0082,0.0008,0.0400,0.0000,0.0819,-0.0088,0.0019
+effort,rebench,swelike-py/gpt-55-2026-04-23-medium-tools-2026,rebench,swelike-py/gpt-55-2026-04-23-xhigh-tools-2026,gpt-5.5,110,0.0150,0.0225,0.5891,0.6273,0.0075,0.0041,0.0111,0.0382,0.0090,0.0727,0.0101,0.0049
+model upgrade,rebench,swelike-py/gpt-55-2026-04-23-medium-tools-2026,rebench,swelike-py/gpt-56-sol-medium-tools-2026,gpt-5.5,110,0.0150,0.0107,0.5891,0.4964,-0.0043,-0.0083,-0.0001,-0.0927,-0.1400,-0.0527,-0.0004,-0.0082
+model upgrade,rebench_ml,qwen3.5-35b-a3b,rebench_ml,qwen3.6-35b-a3b,qwen3.5.35b-a3b,111,0.3894,0.1834,0.1712,0.2468,-0.2060,-0.2156,-0.1971,0.0757,0.0378,0.1154,-0.2096,-0.2025
+scaffold,tb2,Terminus2__Claude-Opus-4.6,tb2h,Judy__Claude-Opus-4.6,claude-opus-4.6,89,0.0745,0.0302,0.6292,0.7191,-0.0443,-0.0674,-0.0242,0.0899,0.0180,0.1551,-0.0657,-0.0235
+scaffold,tb2,Terminus2__Claude-Opus-4.6,tb2h,Meta-Harness__Claude-Opus-4.6,claude-opus-4.6,89,0.0745,0.0642,0.6292,0.7640,-0.0104,-0.0353,0.0127,0.1348,0.0697,0.2045,-0.0109,-0.0098
+scaffold,tb2,Terminus2__Claude-Opus-4.6,tb2h,Terminus-KIRA__Claude-Opus-4.6,claude-opus-4.6,89,0.0745,0.0423,0.6292,0.7472,-0.0322,-0.0564,-0.0113,0.1180,0.0629,0.1821,-0.0528,-0.0121
+scaffold,tb2,Terminus2__Claude-Opus-4.6,tb2h,WozCode__Claude-Opus-4.6,claude-opus-4.6,89,0.0745,0.0242,0.6292,0.6809,-0.0503,-0.0753,-0.0299,0.0517,-0.0112,0.1236,-0.0629,-0.0381
+model upgrade,tb2,Terminus2__GLM-4.7,tb2,Terminus2__GLM-5,glm-4.7,89,0.0783,0.0560,0.3339,0.5242,-0.0223,-0.0379,-0.0076,0.1903,0.1226,0.2611,-0.0235,-0.0212
+scaffold,tb2,Terminus2__GLM-4.7,tb2h,ClaudeCode__GLM-4.7,glm-4.7,88,0.0757,0.0461,0.3286,0.3364,-0.0296,-0.0470,-0.0118,0.0078,-0.0498,0.0646,-0.0368,-0.0225
+scaffold,tb2h,Gemini_CLI__Gemini-3.1-Pro-Preview,tb2h,Judy__Gemini-3.1-Pro-Preview,gemini-3.1-pro-preview,89,0.0497,0.0499,0.6056,0.8022,0.0002,-0.0123,0.0116,0.1966,0.1219,0.2736,-0.0045,0.0048
+scaffold,tb2h,Gemini_CLI__Gemini-3.1-Pro-Preview,tb2h,Terminus-KIRA__Gemini-3.1-Pro-Preview,gemini-3.1-pro-preview,89,0.0497,0.0369,0.6056,0.7483,-0.0129,-0.0263,0.0032,0.1427,0.0730,0.2180,-0.0209,-0.0051
+scaffold,tb2h,Judy__Claude-Opus-4.6,tb2h,Meta-Harness__Claude-Opus-4.6,claude-opus-4.6,89,0.0302,0.0642,0.7191,0.7640,0.0340,0.0189,0.0516,0.0449,-0.0112,0.1056,0.0379,0.0302
+scaffold,tb2h,Judy__Claude-Opus-4.6,tb2h,Terminus-KIRA__Claude-Opus-4.6,claude-opus-4.6,89,0.0302,0.0423,0.7191,0.7472,0.0121,-0.0018,0.0280,0.0281,-0.0292,0.0888,0.0171,0.0073
+scaffold,tb2h,Judy__Claude-Opus-4.6,tb2h,WozCode__Claude-Opus-4.6,claude-opus-4.6,89,0.0302,0.0242,0.7191,0.6809,-0.0060,-0.0146,0.0025,-0.0382,-0.0989,0.0225,0.0089,-0.0206
+scaffold,tb2h,Judy__Gemini-3.1-Pro-Preview,tb2h,Terminus-KIRA__Gemini-3.1-Pro-Preview,gemini-3.1-pro-preview,89,0.0499,0.0369,0.8022,0.7483,-0.0131,-0.0240,-0.0004,-0.0539,-0.1034,-0.0089,-0.0123,-0.0138
+scaffold,tb2h,Meta-Harness__Claude-Opus-4.6,tb2h,Terminus-KIRA__Claude-Opus-4.6,claude-opus-4.6,89,0.0642,0.0423,0.7640,0.7472,-0.0219,-0.0365,-0.0074,-0.0169,-0.0686,0.0315,-0.0354,-0.0087
+scaffold,tb2h,Meta-Harness__Claude-Opus-4.6,tb2h,WozCode__Claude-Opus-4.6,claude-opus-4.6,89,0.0642,0.0242,0.7640,0.6809,-0.0400,-0.0589,-0.0235,-0.0831,-0.1393,-0.0247,-0.0407,-0.0393
+scaffold,tb2h,NexAU-AHE__gpt-5.5,tb2h,Wecode__GPT-5.5,gpt-5.5,89,0.0090,0.0174,0.8472,0.8773,0.0084,0.0044,0.0125,0.0301,-0.0217,0.0908,0.0103,0.0065
+scaffold,tb2h,Terminus-KIRA__Claude-Opus-4.6,tb2h,WozCode__Claude-Opus-4.6,claude-opus-4.6,89,0.0423,0.0242,0.7472,0.6809,-0.0181,-0.0331,-0.0059,-0.0663,-0.1281,-0.0033,-0.0198,-0.0165
