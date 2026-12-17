@@ -8,7 +8,8 @@ For each repeated-attempt dataset, the waste-rate AUROC for failure within (conf
   (cluster bootstrap over tasks). If waste carried run-level signal for some agents only, those
   agents would show up here. We count how many reach p < 0.05 against the 5% expected by chance,
   in either direction.
-Run for v1 waste, v2-final waste and a run-length baseline.
+Run for v1 waste, v2-final waste, a run-length baseline, the v2 wasted-step count, and the v2
+rate with run length partialled out.
 
 Usage: uv run python scripts/run_level_null.py data results
 """
@@ -35,6 +36,10 @@ def load(data, tag):
     r["waste_v1"] = r.n_wasted / s
     r["waste_v2"] = r.n_wasted2_final / s
     r["log_steps"] = np.log1p(r.n_steps)
+    r["count_v2"] = np.log1p(r.n_wasted2_final)
+    # waste rate with run length partialled out (dataset-level linear fit on log steps)
+    b = np.polyfit(r.log_steps, r.waste_v2, 1)
+    r["waste_v2_resid_len"] = r.waste_v2 - np.polyval(b, r.log_steps)
     return r
 
 
@@ -49,7 +54,7 @@ def auc_boot(t, rng):
 def main(data, results):
     out = {}
     frames = {tag: load(data, tag) for tag in TAGS}
-    for col in ["waste_v1", "waste_v2", "log_steps"]:
+    for col in ["waste_v1", "waste_v2", "log_steps", "count_v2", "waste_v2_resid_len"]:
         res = {"by_dataset": {}, "per_agent": {}}
         allc = []
         for tag, r in frames.items():
