@@ -14,10 +14,13 @@ property of the agent (its model, scaffold, effort setting and serving provider)
 We support this with 8 public trajectory datasets: 71 agent configurations, three task families,
 and about 125,000 runs, most with repeated attempts per task. We find:
 - The agent explains 0.23–0.67 of the variance in run waste, and the task 0.01–0.06 on SWE-style
-  data. Pass/fail is the mirror image: task 0.24–0.62, agent 0.00–0.13.
-- Hard and easy tasks get the same waste.
+  data. With stricter detectors (held-out precision 0.91) the agent leads on every dataset,
+  Terminal-Bench included: agent 0.18–0.75, task 0.01–0.06. Pass/fail is the mirror image: task
+  0.24–0.62, agent 0.00–0.13.
+- Task difficulty barely moves waste.
 - Changing the agent moves its waste, while independent reruns of the same agent do not.
-- What remains per run does not predict failure in any dataset.
+- What remains per run does not predict failure: pooled over seven datasets with agent and task
+  held fixed, AUROC is 0.505 [0.494, 0.514].
 
 A landscape analysis of 31 papers that evaluate run-level failure signals finds that 21 evaluate
 pooled across tasks and agents. Pooled evaluation mostly measures which agent produced the run.
@@ -172,15 +175,20 @@ scale with a crossed-effects logistic GLMM.
 
 ### 4.1 Waste is the mirror image of pass/fail
 
-| Dataset | Waste: agent | Waste: task | Pass/fail: agent | Pass/fail: task |
-|---|---|---|---|---|
-| SWE-bench Verified | 0.36 [0.24, 0.47] | 0.06 | 0.06 | 0.51 |
-| SWE-rebench | 0.47 [0.31, 0.63] | 0.04 | 0.06 | 0.47 |
-| SWE-rebench multilingual | 0.65 [0.38, 0.93] | 0.03 | 0.10 | 0.37 |
-| Vendor CLIs | 0.23 [0.00, 0.47] | 0.06 | 0.00 | 0.62 |
-| Vendor CLIs multilingual | 0.67 [0.10, 1.00] | 0.01 | 0.01 | 0.52 |
-| TB2 Terminus-2 | 0.16 [0.00, 0.36] | 0.19 | 0.07 | 0.46 |
-| TB2 harnesses | 0.17 [0.01, 0.32] | 0.10 | 0.13 | 0.24 |
+| Dataset | Waste v1: agent | v1: task | Waste v2: agent | v2: task | Pass/fail: agent | Pass/fail: task |
+|---|---|---|---|---|---|---|
+| SWE-bench Verified | 0.36 [0.24, 0.47] | 0.06 | 0.30 [0.20, 0.41] | 0.05 | 0.06 | 0.51 |
+| SWE-rebench | 0.47 [0.31, 0.63] | 0.04 | 0.50 [0.35, 0.66] | 0.04 | 0.06 | 0.47 |
+| SWE-rebench multilingual | 0.65 [0.38, 0.93] | 0.03 | 0.75 [0.53, 0.96] | 0.02 | 0.10 | 0.37 |
+| Vendor CLIs | 0.23 [0.00, 0.47] | 0.06 | 0.18 [0.02, 0.35] | 0.06 | 0.00 | 0.62 |
+| Vendor CLIs multilingual | 0.67 [0.10, 1.00] | 0.01 | 0.56 [0.01, 1.00] | 0.01 | 0.01 | 0.52 |
+| TB2 Terminus-2 | 0.16 [0.00, 0.36] | 0.19 | 0.40 [0.11, 0.68] | 0.05 | 0.07 | 0.46 |
+| TB2 harnesses | 0.17 [0.01, 0.32] | 0.10 | 0.24 [0.02, 0.46] | 0.06 | 0.13 | 0.24 |
+
+*Shares of rank-transformed waste (random-effects ANOVA on balanced config × task × attempt
+cubes; 95% half-sample intervals). v1 is the pre-specified detector set; v2 is the revised set
+evaluated on a held-out label sample (Section 3). Under v1, Terminal-Bench is the exception;
+under v2 it is not.*
 
 *Figure 1: `results/agent_level/fig_variance_components.png`.*
 
@@ -310,12 +318,16 @@ explicit.
 
 **AV2: "On Terminal-Bench waste does depend on the task."**
 *Response.* Partly conceded. Stuck terminals are task-triggered, and waste rises on hard tasks
-there (11.5% vs 8.6%). Much of that task dependence, however, comes from output-overflow flags,
-which are not waste. Without them, the agent leads (0.23 vs 0.11). We scope the claim to the
-agents and benchmarks studied.
+there (11.5% vs 8.6% under v1; 3.6% vs 2.5% under v2). Most of the v1 task dependence, however,
+comes from flags the audit rejected: output overflows (0 of 35 audited flags were waste) and
+first timeouts. Without them the agent leads: 0.23 vs 0.11 without overflows, 0.40 vs 0.05
+under v2, 0.45 vs 0.03 with only the two high-precision rules. We scope the claim to the agents
+and benchmarks studied.
 
 **AV3: "A better detector would find run-level signal."**
-*Response.* Possible, and our detectors' recall is about 0.5. But:
+*Response.* Possible: by our audits the detectors catch only about a third of wasted steps. But:
+- the v2 detectors raise held-out precision from 0.79 to 0.91 and leave the within-(agent, task)
+  AUROC where it was (pooled 0.515 [0.504, 0.526]);
 - a per-file redundancy rule that lifts recall to about 0.75 moves no within-group AUROC by more
   than 0.01;
 - learned monitors in the landscape also report nulls within (agent, task);
