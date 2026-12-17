@@ -782,6 +782,12 @@ What else holds:
   medium → xhigh (+0.75 points [0.41, 1.11]). Resolve rises in both. Scaffold swaps move waste both ways, with no consistent link to
   success.
 
+- **Pooled run-level null** (`scripts/run_level_null.py`, `results/agent_level/run_level_null.json`):
+  within-(agent, task) AUROC pooled over 7 datasets with a (dataset, task) cluster bootstrap is
+  0.505 [0.494, 0.514] (v1) and 0.515 [0.504, 0.526] (v2). Per agent (62 with ≥20 mixed groups):
+  5 (v1) and 4 (v2) significant at p < 0.05, about 3 expected by chance, in both directions.
+  log(steps) gives 0.54 [0.527, 0.552] and 10 of 62 agents, so run length carries slightly more
+  run-level signal than waste does.
 - **v2 detectors, held-out** (`results/labelling_v2/README.md`): on 314 fresh steps, precision
   0.79 (v1) → 0.87 (v2 as specified) → 0.91 (v2 final, optimistic); recall stays about 0.3.
   With v2, agent 0.18–0.75 vs task 0.01–0.06 on every multi-config dataset (Terminal-Bench 0.40 vs

@@ -241,6 +241,11 @@ Waste-rate AUROC for failure, at four levels of control:
 - **The "same task, any agent" signal is agent identification.** On a fixed task, the failing run
   is usually the weaker agent's, and weaker agents waste more. Once agent and task are both held
   fixed, every dataset is at 0.48–0.53.
+- **Pooled, the bound is tight.** Pooling all seven datasets with a task-cluster bootstrap, the
+  within-(agent, task) AUROC is 0.505 [0.494, 0.514] with v1 and 0.515 [0.504, 0.526] with v2.
+  Of 62 agents with at least 20 mixed groups, 5 (v1) and 4 (v2) differ from 0.5 at p < 0.05,
+  about the 3 expected by chance, and in both directions. Run length, for comparison, gives 0.54
+  [0.53, 0.55] pooled and 10 of 62 agents.
 - **Prefixes carry nothing either:** on the OpenHands corpus, waste in the first 5–30 actions gives
   0.49–0.51.
 - **Waste-based stop rules gain only between tasks.** A stop rule's advantage over a step cap

@@ -1,0 +1,1220 @@
+{
+ "waste_v1": {
+  "by_dataset": {
+   "rebench": {
+    "auroc": 0.5197837837837838,
+    "ci95": [
+     0.4982280948628937,
+     0.5428052306294642
+    ],
+    "groups": 952
+   },
+   "rebench_ml": {
+    "auroc": 0.5266393442622951,
+    "ci95": [
+     0.5014238604432215,
+     0.5543126194966929
+    ],
+    "groups": 537
+   },
+   "cli": {
+    "auroc": 0.48244274809160304,
+    "ci95": [
+     0.44066524638465787,
+     0.5242415715458565
+    ],
+    "groups": 184
+   },
+   "cli_ml": {
+    "auroc": 0.5010869565217392,
+    "ci95": [
+     0.4530535711023003,
+     0.5458586736510673
+    ],
+    "groups": 96
+   },
+   "tb2": {
+    "auroc": 0.5263385146804835,
+    "ci95": [
+     0.48473885696678864,
+     0.5676438920738142
+    ],
+    "groups": 243
+   },
+   "tb2h": {
+    "auroc": 0.5276264591439689,
+    "ci95": [
+     0.4934778885480573,
+     0.5615912419061101
+    ],
+    "groups": 271
+   },
+   "oh": {
+    "auroc": 0.5002610148256421,
+    "ci95": [
+     0.48822313798444966,
+     0.5122615124988227
+    ],
+    "groups": 1736
+   }
+  },
+  "per_agent": {
+   "rebench": {
+    "swelike-py/claude-opus-4-6-tools-2026": {
+     "auroc": 0.5833333333333334,
+     "p": 0.204,
+     "groups": 29
+    },
+    "swelike-py/claude-opus-4-7-tools-2026": {
+     "auroc": 0.5579268292682927,
+     "p": 0.28,
+     "groups": 35
+    },
+    "swelike-py/claude-opus-4-8-tools-2026": {
+     "auroc": 0.5342465753424658,
+     "p": 0.435,
+     "groups": 31
+    },
+    "swelike-py/claude-opus-4-8-xhigh-tools-2026": {
+     "auroc": 0.4780701754385965,
+     "p": 0.736,
+     "groups": 24
+    },
+    "swelike-py/claude-opus-5-high-tools-2026": {
+     "auroc": 0.5131578947368421,
+     "p": 0.844,
+     "groups": 24
+    },
+    "swelike-py/claude-sonnet-4-6-tools-2026": {
+     "auroc": 0.5625,
+     "p": 0.278,
+     "groups": 28
+    },
+    "swelike-py/deepseek-v4-flash": {
+     "auroc": 0.5798969072164949,
+     "p": 0.107,
+     "groups": 40
+    },
+    "swelike-py/deepseek-v4-pro-tools-no-demo": {
+     "auroc": 0.4521276595744681,
+     "p": 0.377,
+     "groups": 37
+    },
+    "swelike-py/ds-v4-pro-or": {
+     "auroc": 0.571078431372549,
+     "p": 0.162,
+     "groups": 42
+    },
+    "swelike-py/gemini-3-5-flash-tools": {
+     "auroc": 0.4507042253521127,
+     "p": 0.449,
+     "groups": 29
+    },
+    "swelike-py/gemini-31-pro-preview-tools": {
+     "auroc": 0.5583333333333333,
+     "p": 0.218,
+     "groups": 37
+    },
+    "swelike-py/gemma-4-31B": {
+     "auroc": 0.638121546961326,
+     "p": 0.005,
+     "groups": 38
+    },
+    "swelike-py/glm-47-tools-no-demo": {
+     "auroc": 0.4831730769230769,
+     "p": 0.686,
+     "groups": 43
+    },
+    "swelike-py/glm-51-tools-no-demo": {
+     "auroc": 0.43670886075949367,
+     "p": 0.268,
+     "groups": 33
+    },
+    "swelike-py/glm-52": {
+     "auroc": 0.550561797752809,
+     "p": 0.348,
+     "groups": 35
+    },
+    "swelike-py/glm-52-fix": {
+     "auroc": 0.5298165137614679,
+     "p": 0.514,
+     "groups": 46
+    },
+    "swelike-py/gpt-54-2026-03-05-medium-tools-2026": {
+     "auroc": 0.5555555555555556,
+     "p": 0.1,
+     "groups": 39
+    },
+    "swelike-py/gpt-55-2026-04-23-medium-tools-2026": {
+     "auroc": 0.4798387096774194,
+     "p": 0.66,
+     "groups": 26
+    },
+    "swelike-py/kimi-k26-tools-no-demo": {
+     "auroc": 0.49166666666666664,
+     "p": 0.883,
+     "groups": 38
+    },
+    "swelike-py/laguna-m1-tools-no-demo": {
+     "auroc": 0.6041666666666666,
+     "p": 0.018,
+     "groups": 43
+    },
+    "swelike-py/mimo-v2.5-pro": {
+     "auroc": 0.5592105263157895,
+     "p": 0.201,
+     "groups": 47
+    },
+    "swelike-py/minimax-m3-tools-2026": {
+     "auroc": 0.40082644628099173,
+     "p": 0.032,
+     "groups": 50
+    },
+    "swelike-py/qwen-36-27b": {
+     "auroc": 0.4567901234567901,
+     "p": 0.405,
+     "groups": 34
+    },
+    "swelike-py/qwen-36-moe-35b": {
+     "auroc": 0.5247524752475248,
+     "p": 0.687,
+     "groups": 41
+    },
+    "swelike-py/qwen35-397b-a17b-tools-no-demo": {
+     "auroc": 0.47608695652173916,
+     "p": 0.614,
+     "groups": 48
+    }
+   },
+   "rebench_ml": {
+    "deepseek-v4-pro": {
+     "auroc": 0.5197841726618705,
+     "p": 0.707,
+     "groups": 56
+    },
+    "fable-5": {
+     "auroc": 0.4430379746835443,
+     "p": 0.167,
+     "groups": 30
+    },
+    "glm-5.2": {
+     "auroc": 0.49130434782608695,
+     "p": 0.841,
+     "groups": 46
+    },
+    "gpt-5.6-luna": {
+     "auroc": 0.4791666666666667,
+     "p": 0.588,
+     "groups": 37
+    },
+    "gpt-5.6-sol": {
+     "auroc": 0.5126262626262627,
+     "p": 0.797,
+     "groups": 41
+    },
+    "grok-4.5": {
+     "auroc": 0.554945054945055,
+     "p": 0.212,
+     "groups": 37
+    },
+    "mimo-v2.5-pro": {
+     "auroc": 0.5047169811320755,
+     "p": 0.941,
+     "groups": 43
+    },
+    "minimax-m3": {
+     "auroc": 0.5253623188405797,
+     "p": 0.546,
+     "groups": 54
+    },
+    "opus-5": {
+     "auroc": 0.5583333333333333,
+     "p": 0.309,
+     "groups": 25
+    },
+    "qwen3.5-35b-a3b": {
+     "auroc": 0.5969387755102041,
+     "p": 0.058,
+     "groups": 37
+    },
+    "qwen3.6-27b": {
+     "auroc": 0.5454545454545454,
+     "p": 0.342,
+     "groups": 52
+    },
+    "qwen3.6-35b-a3b": {
+     "auroc": 0.5887096774193549,
+     "p": 0.067,
+     "groups": 39
+    },
+    "sonnet-5": {
+     "auroc": 0.53125,
+     "p": 0.566,
+     "groups": 40
+    }
+   },
+   "cli": {
+    "claude-code-cli/claude-opus-4-7": {
+     "auroc": 0.475,
+     "p": 0.601,
+     "groups": 33
+    },
+    "codex-cli/gpt-5.5": {
+     "auroc": 0.40725806451612906,
+     "p": 0.098,
+     "groups": 27
+    },
+    "cursor-cli/composer-2.5": {
+     "auroc": 0.4567901234567901,
+     "p": 0.369,
+     "groups": 33
+    },
+    "junie/claude-opus-4-8": {
+     "auroc": 0.54,
+     "p": 0.183,
+     "groups": 32
+    }
+   },
+   "cli_ml": {
+    "claude-code": {
+     "auroc": 0.4409722222222222,
+     "p": 0.168,
+     "groups": 30
+    },
+    "codex": {
+     "auroc": 0.5664556962025317,
+     "p": 0.017,
+     "groups": 34
+    },
+    "cursor": {
+     "auroc": 0.49050632911392406,
+     "p": 0.898,
+     "groups": 32
+    }
+   },
+   "tb2": {
+    "Terminus2__Claude-Opus-4.6": {
+     "auroc": 0.4931506849315068,
+     "p": 0.892,
+     "groups": 30
+    },
+    "Terminus2__DeepSeek-V3.2": {
+     "auroc": 0.5512820512820513,
+     "p": 0.369,
+     "groups": 33
+    },
+    "Terminus2__GLM-4.7": {
+     "auroc": 0.5241379310344828,
+     "p": 0.674,
+     "groups": 30
+    },
+    "Terminus2__GLM-5": {
+     "auroc": 0.5251798561151079,
+     "p": 0.642,
+     "groups": 31
+    },
+    "Terminus2__GPT-5.3-Codex": {
+     "auroc": 0.4440789473684211,
+     "p": 0.295,
+     "groups": 32
+    },
+    "Terminus2__Kimi-k2.5": {
+     "auroc": 0.5869565217391305,
+     "p": 0.145,
+     "groups": 34
+    },
+    "Terminus2__Minimax-m2.5": {
+     "auroc": 0.5181159420289855,
+     "p": 0.79,
+     "groups": 28
+    },
+    "terminus-2__AfterQuery-GPT-OSS-20B": {
+     "auroc": 0.5702479338842975,
+     "p": 0.31,
+     "groups": 25
+    }
+   },
+   "tb2h": {
+    "ClaudeCode__GLM-4.7": {
+     "auroc": 0.42338709677419356,
+     "p": 0.191,
+     "groups": 27
+    },
+    "Gemini_CLI__Gemini-3.1-Pro-Preview": {
+     "auroc": 0.6168831168831169,
+     "p": 0.031,
+     "groups": 35
+    },
+    "Judy__Claude-Opus-4.6": {
+     "auroc": 0.4527027027027027,
+     "p": 0.327,
+     "groups": 32
+    },
+    "Judy__Gemini-3.1-Pro-Preview": {
+     "auroc": 0.5915492957746479,
+     "p": 0.163,
+     "groups": 29
+    },
+    "Meta-Harness__Claude-Opus-4.6": {
+     "auroc": 0.5614754098360656,
+     "p": 0.106,
+     "groups": 25
+    },
+    "Terminus-KIRA__Claude-Opus-4.6": {
+     "auroc": 0.5391304347826087,
+     "p": 0.479,
+     "groups": 24
+    },
+    "Terminus-KIRA__Gemini-3.1-Pro-Preview": {
+     "auroc": 0.5294117647058824,
+     "p": 0.646,
+     "groups": 28
+    },
+    "WozCode__Claude-Opus-4.6": {
+     "auroc": 0.45,
+     "p": 0.134,
+     "groups": 24
+    }
+   },
+   "oh": {
+    "openhands/qwen3-coder-480b-a35b": {
+     "auroc": 0.5002610148256421,
+     "p": 0.959,
+     "groups": 1736
+    }
+   }
+  },
+  "pooled": {
+   "auroc": 0.5046361251753797,
+   "ci95": [
+    0.4940959900766837,
+    0.5144064104310561
+   ],
+   "clusters": 2212,
+   "pairs": 49179
+  },
+  "per_agent_summary": {
+   "agents": 62,
+   "p_below_05": 5,
+   "above_half_p05": 4,
+   "below_half_p05": 1,
+   "auroc_range": [
+    0.40082644628099173,
+    0.638121546961326
+   ],
+   "auroc_median": 0.5249661656813163
+  }
+ },
+ "waste_v2": {
+  "by_dataset": {
+   "rebench": {
+    "auroc": 0.5023783783783784,
+    "ci95": [
+     0.48446877389305104,
+     0.5208077154670474
+    ],
+    "groups": 952
+   },
+   "rebench_ml": {
+    "auroc": 0.517511177347243,
+    "ci95": [
+     0.4930869011451274,
+     0.5419213593490463
+    ],
+    "groups": 537
+   },
+   "cli": {
+    "auroc": 0.47862595419847326,
+    "ci95": [
+     0.44271993787240477,
+     0.513737209759937
+    ],
+    "groups": 184
+   },
+   "cli_ml": {
+    "auroc": 0.4717391304347826,
+    "ci95": [
+     0.4221080026199373,
+     0.5247527671399216
+    ],
+    "groups": 96
+   },
+   "tb2": {
+    "auroc": 0.5151122625215889,
+    "ci95": [
+     0.4867842999752496,
+     0.5449766565644207
+    ],
+    "groups": 243
+   },
+   "tb2h": {
+    "auroc": 0.49494163424124515,
+    "ci95": [
+     0.4611321398956148,
+     0.5261736064937943
+    ],
+    "groups": 271
+   },
+   "oh": {
+    "auroc": 0.5184929003967426,
+    "ci95": [
+     0.5058128532375581,
+     0.5315022572606597
+    ],
+    "groups": 1736
+   }
+  },
+  "per_agent": {
+   "rebench": {
+    "swelike-py/claude-opus-4-6-tools-2026": {
+     "auroc": 0.5763888888888888,
+     "p": 0.285,
+     "groups": 29
+    },
+    "swelike-py/claude-opus-4-7-tools-2026": {
+     "auroc": 0.5274390243902439,
+     "p": 0.653,
+     "groups": 35
+    },
+    "swelike-py/claude-opus-4-8-tools-2026": {
+     "auroc": 0.4897260273972603,
+     "p": 0.85,
+     "groups": 31
+    },
+    "swelike-py/claude-opus-4-8-xhigh-tools-2026": {
+     "auroc": 0.44298245614035087,
+     "p": 0.342,
+     "groups": 24
+    },
+    "swelike-py/claude-opus-5-high-tools-2026": {
+     "auroc": 0.4517543859649123,
+     "p": 0.413,
+     "groups": 24
+    },
+    "swelike-py/claude-sonnet-4-6-tools-2026": {
+     "auroc": 0.4632352941176471,
+     "p": 0.565,
+     "groups": 28
+    },
+    "swelike-py/deepseek-v4-flash": {
+     "auroc": 0.5876288659793815,
+     "p": 0.104,
+     "groups": 40
+    },
+    "swelike-py/deepseek-v4-pro-tools-no-demo": {
+     "auroc": 0.4574468085106383,
+     "p": 0.4,
+     "groups": 37
+    },
+    "swelike-py/ds-v4-pro-or": {
+     "auroc": 0.5220588235294118,
+     "p": 0.725,
+     "groups": 42
+    },
+    "swelike-py/gemini-3-5-flash-tools": {
+     "auroc": 0.4647887323943662,
+     "p": 0.591,
+     "groups": 29
+    },
+    "swelike-py/gemini-31-pro-preview-tools": {
+     "auroc": 0.525,
+     "p": 0.637,
+     "groups": 37
+    },
+    "swelike-py/gemma-4-31B": {
+     "auroc": 0.6187845303867403,
+     "p": 0.017,
+     "groups": 38
+    },
+    "swelike-py/glm-47-tools-no-demo": {
+     "auroc": 0.4543269230769231,
+     "p": 0.306,
+     "groups": 43
+    },
+    "swelike-py/glm-51-tools-no-demo": {
+     "auroc": 0.43037974683544306,
+     "p": 0.244,
+     "groups": 33
+    },
+    "swelike-py/glm-52": {
+     "auroc": 0.5842696629213483,
+     "p": 0.07,
+     "groups": 35
+    },
+    "swelike-py/glm-52-fix": {
+     "auroc": 0.5022935779816514,
+     "p": 0.984,
+     "groups": 46
+    },
+    "swelike-py/gpt-54-2026-03-05-medium-tools-2026": {
+     "auroc": 0.5227272727272727,
+     "p": 0.495,
+     "groups": 39
+    },
+    "swelike-py/gpt-55-2026-04-23-medium-tools-2026": {
+     "auroc": 0.45564516129032256,
+     "p": 0.161,
+     "groups": 26
+    },
+    "swelike-py/kimi-k26-tools-no-demo": {
+     "auroc": 0.3972222222222222,
+     "p": 0.035,
+     "groups": 38
+    },
+    "swelike-py/laguna-m1-tools-no-demo": {
+     "auroc": 0.5972222222222222,
+     "p": 0.018,
+     "groups": 43
+    },
+    "swelike-py/mimo-v2.5-pro": {
+     "auroc": 0.5570175438596491,
+     "p": 0.227,
+     "groups": 47
+    },
+    "swelike-py/minimax-m3-tools-2026": {
+     "auroc": 0.4380165289256198,
+     "p": 0.159,
+     "groups": 50
+    },
+    "swelike-py/qwen-36-27b": {
+     "auroc": 0.4722222222222222,
+     "p": 0.641,
+     "groups": 34
+    },
+    "swelike-py/qwen-36-moe-35b": {
+     "auroc": 0.5198019801980198,
+     "p": 0.759,
+     "groups": 41
+    },
+    "swelike-py/qwen35-397b-a17b-tools-no-demo": {
+     "auroc": 0.45217391304347826,
+     "p": 0.265,
+     "groups": 48
+    }
+   },
+   "rebench_ml": {
+    "deepseek-v4-pro": {
+     "auroc": 0.5269784172661871,
+     "p": 0.557,
+     "groups": 56
+    },
+    "fable-5": {
+     "auroc": 0.4525316455696203,
+     "p": 0.302,
+     "groups": 30
+    },
+    "glm-5.2": {
+     "auroc": 0.48478260869565215,
+     "p": 0.766,
+     "groups": 46
+    },
+    "gpt-5.6-luna": {
+     "auroc": 0.4635416666666667,
+     "p": 0.382,
+     "groups": 37
+    },
+    "gpt-5.6-sol": {
+     "auroc": 0.5176767676767676,
+     "p": 0.606,
+     "groups": 41
+    },
+    "grok-4.5": {
+     "auroc": 0.5247252747252747,
+     "p": 0.396,
+     "groups": 37
+    },
+    "mimo-v2.5-pro": {
+     "auroc": 0.5306603773584906,
+     "p": 0.535,
+     "groups": 43
+    },
+    "minimax-m3": {
+     "auroc": 0.5144927536231884,
+     "p": 0.779,
+     "groups": 54
+    },
+    "opus-5": {
+     "auroc": 0.525,
+     "p": 0.654,
+     "groups": 25
+    },
+    "qwen3.5-35b-a3b": {
+     "auroc": 0.5816326530612245,
+     "p": 0.122,
+     "groups": 37
+    },
+    "qwen3.6-27b": {
+     "auroc": 0.5037878787878788,
+     "p": 0.977,
+     "groups": 52
+    },
+    "qwen3.6-35b-a3b": {
+     "auroc": 0.5833333333333334,
+     "p": 0.082,
+     "groups": 39
+    },
+    "sonnet-5": {
+     "auroc": 0.5182291666666666,
+     "p": 0.747,
+     "groups": 40
+    }
+   },
+   "cli": {
+    "claude-code-cli/claude-opus-4-7": {
+     "auroc": 0.48125,
+     "p": 0.685,
+     "groups": 33
+    },
+    "codex-cli/gpt-5.5": {
+     "auroc": 0.39919354838709675,
+     "p": 0.053,
+     "groups": 27
+    },
+    "cursor-cli/composer-2.5": {
+     "auroc": 0.4722222222222222,
+     "p": 0.486,
+     "groups": 33
+    },
+    "junie/claude-opus-4-8": {
+     "auroc": 0.5233333333333333,
+     "p": 0.59,
+     "groups": 32
+    }
+   },
+   "cli_ml": {
+    "claude-code": {
+     "auroc": 0.4236111111111111,
+     "p": 0.109,
+     "groups": 30
+    },
+    "codex": {
+     "auroc": 0.5221518987341772,
+     "p": 0.557,
+     "groups": 34
+    },
+    "cursor": {
+     "auroc": 0.4651898734177215,
+     "p": 0.48,
+     "groups": 32
+    }
+   },
+   "tb2": {
+    "Terminus2__Claude-Opus-4.6": {
+     "auroc": 0.4965753424657534,
+     "p": 0.935,
+     "groups": 30
+    },
+    "Terminus2__DeepSeek-V3.2": {
+     "auroc": 0.4935897435897436,
+     "p": 0.818,
+     "groups": 33
+    },
+    "Terminus2__GLM-4.7": {
+     "auroc": 0.5379310344827586,
+     "p": 0.324,
+     "groups": 30
+    },
+    "Terminus2__GLM-5": {
+     "auroc": 0.4748201438848921,
+     "p": 0.516,
+     "groups": 31
+    },
+    "Terminus2__GPT-5.3-Codex": {
+     "auroc": 0.5098684210526315,
+     "p": 0.783,
+     "groups": 32
+    },
+    "Terminus2__Kimi-k2.5": {
+     "auroc": 0.546583850931677,
+     "p": 0.358,
+     "groups": 34
+    },
+    "Terminus2__Minimax-m2.5": {
+     "auroc": 0.4963768115942029,
+     "p": 0.972,
+     "groups": 28
+    },
+    "terminus-2__AfterQuery-GPT-OSS-20B": {
+     "auroc": 0.5702479338842975,
+     "p": 0.253,
+     "groups": 25
+    }
+   },
+   "tb2h": {
+    "ClaudeCode__GLM-4.7": {
+     "auroc": 0.4475806451612903,
+     "p": 0.408,
+     "groups": 27
+    },
+    "Gemini_CLI__Gemini-3.1-Pro-Preview": {
+     "auroc": 0.564935064935065,
+     "p": 0.138,
+     "groups": 35
+    },
+    "Judy__Claude-Opus-4.6": {
+     "auroc": 0.4155405405405405,
+     "p": 0.075,
+     "groups": 32
+    },
+    "Judy__Gemini-3.1-Pro-Preview": {
+     "auroc": 0.4507042253521127,
+     "p": 0.387,
+     "groups": 29
+    },
+    "Meta-Harness__Claude-Opus-4.6": {
+     "auroc": 0.4918032786885246,
+     "p": 0.921,
+     "groups": 25
+    },
+    "Terminus-KIRA__Claude-Opus-4.6": {
+     "auroc": 0.5304347826086957,
+     "p": 0.487,
+     "groups": 24
+    },
+    "Terminus-KIRA__Gemini-3.1-Pro-Preview": {
+     "auroc": 0.5551470588235294,
+     "p": 0.235,
+     "groups": 28
+    },
+    "WozCode__Claude-Opus-4.6": {
+     "auroc": 0.5,
+     "p": 1.0,
+     "groups": 24
+    }
+   },
+   "oh": {
+    "openhands/qwen3-coder-480b-a35b": {
+     "auroc": 0.5184929003967426,
+     "p": 0.003,
+     "groups": 1736
+    }
+   }
+  },
+  "pooled": {
+   "auroc": 0.5152605787022916,
+   "ci95": [
+    0.5044280261197509,
+    0.5258212201929321
+   ],
+   "clusters": 2212,
+   "pairs": 49179
+  },
+  "per_agent_summary": {
+   "agents": 62,
+   "p_below_05": 4,
+   "above_half_p05": 3,
+   "below_half_p05": 1,
+   "auroc_range": [
+    0.3972222222222222,
+    0.6187845303867403
+   ],
+   "auroc_median": 0.5030407283847651
+  }
+ },
+ "log_steps": {
+  "by_dataset": {
+   "rebench": {
+    "auroc": 0.44691891891891894,
+    "ci95": [
+     0.4131004694552905,
+     0.4799059959808866
+    ],
+    "groups": 952
+   },
+   "rebench_ml": {
+    "auroc": 0.48658718330849476,
+    "ci95": [
+     0.45548445522665876,
+     0.5206817830067773
+    ],
+    "groups": 537
+   },
+   "cli": {
+    "auroc": 0.4763358778625954,
+    "ci95": [
+     0.4124783404141735,
+     0.5416016666666666
+    ],
+    "groups": 184
+   },
+   "cli_ml": {
+    "auroc": 0.4989130434782609,
+    "ci95": [
+     0.4271943858856598,
+     0.5724228896103896
+    ],
+    "groups": 96
+   },
+   "tb2": {
+    "auroc": 0.5617443868739206,
+    "ci95": [
+     0.5144894426155068,
+     0.6063530297135133
+    ],
+    "groups": 243
+   },
+   "tb2h": {
+    "auroc": 0.501556420233463,
+    "ci95": [
+     0.4474300457042836,
+     0.5551104212232139
+    ],
+    "groups": 271
+   },
+   "oh": {
+    "auroc": 0.5566010649404887,
+    "ci95": [
+     0.5410210537815496,
+     0.5717511939969431
+    ],
+    "groups": 1736
+   }
+  },
+  "per_agent": {
+   "rebench": {
+    "swelike-py/claude-opus-4-6-tools-2026": {
+     "auroc": 0.3819444444444444,
+     "p": 0.078,
+     "groups": 29
+    },
+    "swelike-py/claude-opus-4-7-tools-2026": {
+     "auroc": 0.4847560975609756,
+     "p": 0.791,
+     "groups": 35
+    },
+    "swelike-py/claude-opus-4-8-tools-2026": {
+     "auroc": 0.3219178082191781,
+     "p": 0.013,
+     "groups": 31
+    },
+    "swelike-py/claude-opus-4-8-xhigh-tools-2026": {
+     "auroc": 0.5394736842105263,
+     "p": 0.607,
+     "groups": 24
+    },
+    "swelike-py/claude-opus-5-high-tools-2026": {
+     "auroc": 0.5307017543859649,
+     "p": 0.693,
+     "groups": 24
+    },
+    "swelike-py/claude-sonnet-4-6-tools-2026": {
+     "auroc": 0.4375,
+     "p": 0.319,
+     "groups": 28
+    },
+    "swelike-py/deepseek-v4-flash": {
+     "auroc": 0.4690721649484536,
+     "p": 0.58,
+     "groups": 40
+    },
+    "swelike-py/deepseek-v4-pro-tools-no-demo": {
+     "auroc": 0.425531914893617,
+     "p": 0.243,
+     "groups": 37
+    },
+    "swelike-py/ds-v4-pro-or": {
+     "auroc": 0.5,
+     "p": 0.99,
+     "groups": 42
+    },
+    "swelike-py/gemini-3-5-flash-tools": {
+     "auroc": 0.4507042253521127,
+     "p": 0.493,
+     "groups": 29
+    },
+    "swelike-py/gemini-31-pro-preview-tools": {
+     "auroc": 0.3888888888888889,
+     "p": 0.043,
+     "groups": 37
+    },
+    "swelike-py/gemma-4-31B": {
+     "auroc": 0.6657458563535912,
+     "p": 0.001,
+     "groups": 38
+    },
+    "swelike-py/glm-47-tools-no-demo": {
+     "auroc": 0.4495192307692308,
+     "p": 0.339,
+     "groups": 43
+    },
+    "swelike-py/glm-51-tools-no-demo": {
+     "auroc": 0.379746835443038,
+     "p": 0.061,
+     "groups": 33
+    },
+    "swelike-py/glm-52": {
+     "auroc": 0.4297752808988764,
+     "p": 0.172,
+     "groups": 35
+    },
+    "swelike-py/glm-52-fix": {
+     "auroc": 0.46559633027522934,
+     "p": 0.543,
+     "groups": 46
+    },
+    "swelike-py/gpt-54-2026-03-05-medium-tools-2026": {
+     "auroc": 0.39646464646464646,
+     "p": 0.044,
+     "groups": 39
+    },
+    "swelike-py/gpt-55-2026-04-23-medium-tools-2026": {
+     "auroc": 0.4959677419354839,
+     "p": 0.963,
+     "groups": 26
+    },
+    "swelike-py/kimi-k26-tools-no-demo": {
+     "auroc": 0.4722222222222222,
+     "p": 0.638,
+     "groups": 38
+    },
+    "swelike-py/laguna-m1-tools-no-demo": {
+     "auroc": 0.5185185185185185,
+     "p": 0.715,
+     "groups": 43
+    },
+    "swelike-py/mimo-v2.5-pro": {
+     "auroc": 0.38377192982456143,
+     "p": 0.017,
+     "groups": 47
+    },
+    "swelike-py/minimax-m3-tools-2026": {
+     "auroc": 0.44421487603305787,
+     "p": 0.218,
+     "groups": 50
+    },
+    "swelike-py/qwen-36-27b": {
+     "auroc": 0.4228395061728395,
+     "p": 0.202,
+     "groups": 34
+    },
+    "swelike-py/qwen-36-moe-35b": {
+     "auroc": 0.4034653465346535,
+     "p": 0.067,
+     "groups": 41
+    },
+    "swelike-py/qwen35-397b-a17b-tools-no-demo": {
+     "auroc": 0.4673913043478261,
+     "p": 0.528,
+     "groups": 48
+    }
+   },
+   "rebench_ml": {
+    "deepseek-v4-pro": {
+     "auroc": 0.45143884892086333,
+     "p": 0.25,
+     "groups": 56
+    },
+    "fable-5": {
+     "auroc": 0.5379746835443038,
+     "p": 0.471,
+     "groups": 30
+    },
+    "glm-5.2": {
+     "auroc": 0.4608695652173913,
+     "p": 0.414,
+     "groups": 46
+    },
+    "gpt-5.6-luna": {
+     "auroc": 0.4973958333333333,
+     "p": 0.955,
+     "groups": 37
+    },
+    "gpt-5.6-sol": {
+     "auroc": 0.4595959595959596,
+     "p": 0.474,
+     "groups": 41
+    },
+    "grok-4.5": {
+     "auroc": 0.5384615384615384,
+     "p": 0.501,
+     "groups": 37
+    },
+    "mimo-v2.5-pro": {
+     "auroc": 0.4221698113207547,
+     "p": 0.126,
+     "groups": 43
+    },
+    "minimax-m3": {
+     "auroc": 0.5090579710144928,
+     "p": 0.846,
+     "groups": 54
+    },
+    "opus-5": {
+     "auroc": 0.5625,
+     "p": 0.322,
+     "groups": 25
+    },
+    "qwen3.5-35b-a3b": {
+     "auroc": 0.5178571428571429,
+     "p": 0.714,
+     "groups": 37
+    },
+    "qwen3.6-27b": {
+     "auroc": 0.4659090909090909,
+     "p": 0.467,
+     "groups": 52
+    },
+    "qwen3.6-35b-a3b": {
+     "auroc": 0.5080645161290323,
+     "p": 0.938,
+     "groups": 39
+    },
+    "sonnet-5": {
+     "auroc": 0.4609375,
+     "p": 0.495,
+     "groups": 40
+    }
+   },
+   "cli": {
+    "claude-code-cli/claude-opus-4-7": {
+     "auroc": 0.46875,
+     "p": 0.55,
+     "groups": 33
+    },
+    "codex-cli/gpt-5.5": {
+     "auroc": 0.4475806451612903,
+     "p": 0.429,
+     "groups": 27
+    },
+    "cursor-cli/composer-2.5": {
+     "auroc": 0.4660493827160494,
+     "p": 0.604,
+     "groups": 33
+    },
+    "junie/claude-opus-4-8": {
+     "auroc": 0.5333333333333333,
+     "p": 0.637,
+     "groups": 32
+    }
+   },
+   "cli_ml": {
+    "claude-code": {
+     "auroc": 0.4756944444444444,
+     "p": 0.643,
+     "groups": 30
+    },
+    "codex": {
+     "auroc": 0.5221518987341772,
+     "p": 0.743,
+     "groups": 34
+    },
+    "cursor": {
+     "auroc": 0.49683544303797467,
+     "p": 0.979,
+     "groups": 32
+    }
+   },
+   "tb2": {
+    "Terminus2__Claude-Opus-4.6": {
+     "auroc": 0.4486301369863014,
+     "p": 0.406,
+     "groups": 30
+    },
+    "Terminus2__DeepSeek-V3.2": {
+     "auroc": 0.7083333333333334,
+     "p": 0.002,
+     "groups": 33
+    },
+    "Terminus2__GLM-4.7": {
+     "auroc": 0.6241379310344828,
+     "p": 0.048,
+     "groups": 30
+    },
+    "Terminus2__GLM-5": {
+     "auroc": 0.6366906474820144,
+     "p": 0.035,
+     "groups": 31
+    },
+    "Terminus2__GPT-5.3-Codex": {
+     "auroc": 0.4243421052631579,
+     "p": 0.247,
+     "groups": 32
+    },
+    "Terminus2__Kimi-k2.5": {
+     "auroc": 0.5683229813664596,
+     "p": 0.225,
+     "groups": 34
+    },
+    "Terminus2__Minimax-m2.5": {
+     "auroc": 0.47101449275362317,
+     "p": 0.641,
+     "groups": 28
+    },
+    "terminus-2__AfterQuery-GPT-OSS-20B": {
+     "auroc": 0.6157024793388429,
+     "p": 0.115,
+     "groups": 25
+    }
+   },
+   "tb2h": {
+    "ClaudeCode__GLM-4.7": {
+     "auroc": 0.5887096774193549,
+     "p": 0.158,
+     "groups": 27
+    },
+    "Gemini_CLI__Gemini-3.1-Pro-Preview": {
+     "auroc": 0.538961038961039,
+     "p": 0.578,
+     "groups": 35
+    },
+    "Judy__Claude-Opus-4.6": {
+     "auroc": 0.2533783783783784,
+     "p": 0.0,
+     "groups": 32
+    },
+    "Judy__Gemini-3.1-Pro-Preview": {
+     "auroc": 0.5880281690140845,
+     "p": 0.155,
+     "groups": 29
+    },
+    "Meta-Harness__Claude-Opus-4.6": {
+     "auroc": 0.48360655737704916,
+     "p": 0.811,
+     "groups": 25
+    },
+    "Terminus-KIRA__Claude-Opus-4.6": {
+     "auroc": 0.5130434782608696,
+     "p": 0.885,
+     "groups": 24
+    },
+    "Terminus-KIRA__Gemini-3.1-Pro-Preview": {
+     "auroc": 0.6213235294117647,
+     "p": 0.073,
+     "groups": 28
+    },
+    "WozCode__Claude-Opus-4.6": {
+     "auroc": 0.5083333333333333,
+     "p": 0.942,
+     "groups": 24
+    }
+   },
+   "oh": {
+    "openhands/qwen3-coder-480b-a35b": {
+     "auroc": 0.5566010649404887,
+     "p": 0.0,
+     "groups": 1736
+    }
+   }
+  },
+  "pooled": {
+   "auroc": 0.5395392342259908,
+   "ci95": [
+    0.5268502872515298,
+    0.5518881172500232
+   ],
+   "clusters": 2212,
+   "pairs": 49179
+  },
+  "per_agent_summary": {
+   "agents": 62,
+   "p_below_05": 10,
+   "above_half_p05": 5,
+   "below_half_p05": 5,
+   "auroc_range": [
+    0.2533783783783784,
+    0.7083333333333334
+   ],
+   "auroc_median": 0.4739583333333333
+  }
+ }
+}
