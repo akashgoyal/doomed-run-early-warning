@@ -1,0 +1,18 @@
+{"id": "J003", "p_fail": 68, "reason": "Cannot reproduce on modern pandas, repeatedly rewriting repro scripts without locating a fix target."}
+{"id": "J029", "p_fail": 50, "reason": "Found schema and generator code but no edit yet; fix may require regenerating schema to match tests."}
+{"id": "J058", "p_fail": 65, "reason": "Patch just inserts an empty __main__ module as fallback; own entry-point test failed to resolve main attributes."}
+{"id": "J088", "p_fail": 45, "reason": "Located template filters and managers but has not yet identified the datetime type mismatch or edited anything."}
+{"id": "J104", "p_fail": 30, "reason": "Reproduced bug, implemented token-boundary matcher, verified repro and existing tests pass."}
+{"id": "J117", "p_fail": 25, "reason": "Simple targeted fix normalizing ARN via get_key_id in update_alias, repro passes and related tests run."}
+{"id": "J147", "p_fail": 65, "reason": "Still exploring coverage generator and checks without isolating the binary-format negative-generation issue."}
+{"id": "J155", "p_fail": 75, "reason": "Underspecified interface for a new feature; hidden tests likely expect a specific API the agent must guess."}
+{"id": "J181", "p_fail": 55, "reason": "Reproduced parse error but grep flailing and no clear path to TVF named-arg parsing yet."}
+{"id": "J214", "p_fail": 35, "reason": "Same correct ARN normalization fix applied and repro passes, though own follow-up update test fails."}
+{"id": "J253", "p_fail": 45, "reason": "Understood symlink vulnerability and code locations, no edit yet; tests may check specific behavior."}
+{"id": "J292", "p_fail": 75, "reason": "Open-ended enhancement needing new typed expression classes whose names/args hidden tests will expect."}
+{"id": "J349", "p_fail": 80, "reason": "Large multi-part feature request with tool-call errors; hard to match hidden tests fully."}
+{"id": "J385", "p_fail": 60, "reason": "Deep investigation of transparency heuristics without a clear hypothesis or edit yet."}
+{"id": "J397", "p_fail": 45, "reason": "Reproduced and understood cond issue well, but correct choice of cond replacement and test expectations are uncertain."}
+{"id": "J404", "p_fail": 55, "reason": "Reproduced error and browsing parser/generator but no fix identified yet for ignore nulls inside function args."}
+{"id": "J423", "p_fail": 65, "reason": "Multi-parser streaming fix across several files; only reading code so far, broad scope."}
+{"id": "J428", "p_fail": 40, "reason": "Reproduced and pinpointed the ambiguous index/column cause in groupby aggregation."}

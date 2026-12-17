@@ -1,0 +1,16 @@
+{"id": "J020", "p_fail": 62, "reason": "New-module feature implementation with many parameter-naming choices that hidden tests may pin; still only starting to write the file."}
+{"id": "J050", "p_fail": 45, "reason": "Found _get_cli_args, which loads options from the cwd project; the fix is fairly contained but not yet attempted."}
+{"id": "J080", "p_fail": 45, "reason": "Skeleton task; agent found bound_ir and compilation types; low semantic risk, but exact types and hooks are unspecified."}
+{"id": "J108", "p_fail": 50, "reason": "Reproduced the warning and traced it to the generator, but the right fix (dialect or logging suppression) is still unclear."}
+{"id": "J139", "p_fail": 55, "reason": "Reproduced the batching bug; the proper fix may need changes in the splitter or truncation, and test expectations are uncertain."}
+{"id": "J170", "p_fail": 60, "reason": "Located get_default special case, but Click flag-default semantics are subtle with many parametrized hidden tests."}
+{"id": "J204", "p_fail": 35, "reason": "Implemented the PEP 610 check, verified on the issue example, and existing tests, ruff and mypy pass."}
+{"id": "J218", "p_fail": 62, "reason": "Subtle area/coordinate alignment bug; reproduced only on synthetic data and the root cause is not yet found."}
+{"id": "J240", "p_fail": 52, "reason": "Quickly wrote the annotated markers plus an extra context_validate; Pydantic integration details may not match hidden tests."}
+{"id": "J242", "p_fail": 62, "reason": "The external hermes_cli dependency is missing; agent is still searching the large config code without a clear fix location."}
+{"id": "J280", "p_fail": 50, "reason": "Simple well-specified function, but the agent is flailing with many failed tool calls and no progress."}
+{"id": "J303", "p_fail": 58, "reason": "Still reading code after 20 steps; the fix has several valid options that hidden tests may not accept."}
+{"id": "J335", "p_fail": 62, "reason": "Guarding on host.connected may not help since host is still marked connected when disconnect runs after reboot."}
+{"id": "J380", "p_fail": 55, "reason": "Understands cooldown code but must thread top-level requirement info; the test interface is unknown."}
+{"id": "J419", "p_fail": 55, "reason": "Reproduced the bug well in the runner, but the fix in asyncio test-runner internals is delicate."}
+{"id": "J422", "p_fail": 50, "reason": "Reproduced the bug and designed token matching; hidden tests may expect different matching semantics."}

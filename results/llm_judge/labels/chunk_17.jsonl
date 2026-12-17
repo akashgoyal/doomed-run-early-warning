@@ -1,0 +1,18 @@
+{"id": "J017", "p_fail": 45, "reason": "Located code and reproduced; fix needs problem-aware reset to universe 0, moderate subtlety."}
+{"id": "J046", "p_fail": 60, "reason": "Reproduced and exploring, but new TVF parsing plus exact round-trip in sqlglot is easy to get subtly wrong."}
+{"id": "J075", "p_fail": 82, "reason": "Open-ended multi-shape Cypher lowering change in a huge compiler; acceptance criteria vague."}
+{"id": "J091", "p_fail": 35, "reason": "Simple opt-in flag, edits on target, though hidden tests may expect specific arg placement."}
+{"id": "J105", "p_fail": 25, "reason": "Function implemented per interface and own tests pass."}
+{"id": "J121", "p_fail": 45, "reason": "Reproduced and narrowing to symbolic path with return_attention_scores; root cause not yet found."}
+{"id": "J135", "p_fail": 75, "reason": "Design-heavy feature with no edits yet; hidden tests likely expect specific API/output."}
+{"id": "J167", "p_fail": 30, "reason": "Correct small fix converting ARN to key id; repro passes, just needs debug cleanup."}
+{"id": "J201", "p_fail": 45, "reason": "Reproduced and has sensible boundary-match approach, but exact expected matching semantics uncertain."}
+{"id": "J216", "p_fail": 62, "reason": "New pydantic annotated marker module required; integration details easy to miss."}
+{"id": "J226", "p_fail": 82, "reason": "Hard numerical optimization feature with unknown expected API; agent still experimenting."}
+{"id": "J236", "p_fail": 62, "reason": "Cleanup-on-interrupt for temp clones is tricky to test and match expected behavior."}
+{"id": "J273", "p_fail": 60, "reason": "Batching tweak may not address oversized single texts; expected fix unclear."}
+{"id": "J326", "p_fail": 20, "reason": "Simple, well-localized fix for unknown HTTP status phrase."}
+{"id": "J358", "p_fail": 60, "reason": "New wrapper module from scratch with many aliases; hidden tests depend on exact parameter naming."}
+{"id": "J375", "p_fail": 60, "reason": "Deep graph-decomposition work-wire logic; still investigating at step 20."}
+{"id": "J414", "p_fail": 75, "reason": "Vague feature request; agent reverted its first attempt; hidden tests likely check specific message."}
+{"id": "J438", "p_fail": 82, "reason": "Same open-ended multi-source Cypher lowering task; complex and vaguely specified."}

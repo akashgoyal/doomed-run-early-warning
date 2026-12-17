@@ -1,0 +1,19 @@
+{"id": "J005", "p_fail": 40, "reason": "Located the code quickly and added an opt-in --fix flag that adds -fix; a small, on-target change, though test expectations about argument order are uncertain."}
+{"id": "J031", "p_fail": 55, "reason": "Reproduced the bug but has several broken tool calls and is still searching for where output specs are computed, with no fix yet."}
+{"id": "J060", "p_fail": 80, "reason": "Open-ended multi-shape Cypher lowering feature in a very large codebase; still exploring after 20 steps."}
+{"id": "J092", "p_fail": 70, "reason": "Quick fix ignores the interface's reset-to-universe-0 semantics and broke an existing test, which the agent excluded instead of fixing."}
+{"id": "J119", "p_fail": 80, "reason": "Hard numerical optimization feature with an unspecified API name; the agent is prototyping scripts and has not touched the package."}
+{"id": "J152", "p_fail": 60, "reason": "New wrapper module that hidden tests will check against exact parameter aliases; still studying templates."}
+{"id": "J183", "p_fail": 65, "reason": "New annotated module needed; repeated failed attempts at subclassing BeforeValidator show the design is still unsettled."}
+{"id": "J192", "p_fail": 65, "reason": "First edit removed the input-boundary check, which caused a graph-disconnected error; still diagnosing."}
+{"id": "J217", "p_fail": 55, "reason": "Explored managers and templates but has not found the cause (likely a datetime type mismatch); no reproduction against Postgres."}
+{"id": "J233", "p_fail": 35, "reason": "Simple additive wrappers with a clear interface; the agent has studied the existing generated methods and tests carefully."}
+{"id": "J256", "p_fail": 55, "reason": "Understands the cooldown path and the == specifiers, but threading top-level status into the resolver is not trivial; no edit yet."}
+{"id": "J277", "p_fail": 55, "reason": "Reproduced the bug and studied make_prop_pointer, but no edit yet; the interface's reset-to-default nuance is a risk."}
+{"id": "J295", "p_fail": 50, "reason": "Reproduced the config rejection and found the relevant branches; a moderate multi-place change is still ahead."}
+{"id": "J310", "p_fail": 25, "reason": "Reproduced the bug, fixed it by resolving the key id, and the KMS test suite passes."}
+{"id": "J343", "p_fail": 50, "reason": "Reproduced the starvation; the round-robin spec with rotation after slot removal is detailed and easy to get subtly wrong."}
+{"id": "J352", "p_fail": 35, "reason": "Straightforward wrappers; the agent studied the code thoroughly and wrote a targeted test first."}
+{"id": "J400", "p_fail": 75, "reason": "Vague enhancement where hidden tests likely expect specific new expression classes and arg names; still exploring."}
+{"id": "J444", "p_fail": 60, "reason": "Ad hoc hasattr check on Number only; hidden tests may expect other bases (Mapping, IP) or a different mechanism."}
+{"id": "J449", "p_fail": 70, "reason": "Unspecified interface for declaring a protocol's leaf type; the agent is guessing at an API that hidden tests will check."}

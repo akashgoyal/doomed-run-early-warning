@@ -1,0 +1,19 @@
+{"id": "J004", "p_fail": 70, "reason": "Spent most steps fighting config/API errors without reproducing the bug or locating the cause."}
+{"id": "J030", "p_fail": 65, "reason": "Complex regression in dagster partition context; still exploring history without repro or clear root cause."}
+{"id": "J059", "p_fail": 65, "reason": "Multi-parser streaming fix started with large unverified edit; failed second edit; broad scope."}
+{"id": "J089", "p_fail": 60, "reason": "Feature request with open API design; agent invents resize/on_resize API that hidden tests may not match."}
+{"id": "J118", "p_fail": 40, "reason": "Identified regex bug truncating ':colname::' param, which looks like the real root cause."}
+{"id": "J151", "p_fail": 25, "reason": "Well-specified refactor implemented early, verified behavior and existing tests pass."}
+{"id": "J178", "p_fail": 45, "reason": "Reproduced both errors and located code; reset-to-universe-0 semantics need care."}
+{"id": "J182", "p_fail": 35, "reason": "Implemented PEP 610 URL check, validated with real installs; tests mostly pass."}
+{"id": "J210", "p_fail": 45, "reason": "Quick exact-match fix worked on repro but was reverted; filename/keyword substring paths may also need fixing."}
+{"id": "J215", "p_fail": 65, "reason": "Subtle asyncio KeyboardInterrupt handling; agent has tool errors and no repro or fix direction yet."}
+{"id": "J241", "p_fail": 75, "reason": "Large open-ended Cypher lowering feature across multiple shapes; agent only reproducing rejections."}
+{"id": "J254", "p_fail": 40, "reason": "Reproduced IndexError and found drop_idx_ info needed for fix; straightforward path."}
+{"id": "J275", "p_fail": 30, "reason": "Simple new function implemented with tests passing; possible seed-output mismatch risk."}
+{"id": "J293", "p_fail": 30, "reason": "Schema deps changed to string-or-array cleanly; small targeted fix."}
+{"id": "J307", "p_fail": 50, "reason": "Reproduced parse error and found ML.FORECAST parser, but no fix yet; parser/generator work needed."}
+{"id": "J346", "p_fail": 75, "reason": "Open-ended CLI feature; agent pulling in third-party click-option-group, unlikely to match hidden tests."}
+{"id": "J351", "p_fail": 50, "reason": "Round-robin implemented but repro now returns None from pop; rotation-after-removal semantics subtle."}
+{"id": "J353", "p_fail": 30, "reason": "Reproduced and patched update_alias to resolve ARN; repro passes; simple fix."}
+{"id": "J398", "p_fail": 60, "reason": "Agent can't locate where options table is loaded after many greps; no repro."}

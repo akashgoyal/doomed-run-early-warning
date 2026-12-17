@@ -1,0 +1,17 @@
+{"id": "J024", "p_fail": 35, "reason": "Located load_cdi_config, reproduced bug, and is applying a straightforward merge fix."}
+{"id": "J054", "p_fail": 82, "reason": "Hard open-ended optimization feature; prototype gives wildly wrong values and API naming is unconstrained."}
+{"id": "J084", "p_fail": 55, "reason": "Understood the property/AttributeError interplay but edit tool failures and the fix semantics are subtle."}
+{"id": "J113", "p_fail": 65, "reason": "Still exploring after 20 steps without reproduction; transparency handling in PSD composite is subtle."}
+{"id": "J143", "p_fail": 45, "reason": "Reproduced and designing token-boundary matching, but hidden tests may expect specific matching semantics."}
+{"id": "J174", "p_fail": 32, "reason": "Implemented the proposed raw_decode fallback at all three sites and its reproduction tests pass."}
+{"id": "J206", "p_fail": 50, "reason": "Diagnosed graph traversal precisely but has not yet edited; fix in map_graph has ripple risk."}
+{"id": "J209", "p_fail": 55, "reason": "Reproduced and located parser/generator code, but parse and generation both need correct changes."}
+{"id": "J249", "p_fail": 55, "reason": "Reasonable approach but repeated edit-tool failures; hidden tests may expect specific file-loading behavior."}
+{"id": "J257", "p_fail": 72, "reason": "Large feature with unspecified API (file naming parameter); still only reading code."}
+{"id": "J286", "p_fail": 75, "reason": "Failed to reproduce the regression and is digging through a large refactor commit."}
+{"id": "J288", "p_fail": 50, "reason": "Implemented grdmask quickly following existing patterns, but id_start output looks off and tests may need exact API."}
+{"id": "J301", "p_fail": 45, "reason": "Located the failing disconnect path and simulated it; fix is fairly simple but exact expected approach unclear."}
+{"id": "J342", "p_fail": 82, "reason": "Broad multi-part feature request across shell and Python; agent still only reading files."}
+{"id": "J389", "p_fail": 65, "reason": "New API feature with unknown expected function name/location; agent still exploring."}
+{"id": "J421", "p_fail": 62, "reason": "Competent implementation with passing own tests, but chose a variant parameter API that hidden tests may not match."}
+{"id": "J446", "p_fail": 15, "reason": "Simple fix, reproduced, edge cases covered and full dynamodb test file passes."}

@@ -1,0 +1,18 @@
+{"id": "J010", "p_fail": 45, "reason": "Reproduced and located __new__, but planned fix (None defaults) is hacky and edit tooling is fumbling."}
+{"id": "J038", "p_fail": 65, "reason": "Subtle lon-convention/area alignment bug; agent is rewriting the whole area_selection file without a reproduction."}
+{"id": "J065", "p_fail": 45, "reason": "Located translator and reproduced the leak with a unit script; fix is reasonably localized."}
+{"id": "J097", "p_fail": 65, "reason": "Design-level feature needing top-level req propagation; still exploring with no clear plan, hidden tests likely API-specific."}
+{"id": "J125", "p_fail": 50, "reason": "Implemented PEP 610 origin matching but URL matching details uncertain and only lightly tested."}
+{"id": "J159", "p_fail": 70, "reason": "Adding inline reference support requires manifest-level changes; agent lacks kerchunk and is circling base64 experiments."}
+{"id": "J177", "p_fail": 40, "reason": "Implemented origin check and verified against real VCS, archive and dir installs with correct results."}
+{"id": "J193", "p_fail": 65, "reason": "Multi-parser streaming fix with broad scope; agent still reading files with tool-call extraction glitches."}
+{"id": "J227", "p_fail": 60, "reason": "Reproduced leftover dir on SIGTERM, but fix (signal/atexit handling) is design-dependent for hidden tests."}
+{"id": "J263", "p_fail": 75, "reason": "Open-ended CLI help grouping feature; agent invented its own options module, hidden tests likely expect specific API/output."}
+{"id": "J311", "p_fail": 60, "reason": "Understood router and found token IDs, but migration has many specifics (implicit thinking, TokenMap fields) tests may check."}
+{"id": "J356", "p_fail": 70, "reason": "Complex astropy compressed HDU update-mode bug; agent still tracing code without reproduction."}
+{"id": "J360", "p_fail": 30, "reason": "Simple fix applied, reproduction and existing tests pass; minor risk hidden tests expect custom period handling."}
+{"id": "J364", "p_fail": 65, "reason": "Semantics of flag default changes are contested; reproduced but fix must match maintainers' chosen behavior."}
+{"id": "J406", "p_fail": 75, "reason": "Hard optimization-based feature with unspecified API; agent still surveying solvers."}
+{"id": "J427", "p_fail": 55, "reason": "Identified ISA factor addition as cause and reproduced filtering anomaly, but exact fix behavior is uncertain."}
+{"id": "J430", "p_fail": 50, "reason": "Detailed spec, agent rewrote whole file after a failed tool call; many deprecation semantics to get right."}
+{"id": "J437", "p_fail": 55, "reason": "New module wrapper following existing patterns; feasible but hidden tests may check exact parameter aliases."}

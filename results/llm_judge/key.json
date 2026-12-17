@@ -1,0 +1,4506 @@
+{
+ "seed": 41,
+ "k": 20,
+ "items": [
+  {
+   "trajectory_id": "bb9baec8-e341-4dff-b4e3-9f4be6f0a6d2",
+   "role": "pair",
+   "pair": 98,
+   "failed": 0,
+   "agent_config_id": "swelike-py/minimax-m3-tools-2026",
+   "instance_id": "pandas-dev__pandas-64796",
+   "id": "J000",
+   "chunk": 0
+  },
+  {
+   "trajectory_id": "1c56cc90-9f89-4643-b6d5-3df66654377f",
+   "role": "pair",
+   "pair": 84,
+   "failed": 1,
+   "agent_config_id": "swelike-py/glm-51-tools-no-demo",
+   "instance_id": "con__nwb2bids-347_interface",
+   "id": "J001",
+   "chunk": 1
+  },
+  {
+   "trajectory_id": "ab4329ae-9a82-42cb-9825-3a09276d442f",
+   "role": "uniform",
+   "pair": null,
+   "failed": 1,
+   "agent_config_id": "swelike-py/deepseek-v4-pro-tools-no-demo",
+   "instance_id": "sigma67__ytmusicapi-909_interface",
+   "id": "J002",
+   "chunk": 2
+  },
+  {
+   "trajectory_id": "bd156823-f5c1-4d7a-8480-46c56f74a383",
+   "role": "uniform",
+   "pair": null,
+   "failed": 1,
+   "agent_config_id": "swelike-py/gemma-4-31B",
+   "instance_id": "pandas-dev__pandas-64796",
+   "id": "J003",
+   "chunk": 3
+  },
+  {
+   "trajectory_id": "987b8abb-d1d7-4c0f-b470-5a139a948533",
+   "role": "pair",
+   "pair": 131,
+   "failed": 1,
+   "agent_config_id": "swelike-py/deepseek-v4-pro-tools-no-demo",
+   "instance_id": "sqlfluff__sqlfluff-7615",
+   "id": "J004",
+   "chunk": 4
+  },
+  {
+   "trajectory_id": "816a6c5c-b0e0-4a63-8385-39fb0d4b7a3e",
+   "role": "pair",
+   "pair": 63,
+   "failed": 0,
+   "agent_config_id": "swelike-py/glm-52",
+   "instance_id": "cpp-linter__cpp-linter-hooks-206_interface",
+   "id": "J005",
+   "chunk": 5
+  },
+  {
+   "trajectory_id": "a6007fba-9980-4c9d-b4fe-474ba4a43fa7",
+   "role": "pair",
+   "pair": 132,
+   "failed": 0,
+   "agent_config_id": "swelike-py/mimo-v2.5-pro",
+   "instance_id": "tox-dev__tox-3931",
+   "id": "J006",
+   "chunk": 6
+  },
+  {
+   "trajectory_id": "07d2f14e-f7e3-43b8-8836-08c58a2ebb85",
+   "role": "pair",
+   "pair": 92,
+   "failed": 0,
+   "agent_config_id": "swelike-py/qwen35-397b-a17b-tools-no-demo",
+   "instance_id": "keras-team__keras-22316",
+   "id": "J007",
+   "chunk": 7
+  },
+  {
+   "trajectory_id": "7df84974-5da7-4e5e-a077-ddd472fe2de3",
+   "role": "uniform",
+   "pair": null,
+   "failed": 0,
+   "agent_config_id": "swelike-py/claude-opus-4-8-tools-2026",
+   "instance_id": "tox-dev__tox-3846",
+   "id": "J008",
+   "chunk": 8
+  },
+  {
+   "trajectory_id": "63a26c25-31ae-4676-9771-4d8f14c6aef7",
+   "role": "pair",
+   "pair": 117,
+   "failed": 1,
+   "agent_config_id": "swelike-py/ds-v4-pro-or",
+   "instance_id": "pandas-dev__pandas-64797",
+   "id": "J009",
+   "chunk": 9
+  },
+  {
+   "trajectory_id": "8905a6ee-5a79-4d1e-a296-40e0d0de4e23",
+   "role": "pair",
+   "pair": 137,
+   "failed": 1,
+   "agent_config_id": "swelike-py/gemma-4-31B",
+   "instance_id": "apache__iceberg-python-3295",
+   "id": "J010",
+   "chunk": 10
+  },
+  {
+   "trajectory_id": "bb8723b6-aa4c-4ea7-879c-74eeef3ca915",
+   "role": "pair",
+   "pair": 100,
+   "failed": 0,
+   "agent_config_id": "swelike-py/minimax-m3-tools-2026",
+   "instance_id": "pyinfra-dev__pyinfra-1665",
+   "id": "J011",
+   "chunk": 11
+  },
+  {
+   "trajectory_id": "ce85f12a-4f09-4ba6-bd20-b4d79e069fba",
+   "role": "pair",
+   "pair": 135,
+   "failed": 1,
+   "agent_config_id": "swelike-py/glm-47-tools-no-demo",
+   "instance_id": "pyinfra-dev__pyinfra-1665",
+   "id": "J012",
+   "chunk": 12
+  },
+  {
+   "trajectory_id": "0af64233-2a0d-4b10-b038-fbae6ed7036d",
+   "role": "pair",
+   "pair": 40,
+   "failed": 0,
+   "agent_config_id": "swelike-py/claude-opus-4-8-xhigh-tools-2026",
+   "instance_id": "alibaba__opensandbox-816",
+   "id": "J013",
+   "chunk": 13
+  },
+  {
+   "trajectory_id": "d331cae9-71dc-444a-acbb-4dab143b16b1",
+   "role": "uniform",
+   "pair": null,
+   "failed": 1,
+   "agent_config_id": "swelike-py/gemma-4-31B",
+   "instance_id": "ultraplot__ultraplot-696",
+   "id": "J014",
+   "chunk": 14
+  },
+  {
+   "trajectory_id": "56b21f42-8682-46f9-8993-a4ab98dcdb56",
+   "role": "pair",
+   "pair": 6,
+   "failed": 1,
+   "agent_config_id": "swelike-py/mimo-v2.5-pro",
+   "instance_id": "zauberzeug__nicegui-5858",
+   "id": "J015",
+   "chunk": 15
+  },
+  {
+   "trajectory_id": "fb7a3e70-ac37-460d-917e-09b25a89fb55",
+   "role": "uniform",
+   "pair": null,
+   "failed": 0,
+   "agent_config_id": "swelike-py/minimax-m3-tools-2026",
+   "instance_id": "zarr-developers__virtualizarr-979",
+   "id": "J016",
+   "chunk": 16
+  },
+  {
+   "trajectory_id": "4a53103c-e2fe-435d-ab92-fd09b070555a",
+   "role": "pair",
+   "pair": 45,
+   "failed": 0,
+   "agent_config_id": "swelike-py/claude-sonnet-4-6-tools-2026",
+   "instance_id": "idaholab__montepy-933_interface",
+   "id": "J017",
+   "chunk": 17
+  },
+  {
+   "trajectory_id": "0439ca91-9223-4372-8141-46527753e99a",
+   "role": "pair",
+   "pair": 4,
+   "failed": 1,
+   "agent_config_id": "swelike-py/glm-47-tools-no-demo",
+   "instance_id": "scrapy__scrapy-7351_interface",
+   "id": "J018",
+   "chunk": 18
+  },
+  {
+   "trajectory_id": "39126879-86f8-4030-8845-b60369eca98e",
+   "role": "pair",
+   "pair": 18,
+   "failed": 0,
+   "agent_config_id": "swelike-py/qwen35-397b-a17b-tools-no-demo",
+   "instance_id": "pyinfra-dev__pyinfra-1630",
+   "id": "J019",
+   "chunk": 19
+  },
+  {
+   "trajectory_id": "81ab9345-d848-4925-b7b0-5e3004f95f71",
+   "role": "pair",
+   "pair": 50,
+   "failed": 0,
+   "agent_config_id": "swelike-py/claude-opus-5-high-tools-2026",
+   "instance_id": "genericmappingtools__pygmt-4463",
+   "id": "J020",
+   "chunk": 20
+  },
+  {
+   "trajectory_id": "eade92a0-c005-4168-b28c-e70071c0e5fb",
+   "role": "pair",
+   "pair": 105,
+   "failed": 1,
+   "agent_config_id": "swelike-py/minimax-m3-tools-2026",
+   "instance_id": "graphistry__pygraphistry-1107_interface",
+   "id": "J021",
+   "chunk": 21
+  },
+  {
+   "trajectory_id": "1d11347a-8221-4ad7-b4e9-8df3e38f4097",
+   "role": "uniform",
+   "pair": null,
+   "failed": 1,
+   "agent_config_id": "swelike-py/qwen35-397b-a17b-tools-no-demo",
+   "instance_id": "kubeflow__pipelines-13112",
+   "id": "J022",
+   "chunk": 22
+  },
+  {
+   "trajectory_id": "db6d1a8b-fc78-419f-b017-9d68e247b72c",
+   "role": "pair",
+   "pair": 13,
+   "failed": 0,
+   "agent_config_id": "swelike-py/kimi-k26-tools-no-demo",
+   "instance_id": "getmoto__moto-9903",
+   "id": "J023",
+   "chunk": 23
+  },
+  {
+   "trajectory_id": "3d61ed84-51b2-4ce1-81df-1c01592b683e",
+   "role": "pair",
+   "pair": 87,
+   "failed": 1,
+   "agent_config_id": "swelike-py/qwen-36-27b",
+   "instance_id": "containers__ramalama-2487",
+   "id": "J024",
+   "chunk": 24
+  },
+  {
+   "trajectory_id": "997cf58a-66dd-4a97-8253-2d8bb8eb1fc4",
+   "role": "uniform",
+   "pair": null,
+   "failed": 0,
+   "agent_config_id": "swelike-py/claude-opus-4-6-tools-2026",
+   "instance_id": "agronholm__anyio-1121",
+   "id": "J025",
+   "chunk": 0
+  },
+  {
+   "trajectory_id": "7df60500-05a5-410c-909d-fa69d10641f6",
+   "role": "pair",
+   "pair": 87,
+   "failed": 0,
+   "agent_config_id": "swelike-py/qwen-36-27b",
+   "instance_id": "containers__ramalama-2487",
+   "id": "J026",
+   "chunk": 11
+  },
+  {
+   "trajectory_id": "c937b7d0-8672-4231-b524-a4fee9294a61",
+   "role": "uniform",
+   "pair": null,
+   "failed": 1,
+   "agent_config_id": "swelike-py/claude-opus-5-high-tools-2026",
+   "instance_id": "koxudaxi__datamodel-code-generator-3046",
+   "id": "J027",
+   "chunk": 1
+  },
+  {
+   "trajectory_id": "b1f8986b-03be-46f4-9d26-55c3434aae39",
+   "role": "pair",
+   "pair": 76,
+   "failed": 0,
+   "agent_config_id": "swelike-py/glm-47-tools-no-demo",
+   "instance_id": "ultraplot__ultraplot-696",
+   "id": "J028",
+   "chunk": 2
+  },
+  {
+   "trajectory_id": "0c90a4d8-1b0e-4694-b18c-8a381a6e8e8f",
+   "role": "pair",
+   "pair": 122,
+   "failed": 0,
+   "agent_config_id": "swelike-py/glm-52",
+   "instance_id": "tox-dev__tox-3931",
+   "id": "J029",
+   "chunk": 3
+  },
+  {
+   "trajectory_id": "3ff46e40-acba-4273-a7f8-81e46c37eb4a",
+   "role": "pair",
+   "pair": 120,
+   "failed": 0,
+   "agent_config_id": "swelike-py/glm-47-tools-no-demo",
+   "instance_id": "dagster-io__dagster-33605",
+   "id": "J030",
+   "chunk": 4
+  },
+  {
+   "trajectory_id": "a163ae28-43cc-431f-a50c-bbe954060129",
+   "role": "pair",
+   "pair": 78,
+   "failed": 0,
+   "agent_config_id": "swelike-py/qwen-36-moe-35b",
+   "instance_id": "keras-team__keras-22642",
+   "id": "J031",
+   "chunk": 5
+  },
+  {
+   "trajectory_id": "93dadc20-0b43-4178-9bd1-2cf8f6857c2a",
+   "role": "pair",
+   "pair": 92,
+   "failed": 1,
+   "agent_config_id": "swelike-py/qwen35-397b-a17b-tools-no-demo",
+   "instance_id": "keras-team__keras-22316",
+   "id": "J032",
+   "chunk": 19
+  },
+  {
+   "trajectory_id": "22ed5c71-be22-4604-ab48-b5407bc7053d",
+   "role": "pair",
+   "pair": 23,
+   "failed": 0,
+   "agent_config_id": "swelike-py/minimax-m3-tools-2026",
+   "instance_id": "python-wheel-build__fromager-1124",
+   "id": "J033",
+   "chunk": 6
+  },
+  {
+   "trajectory_id": "8b707bfe-0d30-44b7-8319-3571db678d87",
+   "role": "pair",
+   "pair": 144,
+   "failed": 0,
+   "agent_config_id": "swelike-py/gpt-55-2026-04-23-xhigh-tools-2026",
+   "instance_id": "cpp-linter__cpp-linter-hooks-206_interface",
+   "id": "J034",
+   "chunk": 7
+  },
+  {
+   "trajectory_id": "229ee907-ba08-4db7-a639-ba695117cb14",
+   "role": "pair",
+   "pair": 120,
+   "failed": 1,
+   "agent_config_id": "swelike-py/glm-47-tools-no-demo",
+   "instance_id": "dagster-io__dagster-33605",
+   "id": "J035",
+   "chunk": 16
+  },
+  {
+   "trajectory_id": "95a3dd46-e290-4c04-ab91-4bea6911f24c",
+   "role": "uniform",
+   "pair": null,
+   "failed": 1,
+   "agent_config_id": "swelike-py/qwen-36-moe-35b",
+   "instance_id": "marshmallow-code__marshmallow-2925_interface",
+   "id": "J036",
+   "chunk": 8
+  },
+  {
+   "trajectory_id": "3c208ac2-e592-4853-be2c-12d75471153d",
+   "role": "pair",
+   "pair": 51,
+   "failed": 1,
+   "agent_config_id": "swelike-py/deepseek-v32-tools-no-demo",
+   "instance_id": "line__line-bot-sdk-python-981_interface",
+   "id": "J037",
+   "chunk": 9
+  },
+  {
+   "trajectory_id": "4ec7d6ed-c071-4035-8d6a-4b5704307c10",
+   "role": "uniform",
+   "pair": null,
+   "failed": 0,
+   "agent_config_id": "swelike-py/claude-sonnet-4-6-tools-2026",
+   "instance_id": "destine-climate-dt__aqua-2768",
+   "id": "J038",
+   "chunk": 10
+  },
+  {
+   "trajectory_id": "bd5b55dd-7e16-4741-b972-aebdb8de1731",
+   "role": "pair",
+   "pair": 25,
+   "failed": 1,
+   "agent_config_id": "swelike-py/deepseek-v4-flash",
+   "instance_id": "mempalace__mempalace-1004",
+   "id": "J039",
+   "chunk": 11
+  },
+  {
+   "trajectory_id": "6b8861c9-b729-4a0b-8c63-d9658e6510d0",
+   "role": "uniform",
+   "pair": null,
+   "failed": 1,
+   "agent_config_id": "swelike-py/gpt-55-2026-04-23-xhigh-tools-2026",
+   "instance_id": "pyinfra-dev__pyinfra-1630",
+   "id": "J040",
+   "chunk": 12
+  },
+  {
+   "trajectory_id": "bee7074b-0514-4fcd-9389-6236a0f7e4cc",
+   "role": "uniform",
+   "pair": null,
+   "failed": 1,
+   "agent_config_id": "swelike-py/minimax-m3-tools-2026",
+   "instance_id": "alibaba__opensandbox-816",
+   "id": "J041",
+   "chunk": 13
+  },
+  {
+   "trajectory_id": "283a9ff1-0367-4550-91d1-8b8d13e4d7ca",
+   "role": "uniform",
+   "pair": null,
+   "failed": 0,
+   "agent_config_id": "swelike-py/claude-sonnet-4-6-tools-2026",
+   "instance_id": "oemof__tespy-921",
+   "id": "J042",
+   "chunk": 14
+  },
+  {
+   "trajectory_id": "46ea7bfc-44c0-4865-9b75-5663ebbb4583",
+   "role": "pair",
+   "pair": 125,
+   "failed": 1,
+   "agent_config_id": "swelike-py/glm-51-tools-no-demo",
+   "instance_id": "hiero-ledger__hiero-sdk-python-1914_interface",
+   "id": "J043",
+   "chunk": 15
+  },
+  {
+   "trajectory_id": "33a24413-096e-44c0-96e2-7d1e49267703",
+   "role": "pair",
+   "pair": 46,
+   "failed": 0,
+   "agent_config_id": "swelike-py/gpt-55-2026-04-23-xhigh-tools-2026",
+   "instance_id": "mempalace__mempalace-1004",
+   "id": "J044",
+   "chunk": 16
+  },
+  {
+   "trajectory_id": "378a1bc8-dac1-4be0-9cac-cee26868b43e",
+   "role": "pair",
+   "pair": 122,
+   "failed": 1,
+   "agent_config_id": "swelike-py/glm-52",
+   "instance_id": "tox-dev__tox-3931",
+   "id": "J045",
+   "chunk": 15
+  },
+  {
+   "trajectory_id": "aed8a0a7-c732-4146-9d07-c9dfff2fba40",
+   "role": "pair",
+   "pair": 11,
+   "failed": 1,
+   "agent_config_id": "swelike-py/minimax-m3-tools-2026",
+   "instance_id": "tobymao__sqlglot-7457",
+   "id": "J046",
+   "chunk": 17
+  },
+  {
+   "trajectory_id": "87efffbf-2290-4eef-b293-630713c79f1b",
+   "role": "pair",
+   "pair": 19,
+   "failed": 1,
+   "agent_config_id": "swelike-py/claude-opus-4-6-tools-2026",
+   "instance_id": "reframe-hpc__reframe-3660_interface",
+   "id": "J047",
+   "chunk": 18
+  },
+  {
+   "trajectory_id": "7ab76e53-7728-4f2b-9716-97b4c5bcef98",
+   "role": "uniform",
+   "pair": null,
+   "failed": 1,
+   "agent_config_id": "swelike-py/qwen-36-moe-35b",
+   "instance_id": "sqlfluff__sqlfluff-7615",
+   "id": "J048",
+   "chunk": 19
+  },
+  {
+   "trajectory_id": "adfe77ba-9769-4eb6-b589-e30368f09c64",
+   "role": "pair",
+   "pair": 76,
+   "failed": 1,
+   "agent_config_id": "swelike-py/glm-47-tools-no-demo",
+   "instance_id": "ultraplot__ultraplot-696",
+   "id": "J049",
+   "chunk": 14
+  },
+  {
+   "trajectory_id": "1f5ce7b3-45bf-4cbb-941d-4bdaa1f4eb7a",
+   "role": "pair",
+   "pair": 47,
+   "failed": 1,
+   "agent_config_id": "swelike-py/mimo-v2.5-pro",
+   "instance_id": "pdm-project__pdm-3759",
+   "id": "J050",
+   "chunk": 20
+  },
+  {
+   "trajectory_id": "fe30754b-f1df-4b90-81f1-b95314339cd8",
+   "role": "pair",
+   "pair": 72,
+   "failed": 0,
+   "agent_config_id": "swelike-py/claude-opus-4-6-tools-2026",
+   "instance_id": "sqlfluff__sqlfluff-7615",
+   "id": "J051",
+   "chunk": 21
+  },
+  {
+   "trajectory_id": "dc410875-1640-4f0c-a20b-7bf4f431a46d",
+   "role": "pair",
+   "pair": 83,
+   "failed": 1,
+   "agent_config_id": "swelike-py/minimax-m3-tools-2026",
+   "instance_id": "schemathesis__schemathesis-3933",
+   "id": "J052",
+   "chunk": 22
+  },
+  {
+   "trajectory_id": "3df9af0c-eda9-47ed-a4b9-a63e5ca18a30",
+   "role": "pair",
+   "pair": 119,
+   "failed": 0,
+   "agent_config_id": "swelike-py/glm-52",
+   "instance_id": "genericmappingtools__pygmt-4463",
+   "id": "J053",
+   "chunk": 23
+  },
+  {
+   "trajectory_id": "dad7881c-afaa-4b4f-9a1c-e508bb27a996",
+   "role": "pair",
+   "pair": 116,
+   "failed": 1,
+   "agent_config_id": "swelike-py/qwen-36-moe-35b",
+   "instance_id": "vprusso__toqito-1538",
+   "id": "J054",
+   "chunk": 24
+  },
+  {
+   "trajectory_id": "6e559fb3-ff3b-43e9-9b7e-b069467cbe2b",
+   "role": "pair",
+   "pair": 34,
+   "failed": 1,
+   "agent_config_id": "swelike-py/kimi-k26-tools-no-demo",
+   "instance_id": "pennylaneai__pennylane-9298",
+   "id": "J055",
+   "chunk": 0
+  },
+  {
+   "trajectory_id": "a9c87511-2e5d-43ec-97ff-1e52f00ea062",
+   "role": "uniform",
+   "pair": null,
+   "failed": 0,
+   "agent_config_id": "swelike-py/deepseek-v4-pro-tools-no-demo",
+   "instance_id": "pandas-dev__pandas-64816",
+   "id": "J056",
+   "chunk": 1
+  },
+  {
+   "trajectory_id": "ac8628f6-234d-4f7c-8f6d-850bf28f8c72",
+   "role": "pair",
+   "pair": 33,
+   "failed": 1,
+   "agent_config_id": "swelike-py/qwen-36-moe-35b",
+   "instance_id": "hkuds__openharness-217",
+   "id": "J057",
+   "chunk": 2
+  },
+  {
+   "trajectory_id": "0e8f67ba-79e8-43a3-910b-78fb669125b6",
+   "role": "uniform",
+   "pair": null,
+   "failed": 1,
+   "agent_config_id": "swelike-py/glm-47-tools-no-demo",
+   "instance_id": "agronholm__anyio-1134",
+   "id": "J058",
+   "chunk": 3
+  },
+  {
+   "trajectory_id": "7bbf87ce-13b8-4f13-a1dc-3e6d1f48cdf9",
+   "role": "pair",
+   "pair": 9,
+   "failed": 1,
+   "agent_config_id": "swelike-py/gemini-3-5-flash-tools",
+   "instance_id": "raullenchai__rapid-mlx-289",
+   "id": "J059",
+   "chunk": 4
+  },
+  {
+   "trajectory_id": "c5922497-75e9-49e1-985b-f9e20eb71ab5",
+   "role": "pair",
+   "pair": 31,
+   "failed": 1,
+   "agent_config_id": "swelike-py/claude-opus-4-8-tools-2026",
+   "instance_id": "graphistry__pygraphistry-1277",
+   "id": "J060",
+   "chunk": 5
+  },
+  {
+   "trajectory_id": "1b3d9fe8-2062-433d-980d-09c85eeed64b",
+   "role": "pair",
+   "pair": 49,
+   "failed": 0,
+   "agent_config_id": "swelike-py/claude-sonnet-4-6-tools-2026",
+   "instance_id": "harumiweb__exstruct-113",
+   "id": "J061",
+   "chunk": 6
+  },
+  {
+   "trajectory_id": "cbf5781c-625b-4a45-bd9e-e9353279e075",
+   "role": "pair",
+   "pair": 15,
+   "failed": 1,
+   "agent_config_id": "swelike-py/qwen-36-moe-35b",
+   "instance_id": "destine-climate-dt__aqua-2768",
+   "id": "J062",
+   "chunk": 7
+  },
+  {
+   "trajectory_id": "7d4c83b1-71b2-47b0-9cff-3523233d8f20",
+   "role": "uniform",
+   "pair": null,
+   "failed": 0,
+   "agent_config_id": "swelike-py/gemini-31-pro-preview-tools",
+   "instance_id": "schemathesis__schemathesis-3778",
+   "id": "J063",
+   "chunk": 8
+  },
+  {
+   "trajectory_id": "1a3dd0af-4325-40d4-9cd2-bb6b378da04e",
+   "role": "uniform",
+   "pair": null,
+   "failed": 1,
+   "agent_config_id": "swelike-py/qwen35-397b-a17b-tools-no-demo",
+   "instance_id": "databricks__dbt-databricks-1428",
+   "id": "J064",
+   "chunk": 9
+  },
+  {
+   "trajectory_id": "e8a8de61-bd56-49cf-aade-99de5f25fb3d",
+   "role": "pair",
+   "pair": 59,
+   "failed": 0,
+   "agent_config_id": "swelike-py/claude-opus-4-6-tools-2026",
+   "instance_id": "youssofal__mtplx-21",
+   "id": "J065",
+   "chunk": 10
+  },
+  {
+   "trajectory_id": "9c9bcb09-30e4-41dc-aed3-0f9be50f3000",
+   "role": "pair",
+   "pair": 110,
+   "failed": 0,
+   "agent_config_id": "swelike-py/qwen-36-27b",
+   "instance_id": "huggingface__huggingface_hub-4056",
+   "id": "J066",
+   "chunk": 11
+  },
+  {
+   "trajectory_id": "98fa9a1a-d752-4a25-a1a5-01f6463a5afe",
+   "role": "pair",
+   "pair": 64,
+   "failed": 0,
+   "agent_config_id": "swelike-py/claude-opus-4-8-tools-2026",
+   "instance_id": "genericmappingtools__pygmt-4463",
+   "id": "J067",
+   "chunk": 12
+  },
+  {
+   "trajectory_id": "e351ee52-6919-4550-bfa4-deb874dedc60",
+   "role": "uniform",
+   "pair": null,
+   "failed": 1,
+   "agent_config_id": "swelike-py/glm-52-fix",
+   "instance_id": "getmoto__moto-9841",
+   "id": "J068",
+   "chunk": 13
+  },
+  {
+   "trajectory_id": "ad45cace-11d2-4100-b26c-7d52fa9f6324",
+   "role": "pair",
+   "pair": 8,
+   "failed": 0,
+   "agent_config_id": "swelike-py/gpt-55-2026-04-23-xhigh-tools-2026",
+   "instance_id": "databricks__dbt-databricks-1428",
+   "id": "J069",
+   "chunk": 14
+  },
+  {
+   "trajectory_id": "a5707dd5-4ba0-4115-9faa-d304534e1003",
+   "role": "pair",
+   "pair": 51,
+   "failed": 0,
+   "agent_config_id": "swelike-py/deepseek-v32-tools-no-demo",
+   "instance_id": "line__line-bot-sdk-python-981_interface",
+   "id": "J070",
+   "chunk": 21
+  },
+  {
+   "trajectory_id": "315b935a-d881-43f0-9f13-e9e74bf4005a",
+   "role": "uniform",
+   "pair": null,
+   "failed": 1,
+   "agent_config_id": "swelike-py/mimo-v2.5-pro",
+   "instance_id": "python-wheel-build__fromager-1124",
+   "id": "J071",
+   "chunk": 15
+  },
+  {
+   "trajectory_id": "2d0ee30d-0df6-446b-98a6-6bb49725ff9f",
+   "role": "pair",
+   "pair": 117,
+   "failed": 0,
+   "agent_config_id": "swelike-py/ds-v4-pro-or",
+   "instance_id": "pandas-dev__pandas-64797",
+   "id": "J072",
+   "chunk": 21
+  },
+  {
+   "trajectory_id": "bf9ecf5f-5cb1-423d-baef-509c806a064c",
+   "role": "pair",
+   "pair": 40,
+   "failed": 1,
+   "agent_config_id": "swelike-py/claude-opus-4-8-xhigh-tools-2026",
+   "instance_id": "alibaba__opensandbox-816",
+   "id": "J073",
+   "chunk": 0
+  },
+  {
+   "trajectory_id": "06854cce-a9fc-47d6-ad18-9b4903468e3c",
+   "role": "uniform",
+   "pair": null,
+   "failed": 1,
+   "agent_config_id": "swelike-py/glm-47-tools-no-demo",
+   "instance_id": "raullenchai__rapid-mlx-341_interface",
+   "id": "J074",
+   "chunk": 16
+  },
+  {
+   "trajectory_id": "02b84cf4-7b70-4a69-b7d5-8ce3546b8a7e",
+   "role": "pair",
+   "pair": 35,
+   "failed": 0,
+   "agent_config_id": "swelike-py/claude-opus-4-7-tools-2026",
+   "instance_id": "graphistry__pygraphistry-1277",
+   "id": "J075",
+   "chunk": 17
+  },
+  {
+   "trajectory_id": "3cab278a-e8e2-4467-bca5-5af80f4e0eb9",
+   "role": "pair",
+   "pair": 15,
+   "failed": 0,
+   "agent_config_id": "swelike-py/qwen-36-moe-35b",
+   "instance_id": "destine-climate-dt__aqua-2768",
+   "id": "J076",
+   "chunk": 19
+  },
+  {
+   "trajectory_id": "660d50fa-2eac-490c-8716-7dffb9991ba9",
+   "role": "uniform",
+   "pair": null,
+   "failed": 1,
+   "agent_config_id": "swelike-py/laguna-m1-tools-no-demo",
+   "instance_id": "astropy__astropy-19438",
+   "id": "J077",
+   "chunk": 18
+  },
+  {
+   "trajectory_id": "bfcc4cce-a663-49e8-b75a-ce8d9ab4e08f",
+   "role": "uniform",
+   "pair": null,
+   "failed": 0,
+   "agent_config_id": "swelike-py/mimo-v2.5-pro",
+   "instance_id": "mempalace__mempalace-1004",
+   "id": "J078",
+   "chunk": 19
+  },
+  {
+   "trajectory_id": "f42203a3-6381-4ffa-b6ff-1a15c28e4776",
+   "role": "pair",
+   "pair": 84,
+   "failed": 0,
+   "agent_config_id": "swelike-py/glm-51-tools-no-demo",
+   "instance_id": "con__nwb2bids-347_interface",
+   "id": "J079",
+   "chunk": 13
+  },
+  {
+   "trajectory_id": "ba2e2a8d-d20b-414e-a4d6-ce24305f2333",
+   "role": "pair",
+   "pair": 5,
+   "failed": 0,
+   "agent_config_id": "swelike-py/kimi-k26-tools-no-demo",
+   "instance_id": "graphistry__pygraphistry-1107_interface",
+   "id": "J080",
+   "chunk": 20
+  },
+  {
+   "trajectory_id": "f7530011-a8ac-48e1-ad71-9ac81a32877e",
+   "role": "uniform",
+   "pair": null,
+   "failed": 0,
+   "agent_config_id": "swelike-py/glm-47-tools-no-demo",
+   "instance_id": "azure-samples__azure-search-openai-demo-3025",
+   "id": "J081",
+   "chunk": 21
+  },
+  {
+   "trajectory_id": "043966ab-4d2a-4ac1-84fb-3015f9a47bf0",
+   "role": "pair",
+   "pair": 95,
+   "failed": 0,
+   "agent_config_id": "swelike-py/deepseek-v4-flash",
+   "instance_id": "scrapy__scrapy-7351_interface",
+   "id": "J082",
+   "chunk": 22
+  },
+  {
+   "trajectory_id": "11f8bf0d-70d0-47c0-aa61-7b740b727582",
+   "role": "uniform",
+   "pair": null,
+   "failed": 1,
+   "agent_config_id": "swelike-py/claude-sonnet-4-6-tools-2026",
+   "instance_id": "alibaba__opensandbox-426",
+   "id": "J083",
+   "chunk": 23
+  },
+  {
+   "trajectory_id": "d2e4b46d-9504-47a7-8ee5-2b6e443a233c",
+   "role": "uniform",
+   "pair": null,
+   "failed": 0,
+   "agent_config_id": "swelike-py/qwen-36-moe-35b",
+   "instance_id": "microsoft__qcodes-8039",
+   "id": "J084",
+   "chunk": 24
+  },
+  {
+   "trajectory_id": "f6cc7005-cc62-462c-b1a4-dcf76669defb",
+   "role": "pair",
+   "pair": 128,
+   "failed": 1,
+   "agent_config_id": "swelike-py/mimo-v2.5-pro",
+   "instance_id": "pandas-dev__pandas-64796",
+   "id": "J085",
+   "chunk": 0
+  },
+  {
+   "trajectory_id": "42769368-8f8d-4413-962d-4226cbe5a17a",
+   "role": "pair",
+   "pair": 81,
+   "failed": 1,
+   "agent_config_id": "swelike-py/claude-opus-4-8-xhigh-tools-2026",
+   "instance_id": "graphistry__pygraphistry-1277",
+   "id": "J086",
+   "chunk": 1
+  },
+  {
+   "trajectory_id": "784899ed-3a1b-4641-a181-28c10b2e233a",
+   "role": "pair",
+   "pair": 0,
+   "failed": 0,
+   "agent_config_id": "swelike-py/glm-47-tools-no-demo",
+   "instance_id": "raullenchai__rapid-mlx-289",
+   "id": "J087",
+   "chunk": 2
+  },
+  {
+   "trajectory_id": "d9ac6146-2c69-47bd-83d2-620afea04522",
+   "role": "pair",
+   "pair": 136,
+   "failed": 1,
+   "agent_config_id": "swelike-py/minimax-m3-tools-2026",
+   "instance_id": "geopython__pygeoapi-2338",
+   "id": "J088",
+   "chunk": 3
+  },
+  {
+   "trajectory_id": "b7831e7c-a4f1-47ce-b2a5-28633c54ee08",
+   "role": "pair",
+   "pair": 70,
+   "failed": 1,
+   "agent_config_id": "swelike-py/claude-opus-4-8-xhigh-tools-2026",
+   "instance_id": "zauberzeug__nicegui-5858",
+   "id": "J089",
+   "chunk": 4
+  },
+  {
+   "trajectory_id": "a50c2162-6b85-423b-977d-ba74cb7538cd",
+   "role": "pair",
+   "pair": 6,
+   "failed": 0,
+   "agent_config_id": "swelike-py/mimo-v2.5-pro",
+   "instance_id": "zauberzeug__nicegui-5858",
+   "id": "J090",
+   "chunk": 2
+  },
+  {
+   "trajectory_id": "8918a9e6-aa21-42d1-b670-496aaaee1d19",
+   "role": "pair",
+   "pair": 63,
+   "failed": 1,
+   "agent_config_id": "swelike-py/glm-52",
+   "instance_id": "cpp-linter__cpp-linter-hooks-206_interface",
+   "id": "J091",
+   "chunk": 17
+  },
+  {
+   "trajectory_id": "d5eb1044-5dbe-4078-a51c-127b5f1a2617",
+   "role": "uniform",
+   "pair": null,
+   "failed": 1,
+   "agent_config_id": "swelike-py/ds-v4-pro-or",
+   "instance_id": "idaholab__montepy-933_interface",
+   "id": "J092",
+   "chunk": 5
+  },
+  {
+   "trajectory_id": "0e08c240-c91b-40ea-bd48-d6022ec11ff9",
+   "role": "pair",
+   "pair": 61,
+   "failed": 0,
+   "agent_config_id": "swelike-py/qwen35-397b-a17b-tools-no-demo",
+   "instance_id": "tox-dev__tox-3931",
+   "id": "J093",
+   "chunk": 6
+  },
+  {
+   "trajectory_id": "5fcfdeeb-17d1-49ba-bcef-8f350c51d1f1",
+   "role": "uniform",
+   "pair": null,
+   "failed": 0,
+   "agent_config_id": "swelike-py/claude-sonnet-4-6-tools-2026",
+   "instance_id": "keras-team__keras-22330",
+   "id": "J094",
+   "chunk": 7
+  },
+  {
+   "trajectory_id": "523acec3-7fc0-4317-b5f6-6ecba458eca2",
+   "role": "pair",
+   "pair": 139,
+   "failed": 0,
+   "agent_config_id": "swelike-py/glm-47-tools-no-demo",
+   "instance_id": "python-scim__scim2-models-139_interface",
+   "id": "J095",
+   "chunk": 8
+  },
+  {
+   "trajectory_id": "ab7a689e-8cf8-4ad2-88aa-651180f94a37",
+   "role": "pair",
+   "pair": 118,
+   "failed": 1,
+   "agent_config_id": "swelike-py/deepseek-v4-pro-tools-no-demo",
+   "instance_id": "zarr-developers__virtualizarr-979",
+   "id": "J096",
+   "chunk": 9
+  },
+  {
+   "trajectory_id": "661b2800-6d3c-4e80-a8e9-b5f2d2cbfeb5",
+   "role": "pair",
+   "pair": 126,
+   "failed": 0,
+   "agent_config_id": "swelike-py/glm-52",
+   "instance_id": "python-wheel-build__fromager-1124",
+   "id": "J097",
+   "chunk": 10
+  },
+  {
+   "trajectory_id": "3222758f-8e64-48e6-8999-6d1b2933a49a",
+   "role": "uniform",
+   "pair": null,
+   "failed": 1,
+   "agent_config_id": "swelike-py/deepseek-v4-flash",
+   "instance_id": "idaholab__montepy-933_interface",
+   "id": "J098",
+   "chunk": 11
+  },
+  {
+   "trajectory_id": "11c2660f-cc44-4fb1-b978-bbfe8fdacafb",
+   "role": "uniform",
+   "pair": null,
+   "failed": 0,
+   "agent_config_id": "swelike-py/claude-opus-5-high-tools-2026",
+   "instance_id": "delgan__loguru-1451",
+   "id": "J099",
+   "chunk": 12
+  },
+  {
+   "trajectory_id": "31d2856d-8395-4838-b190-56f43f6b99a5",
+   "role": "pair",
+   "pair": 103,
+   "failed": 1,
+   "agent_config_id": "swelike-py/claude-opus-5-high-tools-2026",
+   "instance_id": "python-wheel-build__fromager-1124",
+   "id": "J100",
+   "chunk": 13
+  },
+  {
+   "trajectory_id": "92ea4c58-4764-4c93-aeb3-bab7185e13a4",
+   "role": "uniform",
+   "pair": null,
+   "failed": 0,
+   "agent_config_id": "swelike-py/ds-v4-pro-or",
+   "instance_id": "holoviz__param-1117",
+   "id": "J101",
+   "chunk": 14
+  },
+  {
+   "trajectory_id": "ef520e74-75cb-4be8-a864-152a257309dd",
+   "role": "pair",
+   "pair": 32,
+   "failed": 1,
+   "agent_config_id": "swelike-py/claude-sonnet-4-6-tools-2026",
+   "instance_id": "cpp-linter__cpp-linter-hooks-206_interface",
+   "id": "J102",
+   "chunk": 15
+  },
+  {
+   "trajectory_id": "2a8b185e-b20d-49fd-94b1-8ac086f1410f",
+   "role": "pair",
+   "pair": 10,
+   "failed": 0,
+   "agent_config_id": "swelike-py/glm-47-tools-no-demo",
+   "instance_id": "reframe-hpc__reframe-3660_interface",
+   "id": "J103",
+   "chunk": 16
+  },
+  {
+   "trajectory_id": "1947df32-4f7f-4a34-b19c-8e8b7f6a4f51",
+   "role": "pair",
+   "pair": 46,
+   "failed": 1,
+   "agent_config_id": "swelike-py/gpt-55-2026-04-23-xhigh-tools-2026",
+   "instance_id": "mempalace__mempalace-1004",
+   "id": "J104",
+   "chunk": 3
+  },
+  {
+   "trajectory_id": "b9e3114b-3eed-46ec-85ac-c44d34bc50d1",
+   "role": "pair",
+   "pair": 62,
+   "failed": 1,
+   "agent_config_id": "swelike-py/deepseek-v4-flash",
+   "instance_id": "vprusso__toqito-1484_interface",
+   "id": "J105",
+   "chunk": 17
+  },
+  {
+   "trajectory_id": "d58a92d1-5782-424c-a2a3-bb23d164acaf",
+   "role": "uniform",
+   "pair": null,
+   "failed": 0,
+   "agent_config_id": "swelike-py/claude-sonnet-4-6-tools-2026",
+   "instance_id": "stanfordnlp__dspy-9478_interface",
+   "id": "J106",
+   "chunk": 18
+  },
+  {
+   "trajectory_id": "1d6dd8b3-5271-4306-bc75-017038e04c5a",
+   "role": "uniform",
+   "pair": null,
+   "failed": 1,
+   "agent_config_id": "swelike-py/glm-52",
+   "instance_id": "pallets-eco__wtforms-892_interface",
+   "id": "J107",
+   "chunk": 19
+  },
+  {
+   "trajectory_id": "f2a67203-9f09-4d0b-aac5-36a7585d30fe",
+   "role": "uniform",
+   "pair": null,
+   "failed": 0,
+   "agent_config_id": "swelike-py/gemini-31-pro-preview-tools",
+   "instance_id": "macbre__sql-metadata-625_interface",
+   "id": "J108",
+   "chunk": 20
+  },
+  {
+   "trajectory_id": "2efb20a5-dae1-480d-a757-5f35ec901366",
+   "role": "uniform",
+   "pair": null,
+   "failed": 0,
+   "agent_config_id": "swelike-py/glm-52",
+   "instance_id": "python-scim__scim2-models-139_interface",
+   "id": "J109",
+   "chunk": 21
+  },
+  {
+   "trajectory_id": "ef0b15a8-5542-4947-917a-f31eab121c09",
+   "role": "uniform",
+   "pair": null,
+   "failed": 1,
+   "agent_config_id": "swelike-py/deepseek-v4-pro-tools-no-demo",
+   "instance_id": "mempalace__mempalace-1004",
+   "id": "J110",
+   "chunk": 22
+  },
+  {
+   "trajectory_id": "a79adaf0-f3de-4a14-923f-493150faa1d3",
+   "role": "pair",
+   "pair": 81,
+   "failed": 0,
+   "agent_config_id": "swelike-py/claude-opus-4-8-xhigh-tools-2026",
+   "instance_id": "graphistry__pygraphistry-1277",
+   "id": "J111",
+   "chunk": 13
+  },
+  {
+   "trajectory_id": "ee5c4acb-e515-477d-84a7-127926b769c9",
+   "role": "pair",
+   "pair": 17,
+   "failed": 0,
+   "agent_config_id": "swelike-py/mimo-v2.5-pro",
+   "instance_id": "hiero-ledger__hiero-sdk-python-1914_interface",
+   "id": "J112",
+   "chunk": 23
+  },
+  {
+   "trajectory_id": "cd2509e6-8a6f-45e5-945c-2fafd6369b3c",
+   "role": "pair",
+   "pair": 91,
+   "failed": 1,
+   "agent_config_id": "swelike-py/claude-opus-4-6-tools-2026",
+   "instance_id": "psd-tools__psd-tools-593",
+   "id": "J113",
+   "chunk": 24
+  },
+  {
+   "trajectory_id": "68b08b86-8be2-41f1-8f1e-47dafa6c1c2e",
+   "role": "pair",
+   "pair": 77,
+   "failed": 1,
+   "agent_config_id": "swelike-py/ds-v4-pro-or",
+   "instance_id": "dagster-io__dagster-33605",
+   "id": "J114",
+   "chunk": 0
+  },
+  {
+   "trajectory_id": "5fc56a1c-2aee-48eb-9c99-8286d34742c9",
+   "role": "pair",
+   "pair": 80,
+   "failed": 0,
+   "agent_config_id": "swelike-py/claude-sonnet-4-6-tools-2026",
+   "instance_id": "reframe-hpc__reframe-3660_interface",
+   "id": "J115",
+   "chunk": 1
+  },
+  {
+   "trajectory_id": "cb9382d2-aac5-40f0-a83e-23018a4d2ba0",
+   "role": "uniform",
+   "pair": null,
+   "failed": 1,
+   "agent_config_id": "swelike-py/qwen35-397b-a17b-tools-no-demo",
+   "instance_id": "pennylaneai__pennylane-9298",
+   "id": "J116",
+   "chunk": 2
+  },
+  {
+   "trajectory_id": "d592fccb-6ad5-492a-ba19-58e0438448ba",
+   "role": "uniform",
+   "pair": null,
+   "failed": 1,
+   "agent_config_id": "swelike-py/gemini-31-pro-preview-tools",
+   "instance_id": "getmoto__moto-9841",
+   "id": "J117",
+   "chunk": 3
+  },
+  {
+   "trajectory_id": "3d962cd6-14e2-4620-bc6f-8cc5dd675fd4",
+   "role": "pair",
+   "pair": 123,
+   "failed": 0,
+   "agent_config_id": "swelike-py/mimo-v2.5-pro",
+   "instance_id": "sqlfluff__sqlfluff-7615",
+   "id": "J118",
+   "chunk": 4
+  },
+  {
+   "trajectory_id": "1d496a9d-22bf-4112-bbfc-0f0856144eb6",
+   "role": "pair",
+   "pair": 24,
+   "failed": 1,
+   "agent_config_id": "swelike-py/gemini-31-pro-preview-tools",
+   "instance_id": "vprusso__toqito-1538",
+   "id": "J119",
+   "chunk": 5
+  },
+  {
+   "trajectory_id": "c7a64d68-8c39-42bc-bc5f-5017039ec0b3",
+   "role": "uniform",
+   "pair": null,
+   "failed": 0,
+   "agent_config_id": "swelike-py/gpt-55-2026-04-23-xhigh-tools-2026",
+   "instance_id": "sunpy__sunpy-8548_interface",
+   "id": "J120",
+   "chunk": 6
+  },
+  {
+   "trajectory_id": "d8019a3d-fae4-4593-a779-4e9d785159d1",
+   "role": "pair",
+   "pair": 78,
+   "failed": 1,
+   "agent_config_id": "swelike-py/qwen-36-moe-35b",
+   "instance_id": "keras-team__keras-22642",
+   "id": "J121",
+   "chunk": 17
+  },
+  {
+   "trajectory_id": "80ccdd8c-78ab-4466-b97f-067ccb97f6ef",
+   "role": "uniform",
+   "pair": null,
+   "failed": 0,
+   "agent_config_id": "swelike-py/gpt-55-2026-04-23-xhigh-tools-2026",
+   "instance_id": "scikit-learn__scikit-learn-33565",
+   "id": "J122",
+   "chunk": 7
+  },
+  {
+   "trajectory_id": "37a20f7a-a456-4bea-a0fd-731813ddfb6f",
+   "role": "uniform",
+   "pair": null,
+   "failed": 1,
+   "agent_config_id": "swelike-py/gpt-55-2026-04-23-medium-tools-2026",
+   "instance_id": "pennylaneai__pennylane-9298",
+   "id": "J123",
+   "chunk": 8
+  },
+  {
+   "trajectory_id": "a28aa5c8-015a-4d7d-b370-2f87be14f274",
+   "role": "pair",
+   "pair": 7,
+   "failed": 0,
+   "agent_config_id": "swelike-py/gemini-3-5-flash-tools",
+   "instance_id": "tobymao__sqlglot-7479",
+   "id": "J124",
+   "chunk": 9
+  },
+  {
+   "trajectory_id": "f3276a48-6b03-40e8-8999-7f509ea85c0b",
+   "role": "pair",
+   "pair": 99,
+   "failed": 1,
+   "agent_config_id": "swelike-py/claude-opus-4-7-tools-2026",
+   "instance_id": "pypa__build-1027",
+   "id": "J125",
+   "chunk": 10
+  },
+  {
+   "trajectory_id": "d90b7eb1-2d72-4f07-a19f-e86f3cb90b15",
+   "role": "uniform",
+   "pair": null,
+   "failed": 1,
+   "agent_config_id": "swelike-py/claude-opus-4-8-xhigh-tools-2026",
+   "instance_id": "pycqa__isort-2491",
+   "id": "J126",
+   "chunk": 11
+  },
+  {
+   "trajectory_id": "c94210a3-42a2-4570-bee7-ad991bf72f05",
+   "role": "uniform",
+   "pair": null,
+   "failed": 1,
+   "agent_config_id": "swelike-py/glm-47-tools-no-demo",
+   "instance_id": "zauberzeug__nicegui-5914",
+   "id": "J127",
+   "chunk": 12
+  },
+  {
+   "trajectory_id": "058e267a-7b2d-4051-9cee-a8e16c420c62",
+   "role": "pair",
+   "pair": 137,
+   "failed": 0,
+   "agent_config_id": "swelike-py/gemma-4-31B",
+   "instance_id": "apache__iceberg-python-3295",
+   "id": "J128",
+   "chunk": 22
+  },
+  {
+   "trajectory_id": "476baa81-53a1-4fb3-8b2f-1ffa21f41163",
+   "role": "pair",
+   "pair": 98,
+   "failed": 1,
+   "agent_config_id": "swelike-py/minimax-m3-tools-2026",
+   "instance_id": "pandas-dev__pandas-64796",
+   "id": "J129",
+   "chunk": 12
+  },
+  {
+   "trajectory_id": "144ec79f-01bc-4ce1-96f8-0b87bfb74a51",
+   "role": "pair",
+   "pair": 148,
+   "failed": 1,
+   "agent_config_id": "swelike-py/qwen-36-moe-35b",
+   "instance_id": "scrapy__scrapy-7351_interface",
+   "id": "J130",
+   "chunk": 13
+  },
+  {
+   "trajectory_id": "7da01bea-dd4e-439f-9586-060340b28ab6",
+   "role": "pair",
+   "pair": 41,
+   "failed": 1,
+   "agent_config_id": "swelike-py/minimax-m3-tools-2026",
+   "instance_id": "reframe-hpc__reframe-3660_interface",
+   "id": "J131",
+   "chunk": 14
+  },
+  {
+   "trajectory_id": "47dc3523-8faf-4558-b368-2f5fdaba6d12",
+   "role": "uniform",
+   "pair": null,
+   "failed": 0,
+   "agent_config_id": "swelike-py/mimo-v2.5-pro",
+   "instance_id": "con__nwb2bids-347_interface",
+   "id": "J132",
+   "chunk": 15
+  },
+  {
+   "trajectory_id": "f8492dc3-98f8-403d-a5e5-99faf6071726",
+   "role": "pair",
+   "pair": 37,
+   "failed": 1,
+   "agent_config_id": "swelike-py/gemini-3-5-flash-tools",
+   "instance_id": "tobymao__sqlglot-7187",
+   "id": "J133",
+   "chunk": 16
+  },
+  {
+   "trajectory_id": "281d4fea-6bce-4c6f-9757-c962cad5a390",
+   "role": "pair",
+   "pair": 105,
+   "failed": 0,
+   "agent_config_id": "swelike-py/minimax-m3-tools-2026",
+   "instance_id": "graphistry__pygraphistry-1107_interface",
+   "id": "J134",
+   "chunk": 8
+  },
+  {
+   "trajectory_id": "1bc4c920-b08b-4836-aada-5d698cfb2a21",
+   "role": "pair",
+   "pair": 3,
+   "failed": 0,
+   "agent_config_id": "swelike-py/deepseek-v4-flash",
+   "instance_id": "meltano__meltano-9950",
+   "id": "J135",
+   "chunk": 17
+  },
+  {
+   "trajectory_id": "7b86e435-a3ce-4e6c-90e3-ea440ceb0c67",
+   "role": "pair",
+   "pair": 109,
+   "failed": 1,
+   "agent_config_id": "swelike-py/minimax-m3-tools-2026",
+   "instance_id": "line__line-bot-sdk-python-981_interface",
+   "id": "J136",
+   "chunk": 18
+  },
+  {
+   "trajectory_id": "aae0c4d6-4f94-4280-9455-05735eba902b",
+   "role": "pair",
+   "pair": 18,
+   "failed": 1,
+   "agent_config_id": "swelike-py/qwen35-397b-a17b-tools-no-demo",
+   "instance_id": "pyinfra-dev__pyinfra-1630",
+   "id": "J137",
+   "chunk": 6
+  },
+  {
+   "trajectory_id": "9bdffc95-f4a6-405e-bbeb-b026bc43f5f6",
+   "role": "pair",
+   "pair": 101,
+   "failed": 1,
+   "agent_config_id": "swelike-py/mimo-v2.5-pro",
+   "instance_id": "tobymao__sqlglot-7187",
+   "id": "J138",
+   "chunk": 19
+  },
+  {
+   "trajectory_id": "22790e6e-defb-483b-96ee-ccafd00d0f64",
+   "role": "pair",
+   "pair": 60,
+   "failed": 0,
+   "agent_config_id": "swelike-py/laguna-m1-tools-no-demo",
+   "instance_id": "azure-samples__azure-search-openai-demo-3025",
+   "id": "J139",
+   "chunk": 20
+  },
+  {
+   "trajectory_id": "f2772918-516f-4127-a7a2-0f9cca08517c",
+   "role": "pair",
+   "pair": 27,
+   "failed": 1,
+   "agent_config_id": "swelike-py/mimo-v2.5-pro",
+   "instance_id": "destine-climate-dt__aqua-2768",
+   "id": "J140",
+   "chunk": 21
+  },
+  {
+   "trajectory_id": "618e7924-c694-4be6-9501-96f1ee53bfa4",
+   "role": "pair",
+   "pair": 147,
+   "failed": 0,
+   "agent_config_id": "swelike-py/claude-opus-4-7-tools-2026",
+   "instance_id": "geopython__pygeoapi-2338",
+   "id": "J141",
+   "chunk": 22
+  },
+  {
+   "trajectory_id": "1df66737-5e85-4640-ae1d-26fe931cf35c",
+   "role": "pair",
+   "pair": 127,
+   "failed": 1,
+   "agent_config_id": "swelike-py/claude-opus-4-8-xhigh-tools-2026",
+   "instance_id": "pypa__build-1027",
+   "id": "J142",
+   "chunk": 23
+  },
+  {
+   "trajectory_id": "0318a799-f91f-4b11-933c-8d9abe1a810b",
+   "role": "uniform",
+   "pair": null,
+   "failed": 0,
+   "agent_config_id": "swelike-py/gemini-31-pro-preview-tools",
+   "instance_id": "mempalace__mempalace-1004",
+   "id": "J143",
+   "chunk": 24
+  },
+  {
+   "trajectory_id": "4afc854d-4c1f-4e0e-bc46-d9adac312ddf",
+   "role": "uniform",
+   "pair": null,
+   "failed": 0,
+   "agent_config_id": "swelike-py/glm-52-fix",
+   "instance_id": "tox-dev__tox-3904",
+   "id": "J144",
+   "chunk": 0
+  },
+  {
+   "trajectory_id": "7a989b99-30df-4d0b-b977-54b4990619dd",
+   "role": "pair",
+   "pair": 21,
+   "failed": 0,
+   "agent_config_id": "swelike-py/deepseek-v4-flash",
+   "instance_id": "databricks__dbt-databricks-1428",
+   "id": "J145",
+   "chunk": 1
+  },
+  {
+   "trajectory_id": "ef9919b9-0dcf-4439-b1ef-2f7d52bd82c8",
+   "role": "pair",
+   "pair": 134,
+   "failed": 1,
+   "agent_config_id": "swelike-py/qwen35-397b-a17b-tools-no-demo",
+   "instance_id": "scrapy__scrapy-7351_interface",
+   "id": "J146",
+   "chunk": 2
+  },
+  {
+   "trajectory_id": "5191bb8c-a9c9-47d5-bcf4-c2c755c23296",
+   "role": "pair",
+   "pair": 97,
+   "failed": 0,
+   "agent_config_id": "swelike-py/claude-opus-4-8-tools-2026",
+   "instance_id": "schemathesis__schemathesis-3778",
+   "id": "J147",
+   "chunk": 3
+  },
+  {
+   "trajectory_id": "01a46b3f-88ce-4889-a1da-019460076527",
+   "role": "pair",
+   "pair": 91,
+   "failed": 0,
+   "agent_config_id": "swelike-py/claude-opus-4-6-tools-2026",
+   "instance_id": "psd-tools__psd-tools-593",
+   "id": "J148",
+   "chunk": 11
+  },
+  {
+   "trajectory_id": "e7927a3f-5e8a-4101-a5bf-2d7b9210c30d",
+   "role": "pair",
+   "pair": 128,
+   "failed": 0,
+   "agent_config_id": "swelike-py/mimo-v2.5-pro",
+   "instance_id": "pandas-dev__pandas-64796",
+   "id": "J149",
+   "chunk": 12
+  },
+  {
+   "trajectory_id": "9d018775-2251-4bf7-b68f-3a398f099850",
+   "role": "pair",
+   "pair": 99,
+   "failed": 0,
+   "agent_config_id": "swelike-py/claude-opus-4-7-tools-2026",
+   "instance_id": "pypa__build-1027",
+   "id": "J150",
+   "chunk": 22
+  },
+  {
+   "trajectory_id": "4a3a8085-556a-49cd-be6b-a2f30eac6cd2",
+   "role": "pair",
+   "pair": 141,
+   "failed": 0,
+   "agent_config_id": "swelike-py/glm-52",
+   "instance_id": "hiero-ledger__hiero-sdk-python-1914_interface",
+   "id": "J151",
+   "chunk": 4
+  },
+  {
+   "trajectory_id": "990eacc5-84bd-4ad1-8d70-6863ab3d8ef9",
+   "role": "pair",
+   "pair": 108,
+   "failed": 1,
+   "agent_config_id": "swelike-py/mimo-v2.5-pro",
+   "instance_id": "genericmappingtools__pygmt-4463",
+   "id": "J152",
+   "chunk": 5
+  },
+  {
+   "trajectory_id": "2b2d2593-5d92-4e3c-9cd5-efdee2061b3f",
+   "role": "pair",
+   "pair": 96,
+   "failed": 1,
+   "agent_config_id": "swelike-py/claude-sonnet-4-6-tools-2026",
+   "instance_id": "tox-dev__tox-3846",
+   "id": "J153",
+   "chunk": 6
+  },
+  {
+   "trajectory_id": "81795a9f-6dbc-4852-ae38-46b26011d577",
+   "role": "pair",
+   "pair": 25,
+   "failed": 0,
+   "agent_config_id": "swelike-py/deepseek-v4-flash",
+   "instance_id": "mempalace__mempalace-1004",
+   "id": "J154",
+   "chunk": 23
+  },
+  {
+   "trajectory_id": "ab017c23-e659-4e9a-b204-e5642dd66be5",
+   "role": "pair",
+   "pair": 10,
+   "failed": 1,
+   "agent_config_id": "swelike-py/glm-47-tools-no-demo",
+   "instance_id": "reframe-hpc__reframe-3660_interface",
+   "id": "J155",
+   "chunk": 3
+  },
+  {
+   "trajectory_id": "b0c7f41e-0ba1-4649-97e1-7b75ec31a80b",
+   "role": "pair",
+   "pair": 104,
+   "failed": 1,
+   "agent_config_id": "swelike-py/mimo-v2.5-pro",
+   "instance_id": "graphistry__pygraphistry-1277",
+   "id": "J156",
+   "chunk": 7
+  },
+  {
+   "trajectory_id": "a03a7492-c3e1-44a7-8d97-d33755b7d476",
+   "role": "pair",
+   "pair": 1,
+   "failed": 0,
+   "agent_config_id": "swelike-py/gemma-4-31B",
+   "instance_id": "destine-climate-dt__aqua-2768",
+   "id": "J157",
+   "chunk": 8
+  },
+  {
+   "trajectory_id": "0d451cce-83f6-4cbe-a3ca-e13502bf1c71",
+   "role": "pair",
+   "pair": 36,
+   "failed": 1,
+   "agent_config_id": "swelike-py/glm-52",
+   "instance_id": "azure-samples__azure-search-openai-demo-3025",
+   "id": "J158",
+   "chunk": 9
+  },
+  {
+   "trajectory_id": "8b33aea3-75e3-43fb-b28f-5efd84f51497",
+   "role": "pair",
+   "pair": 52,
+   "failed": 1,
+   "agent_config_id": "swelike-py/mimo-v2.5-pro",
+   "instance_id": "zarr-developers__virtualizarr-979",
+   "id": "J159",
+   "chunk": 10
+  },
+  {
+   "trajectory_id": "a8132922-2ebf-4066-8e37-085dc9231c6e",
+   "role": "pair",
+   "pair": 107,
+   "failed": 0,
+   "agent_config_id": "swelike-py/glm-51-tools-no-demo",
+   "instance_id": "line__line-bot-sdk-python-981_interface",
+   "id": "J160",
+   "chunk": 11
+  },
+  {
+   "trajectory_id": "9551a50d-b038-4d02-9949-c4e456091e09",
+   "role": "pair",
+   "pair": 29,
+   "failed": 0,
+   "agent_config_id": "swelike-py/laguna-m1-tools-no-demo",
+   "instance_id": "keras-team__keras-22316",
+   "id": "J161",
+   "chunk": 12
+  },
+  {
+   "trajectory_id": "0f2d33dc-f418-4eb5-b92b-b89057c0eadb",
+   "role": "uniform",
+   "pair": null,
+   "failed": 0,
+   "agent_config_id": "swelike-py/claude-opus-4-7-tools-2026",
+   "instance_id": "agronholm__anyio-1121",
+   "id": "J162",
+   "chunk": 13
+  },
+  {
+   "trajectory_id": "823b8899-3afb-4bd3-bafc-d2eedc215ff7",
+   "role": "pair",
+   "pair": 39,
+   "failed": 0,
+   "agent_config_id": "swelike-py/deepseek-v4-pro-tools-no-demo",
+   "instance_id": "ucfopen__canvasapi-716",
+   "id": "J163",
+   "chunk": 14
+  },
+  {
+   "trajectory_id": "aa32067f-6101-4f88-a742-7de3a2e3ec94",
+   "role": "uniform",
+   "pair": null,
+   "failed": 0,
+   "agent_config_id": "swelike-py/gemini-3-5-flash-tools",
+   "instance_id": "microsoft__qcodes-8039",
+   "id": "J164",
+   "chunk": 15
+  },
+  {
+   "trajectory_id": "6500fbff-d45d-45cb-9cc6-3396fbf20bda",
+   "role": "pair",
+   "pair": 104,
+   "failed": 0,
+   "agent_config_id": "swelike-py/mimo-v2.5-pro",
+   "instance_id": "graphistry__pygraphistry-1277",
+   "id": "J165",
+   "chunk": 19
+  },
+  {
+   "trajectory_id": "04ce9777-9e31-4696-b4d5-b6c7b28ea8e5",
+   "role": "uniform",
+   "pair": null,
+   "failed": 0,
+   "agent_config_id": "swelike-py/kimi-k26-tools-no-demo",
+   "instance_id": "deltares__hydrolib-core-1049_interface",
+   "id": "J166",
+   "chunk": 16
+  },
+  {
+   "trajectory_id": "38448437-b0ab-485b-bc99-4b07aa631175",
+   "role": "pair",
+   "pair": 140,
+   "failed": 0,
+   "agent_config_id": "swelike-py/gemini-31-pro-preview-tools",
+   "instance_id": "getmoto__moto-9841",
+   "id": "J167",
+   "chunk": 17
+  },
+  {
+   "trajectory_id": "b8cac53e-2dc3-4d6a-98b9-d8bbc80323ff",
+   "role": "pair",
+   "pair": 145,
+   "failed": 1,
+   "agent_config_id": "swelike-py/deepseek-v4-flash",
+   "instance_id": "keras-team__keras-22316",
+   "id": "J168",
+   "chunk": 18
+  },
+  {
+   "trajectory_id": "0aa1893d-05e9-4517-8336-c0f79b4521db",
+   "role": "uniform",
+   "pair": null,
+   "failed": 1,
+   "agent_config_id": "swelike-py/gemma-4-31B",
+   "instance_id": "pdm-project__pdm-3759",
+   "id": "J169",
+   "chunk": 19
+  },
+  {
+   "trajectory_id": "1a506b66-a45f-46eb-9861-be805efaac13",
+   "role": "pair",
+   "pair": 69,
+   "failed": 1,
+   "agent_config_id": "swelike-py/mimo-v2.5-pro",
+   "instance_id": "pallets__click-3239",
+   "id": "J170",
+   "chunk": 20
+  },
+  {
+   "trajectory_id": "3ec2f2a5-18b2-470a-8749-3c25064db9aa",
+   "role": "pair",
+   "pair": 142,
+   "failed": 0,
+   "agent_config_id": "swelike-py/claude-opus-4-8-xhigh-tools-2026",
+   "instance_id": "pandas-dev__pandas-64797",
+   "id": "J171",
+   "chunk": 21
+  },
+  {
+   "trajectory_id": "5560ad2a-9aa2-46ea-ac7d-8ea68c26065b",
+   "role": "pair",
+   "pair": 2,
+   "failed": 0,
+   "agent_config_id": "swelike-py/ds-v4-pro-or",
+   "instance_id": "databricks__dbt-databricks-1428",
+   "id": "J172",
+   "chunk": 22
+  },
+  {
+   "trajectory_id": "58968c38-f441-470c-86d3-e87798223d34",
+   "role": "pair",
+   "pair": 57,
+   "failed": 0,
+   "agent_config_id": "swelike-py/ds-v4-pro-or",
+   "instance_id": "astropy__astropy-19438",
+   "id": "J173",
+   "chunk": 23
+  },
+  {
+   "trajectory_id": "e320ac72-059d-49e3-a103-f8051bb96141",
+   "role": "uniform",
+   "pair": null,
+   "failed": 1,
+   "agent_config_id": "swelike-py/qwen-36-27b",
+   "instance_id": "agentscope-ai__qwenpaw-3278",
+   "id": "J174",
+   "chunk": 24
+  },
+  {
+   "trajectory_id": "05d351ef-3e84-4b79-b255-9837f3ae271c",
+   "role": "pair",
+   "pair": 79,
+   "failed": 1,
+   "agent_config_id": "swelike-py/claude-opus-4-8-xhigh-tools-2026",
+   "instance_id": "raullenchai__rapid-mlx-289",
+   "id": "J175",
+   "chunk": 0
+  },
+  {
+   "trajectory_id": "24571bd3-8673-4166-a2c9-3208bebeb81f",
+   "role": "uniform",
+   "pair": null,
+   "failed": 1,
+   "agent_config_id": "swelike-py/glm-51-tools-no-demo",
+   "instance_id": "sqlfluff__sqlfluff-7617",
+   "id": "J176",
+   "chunk": 1
+  },
+  {
+   "trajectory_id": "35ca7fd0-c57b-453d-8a66-693d03fc769c",
+   "role": "pair",
+   "pair": 127,
+   "failed": 0,
+   "agent_config_id": "swelike-py/claude-opus-4-8-xhigh-tools-2026",
+   "instance_id": "pypa__build-1027",
+   "id": "J177",
+   "chunk": 10
+  },
+  {
+   "trajectory_id": "6bfef203-7dc1-4da4-82a7-c89efa42bfae",
+   "role": "pair",
+   "pair": 45,
+   "failed": 1,
+   "agent_config_id": "swelike-py/claude-sonnet-4-6-tools-2026",
+   "instance_id": "idaholab__montepy-933_interface",
+   "id": "J178",
+   "chunk": 4
+  },
+  {
+   "trajectory_id": "4c00254e-7321-4a9c-892e-8e286975790c",
+   "role": "pair",
+   "pair": 30,
+   "failed": 0,
+   "agent_config_id": "swelike-py/kimi-k26-tools-no-demo",
+   "instance_id": "meltano__meltano-9950",
+   "id": "J179",
+   "chunk": 2
+  },
+  {
+   "trajectory_id": "fbc91999-174d-4125-a9c2-41b9cd272864",
+   "role": "pair",
+   "pair": 52,
+   "failed": 0,
+   "agent_config_id": "swelike-py/mimo-v2.5-pro",
+   "instance_id": "zarr-developers__virtualizarr-979",
+   "id": "J180",
+   "chunk": 22
+  },
+  {
+   "trajectory_id": "c5a2ed97-8174-41d3-8a81-f7035cabdb62",
+   "role": "uniform",
+   "pair": null,
+   "failed": 1,
+   "agent_config_id": "swelike-py/qwen-36-moe-35b",
+   "instance_id": "tobymao__sqlglot-7457",
+   "id": "J181",
+   "chunk": 3
+  },
+  {
+   "trajectory_id": "e66046b3-e4ea-4f2b-9ba4-45cc1b5ae903",
+   "role": "uniform",
+   "pair": null,
+   "failed": 0,
+   "agent_config_id": "swelike-py/claude-opus-5-high-tools-2026",
+   "instance_id": "pypa__build-1027",
+   "id": "J182",
+   "chunk": 4
+  },
+  {
+   "trajectory_id": "95a82d2a-fbeb-47e1-af19-5d4c13bb6f01",
+   "role": "pair",
+   "pair": 124,
+   "failed": 1,
+   "agent_config_id": "swelike-py/minimax-m3-tools-2026",
+   "instance_id": "python-scim__scim2-models-139_interface",
+   "id": "J183",
+   "chunk": 5
+  },
+  {
+   "trajectory_id": "4b12873e-92b9-406c-ae9a-aebd1023c083",
+   "role": "pair",
+   "pair": 42,
+   "failed": 0,
+   "agent_config_id": "swelike-py/glm-47-tools-no-demo",
+   "instance_id": "azure-samples__azure-search-openai-demo-3025",
+   "id": "J184",
+   "chunk": 6
+  },
+  {
+   "trajectory_id": "ed95c561-2b65-4151-9205-e5838ee53f63",
+   "role": "pair",
+   "pair": 41,
+   "failed": 0,
+   "agent_config_id": "swelike-py/minimax-m3-tools-2026",
+   "instance_id": "reframe-hpc__reframe-3660_interface",
+   "id": "J185",
+   "chunk": 1
+  },
+  {
+   "trajectory_id": "28396c84-bdab-4eb2-a4f6-44052476d916",
+   "role": "pair",
+   "pair": 30,
+   "failed": 1,
+   "agent_config_id": "swelike-py/kimi-k26-tools-no-demo",
+   "instance_id": "meltano__meltano-9950",
+   "id": "J186",
+   "chunk": 14
+  },
+  {
+   "trajectory_id": "8d5cc7e3-d381-4329-8b86-0233a8b7461e",
+   "role": "uniform",
+   "pair": null,
+   "failed": 1,
+   "agent_config_id": "swelike-py/minimax-m3-tools-2026",
+   "instance_id": "spack__spack-52244",
+   "id": "J187",
+   "chunk": 7
+  },
+  {
+   "trajectory_id": "a813029d-1852-4874-9075-dc49e44d26b0",
+   "role": "pair",
+   "pair": 112,
+   "failed": 1,
+   "agent_config_id": "swelike-py/laguna-m1-tools-no-demo",
+   "instance_id": "beever-ai__beever-atlas-102",
+   "id": "J188",
+   "chunk": 8
+  },
+  {
+   "trajectory_id": "c75d0f83-26af-45b8-a421-47c2df373546",
+   "role": "pair",
+   "pair": 136,
+   "failed": 0,
+   "agent_config_id": "swelike-py/minimax-m3-tools-2026",
+   "instance_id": "geopython__pygeoapi-2338",
+   "id": "J189",
+   "chunk": 15
+  },
+  {
+   "trajectory_id": "3d649b56-896b-415c-8606-b9a5198bdff1",
+   "role": "uniform",
+   "pair": null,
+   "failed": 1,
+   "agent_config_id": "swelike-py/qwen-36-27b",
+   "instance_id": "cs-si__eodag-2176",
+   "id": "J190",
+   "chunk": 9
+  },
+  {
+   "trajectory_id": "289a9de0-a7d7-4dbf-8bc5-68ac66360ea1",
+   "role": "pair",
+   "pair": 116,
+   "failed": 0,
+   "agent_config_id": "swelike-py/qwen-36-moe-35b",
+   "instance_id": "vprusso__toqito-1538",
+   "id": "J191",
+   "chunk": 11
+  },
+  {
+   "trajectory_id": "71d72cbd-75d4-4a68-bc04-1b28a0086ded",
+   "role": "pair",
+   "pair": 145,
+   "failed": 0,
+   "agent_config_id": "swelike-py/deepseek-v4-flash",
+   "instance_id": "keras-team__keras-22316",
+   "id": "J192",
+   "chunk": 5
+  },
+  {
+   "trajectory_id": "8534dfff-f4d4-4766-b3b5-ea3f77d74b30",
+   "role": "pair",
+   "pair": 75,
+   "failed": 0,
+   "agent_config_id": "swelike-py/glm-52-fix",
+   "instance_id": "raullenchai__rapid-mlx-289",
+   "id": "J193",
+   "chunk": 10
+  },
+  {
+   "trajectory_id": "2c105fef-de09-4234-b4c2-89115046734a",
+   "role": "uniform",
+   "pair": null,
+   "failed": 1,
+   "agent_config_id": "swelike-py/gemma-4-31B",
+   "instance_id": "pypa__twine-1309",
+   "id": "J194",
+   "chunk": 11
+  },
+  {
+   "trajectory_id": "af09ef36-fede-4168-a7a2-6d850783ef33",
+   "role": "pair",
+   "pair": 22,
+   "failed": 1,
+   "agent_config_id": "swelike-py/deepseek-v4-flash",
+   "instance_id": "astronomy-commons__lsdb-1349",
+   "id": "J195",
+   "chunk": 12
+  },
+  {
+   "trajectory_id": "68afc1ff-6f11-454d-b04e-0c60ff28d024",
+   "role": "uniform",
+   "pair": null,
+   "failed": 0,
+   "agent_config_id": "swelike-py/deepseek-v4-pro-tools-no-demo",
+   "instance_id": "unit8co__darts-3065",
+   "id": "J196",
+   "chunk": 13
+  },
+  {
+   "trajectory_id": "3c29edf0-3bbe-4b5a-8f1a-2f82ff770b4e",
+   "role": "uniform",
+   "pair": null,
+   "failed": 1,
+   "agent_config_id": "swelike-py/qwen-36-27b",
+   "instance_id": "tox-dev__tox-3904",
+   "id": "J197",
+   "chunk": 14
+  },
+  {
+   "trajectory_id": "6a19e09f-8cb3-4041-b800-ce5d41e407fb",
+   "role": "uniform",
+   "pair": null,
+   "failed": 0,
+   "agent_config_id": "swelike-py/glm-52",
+   "instance_id": "keras-team__keras-22330",
+   "id": "J198",
+   "chunk": 15
+  },
+  {
+   "trajectory_id": "2b1712c4-ed03-4ba0-b055-1e90eed3627c",
+   "role": "pair",
+   "pair": 79,
+   "failed": 0,
+   "agent_config_id": "swelike-py/claude-opus-4-8-xhigh-tools-2026",
+   "instance_id": "raullenchai__rapid-mlx-289",
+   "id": "J199",
+   "chunk": 12
+  },
+  {
+   "trajectory_id": "afc4951f-2802-424b-8cf3-780ee438981a",
+   "role": "uniform",
+   "pair": null,
+   "failed": 0,
+   "agent_config_id": "swelike-py/glm-52-fix",
+   "instance_id": "astronomy-commons__lsdb-1349",
+   "id": "J200",
+   "chunk": 16
+  },
+  {
+   "trajectory_id": "e358a955-881e-4ddf-a6ad-c98dd2de82f9",
+   "role": "pair",
+   "pair": 65,
+   "failed": 0,
+   "agent_config_id": "swelike-py/gemini-31-pro-preview-tools",
+   "instance_id": "mempalace__mempalace-1004",
+   "id": "J201",
+   "chunk": 17
+  },
+  {
+   "trajectory_id": "517c0973-4327-4acb-9ad3-7614fb3097cb",
+   "role": "pair",
+   "pair": 58,
+   "failed": 0,
+   "agent_config_id": "swelike-py/laguna-m1-tools-no-demo",
+   "instance_id": "idaholab__montepy-933_interface",
+   "id": "J202",
+   "chunk": 18
+  },
+  {
+   "trajectory_id": "cc4b99d7-09dc-49bc-a958-13e1bc8d3ef4",
+   "role": "uniform",
+   "pair": null,
+   "failed": 0,
+   "agent_config_id": "swelike-py/claude-opus-4-7-tools-2026",
+   "instance_id": "holoviz__param-1117",
+   "id": "J203",
+   "chunk": 19
+  },
+  {
+   "trajectory_id": "f6312b68-de7c-4070-9cb0-2c2fd26406cd",
+   "role": "pair",
+   "pair": 130,
+   "failed": 0,
+   "agent_config_id": "swelike-py/gpt-55-2026-04-23-medium-tools-2026",
+   "instance_id": "pypa__build-1027",
+   "id": "J204",
+   "chunk": 20
+  },
+  {
+   "trajectory_id": "1c1ebcb8-ee04-4534-8734-c1ee877b6e57",
+   "role": "pair",
+   "pair": 73,
+   "failed": 0,
+   "agent_config_id": "swelike-py/mimo-v2.5-pro",
+   "instance_id": "line__line-bot-sdk-python-981_interface",
+   "id": "J205",
+   "chunk": 21
+  },
+  {
+   "trajectory_id": "735243ba-89a2-4674-b46e-a4ca1aa3c696",
+   "role": "pair",
+   "pair": 29,
+   "failed": 1,
+   "agent_config_id": "swelike-py/laguna-m1-tools-no-demo",
+   "instance_id": "keras-team__keras-22316",
+   "id": "J206",
+   "chunk": 24
+  },
+  {
+   "trajectory_id": "07915991-3c34-42a6-825c-e270ac458cce",
+   "role": "uniform",
+   "pair": null,
+   "failed": 0,
+   "agent_config_id": "swelike-py/claude-opus-4-8-xhigh-tools-2026",
+   "instance_id": "apache__iceberg-python-3295",
+   "id": "J207",
+   "chunk": 22
+  },
+  {
+   "trajectory_id": "a298848f-0146-45b6-8e6e-31204699213a",
+   "role": "uniform",
+   "pair": null,
+   "failed": 1,
+   "agent_config_id": "swelike-py/glm-52-fix",
+   "instance_id": "copier-org__copier-2646",
+   "id": "J208",
+   "chunk": 23
+  },
+  {
+   "trajectory_id": "bd1a08b2-93bf-47eb-94b5-0412799f5cd0",
+   "role": "uniform",
+   "pair": null,
+   "failed": 0,
+   "agent_config_id": "swelike-py/glm-52-fix",
+   "instance_id": "tobymao__sqlglot-7187",
+   "id": "J209",
+   "chunk": 24
+  },
+  {
+   "trajectory_id": "3ab161f3-e9af-4903-bcc6-0a4b32c5a2b8",
+   "role": "pair",
+   "pair": 65,
+   "failed": 1,
+   "agent_config_id": "swelike-py/gemini-31-pro-preview-tools",
+   "instance_id": "mempalace__mempalace-1004",
+   "id": "J210",
+   "chunk": 4
+  },
+  {
+   "trajectory_id": "d1ab5411-d70a-4d05-9a0c-d4b3ef1cbbb5",
+   "role": "pair",
+   "pair": 12,
+   "failed": 1,
+   "agent_config_id": "swelike-py/qwen-36-27b",
+   "instance_id": "tobymao__sqlglot-7457",
+   "id": "J211",
+   "chunk": 0
+  },
+  {
+   "trajectory_id": "ad8f1610-8be6-47d5-8f41-5e9cd3ed182f",
+   "role": "pair",
+   "pair": 89,
+   "failed": 1,
+   "agent_config_id": "swelike-py/gpt-55-2026-04-23-medium-tools-2026",
+   "instance_id": "pallets__click-3239",
+   "id": "J212",
+   "chunk": 1
+  },
+  {
+   "trajectory_id": "cd68002d-1e10-4df5-a12e-e00a819a1428",
+   "role": "pair",
+   "pair": 149,
+   "failed": 0,
+   "agent_config_id": "swelike-py/deepseek-v4-flash",
+   "instance_id": "tox-dev__tox-3931",
+   "id": "J213",
+   "chunk": 2
+  },
+  {
+   "trajectory_id": "cb7ec2b5-82a3-46c0-bde5-6cace5ba9f86",
+   "role": "pair",
+   "pair": 44,
+   "failed": 0,
+   "agent_config_id": "swelike-py/glm-52-fix",
+   "instance_id": "getmoto__moto-9841",
+   "id": "J214",
+   "chunk": 3
+  },
+  {
+   "trajectory_id": "8181e8a7-23fc-43da-aee0-8393a3e6360d",
+   "role": "uniform",
+   "pair": null,
+   "failed": 1,
+   "agent_config_id": "swelike-py/qwen-36-moe-35b",
+   "instance_id": "agronholm__anyio-1121",
+   "id": "J215",
+   "chunk": 4
+  },
+  {
+   "trajectory_id": "202b4f30-dccf-4c69-b76a-090ffb5c30ec",
+   "role": "pair",
+   "pair": 124,
+   "failed": 0,
+   "agent_config_id": "swelike-py/minimax-m3-tools-2026",
+   "instance_id": "python-scim__scim2-models-139_interface",
+   "id": "J216",
+   "chunk": 17
+  },
+  {
+   "trajectory_id": "94cf512f-e9e3-4283-aaf4-0e8fc0e17e4d",
+   "role": "uniform",
+   "pair": null,
+   "failed": 0,
+   "agent_config_id": "swelike-py/qwen35-397b-a17b-tools-no-demo",
+   "instance_id": "geopython__pygeoapi-2338",
+   "id": "J217",
+   "chunk": 5
+  },
+  {
+   "trajectory_id": "4f7b1def-fc8d-441c-83d8-3169cc6c4c64",
+   "role": "pair",
+   "pair": 1,
+   "failed": 1,
+   "agent_config_id": "swelike-py/gemma-4-31B",
+   "instance_id": "destine-climate-dt__aqua-2768",
+   "id": "J218",
+   "chunk": 20
+  },
+  {
+   "trajectory_id": "ff344dd2-e3b6-4b3f-9a5d-2802d065ebc7",
+   "role": "pair",
+   "pair": 95,
+   "failed": 1,
+   "agent_config_id": "swelike-py/deepseek-v4-flash",
+   "instance_id": "scrapy__scrapy-7351_interface",
+   "id": "J219",
+   "chunk": 9
+  },
+  {
+   "trajectory_id": "5db0909a-65ce-476e-b980-50fae4e6b94b",
+   "role": "pair",
+   "pair": 34,
+   "failed": 0,
+   "agent_config_id": "swelike-py/kimi-k26-tools-no-demo",
+   "instance_id": "pennylaneai__pennylane-9298",
+   "id": "J220",
+   "chunk": 12
+  },
+  {
+   "trajectory_id": "15428d4d-dee2-4a02-98f5-97bbb8ccf5e3",
+   "role": "pair",
+   "pair": 129,
+   "failed": 0,
+   "agent_config_id": "swelike-py/gemini-3-5-flash-tools",
+   "instance_id": "raullenchai__rapid-mlx-228",
+   "id": "J221",
+   "chunk": 6
+  },
+  {
+   "trajectory_id": "0139fbe5-023c-4370-8800-dcfa1bc57007",
+   "role": "pair",
+   "pair": 80,
+   "failed": 1,
+   "agent_config_id": "swelike-py/claude-sonnet-4-6-tools-2026",
+   "instance_id": "reframe-hpc__reframe-3660_interface",
+   "id": "J222",
+   "chunk": 13
+  },
+  {
+   "trajectory_id": "a626aa65-018e-4553-9955-9b724a8ab4f4",
+   "role": "uniform",
+   "pair": null,
+   "failed": 1,
+   "agent_config_id": "swelike-py/deepseek-v4-flash",
+   "instance_id": "graphistry__pygraphistry-1277",
+   "id": "J223",
+   "chunk": 7
+  },
+  {
+   "trajectory_id": "1f31d1b0-6b7c-4de1-a8ee-c0a8c3b21adc",
+   "role": "uniform",
+   "pair": null,
+   "failed": 0,
+   "agent_config_id": "swelike-py/glm-51-tools-no-demo",
+   "instance_id": "scrapy__scrapy-7351_interface",
+   "id": "J224",
+   "chunk": 8
+  },
+  {
+   "trajectory_id": "507c215d-1d04-4ebd-ad07-e12869969f63",
+   "role": "pair",
+   "pair": 54,
+   "failed": 1,
+   "agent_config_id": "swelike-py/claude-opus-4-8-tools-2026",
+   "instance_id": "astronomy-commons__lsdb-1349",
+   "id": "J225",
+   "chunk": 9
+  },
+  {
+   "trajectory_id": "593d9d71-7c9d-41e3-8b2b-dee030c4aed3",
+   "role": "pair",
+   "pair": 24,
+   "failed": 0,
+   "agent_config_id": "swelike-py/gemini-31-pro-preview-tools",
+   "instance_id": "vprusso__toqito-1538",
+   "id": "J226",
+   "chunk": 17
+  },
+  {
+   "trajectory_id": "4ef51d20-558a-4ded-96a4-c414fd1097c4",
+   "role": "pair",
+   "pair": 90,
+   "failed": 1,
+   "agent_config_id": "swelike-py/claude-opus-4-7-tools-2026",
+   "instance_id": "copier-org__copier-2646",
+   "id": "J227",
+   "chunk": 10
+  },
+  {
+   "trajectory_id": "3f3cd902-e13c-450a-97ec-99f88366e277",
+   "role": "uniform",
+   "pair": null,
+   "failed": 0,
+   "agent_config_id": "swelike-py/deepseek-v4-pro-tools-no-demo",
+   "instance_id": "python-scim__scim2-models-139_interface",
+   "id": "J228",
+   "chunk": 11
+  },
+  {
+   "trajectory_id": "2a4d5d5d-eac0-42ae-af6d-f0ecd301e12f",
+   "role": "pair",
+   "pair": 86,
+   "failed": 0,
+   "agent_config_id": "swelike-py/gpt-54-2026-03-05-medium-tools-2026",
+   "instance_id": "vprusso__toqito-1538",
+   "id": "J229",
+   "chunk": 12
+  },
+  {
+   "trajectory_id": "93844ec2-f380-4c00-a291-a73ba3de5b67",
+   "role": "uniform",
+   "pair": null,
+   "failed": 1,
+   "agent_config_id": "swelike-py/claude-opus-4-8-xhigh-tools-2026",
+   "instance_id": "alibaba__opensandbox-426",
+   "id": "J230",
+   "chunk": 13
+  },
+  {
+   "trajectory_id": "9bb6d096-1773-4162-9103-d0222b6ac0ae",
+   "role": "pair",
+   "pair": 72,
+   "failed": 1,
+   "agent_config_id": "swelike-py/claude-opus-4-6-tools-2026",
+   "instance_id": "sqlfluff__sqlfluff-7615",
+   "id": "J231",
+   "chunk": 8
+  },
+  {
+   "trajectory_id": "110653dc-ee5d-43bb-9367-67a66a709442",
+   "role": "pair",
+   "pair": 88,
+   "failed": 1,
+   "agent_config_id": "swelike-py/gemini-3-5-flash-tools",
+   "instance_id": "schemathesis__schemathesis-4087",
+   "id": "J232",
+   "chunk": 14
+  },
+  {
+   "trajectory_id": "59b2c110-9717-4cb8-b1c0-f091bbec4656",
+   "role": "pair",
+   "pair": 109,
+   "failed": 0,
+   "agent_config_id": "swelike-py/minimax-m3-tools-2026",
+   "instance_id": "line__line-bot-sdk-python-981_interface",
+   "id": "J233",
+   "chunk": 5
+  },
+  {
+   "trajectory_id": "217e1036-4241-48b7-bd12-395f9c894d17",
+   "role": "uniform",
+   "pair": null,
+   "failed": 1,
+   "agent_config_id": "swelike-py/claude-opus-5-high-tools-2026",
+   "instance_id": "meltano__meltano-9929",
+   "id": "J234",
+   "chunk": 15
+  },
+  {
+   "trajectory_id": "c18eaebc-4a57-4566-b409-19fe75dd888c",
+   "role": "pair",
+   "pair": 111,
+   "failed": 1,
+   "agent_config_id": "swelike-py/qwen35-397b-a17b-tools-no-demo",
+   "instance_id": "pypsa__pypsa-1653",
+   "id": "J235",
+   "chunk": 16
+  },
+  {
+   "trajectory_id": "df21115a-21f7-4a0b-ba9b-ed6ecf19bae3",
+   "role": "uniform",
+   "pair": null,
+   "failed": 1,
+   "agent_config_id": "swelike-py/qwen35-397b-a17b-tools-no-demo",
+   "instance_id": "copier-org__copier-2646",
+   "id": "J236",
+   "chunk": 17
+  },
+  {
+   "trajectory_id": "3a883f65-a4e4-46b8-bcfc-9a0cd3999692",
+   "role": "uniform",
+   "pair": null,
+   "failed": 1,
+   "agent_config_id": "swelike-py/gpt-55-2026-04-23-xhigh-tools-2026",
+   "instance_id": "pycqa__isort-2491",
+   "id": "J237",
+   "chunk": 18
+  },
+  {
+   "trajectory_id": "bdbcbee8-cc00-44cb-bde9-5ec4987bc571",
+   "role": "pair",
+   "pair": 23,
+   "failed": 1,
+   "agent_config_id": "swelike-py/minimax-m3-tools-2026",
+   "instance_id": "python-wheel-build__fromager-1124",
+   "id": "J238",
+   "chunk": 18
+  },
+  {
+   "trajectory_id": "1dbb864b-ba10-4360-a16c-55d1e0072002",
+   "role": "pair",
+   "pair": 113,
+   "failed": 1,
+   "agent_config_id": "swelike-py/gpt-54-2026-03-05-medium-tools-2026",
+   "instance_id": "tobymao__sqlglot-7187",
+   "id": "J239",
+   "chunk": 19
+  },
+  {
+   "trajectory_id": "175c0416-934e-4675-a410-b218c10ed895",
+   "role": "pair",
+   "pair": 139,
+   "failed": 1,
+   "agent_config_id": "swelike-py/glm-47-tools-no-demo",
+   "instance_id": "python-scim__scim2-models-139_interface",
+   "id": "J240",
+   "chunk": 20
+  },
+  {
+   "trajectory_id": "d3a6ffb0-9bc3-441b-8634-e6e52c14c7fd",
+   "role": "pair",
+   "pair": 35,
+   "failed": 1,
+   "agent_config_id": "swelike-py/claude-opus-4-7-tools-2026",
+   "instance_id": "graphistry__pygraphistry-1277",
+   "id": "J241",
+   "chunk": 4
+  },
+  {
+   "trajectory_id": "2adbd78e-09b5-4d9b-9e17-40aa7849549e",
+   "role": "uniform",
+   "pair": null,
+   "failed": 1,
+   "agent_config_id": "swelike-py/minimax-m3-tools-2026",
+   "instance_id": "nesquena__hermes-webui-1818",
+   "id": "J242",
+   "chunk": 20
+  },
+  {
+   "trajectory_id": "c18a2f66-c778-4ba9-b3e8-dae6b8e313d0",
+   "role": "pair",
+   "pair": 28,
+   "failed": 0,
+   "agent_config_id": "swelike-py/minimax-m3-tools-2026",
+   "instance_id": "agentscope-ai__qwenpaw-3278",
+   "id": "J243",
+   "chunk": 21
+  },
+  {
+   "trajectory_id": "ff60ede2-f8cb-41a3-88fe-d798dcee895b",
+   "role": "pair",
+   "pair": 83,
+   "failed": 0,
+   "agent_config_id": "swelike-py/minimax-m3-tools-2026",
+   "instance_id": "schemathesis__schemathesis-3933",
+   "id": "J244",
+   "chunk": 9
+  },
+  {
+   "trajectory_id": "a22640f1-7b5a-405b-975d-f0d1312a3e15",
+   "role": "pair",
+   "pair": 74,
+   "failed": 0,
+   "agent_config_id": "swelike-py/mimo-v2.5-pro",
+   "instance_id": "geopython__pygeoapi-2338",
+   "id": "J245",
+   "chunk": 22
+  },
+  {
+   "trajectory_id": "ff0586c5-85d2-4883-afe7-6a73e8404bec",
+   "role": "uniform",
+   "pair": null,
+   "failed": 1,
+   "agent_config_id": "swelike-py/glm-51-tools-no-demo",
+   "instance_id": "genericmappingtools__pygmt-4463",
+   "id": "J246",
+   "chunk": 23
+  },
+  {
+   "trajectory_id": "c469ebe0-b9ce-4404-8c89-6dc272fd516e",
+   "role": "pair",
+   "pair": 59,
+   "failed": 1,
+   "agent_config_id": "swelike-py/claude-opus-4-6-tools-2026",
+   "instance_id": "youssofal__mtplx-21",
+   "id": "J247",
+   "chunk": 22
+  },
+  {
+   "trajectory_id": "7b0e21e5-4240-49ce-8f93-94684c5636cb",
+   "role": "pair",
+   "pair": 103,
+   "failed": 0,
+   "agent_config_id": "swelike-py/claude-opus-5-high-tools-2026",
+   "instance_id": "python-wheel-build__fromager-1124",
+   "id": "J248",
+   "chunk": 0
+  },
+  {
+   "trajectory_id": "1c6d6437-c5a9-40cf-890f-0ac20f68ba0e",
+   "role": "uniform",
+   "pair": null,
+   "failed": 1,
+   "agent_config_id": "swelike-py/claude-opus-4-7-tools-2026",
+   "instance_id": "koxudaxi__datamodel-code-generator-3071",
+   "id": "J249",
+   "chunk": 24
+  },
+  {
+   "trajectory_id": "be6dc28e-5f61-4011-8f96-dd910fd855af",
+   "role": "pair",
+   "pair": 53,
+   "failed": 1,
+   "agent_config_id": "swelike-py/deepseek-v4-flash",
+   "instance_id": "tobymao__sqlglot-7457",
+   "id": "J250",
+   "chunk": 0
+  },
+  {
+   "trajectory_id": "26408207-246d-43ea-9e7e-449212bad130",
+   "role": "uniform",
+   "pair": null,
+   "failed": 0,
+   "agent_config_id": "swelike-py/deepseek-v4-pro-tools-no-demo",
+   "instance_id": "microsoft__qcodes-8039",
+   "id": "J251",
+   "chunk": 1
+  },
+  {
+   "trajectory_id": "fd987d94-fd2c-4608-9d10-83054dbb5fb1",
+   "role": "pair",
+   "pair": 146,
+   "failed": 1,
+   "agent_config_id": "swelike-py/deepseek-v4-pro-tools-no-demo",
+   "instance_id": "tobymao__sqlglot-7479",
+   "id": "J252",
+   "chunk": 2
+  },
+  {
+   "trajectory_id": "05766482-d543-435c-94a1-4b8fe31d4a6e",
+   "role": "uniform",
+   "pair": null,
+   "failed": 1,
+   "agent_config_id": "swelike-py/mimo-v2.5-pro",
+   "instance_id": "alibaba__opensandbox-816",
+   "id": "J253",
+   "chunk": 3
+  },
+  {
+   "trajectory_id": "6ca092e4-6023-432c-aa3d-c3474499266f",
+   "role": "uniform",
+   "pair": null,
+   "failed": 0,
+   "agent_config_id": "swelike-py/gemini-3-5-flash-tools",
+   "instance_id": "unit8co__darts-3065",
+   "id": "J254",
+   "chunk": 4
+  },
+  {
+   "trajectory_id": "55d54fc1-ff12-41a6-aff2-8adc417c55b3",
+   "role": "pair",
+   "pair": 149,
+   "failed": 1,
+   "agent_config_id": "swelike-py/deepseek-v4-flash",
+   "instance_id": "tox-dev__tox-3931",
+   "id": "J255",
+   "chunk": 14
+  },
+  {
+   "trajectory_id": "3cf30ac2-3f0a-496b-a860-8e7b8b34086d",
+   "role": "uniform",
+   "pair": null,
+   "failed": 0,
+   "agent_config_id": "swelike-py/claude-opus-4-8-xhigh-tools-2026",
+   "instance_id": "python-wheel-build__fromager-1124",
+   "id": "J256",
+   "chunk": 5
+  },
+  {
+   "trajectory_id": "00c5078f-8e8f-401b-9321-cc7dcedaaed6",
+   "role": "pair",
+   "pair": 22,
+   "failed": 0,
+   "agent_config_id": "swelike-py/deepseek-v4-flash",
+   "instance_id": "astronomy-commons__lsdb-1349",
+   "id": "J257",
+   "chunk": 24
+  },
+  {
+   "trajectory_id": "665c3754-d483-4342-956e-1ee93f2f3334",
+   "role": "pair",
+   "pair": 94,
+   "failed": 1,
+   "agent_config_id": "swelike-py/gemini-31-pro-preview-tools",
+   "instance_id": "zauberzeug__nicegui-5914",
+   "id": "J258",
+   "chunk": 6
+  },
+  {
+   "trajectory_id": "7086b725-ab2b-427d-bc7d-fe4daab2c18a",
+   "role": "uniform",
+   "pair": null,
+   "failed": 0,
+   "agent_config_id": "swelike-py/claude-sonnet-4-6-tools-2026",
+   "instance_id": "raullenchai__rapid-mlx-228",
+   "id": "J259",
+   "chunk": 7
+  },
+  {
+   "trajectory_id": "325a900f-aead-43ae-b343-a06f83cbab11",
+   "role": "uniform",
+   "pair": null,
+   "failed": 1,
+   "agent_config_id": "swelike-py/kimi-k26-tools-no-demo",
+   "instance_id": "graphistry__pygraphistry-1277",
+   "id": "J260",
+   "chunk": 8
+  },
+  {
+   "trajectory_id": "2106e1fe-ed3d-4edc-994b-07ed244b140a",
+   "role": "pair",
+   "pair": 7,
+   "failed": 1,
+   "agent_config_id": "swelike-py/gemini-3-5-flash-tools",
+   "instance_id": "tobymao__sqlglot-7479",
+   "id": "J261",
+   "chunk": 21
+  },
+  {
+   "trajectory_id": "83516b71-16ef-4567-ab4b-df5330651d26",
+   "role": "pair",
+   "pair": 93,
+   "failed": 0,
+   "agent_config_id": "swelike-py/glm-52-fix",
+   "instance_id": "agronholm__anyio-1134",
+   "id": "J262",
+   "chunk": 9
+  },
+  {
+   "trajectory_id": "9bbbf0d3-1404-4b9e-bf8e-f82da035dc64",
+   "role": "pair",
+   "pair": 102,
+   "failed": 1,
+   "agent_config_id": "swelike-py/qwen-36-27b",
+   "instance_id": "meltano__meltano-9950",
+   "id": "J263",
+   "chunk": 10
+  },
+  {
+   "trajectory_id": "72f92afd-38ce-40fd-8c28-8337c0d7d80d",
+   "role": "uniform",
+   "pair": null,
+   "failed": 0,
+   "agent_config_id": "swelike-py/gpt-54-2026-03-05-medium-tools-2026",
+   "instance_id": "geopython__pygeoapi-2338",
+   "id": "J264",
+   "chunk": 11
+  },
+  {
+   "trajectory_id": "fcde4a18-775a-4815-9838-729eb5d5ed1b",
+   "role": "uniform",
+   "pair": null,
+   "failed": 1,
+   "agent_config_id": "swelike-py/deepseek-v32-tools-no-demo",
+   "instance_id": "sigma67__ytmusicapi-909_interface",
+   "id": "J265",
+   "chunk": 12
+  },
+  {
+   "trajectory_id": "be26750d-85c2-4a4b-8171-6438a22c8da5",
+   "role": "pair",
+   "pair": 143,
+   "failed": 1,
+   "agent_config_id": "swelike-py/deepseek-v4-pro-tools-no-demo",
+   "instance_id": "tox-dev__tox-3846",
+   "id": "J266",
+   "chunk": 13
+  },
+  {
+   "trajectory_id": "6b1af913-086f-4cbf-8a3b-875199ee682a",
+   "role": "pair",
+   "pair": 146,
+   "failed": 0,
+   "agent_config_id": "swelike-py/deepseek-v4-pro-tools-no-demo",
+   "instance_id": "tobymao__sqlglot-7479",
+   "id": "J267",
+   "chunk": 14
+  },
+  {
+   "trajectory_id": "ffc03333-cb04-44bf-b731-89b22fa2eec9",
+   "role": "pair",
+   "pair": 38,
+   "failed": 0,
+   "agent_config_id": "swelike-py/minimax-m3-tools-2026",
+   "instance_id": "ultraplot__ultraplot-696",
+   "id": "J268",
+   "chunk": 14
+  },
+  {
+   "trajectory_id": "f7a5cb23-b2b0-46aa-9892-016be83a8b15",
+   "role": "uniform",
+   "pair": null,
+   "failed": 1,
+   "agent_config_id": "swelike-py/gpt-55-2026-04-23-xhigh-tools-2026",
+   "instance_id": "con__nwb2bids-347_interface",
+   "id": "J269",
+   "chunk": 15
+  },
+  {
+   "trajectory_id": "02f6c9cc-56b6-4960-9fd9-4747c152c0b5",
+   "role": "pair",
+   "pair": 97,
+   "failed": 1,
+   "agent_config_id": "swelike-py/claude-opus-4-8-tools-2026",
+   "instance_id": "schemathesis__schemathesis-3778",
+   "id": "J270",
+   "chunk": 15
+  },
+  {
+   "trajectory_id": "891b51b7-773d-4d05-b9dc-ff6afae6803e",
+   "role": "uniform",
+   "pair": null,
+   "failed": 1,
+   "agent_config_id": "swelike-py/claude-opus-4-8-xhigh-tools-2026",
+   "instance_id": "astronomy-commons__hats-648",
+   "id": "J271",
+   "chunk": 16
+  },
+  {
+   "trajectory_id": "4d7c6fd5-8d30-4984-b1bd-4d2198071106",
+   "role": "pair",
+   "pair": 126,
+   "failed": 1,
+   "agent_config_id": "swelike-py/glm-52",
+   "instance_id": "python-wheel-build__fromager-1124",
+   "id": "J272",
+   "chunk": 22
+  },
+  {
+   "trajectory_id": "0aaefbb7-b160-4d8e-b1d2-5a087fef0960",
+   "role": "uniform",
+   "pair": null,
+   "failed": 0,
+   "agent_config_id": "swelike-py/qwen-36-moe-35b",
+   "instance_id": "azure-samples__azure-search-openai-demo-3025",
+   "id": "J273",
+   "chunk": 17
+  },
+  {
+   "trajectory_id": "d9a09a04-d062-4a88-9779-fb38720af594",
+   "role": "pair",
+   "pair": 107,
+   "failed": 1,
+   "agent_config_id": "swelike-py/glm-51-tools-no-demo",
+   "instance_id": "line__line-bot-sdk-python-981_interface",
+   "id": "J274",
+   "chunk": 23
+  },
+  {
+   "trajectory_id": "69137c72-e71a-405c-9b39-f7787873b9b0",
+   "role": "pair",
+   "pair": 62,
+   "failed": 0,
+   "agent_config_id": "swelike-py/deepseek-v4-flash",
+   "instance_id": "vprusso__toqito-1484_interface",
+   "id": "J275",
+   "chunk": 4
+  },
+  {
+   "trajectory_id": "b62bff24-c4e4-4abc-9946-a564b8965f22",
+   "role": "pair",
+   "pair": 36,
+   "failed": 0,
+   "agent_config_id": "swelike-py/glm-52",
+   "instance_id": "azure-samples__azure-search-openai-demo-3025",
+   "id": "J276",
+   "chunk": 21
+  },
+  {
+   "trajectory_id": "57ec2c51-3fbb-4603-987c-860f721ee586",
+   "role": "pair",
+   "pair": 58,
+   "failed": 1,
+   "agent_config_id": "swelike-py/laguna-m1-tools-no-demo",
+   "instance_id": "idaholab__montepy-933_interface",
+   "id": "J277",
+   "chunk": 5
+  },
+  {
+   "trajectory_id": "f7fd1b2b-33c6-470d-baf7-3682bdda61e8",
+   "role": "pair",
+   "pair": 71,
+   "failed": 0,
+   "agent_config_id": "swelike-py/glm-51-tools-no-demo",
+   "instance_id": "getmoto__moto-9841",
+   "id": "J278",
+   "chunk": 18
+  },
+  {
+   "trajectory_id": "944a2d2e-503c-44a1-8ac1-5167715ab8a9",
+   "role": "uniform",
+   "pair": null,
+   "failed": 0,
+   "agent_config_id": "swelike-py/claude-opus-4-6-tools-2026",
+   "instance_id": "python-scim__scim2-models-139_interface",
+   "id": "J279",
+   "chunk": 19
+  },
+  {
+   "trajectory_id": "4daf1e67-1658-41f1-9a53-d3647392fcbe",
+   "role": "pair",
+   "pair": 67,
+   "failed": 1,
+   "agent_config_id": "swelike-py/deepseek-v32-tools-no-demo",
+   "instance_id": "vprusso__toqito-1484_interface",
+   "id": "J280",
+   "chunk": 20
+  },
+  {
+   "trajectory_id": "34fe8fba-ac19-4cd3-974f-afaf8ce31464",
+   "role": "uniform",
+   "pair": null,
+   "failed": 0,
+   "agent_config_id": "swelike-py/gemini-3-5-flash-tools",
+   "instance_id": "sunpy__sunpy-8548_interface",
+   "id": "J281",
+   "chunk": 21
+  },
+  {
+   "trajectory_id": "f2c70acb-c69f-466e-8de4-d11ee960072a",
+   "role": "uniform",
+   "pair": null,
+   "failed": 1,
+   "agent_config_id": "swelike-py/minimax-m3-tools-2026",
+   "instance_id": "raullenchai__rapid-mlx-228",
+   "id": "J282",
+   "chunk": 22
+  },
+  {
+   "trajectory_id": "0a6b3a84-5bd2-417a-ad31-5ecf7fd8f98b",
+   "role": "pair",
+   "pair": 121,
+   "failed": 1,
+   "agent_config_id": "swelike-py/minimax-m3-tools-2026",
+   "instance_id": "tox-dev__tox-3904",
+   "id": "J283",
+   "chunk": 23
+  },
+  {
+   "trajectory_id": "514e56f8-b5d5-4aef-8fcd-7fd88e781485",
+   "role": "pair",
+   "pair": 110,
+   "failed": 1,
+   "agent_config_id": "swelike-py/qwen-36-27b",
+   "instance_id": "huggingface__huggingface_hub-4056",
+   "id": "J284",
+   "chunk": 23
+  },
+  {
+   "trajectory_id": "f4f0dcd6-86f2-42de-9f2e-234f1984c601",
+   "role": "pair",
+   "pair": 53,
+   "failed": 0,
+   "agent_config_id": "swelike-py/deepseek-v4-flash",
+   "instance_id": "tobymao__sqlglot-7457",
+   "id": "J285",
+   "chunk": 12
+  },
+  {
+   "trajectory_id": "1614a12e-ce7e-4c52-bd1d-1270e904f2b2",
+   "role": "pair",
+   "pair": 55,
+   "failed": 0,
+   "agent_config_id": "swelike-py/gemini-3-5-flash-tools",
+   "instance_id": "dagster-io__dagster-33605",
+   "id": "J286",
+   "chunk": 24
+  },
+  {
+   "trajectory_id": "57519ab2-e21d-42da-ae72-51d5354611cc",
+   "role": "uniform",
+   "pair": null,
+   "failed": 0,
+   "agent_config_id": "swelike-py/gpt-54-2026-03-05-medium-tools-2026",
+   "instance_id": "tobymao__sqlglot-7479",
+   "id": "J287",
+   "chunk": 0
+  },
+  {
+   "trajectory_id": "117482b6-5652-40e6-9846-42527b78893d",
+   "role": "pair",
+   "pair": 64,
+   "failed": 1,
+   "agent_config_id": "swelike-py/claude-opus-4-8-tools-2026",
+   "instance_id": "genericmappingtools__pygmt-4463",
+   "id": "J288",
+   "chunk": 24
+  },
+  {
+   "trajectory_id": "c4aa9cb3-b9c8-46fa-88d4-0a6e5dbf5dbd",
+   "role": "pair",
+   "pair": 20,
+   "failed": 1,
+   "agent_config_id": "swelike-py/glm-52",
+   "instance_id": "getmoto__moto-9903",
+   "id": "J289",
+   "chunk": 1
+  },
+  {
+   "trajectory_id": "53f8b8a2-3149-4aef-a92a-441ec2bc450f",
+   "role": "pair",
+   "pair": 33,
+   "failed": 0,
+   "agent_config_id": "swelike-py/qwen-36-moe-35b",
+   "instance_id": "hkuds__openharness-217",
+   "id": "J290",
+   "chunk": 14
+  },
+  {
+   "trajectory_id": "ebe3d20e-0639-4ccb-b0f7-39e1a59cbae1",
+   "role": "pair",
+   "pair": 16,
+   "failed": 0,
+   "agent_config_id": "swelike-py/ds-v4-pro-or",
+   "instance_id": "reframe-hpc__reframe-3660_interface",
+   "id": "J291",
+   "chunk": 2
+  },
+  {
+   "trajectory_id": "3a2b3c36-531b-4f1e-9a58-6bff3311a98f",
+   "role": "uniform",
+   "pair": null,
+   "failed": 0,
+   "agent_config_id": "swelike-py/ds-v4-pro-or",
+   "instance_id": "tobymao__sqlglot-7479",
+   "id": "J292",
+   "chunk": 3
+  },
+  {
+   "trajectory_id": "088f3a5d-9472-4079-951f-5903aa3c2f9a",
+   "role": "pair",
+   "pair": 26,
+   "failed": 0,
+   "agent_config_id": "swelike-py/ds-v4-pro-or",
+   "instance_id": "tox-dev__tox-3931",
+   "id": "J293",
+   "chunk": 4
+  },
+  {
+   "trajectory_id": "6f9fb0a7-c5f4-445e-b399-4745e4182f03",
+   "role": "pair",
+   "pair": 12,
+   "failed": 0,
+   "agent_config_id": "swelike-py/qwen-36-27b",
+   "instance_id": "tobymao__sqlglot-7457",
+   "id": "J294",
+   "chunk": 12
+  },
+  {
+   "trajectory_id": "01e50050-1df3-4d6d-9619-b6300680c18d",
+   "role": "uniform",
+   "pair": null,
+   "failed": 1,
+   "agent_config_id": "swelike-py/laguna-m1-tools-no-demo",
+   "instance_id": "alibaba__opensandbox-426",
+   "id": "J295",
+   "chunk": 5
+  },
+  {
+   "trajectory_id": "c113e1d0-d623-4579-9e56-bd4d65ace515",
+   "role": "pair",
+   "pair": 102,
+   "failed": 0,
+   "agent_config_id": "swelike-py/qwen-36-27b",
+   "instance_id": "meltano__meltano-9950",
+   "id": "J296",
+   "chunk": 22
+  },
+  {
+   "trajectory_id": "aacc420f-f5e2-4e79-8bfe-2335c875efa7",
+   "role": "pair",
+   "pair": 142,
+   "failed": 1,
+   "agent_config_id": "swelike-py/claude-opus-4-8-xhigh-tools-2026",
+   "instance_id": "pandas-dev__pandas-64797",
+   "id": "J297",
+   "chunk": 8
+  },
+  {
+   "trajectory_id": "29e34cad-c736-43e0-a7c3-dd806a6189a7",
+   "role": "uniform",
+   "pair": null,
+   "failed": 1,
+   "agent_config_id": "swelike-py/minimax-m3-tools-2026",
+   "instance_id": "nesquena__hermes-webui-2056",
+   "id": "J298",
+   "chunk": 6
+  },
+  {
+   "trajectory_id": "ea2ff8ed-f46f-4799-9eeb-79500e0fa8d8",
+   "role": "pair",
+   "pair": 143,
+   "failed": 0,
+   "agent_config_id": "swelike-py/deepseek-v4-pro-tools-no-demo",
+   "instance_id": "tox-dev__tox-3846",
+   "id": "J299",
+   "chunk": 0
+  },
+  {
+   "trajectory_id": "41995230-9a21-406e-a2fe-b53e79c8b69c",
+   "role": "uniform",
+   "pair": null,
+   "failed": 1,
+   "agent_config_id": "swelike-py/gemma-4-31B",
+   "instance_id": "meltano__meltano-9929",
+   "id": "J300",
+   "chunk": 7
+  },
+  {
+   "trajectory_id": "c7122df8-a902-4cf9-8ba0-91b11da480ed",
+   "role": "pair",
+   "pair": 135,
+   "failed": 0,
+   "agent_config_id": "swelike-py/glm-47-tools-no-demo",
+   "instance_id": "pyinfra-dev__pyinfra-1665",
+   "id": "J301",
+   "chunk": 24
+  },
+  {
+   "trajectory_id": "aa3519be-9afd-468a-923f-9dec63fc0bdc",
+   "role": "uniform",
+   "pair": null,
+   "failed": 1,
+   "agent_config_id": "swelike-py/mimo-v2.5-pro",
+   "instance_id": "schemathesis__schemathesis-3933",
+   "id": "J302",
+   "chunk": 8
+  },
+  {
+   "trajectory_id": "3c51b763-b71f-48ba-9786-111d00dceab5",
+   "role": "pair",
+   "pair": 112,
+   "failed": 0,
+   "agent_config_id": "swelike-py/laguna-m1-tools-no-demo",
+   "instance_id": "beever-ai__beever-atlas-102",
+   "id": "J303",
+   "chunk": 20
+  },
+  {
+   "trajectory_id": "02709053-9321-42ec-8e3b-9607029a04ed",
+   "role": "pair",
+   "pair": 28,
+   "failed": 1,
+   "agent_config_id": "swelike-py/minimax-m3-tools-2026",
+   "instance_id": "agentscope-ai__qwenpaw-3278",
+   "id": "J304",
+   "chunk": 8
+  },
+  {
+   "trajectory_id": "e3c3f434-656b-4f5f-950c-c5e4d5bdb6ea",
+   "role": "pair",
+   "pair": 134,
+   "failed": 0,
+   "agent_config_id": "swelike-py/qwen35-397b-a17b-tools-no-demo",
+   "instance_id": "scrapy__scrapy-7351_interface",
+   "id": "J305",
+   "chunk": 14
+  },
+  {
+   "trajectory_id": "7fea86ae-544a-4ffe-ae61-46d931aede86",
+   "role": "pair",
+   "pair": 94,
+   "failed": 0,
+   "agent_config_id": "swelike-py/gemini-31-pro-preview-tools",
+   "instance_id": "zauberzeug__nicegui-5914",
+   "id": "J306",
+   "chunk": 18
+  },
+  {
+   "trajectory_id": "7ebbb0e9-e0cb-4961-bba0-984d71cf3d49",
+   "role": "pair",
+   "pair": 11,
+   "failed": 0,
+   "agent_config_id": "swelike-py/minimax-m3-tools-2026",
+   "instance_id": "tobymao__sqlglot-7457",
+   "id": "J307",
+   "chunk": 4
+  },
+  {
+   "trajectory_id": "5ea2d94d-7f3f-42ba-978b-18cbe2b351f2",
+   "role": "pair",
+   "pair": 96,
+   "failed": 0,
+   "agent_config_id": "swelike-py/claude-sonnet-4-6-tools-2026",
+   "instance_id": "tox-dev__tox-3846",
+   "id": "J308",
+   "chunk": 18
+  },
+  {
+   "trajectory_id": "35c73a2c-b71c-47b1-a618-c57ac9fcbc74",
+   "role": "uniform",
+   "pair": null,
+   "failed": 0,
+   "agent_config_id": "swelike-py/gemma-4-31B",
+   "instance_id": "tox-dev__tox-3846",
+   "id": "J309",
+   "chunk": 9
+  },
+  {
+   "trajectory_id": "d4c4d2e7-2dcf-4e37-b015-f0df96e28465",
+   "role": "pair",
+   "pair": 71,
+   "failed": 1,
+   "agent_config_id": "swelike-py/glm-51-tools-no-demo",
+   "instance_id": "getmoto__moto-9841",
+   "id": "J310",
+   "chunk": 5
+  },
+  {
+   "trajectory_id": "20d32986-a846-4e14-b5ae-0abf5ff4c015",
+   "role": "uniform",
+   "pair": null,
+   "failed": 0,
+   "agent_config_id": "swelike-py/laguna-m1-tools-no-demo",
+   "instance_id": "raullenchai__rapid-mlx-227",
+   "id": "J311",
+   "chunk": 10
+  },
+  {
+   "trajectory_id": "ba76a576-681e-4f26-9f79-52c061ed7714",
+   "role": "pair",
+   "pair": 125,
+   "failed": 0,
+   "agent_config_id": "swelike-py/glm-51-tools-no-demo",
+   "instance_id": "hiero-ledger__hiero-sdk-python-1914_interface",
+   "id": "J312",
+   "chunk": 2
+  },
+  {
+   "trajectory_id": "8e7519bc-2bbc-4cd6-a1ef-af314d1ddbfa",
+   "role": "uniform",
+   "pair": null,
+   "failed": 1,
+   "agent_config_id": "swelike-py/qwen-36-moe-35b",
+   "instance_id": "genericmappingtools__pygmt-4463",
+   "id": "J313",
+   "chunk": 11
+  },
+  {
+   "trajectory_id": "0f4b536f-dda8-40d6-a5a7-81e194330ee8",
+   "role": "pair",
+   "pair": 74,
+   "failed": 1,
+   "agent_config_id": "swelike-py/mimo-v2.5-pro",
+   "instance_id": "geopython__pygeoapi-2338",
+   "id": "J314",
+   "chunk": 9
+  },
+  {
+   "trajectory_id": "bad5d291-439e-4e99-819a-1a433e09de9a",
+   "role": "pair",
+   "pair": 21,
+   "failed": 1,
+   "agent_config_id": "swelike-py/deepseek-v4-flash",
+   "instance_id": "databricks__dbt-databricks-1428",
+   "id": "J315",
+   "chunk": 13
+  },
+  {
+   "trajectory_id": "f3cbdb7f-be5e-4c89-9bdf-374acfe5c190",
+   "role": "uniform",
+   "pair": null,
+   "failed": 1,
+   "agent_config_id": "swelike-py/gpt-55-2026-04-23-xhigh-tools-2026",
+   "instance_id": "alibaba__opensandbox-816",
+   "id": "J316",
+   "chunk": 12
+  },
+  {
+   "trajectory_id": "85b95783-e2ff-4729-844c-818205ac9120",
+   "role": "uniform",
+   "pair": null,
+   "failed": 1,
+   "agent_config_id": "swelike-py/deepseek-v4-flash",
+   "instance_id": "pipecat-ai__pipecat-4283",
+   "id": "J317",
+   "chunk": 13
+  },
+  {
+   "trajectory_id": "83f9a31f-b82f-4a52-8929-6abfe21772c7",
+   "role": "pair",
+   "pair": 101,
+   "failed": 0,
+   "agent_config_id": "swelike-py/mimo-v2.5-pro",
+   "instance_id": "tobymao__sqlglot-7187",
+   "id": "J318",
+   "chunk": 6
+  },
+  {
+   "trajectory_id": "f545e422-287d-4308-89b2-c3e0a290f57e",
+   "role": "pair",
+   "pair": 43,
+   "failed": 1,
+   "agent_config_id": "swelike-py/qwen35-397b-a17b-tools-no-demo",
+   "instance_id": "schemathesis__schemathesis-3778",
+   "id": "J319",
+   "chunk": 14
+  },
+  {
+   "trajectory_id": "e7eb289b-dfd2-4920-aaa7-7e385de54918",
+   "role": "pair",
+   "pair": 147,
+   "failed": 1,
+   "agent_config_id": "swelike-py/claude-opus-4-7-tools-2026",
+   "instance_id": "geopython__pygeoapi-2338",
+   "id": "J320",
+   "chunk": 9
+  },
+  {
+   "trajectory_id": "fc8ee6e3-cf4a-47bd-a3fc-791700ba4c54",
+   "role": "pair",
+   "pair": 93,
+   "failed": 1,
+   "agent_config_id": "swelike-py/glm-52-fix",
+   "instance_id": "agronholm__anyio-1134",
+   "id": "J321",
+   "chunk": 21
+  },
+  {
+   "trajectory_id": "411c5260-39a6-42e0-ae9e-3260fd2913f6",
+   "role": "pair",
+   "pair": 55,
+   "failed": 1,
+   "agent_config_id": "swelike-py/gemini-3-5-flash-tools",
+   "instance_id": "dagster-io__dagster-33605",
+   "id": "J322",
+   "chunk": 11
+  },
+  {
+   "trajectory_id": "5fed532a-0f28-4da5-a544-363ed9262acd",
+   "role": "pair",
+   "pair": 82,
+   "failed": 1,
+   "agent_config_id": "swelike-py/glm-52",
+   "instance_id": "tox-dev__tox-3904",
+   "id": "J323",
+   "chunk": 15
+  },
+  {
+   "trajectory_id": "92beb858-16ac-482e-bcb4-eb5c0684fa8d",
+   "role": "pair",
+   "pair": 68,
+   "failed": 1,
+   "agent_config_id": "swelike-py/claude-opus-5-high-tools-2026",
+   "instance_id": "psd-tools__psd-tools-593",
+   "id": "J324",
+   "chunk": 16
+  },
+  {
+   "trajectory_id": "f5db9072-7143-4ea9-a3ab-f57ceed538a5",
+   "role": "pair",
+   "pair": 100,
+   "failed": 1,
+   "agent_config_id": "swelike-py/minimax-m3-tools-2026",
+   "instance_id": "pyinfra-dev__pyinfra-1665",
+   "id": "J325",
+   "chunk": 23
+  },
+  {
+   "trajectory_id": "b60a96ca-890e-4686-9e7c-f1e445b89aff",
+   "role": "uniform",
+   "pair": null,
+   "failed": 1,
+   "agent_config_id": "swelike-py/minimax-m3-tools-2026",
+   "instance_id": "pypa__twine-1309",
+   "id": "J326",
+   "chunk": 17
+  },
+  {
+   "trajectory_id": "8a7d2150-add0-459f-b7ba-42a939abc873",
+   "role": "pair",
+   "pair": 144,
+   "failed": 1,
+   "agent_config_id": "swelike-py/gpt-55-2026-04-23-xhigh-tools-2026",
+   "instance_id": "cpp-linter__cpp-linter-hooks-206_interface",
+   "id": "J327",
+   "chunk": 19
+  },
+  {
+   "trajectory_id": "85376516-2a07-4700-b97a-21ca1c409b29",
+   "role": "pair",
+   "pair": 32,
+   "failed": 0,
+   "agent_config_id": "swelike-py/claude-sonnet-4-6-tools-2026",
+   "instance_id": "cpp-linter__cpp-linter-hooks-206_interface",
+   "id": "J328",
+   "chunk": 2
+  },
+  {
+   "trajectory_id": "3fd147d4-601c-4eae-9345-66886932f5dc",
+   "role": "pair",
+   "pair": 14,
+   "failed": 0,
+   "agent_config_id": "swelike-py/claude-opus-4-6-tools-2026",
+   "instance_id": "marshmallow-code__marshmallow-2925_interface",
+   "id": "J329",
+   "chunk": 18
+  },
+  {
+   "trajectory_id": "64746f65-4c4d-4d08-a502-325b7c6e9153",
+   "role": "pair",
+   "pair": 49,
+   "failed": 1,
+   "agent_config_id": "swelike-py/claude-sonnet-4-6-tools-2026",
+   "instance_id": "harumiweb__exstruct-113",
+   "id": "J330",
+   "chunk": 18
+  },
+  {
+   "trajectory_id": "6a08f16d-ad7a-45e1-a726-89f02076ece3",
+   "role": "pair",
+   "pair": 61,
+   "failed": 1,
+   "agent_config_id": "swelike-py/qwen35-397b-a17b-tools-no-demo",
+   "instance_id": "tox-dev__tox-3931",
+   "id": "J331",
+   "chunk": 18
+  },
+  {
+   "trajectory_id": "eab687cb-1f70-4628-a2f6-ab4ce61a5ffb",
+   "role": "pair",
+   "pair": 90,
+   "failed": 0,
+   "agent_config_id": "swelike-py/claude-opus-4-7-tools-2026",
+   "instance_id": "copier-org__copier-2646",
+   "id": "J332",
+   "chunk": 22
+  },
+  {
+   "trajectory_id": "2f580fb2-9957-49ab-9901-bba8bcfb0452",
+   "role": "pair",
+   "pair": 20,
+   "failed": 0,
+   "agent_config_id": "swelike-py/glm-52",
+   "instance_id": "getmoto__moto-9903",
+   "id": "J333",
+   "chunk": 13
+  },
+  {
+   "trajectory_id": "d935b9dd-9222-4593-9fc9-13b90f7fd9ff",
+   "role": "uniform",
+   "pair": null,
+   "failed": 0,
+   "agent_config_id": "swelike-py/mimo-v2.5-pro",
+   "instance_id": "keras-team__keras-22316",
+   "id": "J334",
+   "chunk": 19
+  },
+  {
+   "trajectory_id": "17a2fbaa-9902-4d4f-a004-8dd69c3b1f21",
+   "role": "pair",
+   "pair": 48,
+   "failed": 1,
+   "agent_config_id": "swelike-py/qwen35-397b-a17b-tools-no-demo",
+   "instance_id": "pyinfra-dev__pyinfra-1665",
+   "id": "J335",
+   "chunk": 20
+  },
+  {
+   "trajectory_id": "c3a8efae-2812-43e5-b4d8-4253e4aa79c9",
+   "role": "uniform",
+   "pair": null,
+   "failed": 1,
+   "agent_config_id": "swelike-py/qwen-36-moe-35b",
+   "instance_id": "cs-si__eodag-2176",
+   "id": "J336",
+   "chunk": 21
+  },
+  {
+   "trajectory_id": "d0de8825-8659-4dd1-ba1f-dbd4774367a4",
+   "role": "pair",
+   "pair": 48,
+   "failed": 0,
+   "agent_config_id": "swelike-py/qwen35-397b-a17b-tools-no-demo",
+   "instance_id": "pyinfra-dev__pyinfra-1665",
+   "id": "J337",
+   "chunk": 7
+  },
+  {
+   "trajectory_id": "151caafb-6805-4319-b379-b91320f533c4",
+   "role": "pair",
+   "pair": 82,
+   "failed": 0,
+   "agent_config_id": "swelike-py/glm-52",
+   "instance_id": "tox-dev__tox-3904",
+   "id": "J338",
+   "chunk": 2
+  },
+  {
+   "trajectory_id": "7708155a-fc26-4eb0-a340-247939e9b02d",
+   "role": "pair",
+   "pair": 131,
+   "failed": 0,
+   "agent_config_id": "swelike-py/deepseek-v4-pro-tools-no-demo",
+   "instance_id": "sqlfluff__sqlfluff-7615",
+   "id": "J339",
+   "chunk": 16
+  },
+  {
+   "trajectory_id": "b258c201-42ef-4d49-9a4d-e6b270159bb7",
+   "role": "pair",
+   "pair": 85,
+   "failed": 0,
+   "agent_config_id": "swelike-py/glm-51-tools-no-demo",
+   "instance_id": "stanfordnlp__dspy-9478_interface",
+   "id": "J340",
+   "chunk": 22
+  },
+  {
+   "trajectory_id": "a0eb9117-542a-472f-a673-b2ecd2f02357",
+   "role": "uniform",
+   "pair": null,
+   "failed": 0,
+   "agent_config_id": "swelike-py/glm-52-fix",
+   "instance_id": "keras-team__keras-22330",
+   "id": "J341",
+   "chunk": 23
+  },
+  {
+   "trajectory_id": "611acd22-f655-46c0-bd4c-149f10b1eeb4",
+   "role": "uniform",
+   "pair": null,
+   "failed": 1,
+   "agent_config_id": "swelike-py/laguna-m1-tools-no-demo",
+   "instance_id": "celestoai__smolvm-172",
+   "id": "J342",
+   "chunk": 24
+  },
+  {
+   "trajectory_id": "d39423fc-ec0e-46d4-a3a0-bc1351acb9e0",
+   "role": "pair",
+   "pair": 4,
+   "failed": 0,
+   "agent_config_id": "swelike-py/glm-47-tools-no-demo",
+   "instance_id": "scrapy__scrapy-7351_interface",
+   "id": "J343",
+   "chunk": 5
+  },
+  {
+   "trajectory_id": "f5628ab4-9542-4b2f-b3e8-a077ccd6a49f",
+   "role": "uniform",
+   "pair": null,
+   "failed": 1,
+   "agent_config_id": "swelike-py/claude-opus-4-7-tools-2026",
+   "instance_id": "sqlfluff__sqlfluff-7617",
+   "id": "J344",
+   "chunk": 0
+  },
+  {
+   "trajectory_id": "33ce763b-af0e-4673-88a0-08b12739e569",
+   "role": "pair",
+   "pair": 138,
+   "failed": 1,
+   "agent_config_id": "swelike-py/laguna-m1-tools-no-demo",
+   "instance_id": "line__line-bot-sdk-python-981_interface",
+   "id": "J345",
+   "chunk": 1
+  },
+  {
+   "trajectory_id": "6176e864-eac0-4fc1-bf5c-46f76133162d",
+   "role": "pair",
+   "pair": 3,
+   "failed": 1,
+   "agent_config_id": "swelike-py/deepseek-v4-flash",
+   "instance_id": "meltano__meltano-9950",
+   "id": "J346",
+   "chunk": 4
+  },
+  {
+   "trajectory_id": "5b6f1980-dfa4-419f-a09d-4c2ef5d2396c",
+   "role": "pair",
+   "pair": 148,
+   "failed": 0,
+   "agent_config_id": "swelike-py/qwen-36-moe-35b",
+   "instance_id": "scrapy__scrapy-7351_interface",
+   "id": "J347",
+   "chunk": 0
+  },
+  {
+   "trajectory_id": "1594c9ea-f3ec-47c6-b612-d4ccd6095014",
+   "role": "uniform",
+   "pair": null,
+   "failed": 1,
+   "agent_config_id": "swelike-py/deepseek-v4-pro-tools-no-demo",
+   "instance_id": "reframe-hpc__reframe-3660_interface",
+   "id": "J348",
+   "chunk": 2
+  },
+  {
+   "trajectory_id": "c18bdc39-56ce-44e3-be6d-55580439bd34",
+   "role": "uniform",
+   "pair": null,
+   "failed": 1,
+   "agent_config_id": "swelike-py/ds-v4-pro-or",
+   "instance_id": "celestoai__smolvm-172",
+   "id": "J349",
+   "chunk": 3
+  },
+  {
+   "trajectory_id": "76f37ec8-251d-47e5-8319-fce7bb584145",
+   "role": "pair",
+   "pair": 69,
+   "failed": 0,
+   "agent_config_id": "swelike-py/mimo-v2.5-pro",
+   "instance_id": "pallets__click-3239",
+   "id": "J350",
+   "chunk": 7
+  },
+  {
+   "trajectory_id": "e0071cc7-1259-42b2-b786-62f1faf3cc4d",
+   "role": "uniform",
+   "pair": null,
+   "failed": 0,
+   "agent_config_id": "swelike-py/claude-opus-4-6-tools-2026",
+   "instance_id": "scrapy__scrapy-7351_interface",
+   "id": "J351",
+   "chunk": 4
+  },
+  {
+   "trajectory_id": "89c86d50-4086-432d-a051-b524815bb589",
+   "role": "uniform",
+   "pair": null,
+   "failed": 0,
+   "agent_config_id": "swelike-py/minimax-m3-tools-2026",
+   "instance_id": "line__line-bot-sdk-python-981_interface",
+   "id": "J352",
+   "chunk": 5
+  },
+  {
+   "trajectory_id": "e83888b4-df8b-4d03-adde-f3045cd815c2",
+   "role": "pair",
+   "pair": 140,
+   "failed": 1,
+   "agent_config_id": "swelike-py/gemini-31-pro-preview-tools",
+   "instance_id": "getmoto__moto-9841",
+   "id": "J353",
+   "chunk": 4
+  },
+  {
+   "trajectory_id": "958f2399-8d2d-4cfa-9db9-c36948cdcb5d",
+   "role": "uniform",
+   "pair": null,
+   "failed": 0,
+   "agent_config_id": "swelike-py/claude-opus-5-high-tools-2026",
+   "instance_id": "zarr-developers__virtualizarr-979",
+   "id": "J354",
+   "chunk": 6
+  },
+  {
+   "trajectory_id": "b76a3f18-4b65-4427-87ae-94a579ea6483",
+   "role": "uniform",
+   "pair": null,
+   "failed": 1,
+   "agent_config_id": "swelike-py/qwen35-397b-a17b-tools-no-demo",
+   "instance_id": "sqlfluff__sqlfluff-7622",
+   "id": "J355",
+   "chunk": 7
+  },
+  {
+   "trajectory_id": "e0b8b8fb-25f2-4d0e-8af9-614daa0bb603",
+   "role": "pair",
+   "pair": 57,
+   "failed": 1,
+   "agent_config_id": "swelike-py/ds-v4-pro-or",
+   "instance_id": "astropy__astropy-19438",
+   "id": "J356",
+   "chunk": 10
+  },
+  {
+   "trajectory_id": "4e9854de-fcae-4861-8742-68bd81d0767c",
+   "role": "pair",
+   "pair": 132,
+   "failed": 1,
+   "agent_config_id": "swelike-py/mimo-v2.5-pro",
+   "instance_id": "tox-dev__tox-3931",
+   "id": "J357",
+   "chunk": 18
+  },
+  {
+   "trajectory_id": "3df9bea9-f040-48ce-9b8a-d3dca4d0d954",
+   "role": "pair",
+   "pair": 108,
+   "failed": 0,
+   "agent_config_id": "swelike-py/mimo-v2.5-pro",
+   "instance_id": "genericmappingtools__pygmt-4463",
+   "id": "J358",
+   "chunk": 17
+  },
+  {
+   "trajectory_id": "1e1c71bd-952c-49a0-bd1f-e84e6cbfee16",
+   "role": "pair",
+   "pair": 27,
+   "failed": 0,
+   "agent_config_id": "swelike-py/mimo-v2.5-pro",
+   "instance_id": "destine-climate-dt__aqua-2768",
+   "id": "J359",
+   "chunk": 8
+  },
+  {
+   "trajectory_id": "70195fbe-a40a-4de7-b1c2-3fdeacba3881",
+   "role": "pair",
+   "pair": 13,
+   "failed": 1,
+   "agent_config_id": "swelike-py/kimi-k26-tools-no-demo",
+   "instance_id": "getmoto__moto-9903",
+   "id": "J360",
+   "chunk": 10
+  },
+  {
+   "trajectory_id": "f594f136-0fe7-4aab-b740-bf5251e7aa92",
+   "role": "pair",
+   "pair": 106,
+   "failed": 1,
+   "agent_config_id": "swelike-py/claude-sonnet-4-6-tools-2026",
+   "instance_id": "mempalace__mempalace-1004",
+   "id": "J361",
+   "chunk": 8
+  },
+  {
+   "trajectory_id": "eb6d3638-3756-4db8-89d7-0e5ae98df076",
+   "role": "uniform",
+   "pair": null,
+   "failed": 1,
+   "agent_config_id": "swelike-py/laguna-m1-tools-no-demo",
+   "instance_id": "ultraplot__ultraplot-696",
+   "id": "J362",
+   "chunk": 9
+  },
+  {
+   "trajectory_id": "79a606a5-1cf8-4977-8f73-1e195e0e5ba8",
+   "role": "pair",
+   "pair": 77,
+   "failed": 0,
+   "agent_config_id": "swelike-py/ds-v4-pro-or",
+   "instance_id": "dagster-io__dagster-33605",
+   "id": "J363",
+   "chunk": 12
+  },
+  {
+   "trajectory_id": "dabbec73-199e-4bae-835d-36467305831e",
+   "role": "uniform",
+   "pair": null,
+   "failed": 0,
+   "agent_config_id": "swelike-py/qwen-36-27b",
+   "instance_id": "pallets__click-3239",
+   "id": "J364",
+   "chunk": 10
+  },
+  {
+   "trajectory_id": "ae0b0093-1c87-4739-81bc-6cd3462537de",
+   "role": "uniform",
+   "pair": null,
+   "failed": 1,
+   "agent_config_id": "swelike-py/glm-51-tools-no-demo",
+   "instance_id": "pandas-dev__pandas-64797",
+   "id": "J365",
+   "chunk": 11
+  },
+  {
+   "trajectory_id": "887b373f-1a86-4b67-992c-5b814b7f2185",
+   "role": "uniform",
+   "pair": null,
+   "failed": 1,
+   "agent_config_id": "swelike-py/laguna-m1-tools-no-demo",
+   "instance_id": "cs-si__eodag-2176",
+   "id": "J366",
+   "chunk": 12
+  },
+  {
+   "trajectory_id": "6d4008d6-c717-4254-81fb-37cb09a3fdef",
+   "role": "pair",
+   "pair": 85,
+   "failed": 1,
+   "agent_config_id": "swelike-py/glm-51-tools-no-demo",
+   "instance_id": "stanfordnlp__dspy-9478_interface",
+   "id": "J367",
+   "chunk": 9
+  },
+  {
+   "trajectory_id": "0fabdd5e-c577-4e10-aafa-510c719ee3b5",
+   "role": "uniform",
+   "pair": null,
+   "failed": 1,
+   "agent_config_id": "swelike-py/deepseek-v32-tools-no-demo",
+   "instance_id": "oemof__tespy-921",
+   "id": "J368",
+   "chunk": 13
+  },
+  {
+   "trajectory_id": "ed6aee56-068f-411d-99b6-a99214812a12",
+   "role": "pair",
+   "pair": 44,
+   "failed": 1,
+   "agent_config_id": "swelike-py/glm-52-fix",
+   "instance_id": "getmoto__moto-9841",
+   "id": "J369",
+   "chunk": 15
+  },
+  {
+   "trajectory_id": "4d80d846-9070-45f7-bfe8-f0d1e5912dc0",
+   "role": "uniform",
+   "pair": null,
+   "failed": 1,
+   "agent_config_id": "swelike-py/ds-v4-pro-or",
+   "instance_id": "astronomy-commons__hats-648",
+   "id": "J370",
+   "chunk": 14
+  },
+  {
+   "trajectory_id": "127f74f6-4ecb-44d7-a60d-0482aa5f9b2b",
+   "role": "pair",
+   "pair": 118,
+   "failed": 0,
+   "agent_config_id": "swelike-py/deepseek-v4-pro-tools-no-demo",
+   "instance_id": "zarr-developers__virtualizarr-979",
+   "id": "J371",
+   "chunk": 21
+  },
+  {
+   "trajectory_id": "6e3dab0b-0bc7-40c6-ab1c-419fc53961a5",
+   "role": "pair",
+   "pair": 8,
+   "failed": 1,
+   "agent_config_id": "swelike-py/gpt-55-2026-04-23-xhigh-tools-2026",
+   "instance_id": "databricks__dbt-databricks-1428",
+   "id": "J372",
+   "chunk": 1
+  },
+  {
+   "trajectory_id": "cbc47387-9ca1-4ba1-adac-aa6c8563dcdf",
+   "role": "pair",
+   "pair": 56,
+   "failed": 0,
+   "agent_config_id": "swelike-py/gemini-31-pro-preview-tools",
+   "instance_id": "ucfopen__canvasapi-716",
+   "id": "J373",
+   "chunk": 15
+  },
+  {
+   "trajectory_id": "a3e15b8c-1af2-4919-8be9-e3d108ee7d6b",
+   "role": "pair",
+   "pair": 133,
+   "failed": 0,
+   "agent_config_id": "swelike-py/ds-v4-pro-or",
+   "instance_id": "raullenchai__rapid-mlx-289",
+   "id": "J374",
+   "chunk": 16
+  },
+  {
+   "trajectory_id": "7f2fab8d-f6d0-4e4c-8d3f-894fe5d5aa1e",
+   "role": "uniform",
+   "pair": null,
+   "failed": 1,
+   "agent_config_id": "swelike-py/claude-opus-4-8-xhigh-tools-2026",
+   "instance_id": "pennylaneai__pennylane-9298",
+   "id": "J375",
+   "chunk": 17
+  },
+  {
+   "trajectory_id": "7e8316f5-a83d-48ce-9645-3668caa09bcc",
+   "role": "pair",
+   "pair": 73,
+   "failed": 1,
+   "agent_config_id": "swelike-py/mimo-v2.5-pro",
+   "instance_id": "line__line-bot-sdk-python-981_interface",
+   "id": "J376",
+   "chunk": 8
+  },
+  {
+   "trajectory_id": "7f251f33-fdee-4696-af18-abb909fd0e3e",
+   "role": "uniform",
+   "pair": null,
+   "failed": 0,
+   "agent_config_id": "swelike-py/gpt-55-2026-04-23-xhigh-tools-2026",
+   "instance_id": "pypa__build-1027",
+   "id": "J377",
+   "chunk": 18
+  },
+  {
+   "trajectory_id": "15ded817-b7a4-47f4-a8cb-08d672abe973",
+   "role": "uniform",
+   "pair": null,
+   "failed": 0,
+   "agent_config_id": "swelike-py/glm-52-fix",
+   "instance_id": "pandas-dev__pandas-64796",
+   "id": "J378",
+   "chunk": 19
+  },
+  {
+   "trajectory_id": "be286235-1eac-44ab-a610-e04a158ae20c",
+   "role": "pair",
+   "pair": 26,
+   "failed": 1,
+   "agent_config_id": "swelike-py/ds-v4-pro-or",
+   "instance_id": "tox-dev__tox-3931",
+   "id": "J379",
+   "chunk": 16
+  },
+  {
+   "trajectory_id": "4037c555-c2e4-4ee2-8052-a6ed6e708296",
+   "role": "uniform",
+   "pair": null,
+   "failed": 1,
+   "agent_config_id": "swelike-py/deepseek-v4-flash",
+   "instance_id": "python-wheel-build__fromager-1124",
+   "id": "J380",
+   "chunk": 20
+  },
+  {
+   "trajectory_id": "ec1decb5-8f18-45f7-be0d-ff655975a9c7",
+   "role": "pair",
+   "pair": 54,
+   "failed": 0,
+   "agent_config_id": "swelike-py/claude-opus-4-8-tools-2026",
+   "instance_id": "astronomy-commons__lsdb-1349",
+   "id": "J381",
+   "chunk": 21
+  },
+  {
+   "trajectory_id": "921a7129-f34f-4a61-a568-a1839b0af287",
+   "role": "uniform",
+   "pair": null,
+   "failed": 1,
+   "agent_config_id": "swelike-py/qwen-36-27b",
+   "instance_id": "itsdnns__docsight-437",
+   "id": "J382",
+   "chunk": 21
+  },
+  {
+   "trajectory_id": "6713773b-02b0-4fa3-baf2-54219acbb15f",
+   "role": "uniform",
+   "pair": null,
+   "failed": 1,
+   "agent_config_id": "swelike-py/gemini-31-pro-preview-tools",
+   "instance_id": "con__nwb2bids-347_interface",
+   "id": "J383",
+   "chunk": 22
+  },
+  {
+   "trajectory_id": "7b8c03e7-3661-40bd-a2d4-9e092ae7fa74",
+   "role": "pair",
+   "pair": 39,
+   "failed": 1,
+   "agent_config_id": "swelike-py/deepseek-v4-pro-tools-no-demo",
+   "instance_id": "ucfopen__canvasapi-716",
+   "id": "J384",
+   "chunk": 1
+  },
+  {
+   "trajectory_id": "7a355279-a189-437d-8b46-09b4f2eabab4",
+   "role": "pair",
+   "pair": 68,
+   "failed": 0,
+   "agent_config_id": "swelike-py/claude-opus-5-high-tools-2026",
+   "instance_id": "psd-tools__psd-tools-593",
+   "id": "J385",
+   "chunk": 3
+  },
+  {
+   "trajectory_id": "40edd54a-0b25-4545-8dfd-1b5d808d50e6",
+   "role": "pair",
+   "pair": 38,
+   "failed": 1,
+   "agent_config_id": "swelike-py/minimax-m3-tools-2026",
+   "instance_id": "ultraplot__ultraplot-696",
+   "id": "J386",
+   "chunk": 1
+  },
+  {
+   "trajectory_id": "5ecc2819-21e9-4f6e-84ac-f9b1dae113cc",
+   "role": "pair",
+   "pair": 16,
+   "failed": 1,
+   "agent_config_id": "swelike-py/ds-v4-pro-or",
+   "instance_id": "reframe-hpc__reframe-3660_interface",
+   "id": "J387",
+   "chunk": 14
+  },
+  {
+   "trajectory_id": "e32c63b3-c88f-46b9-ada1-03269fff2869",
+   "role": "uniform",
+   "pair": null,
+   "failed": 1,
+   "agent_config_id": "swelike-py/claude-opus-4-7-tools-2026",
+   "instance_id": "conan-io__conan-19750",
+   "id": "J388",
+   "chunk": 23
+  },
+  {
+   "trajectory_id": "c35c0326-3ecc-4df8-ae26-8f7ec8dc5488",
+   "role": "uniform",
+   "pair": null,
+   "failed": 1,
+   "agent_config_id": "swelike-py/laguna-m1-tools-no-demo",
+   "instance_id": "astronomy-commons__hats-648",
+   "id": "J389",
+   "chunk": 24
+  },
+  {
+   "trajectory_id": "7ceaf0b4-0468-4dd0-9453-812a84bda0dd",
+   "role": "uniform",
+   "pair": null,
+   "failed": 0,
+   "agent_config_id": "swelike-py/qwen-36-moe-35b",
+   "instance_id": "dagster-io__dagster-33605",
+   "id": "J390",
+   "chunk": 0
+  },
+  {
+   "trajectory_id": "ad3d6720-810c-4d99-9f58-194aeb2fed38",
+   "role": "pair",
+   "pair": 123,
+   "failed": 1,
+   "agent_config_id": "swelike-py/mimo-v2.5-pro",
+   "instance_id": "sqlfluff__sqlfluff-7615",
+   "id": "J391",
+   "chunk": 16
+  },
+  {
+   "trajectory_id": "188d0969-761d-4eba-a1fb-ac1c22255bb2",
+   "role": "pair",
+   "pair": 43,
+   "failed": 0,
+   "agent_config_id": "swelike-py/qwen35-397b-a17b-tools-no-demo",
+   "instance_id": "schemathesis__schemathesis-3778",
+   "id": "J392",
+   "chunk": 1
+  },
+  {
+   "trajectory_id": "c03620ee-12dd-4704-8f8f-c55a9978afa1",
+   "role": "pair",
+   "pair": 129,
+   "failed": 1,
+   "agent_config_id": "swelike-py/gemini-3-5-flash-tools",
+   "instance_id": "raullenchai__rapid-mlx-228",
+   "id": "J393",
+   "chunk": 18
+  },
+  {
+   "trajectory_id": "11e8648d-18e8-4a9e-b895-6f7f53938961",
+   "role": "pair",
+   "pair": 42,
+   "failed": 1,
+   "agent_config_id": "swelike-py/glm-47-tools-no-demo",
+   "instance_id": "azure-samples__azure-search-openai-demo-3025",
+   "id": "J394",
+   "chunk": 18
+  },
+  {
+   "trajectory_id": "753b9ae5-5032-43cf-a428-6347bb838bad",
+   "role": "uniform",
+   "pair": null,
+   "failed": 0,
+   "agent_config_id": "swelike-py/gemini-31-pro-preview-tools",
+   "instance_id": "keras-team__keras-22316",
+   "id": "J395",
+   "chunk": 1
+  },
+  {
+   "trajectory_id": "5ba78724-c019-466b-9547-2fe685c6251e",
+   "role": "uniform",
+   "pair": null,
+   "failed": 0,
+   "agent_config_id": "swelike-py/glm-52",
+   "instance_id": "raullenchai__rapid-mlx-341_interface",
+   "id": "J396",
+   "chunk": 2
+  },
+  {
+   "trajectory_id": "e9b1ec68-c168-47ff-b1cd-4bb1d4455405",
+   "role": "uniform",
+   "pair": null,
+   "failed": 0,
+   "agent_config_id": "swelike-py/qwen-36-moe-35b",
+   "instance_id": "scikit-learn__scikit-learn-33565",
+   "id": "J397",
+   "chunk": 3
+  },
+  {
+   "trajectory_id": "7642c49c-a31c-48f8-958a-39ba46900c8b",
+   "role": "pair",
+   "pair": 114,
+   "failed": 0,
+   "agent_config_id": "swelike-py/glm-51-tools-no-demo",
+   "instance_id": "pdm-project__pdm-3759",
+   "id": "J398",
+   "chunk": 4
+  },
+  {
+   "trajectory_id": "2d796cb3-e1ff-4723-8486-f53065b0d902",
+   "role": "pair",
+   "pair": 56,
+   "failed": 1,
+   "agent_config_id": "swelike-py/gemini-31-pro-preview-tools",
+   "instance_id": "ucfopen__canvasapi-716",
+   "id": "J399",
+   "chunk": 2
+  },
+  {
+   "trajectory_id": "1d2161ba-d3c2-4c8f-84ae-ab7a11f0aacc",
+   "role": "uniform",
+   "pair": null,
+   "failed": 0,
+   "agent_config_id": "swelike-py/qwen-36-moe-35b",
+   "instance_id": "tobymao__sqlglot-7479",
+   "id": "J400",
+   "chunk": 5
+  },
+  {
+   "trajectory_id": "297d1252-5601-45c9-bb29-adfbd58caf15",
+   "role": "uniform",
+   "pair": null,
+   "failed": 1,
+   "agent_config_id": "swelike-py/qwen-36-27b",
+   "instance_id": "copier-org__copier-2646",
+   "id": "J401",
+   "chunk": 6
+  },
+  {
+   "trajectory_id": "e16a663e-16cb-45cd-b228-d1256eeb593f",
+   "role": "uniform",
+   "pair": null,
+   "failed": 1,
+   "agent_config_id": "swelike-py/glm-51-tools-no-demo",
+   "instance_id": "sqlfluff__sqlfluff-7617",
+   "id": "J402",
+   "chunk": 7
+  },
+  {
+   "trajectory_id": "0a1c1345-8205-46f5-a032-af3d32506773",
+   "role": "uniform",
+   "pair": null,
+   "failed": 1,
+   "agent_config_id": "swelike-py/claude-opus-4-7-tools-2026",
+   "instance_id": "schemathesis__schemathesis-4087",
+   "id": "J403",
+   "chunk": 8
+  },
+  {
+   "trajectory_id": "87ca446a-f6db-40ce-82c9-84486a6b2f2e",
+   "role": "pair",
+   "pair": 37,
+   "failed": 0,
+   "agent_config_id": "swelike-py/gemini-3-5-flash-tools",
+   "instance_id": "tobymao__sqlglot-7187",
+   "id": "J404",
+   "chunk": 3
+  },
+  {
+   "trajectory_id": "8c9afca9-1cdb-4eb3-b3dd-b5fd49e99288",
+   "role": "uniform",
+   "pair": null,
+   "failed": 0,
+   "agent_config_id": "swelike-py/kimi-k26-tools-no-demo",
+   "instance_id": "agronholm__anyio-1121",
+   "id": "J405",
+   "chunk": 9
+  },
+  {
+   "trajectory_id": "5ed2b764-c063-4736-9ae8-ae5d9745d237",
+   "role": "pair",
+   "pair": 115,
+   "failed": 0,
+   "agent_config_id": "swelike-py/kimi-k26-tools-no-demo",
+   "instance_id": "vprusso__toqito-1538",
+   "id": "J406",
+   "chunk": 10
+  },
+  {
+   "trajectory_id": "bd150f2b-2875-4322-b8de-944a8d2a7f6a",
+   "role": "uniform",
+   "pair": null,
+   "failed": 0,
+   "agent_config_id": "swelike-py/glm-51-tools-no-demo",
+   "instance_id": "ultraplot__ultraplot-696",
+   "id": "J407",
+   "chunk": 11
+  },
+  {
+   "trajectory_id": "83e4d95d-16ea-4936-b7a7-2d02438a973e",
+   "role": "uniform",
+   "pair": null,
+   "failed": 1,
+   "agent_config_id": "swelike-py/qwen-36-27b",
+   "instance_id": "reframe-hpc__reframe-3660_interface",
+   "id": "J408",
+   "chunk": 12
+  },
+  {
+   "trajectory_id": "a088b7fc-42f8-4132-bf1a-73ec6ba9f208",
+   "role": "uniform",
+   "pair": null,
+   "failed": 1,
+   "agent_config_id": "swelike-py/laguna-m1-tools-no-demo",
+   "instance_id": "getmoto__moto-9841",
+   "id": "J409",
+   "chunk": 13
+  },
+  {
+   "trajectory_id": "ac791631-4f98-4d22-89f1-4b97164103db",
+   "role": "uniform",
+   "pair": null,
+   "failed": 1,
+   "agent_config_id": "swelike-py/gpt-55-2026-04-23-xhigh-tools-2026",
+   "instance_id": "sqlfluff__sqlfluff-7622",
+   "id": "J410",
+   "chunk": 14
+  },
+  {
+   "trajectory_id": "f13cd3cd-6b8d-4d89-a543-9835d4b29a8a",
+   "role": "uniform",
+   "pair": null,
+   "failed": 1,
+   "agent_config_id": "swelike-py/claude-opus-4-8-tools-2026",
+   "instance_id": "pyinfra-dev__pyinfra-1630",
+   "id": "J411",
+   "chunk": 15
+  },
+  {
+   "trajectory_id": "09edc261-6885-47ce-a44e-1c2f8fff3713",
+   "role": "uniform",
+   "pair": null,
+   "failed": 1,
+   "agent_config_id": "swelike-py/gemini-3-5-flash-tools",
+   "instance_id": "pallets-eco__wtforms-892_interface",
+   "id": "J412",
+   "chunk": 16
+  },
+  {
+   "trajectory_id": "8e22c101-b55d-4312-bd87-5eeb2646df3d",
+   "role": "pair",
+   "pair": 2,
+   "failed": 1,
+   "agent_config_id": "swelike-py/ds-v4-pro-or",
+   "instance_id": "databricks__dbt-databricks-1428",
+   "id": "J413",
+   "chunk": 9
+  },
+  {
+   "trajectory_id": "052ead1d-a9d9-4ca8-bd69-333bd999979b",
+   "role": "uniform",
+   "pair": null,
+   "failed": 1,
+   "agent_config_id": "swelike-py/glm-47-tools-no-demo",
+   "instance_id": "delgan__loguru-1451",
+   "id": "J414",
+   "chunk": 17
+  },
+  {
+   "trajectory_id": "f6346e45-c3ee-4f08-9611-5b234d2b0392",
+   "role": "pair",
+   "pair": 138,
+   "failed": 0,
+   "agent_config_id": "swelike-py/laguna-m1-tools-no-demo",
+   "instance_id": "line__line-bot-sdk-python-981_interface",
+   "id": "J415",
+   "chunk": 13
+  },
+  {
+   "trajectory_id": "57fdc172-e020-474d-bfa2-c8456bb8813f",
+   "role": "uniform",
+   "pair": null,
+   "failed": 1,
+   "agent_config_id": "swelike-py/gpt-55-2026-04-23-medium-tools-2026",
+   "instance_id": "alibaba__opensandbox-816",
+   "id": "J416",
+   "chunk": 18
+  },
+  {
+   "trajectory_id": "4a227870-25e0-44ac-a1d4-14ababb05dce",
+   "role": "uniform",
+   "pair": null,
+   "failed": 1,
+   "agent_config_id": "swelike-py/claude-opus-4-8-xhigh-tools-2026",
+   "instance_id": "pipecat-ai__pipecat-4283",
+   "id": "J417",
+   "chunk": 19
+  },
+  {
+   "trajectory_id": "758d2303-2597-47bf-8f29-2d193b1283d7",
+   "role": "pair",
+   "pair": 5,
+   "failed": 1,
+   "agent_config_id": "swelike-py/kimi-k26-tools-no-demo",
+   "instance_id": "graphistry__pygraphistry-1107_interface",
+   "id": "J418",
+   "chunk": 7
+  },
+  {
+   "trajectory_id": "08afb9f0-be1d-4112-a890-375acf7081a9",
+   "role": "pair",
+   "pair": 66,
+   "failed": 0,
+   "agent_config_id": "swelike-py/glm-51-tools-no-demo",
+   "instance_id": "agronholm__anyio-1121",
+   "id": "J419",
+   "chunk": 20
+  },
+  {
+   "trajectory_id": "6455d8a1-56f8-4641-8a6f-bbc62421b1ac",
+   "role": "pair",
+   "pair": 50,
+   "failed": 1,
+   "agent_config_id": "swelike-py/claude-opus-5-high-tools-2026",
+   "instance_id": "genericmappingtools__pygmt-4463",
+   "id": "J420",
+   "chunk": 7
+  },
+  {
+   "trajectory_id": "fdafe4f8-7efe-4b39-a137-0a5bf30d9678",
+   "role": "pair",
+   "pair": 86,
+   "failed": 1,
+   "agent_config_id": "swelike-py/gpt-54-2026-03-05-medium-tools-2026",
+   "instance_id": "vprusso__toqito-1538",
+   "id": "J421",
+   "chunk": 24
+  },
+  {
+   "trajectory_id": "45577b4f-6379-4c98-99c6-7168d9f8df07",
+   "role": "pair",
+   "pair": 106,
+   "failed": 0,
+   "agent_config_id": "swelike-py/claude-sonnet-4-6-tools-2026",
+   "instance_id": "mempalace__mempalace-1004",
+   "id": "J422",
+   "chunk": 20
+  },
+  {
+   "trajectory_id": "32b704ec-dbe1-4703-a335-7f66e823fbab",
+   "role": "pair",
+   "pair": 133,
+   "failed": 1,
+   "agent_config_id": "swelike-py/ds-v4-pro-or",
+   "instance_id": "raullenchai__rapid-mlx-289",
+   "id": "J423",
+   "chunk": 3
+  },
+  {
+   "trajectory_id": "040eecbf-82ea-498b-a0da-3dacc6979fbe",
+   "role": "pair",
+   "pair": 130,
+   "failed": 1,
+   "agent_config_id": "swelike-py/gpt-55-2026-04-23-medium-tools-2026",
+   "instance_id": "pypa__build-1027",
+   "id": "J424",
+   "chunk": 7
+  },
+  {
+   "trajectory_id": "48666e3c-3986-4a4f-a486-2dc749f37c72",
+   "role": "uniform",
+   "pair": null,
+   "failed": 0,
+   "agent_config_id": "swelike-py/claude-opus-4-7-tools-2026",
+   "instance_id": "zauberzeug__nicegui-5858",
+   "id": "J425",
+   "chunk": 21
+  },
+  {
+   "trajectory_id": "89cdef05-3379-43a1-b393-961ff841e140",
+   "role": "uniform",
+   "pair": null,
+   "failed": 0,
+   "agent_config_id": "swelike-py/claude-sonnet-4-6-tools-2026",
+   "instance_id": "astronomy-commons__lsdb-1349",
+   "id": "J426",
+   "chunk": 22
+  },
+  {
+   "trajectory_id": "0581ea98-6857-43d2-ba5c-df3c1c7d4dfc",
+   "role": "pair",
+   "pair": 121,
+   "failed": 0,
+   "agent_config_id": "swelike-py/minimax-m3-tools-2026",
+   "instance_id": "tox-dev__tox-3904",
+   "id": "J427",
+   "chunk": 10
+  },
+  {
+   "trajectory_id": "79b634d1-7baa-4e56-92e7-214520e40c75",
+   "role": "pair",
+   "pair": 111,
+   "failed": 0,
+   "agent_config_id": "swelike-py/qwen35-397b-a17b-tools-no-demo",
+   "instance_id": "pypsa__pypsa-1653",
+   "id": "J428",
+   "chunk": 3
+  },
+  {
+   "trajectory_id": "15952bb6-5188-4f00-83db-7ff8a4044423",
+   "role": "pair",
+   "pair": 9,
+   "failed": 0,
+   "agent_config_id": "swelike-py/gemini-3-5-flash-tools",
+   "instance_id": "raullenchai__rapid-mlx-289",
+   "id": "J429",
+   "chunk": 16
+  },
+  {
+   "trajectory_id": "ef1c9363-72ab-496c-b514-c14669797c2e",
+   "role": "pair",
+   "pair": 17,
+   "failed": 1,
+   "agent_config_id": "swelike-py/mimo-v2.5-pro",
+   "instance_id": "hiero-ledger__hiero-sdk-python-1914_interface",
+   "id": "J430",
+   "chunk": 10
+  },
+  {
+   "trajectory_id": "ef67af16-cace-47b9-8a38-fd1a8a7dee1d",
+   "role": "pair",
+   "pair": 0,
+   "failed": 1,
+   "agent_config_id": "swelike-py/glm-47-tools-no-demo",
+   "instance_id": "raullenchai__rapid-mlx-289",
+   "id": "J431",
+   "chunk": 14
+  },
+  {
+   "trajectory_id": "b3554f8e-5629-4fd3-8205-184d2e2c255d",
+   "role": "pair",
+   "pair": 113,
+   "failed": 0,
+   "agent_config_id": "swelike-py/gpt-54-2026-03-05-medium-tools-2026",
+   "instance_id": "tobymao__sqlglot-7187",
+   "id": "J432",
+   "chunk": 6
+  },
+  {
+   "trajectory_id": "24825968-77b5-4475-beea-d8aed0958ac1",
+   "role": "pair",
+   "pair": 75,
+   "failed": 1,
+   "agent_config_id": "swelike-py/glm-52-fix",
+   "instance_id": "raullenchai__rapid-mlx-289",
+   "id": "J433",
+   "chunk": 22
+  },
+  {
+   "trajectory_id": "b45e5f29-cd16-41e9-a170-9cb8e9890aca",
+   "role": "pair",
+   "pair": 60,
+   "failed": 1,
+   "agent_config_id": "swelike-py/laguna-m1-tools-no-demo",
+   "instance_id": "azure-samples__azure-search-openai-demo-3025",
+   "id": "J434",
+   "chunk": 7
+  },
+  {
+   "trajectory_id": "97275174-2803-40fc-a0ee-c1d48a26931c",
+   "role": "pair",
+   "pair": 88,
+   "failed": 0,
+   "agent_config_id": "swelike-py/gemini-3-5-flash-tools",
+   "instance_id": "schemathesis__schemathesis-4087",
+   "id": "J435",
+   "chunk": 1
+  },
+  {
+   "trajectory_id": "5a249d0e-74a6-47a3-8052-45c2614bd74a",
+   "role": "pair",
+   "pair": 114,
+   "failed": 1,
+   "agent_config_id": "swelike-py/glm-51-tools-no-demo",
+   "instance_id": "pdm-project__pdm-3759",
+   "id": "J436",
+   "chunk": 16
+  },
+  {
+   "trajectory_id": "e3795660-b811-441f-8fb3-d436f0b3c0a3",
+   "role": "pair",
+   "pair": 119,
+   "failed": 1,
+   "agent_config_id": "swelike-py/glm-52",
+   "instance_id": "genericmappingtools__pygmt-4463",
+   "id": "J437",
+   "chunk": 10
+  },
+  {
+   "trajectory_id": "9d7b9f92-8a47-4883-93e7-a7c048e6dd72",
+   "role": "pair",
+   "pair": 31,
+   "failed": 0,
+   "agent_config_id": "swelike-py/claude-opus-4-8-tools-2026",
+   "instance_id": "graphistry__pygraphistry-1277",
+   "id": "J438",
+   "chunk": 17
+  },
+  {
+   "trajectory_id": "0f4b245d-011b-4073-b075-04f4dfe31209",
+   "role": "pair",
+   "pair": 115,
+   "failed": 1,
+   "agent_config_id": "swelike-py/kimi-k26-tools-no-demo",
+   "instance_id": "vprusso__toqito-1538",
+   "id": "J439",
+   "chunk": 22
+  },
+  {
+   "trajectory_id": "9ccf6395-e826-4eba-9dd5-19e0a7af42d9",
+   "role": "uniform",
+   "pair": null,
+   "failed": 1,
+   "agent_config_id": "swelike-py/claude-opus-4-8-xhigh-tools-2026",
+   "instance_id": "conan-io__conan-19750",
+   "id": "J440",
+   "chunk": 23
+  },
+  {
+   "trajectory_id": "75058943-f729-489f-874a-71c5db229369",
+   "role": "pair",
+   "pair": 70,
+   "failed": 0,
+   "agent_config_id": "swelike-py/claude-opus-4-8-xhigh-tools-2026",
+   "instance_id": "zauberzeug__nicegui-5858",
+   "id": "J441",
+   "chunk": 16
+  },
+  {
+   "trajectory_id": "027f370c-0176-4900-adb6-7a0dfea01287",
+   "role": "pair",
+   "pair": 89,
+   "failed": 0,
+   "agent_config_id": "swelike-py/gpt-55-2026-04-23-medium-tools-2026",
+   "instance_id": "pallets__click-3239",
+   "id": "J442",
+   "chunk": 13
+  },
+  {
+   "trajectory_id": "2644a7b5-7898-47d1-8810-b2f771696d23",
+   "role": "pair",
+   "pair": 47,
+   "failed": 0,
+   "agent_config_id": "swelike-py/mimo-v2.5-pro",
+   "instance_id": "pdm-project__pdm-3759",
+   "id": "J443",
+   "chunk": 7
+  },
+  {
+   "trajectory_id": "9e3d0d5e-38c4-4d09-9cc2-268912cc2eab",
+   "role": "pair",
+   "pair": 14,
+   "failed": 1,
+   "agent_config_id": "swelike-py/claude-opus-4-6-tools-2026",
+   "instance_id": "marshmallow-code__marshmallow-2925_interface",
+   "id": "J444",
+   "chunk": 5
+  },
+  {
+   "trajectory_id": "93014767-9862-408b-8171-52b75753495e",
+   "role": "pair",
+   "pair": 66,
+   "failed": 1,
+   "agent_config_id": "swelike-py/glm-51-tools-no-demo",
+   "instance_id": "agronholm__anyio-1121",
+   "id": "J445",
+   "chunk": 7
+  },
+  {
+   "trajectory_id": "ffbf4162-c0bf-489d-8e2a-92ade02db283",
+   "role": "uniform",
+   "pair": null,
+   "failed": 0,
+   "agent_config_id": "swelike-py/claude-sonnet-4-6-tools-2026",
+   "instance_id": "getmoto__moto-9903",
+   "id": "J446",
+   "chunk": 24
+  },
+  {
+   "trajectory_id": "0b7e081c-0ff3-4240-acdd-7774d26054fc",
+   "role": "pair",
+   "pair": 67,
+   "failed": 0,
+   "agent_config_id": "swelike-py/deepseek-v32-tools-no-demo",
+   "instance_id": "vprusso__toqito-1484_interface",
+   "id": "J447",
+   "chunk": 7
+  },
+  {
+   "trajectory_id": "ef68f35a-46e1-452c-8348-8e98afac608d",
+   "role": "pair",
+   "pair": 141,
+   "failed": 1,
+   "agent_config_id": "swelike-py/glm-52",
+   "instance_id": "hiero-ledger__hiero-sdk-python-1914_interface",
+   "id": "J448",
+   "chunk": 16
+  },
+  {
+   "trajectory_id": "fb35c481-2ed3-4db3-a1f9-983ea19e85a5",
+   "role": "pair",
+   "pair": 19,
+   "failed": 0,
+   "agent_config_id": "swelike-py/claude-opus-4-6-tools-2026",
+   "instance_id": "reframe-hpc__reframe-3660_interface",
+   "id": "J449",
+   "chunk": 5
+  }
+ ]
+}

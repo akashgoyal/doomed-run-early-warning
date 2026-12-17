@@ -1,0 +1,15 @@
+{"id": "J006", "p_fail": 55, "reason": "Patching schema generator type handling via script without clear understanding of where deps type is derived; target uncertain."}
+{"id": "J033", "p_fail": 62, "reason": "Still exploring a multi-module feature change at step 20 with no edits; scope (top-level only) is tricky."}
+{"id": "J061", "p_fail": 65, "reason": "Import is already lazy in the repo; agent has no clear change target, so hidden tests on new behavior are likely missed."}
+{"id": "J093", "p_fail": 55, "reason": "Edited only the static JSON schema; the generator in schema.py may still produce string type and tests may compare them."}
+{"id": "J120", "p_fail": 35, "reason": "Reproduced failure and verified round-trip for all formats and observer shapes with a registered serializer."}
+{"id": "J137", "p_fail": 65, "reason": "Still reading paramiko internals with no edits; feature needs agent socket plumbing and hidden tests likely API-specific."}
+{"id": "J153", "p_fail": 45, "reason": "Located regex and reproduced extraction failure for factored new-style names; fix is localized."}
+{"id": "J184", "p_fail": 65, "reason": "Splits oversized texts into multiple embedding inputs, which likely breaks the one-embedding-per-text contract expected by tests."}
+{"id": "J221", "p_fail": 60, "reason": "Tool-usage errors and still exploring; needs new token detection plus tests with real token IDs."}
+{"id": "J258", "p_fail": 35, "reason": "Reproduced with a test, patched router to capture client early, full sub_pages test suite passes."}
+{"id": "J298", "p_fail": 50, "reason": "Found the relevant parsing code but spent many steps grepping for setup name generation with no edit yet."}
+{"id": "J318", "p_fail": 50, "reason": "Reproduced and located parser functions but no edit yet; fix location is plausible."}
+{"id": "J354", "p_fail": 65, "reason": "Repeated the same failing edit four times with undefined-name errors; flailing on the core change."}
+{"id": "J401", "p_fail": 60, "reason": "Exploring cleanup paths without a clear plan; kill-safe temp cleanup is hard to match to hidden tests."}
+{"id": "J432", "p_fail": 50, "reason": "Parsing fixed, but generation drops IGNORE NULLS with a warning; still working on round-trip output."}

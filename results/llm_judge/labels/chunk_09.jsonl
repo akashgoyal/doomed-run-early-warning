@@ -1,0 +1,18 @@
+{"id": "J009", "p_fail": 75, "reason": "Vague, deep pandas join-ordering issue; agent still only reading code after 20 steps with no reproduction or plan."}
+{"id": "J037", "p_fail": 65, "reason": "Simple additive task but agent shows many malformed tool calls and a hallucinated filename; exact field semantics may be missed."}
+{"id": "J064", "p_fail": 35, "reason": "Well-specified fix; agent located _get_schema_for_catalog and the text_only_columns helper."}
+{"id": "J096", "p_fail": 50, "reason": "Reproduced the inlined-reference error and understands base64 decoding, but implementing inlined chunk support is nontrivial."}
+{"id": "J124", "p_fail": 80, "reason": "Open-ended enhancement where hidden tests likely expect specific class names/args; agent flailing with tool errors and unfocused grepping."}
+{"id": "J158", "p_fail": 50, "reason": "Reproduced and implemented splitting of oversized texts; unclear whether hidden tests expect this exact behavior."}
+{"id": "J190", "p_fail": 50, "reason": "Located the asdict call but could not reproduce in installed pydantic version; fix direction uncertain."}
+{"id": "J219", "p_fail": 50, "reason": "Reproduced the tie starvation and is editing pop; rotation semantics after slot removal are subtle."}
+{"id": "J225", "p_fail": 65, "reason": "Feature with unspecified parameter names and file naming; agent's chosen interface may not match hidden tests."}
+{"id": "J244", "p_fail": 65, "reason": "Subtle schemathesis negative-check logic; agent still exploring with no reproduction."}
+{"id": "J262", "p_fail": 40, "reason": "Reproduced the bug and is applying a runpy-based fix mirroring multiprocessing; edit only needs imports."}
+{"id": "J309", "p_fail": 60, "reason": "Made impl group optional in a regex as a quick hack, tested only in a standalone script; may cause side effects."}
+{"id": "J314", "p_fail": 50, "reason": "Exploring the right area (datetime vs string from Postgres) but no root cause identified or edit yet."}
+{"id": "J320", "p_fail": 45, "reason": "Made format filters accept datetime objects, plausibly fixing the issue; tests may instead expect manager-level conversion."}
+{"id": "J362", "p_fail": 70, "reason": "Tricky layout/label-sharing edge case; agent still searching without reproduction."}
+{"id": "J367", "p_fail": 45, "reason": "Implemented subclass and existing tests pass, but output field name and score semantics may differ from hidden tests."}
+{"id": "J405", "p_fail": 70, "reason": "Hard async/KeyboardInterrupt issue; reproduction attempts inconclusive and agent wandering into unrelated memory streams."}
+{"id": "J413", "p_fail": 35, "reason": "Clear issue with known fix; agent identified table_from_rows/build_type_tester for text_only_columns."}

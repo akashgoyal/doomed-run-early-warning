@@ -1,0 +1,18 @@
+{"id": "J001", "p_fail": 45, "reason": "Located the TSV writing code and reproduced the output, but the conditional column logic and exact column order leave room for mismatch."}
+{"id": "J027", "p_fail": 35, "reason": "Reproduced the bug and fixed the issue example for pydantic and msgspec; some risk that expected outputs for non-empty dict defaults differ."}
+{"id": "J056", "p_fail": 50, "reason": "Reproduced the bug and traced it to the manager alignment, but after 20 steps it is still reading code with no fix."}
+{"id": "J086", "p_fail": 72, "reason": "Broad issue with several query shapes in a huge lowering module; still exploring with no clear design."}
+{"id": "J115", "p_fail": 70, "reason": "Vague issue with no interface spec; the agent is guessing a value_type parameter that may not match the hidden tests."}
+{"id": "J145", "p_fail": 40, "reason": "Root cause is clear and the fix (text_only_columns) is simple; located the right function despite some tool errors."}
+{"id": "J176", "p_fail": 55, "reason": "Still reading linter internals without reproducing the bug; the fix area is moderately subtle."}
+{"id": "J185", "p_fail": 72, "reason": "Vague issue; after 20 steps it is only grepping and reading with no reproduction or design."}
+{"id": "J212", "p_fail": 60, "reason": "Fix targets the right spot, but the semantics are contentious and its change already broke the existing prompt tests."}
+{"id": "J251", "p_fail": 40, "reason": "Reproduced the bug and understood the __getattr__ masking mechanism; a plausible fix is in view."}
+{"id": "J289", "p_fail": 35, "reason": "Simple fix verified with tests passing, but it hardcodes 35 and does not accept a custom RecoveryPeriodInDays input."}
+{"id": "J345", "p_fail": 30, "reason": "Additive wrapper methods with a clear interface; the agent studied the existing API patterns well."}
+{"id": "J372", "p_fail": 35, "reason": "Thorough investigation that confirmed text_only_columns forces Text types; the fix path is clear."}
+{"id": "J384", "p_fail": 25, "reason": "Simple utility fix, reproduced and applied; only a cosmetic blank-line issue remains."}
+{"id": "J386", "p_fail": 65, "reason": "Its reproduction showed the labels as visible, so the bug is not confirmed; it is digging into complex layout and sharing code."}
+{"id": "J392", "p_fail": 60, "reason": "Complex negative-testing logic in schemathesis; has found relevant spots but no fix yet."}
+{"id": "J395", "p_fail": 60, "reason": "Flailing with repeated monkeypatch attempts that hit graph-disconnected errors; the core graph-building change is subtle."}
+{"id": "J435", "p_fail": 65, "reason": "Ambiguous issue with an unclear expected behavior; still browsing across many files."}

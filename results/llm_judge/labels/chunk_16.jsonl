@@ -1,0 +1,20 @@
+{"id": "J016", "p_fail": 60, "reason": "Explored kerchunk translator and manifest at length but repro failed on API mismatch; no edits yet for inlined-ref support."}
+{"id": "J035", "p_fail": 72, "reason": "Subtle dagster regression; agent wandering through git history and unrelated contexts without reproducing or localizing."}
+{"id": "J044", "p_fail": 35, "reason": "Reproduced, implemented token-based matching, verified fix end-to-end and ran tests; hidden tests may expect specific matching semantics."}
+{"id": "J074", "p_fail": 72, "reason": "Located parser but stuck in repeated shell heredoc failures, no fix yet."}
+{"id": "J103", "p_fail": 70, "reason": "Vague interface; reproduced type error but repeated malformed edit tool calls, design of value_type API is guesswork."}
+{"id": "J133", "p_fail": 55, "reason": "Parser edit makes it parse, but generator drops IGNORE NULLS; still needs correct AST placement and generation."}
+{"id": "J166", "p_fail": 40, "reason": "Located field and reproduced all interface cases precisely; fix is small validator change."}
+{"id": "J200", "p_fail": 68, "reason": "Large feature spanning write path with unspecified parameter naming; still exploring after 20 steps."}
+{"id": "J235", "p_fail": 50, "reason": "Reproduced and traced to aggregation in expressions.py, but fix not yet made and pandas index/column ambiguity is fiddly."}
+{"id": "J271", "p_fail": 62, "reason": "Implemented and tested a function quickly, but feature request leaves name/location open so hidden tests may target a different API."}
+{"id": "J324", "p_fail": 65, "reason": "Couldn't reproduce with sample PSD; investigating has_transparency heuristics with unclear fix direction."}
+{"id": "J339", "p_fail": 68, "reason": "Failed to reproduce due to config issues and is looking at CP01 rather than the RF03 qualifying fix."}
+{"id": "J374", "p_fail": 65, "reason": "Multi-parser straddling fix; agent only reading parsers, no repro or edits by step 20."}
+{"id": "J379", "p_fail": 60, "reason": "Hand-edited the JSON schema, but schema is generated from code and tests likely check generation, so edit may not match."}
+{"id": "J391", "p_fail": 55, "reason": "Reproduced the bug and identified RF03 as the culprit; fix not yet made but on the right track."}
+{"id": "J412", "p_fail": 35, "reason": "Well-specified small feature; agent studied relevant widgets/fields and conventions."}
+{"id": "J429", "p_fail": 67, "reason": "Same hard multi-parser issue; still reading code with no repro or edit after 20 steps."}
+{"id": "J436", "p_fail": 40, "reason": "Quickly found _get_cli_args and implemented project path extraction; setting up repro to verify."}
+{"id": "J441", "p_fail": 60, "reason": "Added Python resize event and example, but JS side emission and expected API naming are uncertain."}
+{"id": "J448", "p_fail": 55, "reason": "Rewrote AccountInfo with staking_info and properties, existing tests pass, but its own spec test failed; many detailed requirements."}

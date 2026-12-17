@@ -1,0 +1,16 @@
+{"id": "J011", "p_fail": 55, "reason": "Located the disconnect/askpass path but still exploring with no edit or reproduction by step 20."}
+{"id": "J026", "p_fail": 40, "reason": "Reproduced and applied a merge fix that passes its own test; return format may differ from what hidden tests expect."}
+{"id": "J039", "p_fail": 50, "reason": "Quick exact-match fix passes the repro, but the expected tokenized matching and the other priority levels may differ."}
+{"id": "J066", "p_fail": 35, "reason": "Reproduced the bug and fixed it on target, though it restructured the code to drop the name kwarg for custom classes."}
+{"id": "J098", "p_fail": 50, "reason": "Reproduced the bug and found the relevant code, but has not edited yet; the reset-to-universe-0 semantics add complexity."}
+{"id": "J126", "p_fail": 65, "reason": "Comment-placement logic in isort is subtle; agent still investigating parse internals and git history."}
+{"id": "J148", "p_fail": 70, "reason": "Ambiguous transparency issue with no sample file; agent is still probing without a clear repro."}
+{"id": "J160", "p_fail": 45, "reason": "Straightforward additive wrappers; agent understands the existing methods but has not written code yet."}
+{"id": "J191", "p_fail": 80, "reason": "Hard optimization-based feature with an unspecified API; agent is still surveying cvxpy usage."}
+{"id": "J194", "p_fail": 55, "reason": "Simple try/except fix works, but the exact fallback phrase the hidden tests expect is uncertain."}
+{"id": "J228", "p_fail": 60, "reason": "New annotated module with pydantic markers is needed; agent is still exploring with no implementation."}
+{"id": "J264", "p_fail": 50, "reason": "Made util formatters accept datetime objects, which works, but it also changed how timezone strings are output and the expected fix location is unclear."}
+{"id": "J313", "p_fail": 55, "reason": "New wrapper following the grdlandmask pattern; reasonable exploration but hidden tests may check exact parameters."}
+{"id": "J322", "p_fail": 70, "reason": "Complex dagster partition regression; agent is wandering through context code without a repro."}
+{"id": "J365", "p_fail": 80, "reason": "Vague pandas join-ordering issue with no clear target; agent is still exploring."}
+{"id": "J407", "p_fail": 70, "reason": "Niche layout/sharing bug in UltraPlot; agent is still reading code with no repro."}

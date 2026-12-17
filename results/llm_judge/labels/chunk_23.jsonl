@@ -1,0 +1,16 @@
+{"id": "J023", "p_fail": 20, "reason": "Located code, reproduced, fixed, and existing tests pass on a simple issue."}
+{"id": "J053", "p_fail": 65, "reason": "New-module implementation whose API must match hidden tests; still exploring at step 20."}
+{"id": "J083", "p_fail": 50, "reason": "Found right spots but tool errors on edits; multi-location change needed."}
+{"id": "J112", "p_fail": 60, "reason": "Complex refactor with many semantic requirements; agent still experimenting with dataclass mechanics."}
+{"id": "J142", "p_fail": 65, "reason": "PEP 610 URL comparison semantics are subtle; no fix yet and hidden tests likely specific."}
+{"id": "J154", "p_fail": 50, "reason": "Reproduced and fixed main case, but token-matching semantics may differ from expected and edge cases still failing."}
+{"id": "J173", "p_fail": 75, "reason": "Hard astropy compressed-HDU update bug; agent only reading code, no repro."}
+{"id": "J208", "p_fail": 60, "reason": "Repro attempts failing on git config; fix location and hidden test expectations unclear."}
+{"id": "J246", "p_fail": 65, "reason": "New grdmask wrapper must match hidden tests' API; agent still surveying code."}
+{"id": "J274", "p_fail": 35, "reason": "Additive wrapper methods with clear interface; agent understands existing pattern."}
+{"id": "J283", "p_fail": 55, "reason": "Identified that arch factor injection causes wrong multiline selection, but correct fix is nontrivial."}
+{"id": "J284", "p_fail": 20, "reason": "Simple suggested fix reproduced and applied cleanly."}
+{"id": "J325", "p_fail": 45, "reason": "Located disconnect/askpass path; fix is modest but not yet implemented."}
+{"id": "J341", "p_fail": 55, "reason": "Reproduced error and found idf_weights=False path; fix moderately involved."}
+{"id": "J388", "p_fail": 75, "reason": "Complex conan graph resolution bug, no reproduction yet."}
+{"id": "J440", "p_fail": 75, "reason": "Complex conan graph bug; repro attempt did not trigger the assertion."}

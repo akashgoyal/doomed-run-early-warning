@@ -1,0 +1,16 @@
+{"id": "J000", "p_fail": 62, "reason": "Located nearest-indexer code but no edit after 20 steps and spent several steps on unproductive git log searches; expected behavior unclear."}
+{"id": "J025", "p_fail": 55, "reason": "Edited asyncio run_test and a simulated repro passes, but async KeyboardInterrupt handling is subtle and the real pytest repro was not validated."}
+{"id": "J055", "p_fail": 62, "reason": "Reproduced the bug but is still probing graph solver internals without finding a root cause; decomposition graph logic is complex."}
+{"id": "J073", "p_fail": 38, "reason": "Reproduced the symlink bypass and added a targeted component-wise symlink check in the validator; fix is on target."}
+{"id": "J085", "p_fail": 66, "reason": "Still exploring without edits and confused by the removed method kwarg; no clear plan for the fix."}
+{"id": "J114", "p_fail": 72, "reason": "Hard regression; its repro attempt succeeded without triggering the bug and no root cause was identified."}
+{"id": "J144", "p_fail": 40, "reason": "Traced the regression to the ISA-factor commit and reproduced the wrong multiline filtering; well targeted."}
+{"id": "J175", "p_fail": 58, "reason": "Rewrote the Gemma4 parser as a state machine with a failing repro, but the issue spans several parsers and the rewrite is large and risky."}
+{"id": "J211", "p_fail": 52, "reason": "Reproduced the parse error and is examining FARROW/kwarg parsing; no edit yet, but on a reasonable path."}
+{"id": "J248", "p_fail": 50, "reason": "Threading req_type into cooldown resolution with an is_exact_pin helper; plausible design, but hidden tests may expect a different interface."}
+{"id": "J250", "p_fail": 60, "reason": "Reproduced the error but wasted steps on wrong paths and tool-format errors; no edit yet."}
+{"id": "J287", "p_fail": 75, "reason": "Open-ended enhancement where hidden tests likely expect specific node names; its own change broke the AI. prefix round-trip."}
+{"id": "J299", "p_fail": 40, "reason": "Found extract_base_python and is extending the regex to match bare versions such as 3.10; on target."}
+{"id": "J344", "p_fail": 56, "reason": "Reproduced the bug and is reading linter and templater code, but no clear fix direction yet and it drifted into git log searches."}
+{"id": "J347", "p_fail": 40, "reason": "Clear spec; reproduced the bug and validated round-robin logic in a simulation, though it plans a risky full-file rewrite."}
+{"id": "J390", "p_fail": 76, "reason": "Flailing through git history from the wrong time period; no reproduction or fix progress."}

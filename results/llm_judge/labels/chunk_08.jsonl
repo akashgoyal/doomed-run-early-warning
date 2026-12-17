@@ -1,0 +1,18 @@
+{"id": "J008", "p_fail": 45, "reason": "Reproduced and patched factor parsing with tests passing, but altered regex to [23] and dropped impl prefix for cpython-3.10, which may diverge from hidden expectations."}
+{"id": "J036", "p_fail": 45, "reason": "Reproduced the bug and found the ABC pattern used elsewhere, but no edit yet; fix is simple but exact error semantics are uncertain."}
+{"id": "J063", "p_fail": 72, "reason": "Flailing with outdated API calls and setup errors; has not located the binary-format negative generation logic."}
+{"id": "J095", "p_fail": 60, "reason": "Wrote the new annotated module in one shot without testing; feature-style interface with unverified pydantic core-schema behavior."}
+{"id": "J123", "p_fail": 28, "reason": "Reproduced, fixed solve logic, verified the MWE now works and related test suites pass."}
+{"id": "J134", "p_fail": 40, "reason": "Simple skeleton task; agent has found the IR types and is about to create the module, though hook wiring details are unverified."}
+{"id": "J157", "p_fail": 72, "reason": "Could not reproduce, repeatedly misused the goto tool, and no fix yet on a subtle area/coordinate alignment bug."}
+{"id": "J188", "p_fail": 58, "reason": "Located the relevant code but made no edits; the expected fix is ambiguous among several suggested options."}
+{"id": "J224", "p_fail": 40, "reason": "Reproduced and implemented round-robin, iterating on rotation-after-removal semantics; specific ordering spec may still mismatch."}
+{"id": "J231", "p_fail": 65, "reason": "Reproduced and isolated an LT01/RF03 interaction but the root cause in parsing/templating is subtle and not yet addressed."}
+{"id": "J260", "p_fail": 82, "reason": "Large, open-ended lowering feature in a huge file; agent is still exploring with no clear plan."}
+{"id": "J297", "p_fail": 76, "reason": "Vague pandas join ordering issue; agent's repro shows no discrepancy and no clear fix direction."}
+{"id": "J302", "p_fail": 60, "reason": "Located the relevant serialization check function but no repro or fix yet; edge case logic is tricky."}
+{"id": "J304", "p_fail": 45, "reason": "Simple proposed fix (raw_decode fallback) with code located, but no edits yet and no existing tests to guide."}
+{"id": "J359", "p_fail": 65, "reason": "Methodical exploration of fldstat and area selection but no reproduction or fix of a subtle coordinate mismatch."}
+{"id": "J361", "p_fail": 50, "reason": "Fixed with exact matching and reproduced success, but stricter exact equality (also for filenames) may not match intended token-based matching."}
+{"id": "J376", "p_fail": 75, "reason": "Wrappers pass empty strings for unused auth fields, contrary to the requirement to send only the needed fields."}
+{"id": "J403", "p_fail": 60, "reason": "Explored relevant checks and coverage code but no repro or edit; the desired behavior change is debatable."}

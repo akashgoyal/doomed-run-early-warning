@@ -1,0 +1,16 @@
+{"id": "J015", "p_fail": 62, "reason": "Feature needs JS and Python changes plus likely selenium tests; still only reading code after 20 steps with no edits."}
+{"id": "J043", "p_fail": 52, "reason": "Located the right code and protobuf semantics, but the refactor is multi-part with many specific requirements."}
+{"id": "J045", "p_fail": 35, "reason": "Simple schema fix and the right spot is found, though hidden tests may expect a specific schema shape."}
+{"id": "J071", "p_fail": 60, "reason": "Large codebase, threading top-level-only == exemption through the resolver is subtle, and there are no edits yet."}
+{"id": "J102", "p_fail": 35, "reason": "Implemented --fix quickly and verified it with mock tests; it is a small feature with a clear spec."}
+{"id": "J132", "p_fail": 45, "reason": "Reproduced the current TSV output and located the writer code; the change is moderate."}
+{"id": "J164", "p_fail": 45, "reason": "Plausible getattr_static fix that passes existing tests, but it is a non-standard approach and the reproduce script failed."}
+{"id": "J189", "p_fail": 55, "reason": "Still exploring with no clear root cause yet; the Postgres manager fix may be hard to test."}
+{"id": "J198", "p_fail": 45, "reason": "Reproduced the load error and located load_assets with idf_weights=False; the fix needs care with restoring idf weights."}
+{"id": "J234", "p_fail": 65, "reason": "Invented its own section headings and ordering; hidden tests likely expect a specific output format."}
+{"id": "J269", "p_fail": 45, "reason": "Reproduced the output and found the writer functions; on track, but no edits yet."}
+{"id": "J270", "p_fail": 40, "reason": "Targeted edit suppresses type mutations for multipart binary fields and coverage tests pass; scope may differ from upstream."}
+{"id": "J323", "p_fail": 52, "reason": "Identified the arch-factor addition causing wrong filtering, but the fix must preserve the ISA feature and handle quoting."}
+{"id": "J369", "p_fail": 25, "reason": "Reproduced, fixed ARN handling in update_alias, verified multiple cases, and KMS tests pass."}
+{"id": "J373", "p_fail": 28, "reason": "Simple utility change, clearly understood, mirroring obj_or_id."}
+{"id": "J411", "p_fail": 63, "reason": "Messy line-range edits risk clobbering code, and the IdentityAgent integration design is open-ended."}

@@ -1,0 +1,23 @@
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+rebench    k=10 runs=15130 pooled {'S1': np.float64(0.578), 'S2': np.float64(0.564), 'S3': np.float64(0.568), 'S4': np.float64(0.49)} | within {'S1': np.float64(0.498), 'S2': np.float64(0.517), 'S3': np.float64(0.506), 'S4': np.float64(0.51)}
+rebench    k=20 runs=13590 pooled {'S1': np.float64(0.594), 'S2': np.float64(0.575), 'S3': np.float64(0.59), 'S4': np.float64(0.474)} | within {'S1': np.float64(0.52), 'S2': np.float64(0.508), 'S3': np.float64(0.471), 'S4': np.float64(0.474)}
+rebench_ml k=10 runs=7126 pooled {'S1': np.float64(0.623), 'S2': np.float64(0.634), 'S3': np.float64(0.582), 'S4': np.float64(0.509)} | within {'S1': np.float64(0.478), 'S2': np.float64(0.492), 'S3': np.float64(0.497), 'S4': np.float64(0.497)}
+rebench_ml k=20 runs=6317 pooled {'S1': np.float64(0.621), 'S2': np.float64(0.605), 'S3': np.float64(0.586), 'S4': np.float64(0.51)} | within {'S1': np.float64(0.481), 'S2': np.float64(0.49), 'S3': np.float64(0.494), 'S4': np.float64(0.528)}
+cli        k=10 runs=3030 pooled {'S1': np.float64(0.532), 'S2': np.float64(0.548), 'S3': np.float64(0.538), 'S4': np.float64(0.507)} | within {'S1': np.float64(0.491), 'S2': np.float64(0.52), 'S3': np.float64(0.513), 'S4': np.float64(0.546)}
+cli        k=20 runs=2551 pooled {'S1': np.float64(0.517), 'S2': np.float64(0.54), 'S3': np.float64(0.514), 'S4': np.float64(0.484)} | within {'S1': np.float64(0.54), 'S2': np.float64(0.505), 'S3': np.float64(0.424), 'S4': np.float64(0.48)}
+cli_ml     k=10 runs=1653 pooled {'S1': np.float64(0.548), 'S2': np.float64(0.479), 'S3': np.float64(0.498), 'S4': np.float64(0.48)} | within {'S1': np.float64(0.548), 'S2': np.float64(0.511), 'S3': np.float64(0.501), 'S4': np.float64(0.573)}
+cli_ml     k=20 runs=1356 pooled {'S1': np.float64(0.536), 'S2': np.float64(0.481), 'S3': np.float64(0.507), 'S4': np.float64(0.524)} | within {'S1': np.float64(0.519), 'S2': np.float64(0.535), 'S3': np.float64(0.574), 'S4': np.float64(0.519)}
+tb2        k=10 runs=2406 pooled {'S1': np.float64(0.59), 'S2': np.float64(0.546), 'S3': np.float64(0.53), 'S4': np.float64(0.506)} | within {'S1': np.float64(0.561), 'S2': np.float64(0.572), 'S3': np.float64(0.504), 'S4': np.float64(0.487)}
+tb2        k=20 runs=1431 pooled {'S1': np.float64(0.576), 'S2': np.float64(0.499), 'S3': np.float64(0.466), 'S4': np.float64(0.499)} | within {'S1': np.float64(0.602), 'S2': np.float64(0.479), 'S3': np.float64(0.473), 'S4': np.float64(0.485)}
+tb2h       k=10 runs=3891 pooled {'S1': np.float64(0.623), 'S2': np.float64(0.544), 'S3': np.float64(0.511), 'S4': np.float64(0.48)} | within {'S1': np.float64(0.51), 'S2': np.float64(0.503), 'S3': np.float64(0.473), 'S4': np.float64(0.489)}
+tb2h       k=20 runs=2912 pooled {'S1': np.float64(0.633), 'S2': np.float64(0.545), 'S3': np.float64(0.525), 'S4': np.float64(0.513)} | within {'S1': np.float64(0.498), 'S2': np.float64(0.512), 'S3': np.float64(0.483), 'S4': np.float64(0.517)}
+oh         k=10 runs=66994 pooled {'S1': np.float64(0.595), 'S2': np.float64(0.564), 'S3': np.float64(0.545), 'S4': np.float64(0.496)} | within {'S1': np.float64(0.497), 'S2': np.float64(0.506), 'S3': np.float64(0.504), 'S4': np.float64(0.498)}
+oh         k=20 runs=66994 pooled {'S1': np.float64(0.611), 'S2': np.float64(0.575), 'S3': np.float64(0.564), 'S4': np.float64(0.495)} | within {'S1': np.float64(0.502), 'S2': np.float64(0.501), 'S3': np.float64(0.493), 'S4': np.float64(0.504)}
+S1 k=10: within (agent, task) pooled 0.497 [0.488, 0.507]
+S2 k=10: within (agent, task) pooled 0.507 [0.498, 0.516]
+S3 k=10: within (agent, task) pooled 0.503 [0.494, 0.513]
+S4 k=10: within (agent, task) pooled 0.500 [0.491, 0.509]
+S1 k=20: within (agent, task) pooled 0.504 [0.495, 0.513]
+S2 k=20: within (agent, task) pooled 0.502 [0.492, 0.511]
+S3 k=20: within (agent, task) pooled 0.491 [0.481, 0.500]
+S4 k=20: within (agent, task) pooled 0.503 [0.493, 0.512]

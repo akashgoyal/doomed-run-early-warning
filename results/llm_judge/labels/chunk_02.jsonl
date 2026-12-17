@@ -1,0 +1,17 @@
+{"id": "J002", "p_fail": 62, "reason": "Long exploration of continuation logic with no edit by step 20; vote-sorted pagination fix needs non-obvious API changes."}
+{"id": "J028", "p_fail": 65, "reason": "Layout/sharing edge case in a large codebase; agent still tracing legend panel code and cannot visually verify the reproduction."}
+{"id": "J057", "p_fail": 45, "reason": "Fix applied on target (startfile and scheme validation) but its own tests still failing and some test timeouts."}
+{"id": "J087", "p_fail": 58, "reason": "Gemma4 parser fixed for the repro but issue spans several parsers and comprehensive tests were failing."}
+{"id": "J090", "p_fail": 65, "reason": "Open-ended feature request with unknown expected API; still exploring with no implementation by step 20."}
+{"id": "J116", "p_fail": 50, "reason": "Reproduced and pinpointed the minimize_work_wires line, but the correct graph-solve semantics may be subtle."}
+{"id": "J146", "p_fail": 28, "reason": "Round-robin implemented, custom repro shows the expected rotation incl. removal case, and existing tests pass."}
+{"id": "J179", "p_fail": 65, "reason": "Feature with an unspecified expected output format; agent still exploring click internals with no edit."}
+{"id": "J213", "p_fail": 35, "reason": "Simple schema change located precisely; low complexity though the schema may need to match code-generation tests."}
+{"id": "J252", "p_fail": 70, "reason": "Enhancement requiring new typed expression classes whose names/args hidden tests likely fix; still exploring."}
+{"id": "J291", "p_fail": 65, "reason": "Interface unspecified; agent struggling with the edit tool and guessing a value_type parameter."}
+{"id": "J312", "p_fail": 38, "reason": "Full rewrite per detailed interface done and existing tests pass; many deprecation/oneof details could still be missed."}
+{"id": "J328", "p_fail": 38, "reason": "Simple --fix flag implemented and self-tested; risk in exact argument ordering expected by hidden tests."}
+{"id": "J338", "p_fail": 45, "reason": "Plausibly identified the ISA factor double-match root cause but no fix yet; cross-platform behavior is tricky."}
+{"id": "J348", "p_fail": 65, "reason": "Unspecified interface for custom protocol leaf types; still exploring with no edit by step 20."}
+{"id": "J396", "p_fail": 52, "reason": "Reproduced bracket-style duplication but XML repro is not yet working and no fix started."}
+{"id": "J399", "p_fail": 30, "reason": "Small util fix applied that accepts strings; only an error-message test changed, likely matching updated hidden tests."}

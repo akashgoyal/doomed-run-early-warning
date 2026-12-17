@@ -1,0 +1,16 @@
+{"id": "J019", "p_fail": 60, "reason": "Still exploring paramiko internals at step 20 with no edits; feature requires non-trivial agent socket plumbing."}
+{"id": "J032", "p_fail": 65, "reason": "Repro output differs from issue and agent is re-reading the same code repeatedly without an edit."}
+{"id": "J048", "p_fail": 72, "reason": "Repeated failed repro scripts and wandering through git history; root cause in CP01/parser not located."}
+{"id": "J076", "p_fail": 72, "reason": "Several malformed tool calls, no repro or edit yet on a hard geometry/area-alignment bug."}
+{"id": "J078", "p_fail": 30, "reason": "Reproduced bug, implemented token matching, repro and edge cases pass."}
+{"id": "J107", "p_fail": 50, "reason": "Located right files for a small new feature, but first edit was rejected and exact rendering expectations are uncertain."}
+{"id": "J138", "p_fail": 58, "reason": "Parse now succeeds but generator drops IGNORE NULLS in output, so round-trip tests likely fail unless fixed later."}
+{"id": "J165", "p_fail": 82, "reason": "Large open-ended lowering feature; agent only grepping tests after 20 steps."}
+{"id": "J169", "p_fail": 65, "reason": "Many fruitless greps, has not found where options table is loaded."}
+{"id": "J203", "p_fail": 70, "reason": "Reproduced but deep reactive caching internals; no fix direction yet."}
+{"id": "J239", "p_fail": 58, "reason": "Parse fix works but IGNORE NULLS is dropped on generation for this function form."}
+{"id": "J279", "p_fail": 52, "reason": "New-module feature with clear interface; agent prototyping correct pydantic hook pattern but nothing written yet."}
+{"id": "J327", "p_fail": 28, "reason": "Simple opt-in flag implemented, mocked checks and existing tests pass."}
+{"id": "J334", "p_fail": 62, "reason": "Multi-part graph rewrite; one sanity check shows wrong computed value (4.0 vs 10.0) and op ordering changes."}
+{"id": "J378", "p_fail": 70, "reason": "Old issue with changed API; agent unclear what correct NaT behavior should be and no edit yet."}
+{"id": "J417", "p_fail": 78, "reason": "Vague support-style issue; agent reading broadly with no clear bug target."}

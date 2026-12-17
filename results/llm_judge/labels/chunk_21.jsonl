@@ -1,0 +1,19 @@
+{"id": "J021", "p_fail": 45, "reason": "Methodical exploration of existing IR for a scaffolding task, but hidden tests may expect specific hook wiring."}
+{"id": "J051", "p_fail": 58, "reason": "Reproduced the bug and found the placeholder templater, but the root cause sits in tricky reflow/templating code."}
+{"id": "J070", "p_fail": 62, "reason": "Simple additive task, but many malformed or failed tool calls suggest the agent is flailing."}
+{"id": "J072", "p_fail": 78, "reason": "Vague, investigation-heavy pandas join issue; agent is still exploring with no clear fix direction."}
+{"id": "J081", "p_fail": 55, "reason": "Quick fix with passing tests, but splitting an oversized text into extra batches may not match the expected behavior."}
+{"id": "J109", "p_fail": 55, "reason": "Adding a new annotated module with pydantic markers; reasonable exploration but the API details are uncertain."}
+{"id": "J140", "p_fail": 65, "reason": "Subtle coordinate/area alignment bug in a scientific package; still reading code with no reproduction."}
+{"id": "J171", "p_fail": 72, "reason": "Simply excluded RangeIndex from libjoin, which the issue says breaks ordering; the deeper fix is still needed."}
+{"id": "J205", "p_fail": 35, "reason": "Straightforward wrapper task; agent cleanly located the generated methods in both sync and async files."}
+{"id": "J243", "p_fail": 30, "reason": "Clear fix spelled out in the issue; agent located the code and reproduced the failure."}
+{"id": "J261", "p_fail": 68, "reason": "Open-ended AST design task where the hidden tests likely expect specific node classes and names."}
+{"id": "J276", "p_fail": 55, "reason": "Spending steps on the text splitter without committing to a fix, though it has diagnosed the batching logic."}
+{"id": "J281", "p_fail": 62, "reason": "Reproduced the YAML serialization failure for a SkyCoord observer, but a fix across fits/ecsv/parquet is involved."}
+{"id": "J321", "p_fail": 45, "reason": "Targeted edit to load non-.py main modules with SourceFileLoader; some tool-call errors but a sensible approach."}
+{"id": "J336", "p_fail": 62, "reason": "Could not reproduce the missing asdict and is still probing; the root cause is unclear."}
+{"id": "J371", "p_fail": 58, "reason": "Understands the inlined-ref format and manifest structure; feature work in progress with moderate difficulty."}
+{"id": "J381", "p_fail": 65, "reason": "Feature work with invented parameter names that hidden tests may not match; one edit had a syntax error."}
+{"id": "J382", "p_fail": 50, "reason": "Found the relevant JS and existing e2e patterns; a small frontend change, but the expected test form is unclear."}
+{"id": "J425", "p_fail": 60, "reason": "Added an on_resize API without touching the JS side yet; the hidden tests may expect a different design."}
