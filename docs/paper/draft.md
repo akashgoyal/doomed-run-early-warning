@@ -276,6 +276,39 @@ Waste-rate AUROC for failure, at four levels of control:
 - **Skipping predicted failures saves more.** Skipping predicted-to-fail (agent, task) pairs
   before running saves 10–36% of compute at 1% loss, more than any stop rule (2–11%).
 
+### 4.4b Learned monitors do no better
+
+A reviewer may object that waste rules are too simple. We therefore train failure monitors on
+about 60 trajectory features per run prefix: action-kind shares, error rates and streaks, recent
+errors, output and thought sizes, context growth, waste-flag shares, command diversity, edit–test
+cycles and hashed command heads. All runs are scored out of fold, with 5-fold cross-validation
+grouped by task. The design was fixed before any result (docs/decisions.md). Four monitors:
+- **M1:** gradient boosting.
+- **M2:** M1 plus the agent's identity.
+- **M3:** a pairwise model trained only on (failed, solved) pairs inside (agent, task) groups, so
+  trained for exactly the within-group task.
+- **M4:** gradient boosting on features centred on the other parallel attempts of the same agent
+  on the same task, a label-free reference.
+
+| Prefix | M1 | M2 | M3 | M4 |
+|---|---|---|---|---|
+| 10 steps | 0.496 [0.486, 0.505] | 0.498 [0.488, 0.507] | 0.496 [0.487, 0.506] | 0.495 [0.486, 0.505] |
+| 20 steps | 0.496 [0.487, 0.506] | 0.496 [0.486, 0.506] | 0.503 [0.493, 0.513] | 0.500 [0.490, 0.510] |
+| Full run | 0.567 [0.555, 0.580] | 0.567 [0.553, 0.579] | 0.572 [0.561, 0.584] | 0.548 [0.538, 0.558] |
+| Full run, normally finished runs only | 0.517 [0.505, 0.530] | | 0.529 [0.518, 0.540] | |
+
+*Within-(agent, task) AUROC for failure, pooled over 7 datasets; 95% (dataset, task) cluster
+bootstrap. Prefix rows use runs still running at that step.*
+
+- **Pooled, the same monitors score 0.52–0.65 at 20 steps** (Terminal-Bench 0.63–0.65). Within
+  (agent, task) every monitor is at chance.
+- **The full-run excess is how the run ended.** Dropping features about the run's end changes
+  nothing (0.567). Keeping only runs that finished normally removes most of it (0.517; Terminal-
+  Bench 0.67 → 0.54, OpenHands 0.58 → 0.53). The harness already reports timeouts and crashes.
+- **The monitors would have found a real signal.** In a positive control, we plant a within-group
+  signal in one real feature. M1 recovers a planted 0.536 as 0.520 and a planted 0.577 as 0.568,
+  well outside the null band of ±0.01.
+
 ### 4.5 Where run-level signal does exist
 
 The landscape (Section 5) finds two positive within-(agent, task) results, and both compare the
@@ -333,6 +366,8 @@ and benchmarks studied.
 
 **AV3: "A better detector would find run-level signal."**
 *Response.* Possible: by our audits the detectors catch only about a third of wasted steps. But:
+- learned monitors on about 60 features, including one trained only on within-group pairs, are at
+  0.495–0.503 at 10 and 20 steps (Section 4.4b), and a planted signal of 0.536 is recovered;
 - the v2 detectors raise held-out precision from 0.79 to 0.91 and leave the within-(agent, task)
   AUROC where it was (pooled 0.515 [0.504, 0.526]);
 - low recall alone cannot hide much: if missed wasted steps are missed at random, simulated

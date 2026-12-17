@@ -800,6 +800,21 @@ What else holds:
   all under one point; the Opus 4.8 ladder keeps negative point estimates under every definition.
   Placebo replicate (MiMo-V2.5-Pro twice) stays null under all three; the provider pair stays
   significant under all three.
+- **Learned monitors (N1)** (`scripts/learned_monitor.py`, `results/learned_monitor/summary.json`;
+  design pre-specified in decisions.md): ~60 prefix features; 5-fold task-grouped CV.
+  Within-(agent, task) pooled over 7 datasets:
+  - k = 10: M1 0.496 [0.486, 0.505], M2 0.498, M3 (within-pair trained) 0.496, M4 (centred on
+    parallel attempts) 0.495.
+  - k = 20 (primary): M1 0.496 [0.487, 0.506], M2 0.496, M3 0.503 [0.493, 0.513], M4 0.500.
+  - Full run: 0.548–0.572, driven by TB2 (0.67) and OpenHands (0.58).
+  - Pooled AUROC at k = 20 is 0.52–0.65.
+  - *Post-hoc full-run diagnostic* (`learned_monitor_fullrun_diag.py`, `fullrun_diag.json`):
+    dropping end-of-run features leaves 0.567; restricting to normally finished runs gives 0.517
+    [0.505, 0.530] (M1) and 0.529 [0.518, 0.540] (M3). The excess is abnormal termination.
+  - *Positive control* (`learned_monitor_power.py`, `power.json`): err_share jittered for all runs,
+    then shifted by delta SD for failed runs. Planted alone → M1 recovered: 0.495 → 0.496 (delta 0),
+    0.515 → 0.503, 0.536 → 0.520, 0.577 → 0.568. (A first version without jitter leaked through
+    err_share's discrete grid, giving 0.999; fixed.)
 - **Pooled run-level null** (`scripts/run_level_null.py`, `results/agent_level/run_level_null.json`):
   within-(agent, task) AUROC pooled over 7 datasets with a (dataset, task) cluster bootstrap is
   0.505 [0.494, 0.514] (v1) and 0.515 [0.504, 0.526] (v2). Per agent (62 with ≥20 mixed groups):
