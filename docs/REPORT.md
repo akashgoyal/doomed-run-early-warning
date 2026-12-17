@@ -791,7 +791,9 @@ What else holds:
   task) correlation of detected with true waste rate is 0.745 / 0.781 / 0.819 at recall 0.2 / 0.32
   / 0.45. Disattenuating the pooled v2 upper bound (0.526) under a binormal model gives a true
   within-group AUROC of at most 0.535 / 0.533 / 0.531. Assumes misses are at random among wasted
-  steps; systematically missed waste types are not covered.
+  steps. Support: the 20 missed wasted steps in the held-out v2:none stratum (of 150) are
+  overlapping re-reads/searches 8, reruns on an unchanged state 5, non-actions 4, repeated failed
+  edits 3, all within the detector families. Waste of other kinds (wrong approach) is not covered.
 - **Agent changes under v2** (`scripts/agent_changes_v2.py`, `results/agent_level/agent_changes_v2.json`):
   significant pairs 31/43 (v1), 29/43 (v2 final), 32/43 (high-precision rules). Model upgrades
   8/10, 8/10, 9/10; scaffold swaps 18/26, 20/26, 20/26; effort 5/7, 1/7, 3/7. Effort effects are
