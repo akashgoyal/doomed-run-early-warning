@@ -66,6 +66,15 @@ def load(data, results, src):
             r["run_index"] = r.groupby(["agent_config_id", "instance_id"]).cumcount()
         if "canonical_model" not in r:
             r["canonical_model"] = r.agent_config_id
+    # v2 detector counts (scripts/build_v2_counts.py), when built: merged on the run key
+    v2 = os.path.join(data, f"{'swebench' if src == 'runs' else src}_v2.parquet")
+    if os.path.exists(v2):
+        k = ["submission", "instance_id"] if src == "runs" else ["trajectory_id"]
+        d2 = pd.read_parquet(v2)
+        if src == "runs":
+            d2 = d2.rename(columns=dict(submission="agent_config_id"))
+            k = ["agent_config_id", "instance_id"]
+        r = r.merge(d2, on=k, how="left")
     r = r[r.resolved.notna()].copy()  # 24 SWE-bench Verified runs have no label, as in analyze.py
     r["resolved"] = r.resolved.astype(float)
     r["waste_rate"] = r.n_wasted / r.n_steps.clip(lower=1)
@@ -401,11 +410,15 @@ def main(data, results):
         # exact repeats (1.00) keep high precision; timeouts and redundant views drop to 0.32 and 0.66
         rr["waste_rank_high_precision"] = ((rr.n_format_error + rr.n_exact_repeat) / rr.n_steps.clip(lower=1)).rank(pct=True)
         VC[tag]["robust_rank_high_precision"] = var_components(rr, np.random.default_rng(0), cols=("waste_rank_high_precision",))["waste_rank_high_precision"]
+        # v2 detectors (held-out precision 0.91 vs 0.79 for v1, results/labelling_v2), final set
+        if "n_wasted2_final" in rr:
+            rr["waste_rank_v2"] = (rr.n_wasted2_final / rr.n_steps.clip(lower=1)).rank(pct=True)
+            VC[tag]["robust_rank_v2"] = var_components(rr, np.random.default_rng(0), cols=("waste_rank_v2",))["waste_rank_v2"]
         if (cw > 0.25).any() and (cw <= 0.25).sum() > 2:
             VC[tag]["robust_drop_heavy"] = dict(dropped=sorted(cw[cw > 0.25].index),
                                                 **var_components(r[r.agent_config_id.isin(cw[cw <= 0.25].index)], np.random.default_rng(0), cols=("waste_rate",))["waste_rate"])
         print(label, VC[tag]["configs"], "cfgs", VC[tag]["tasks"], "tasks", VC[tag]["attempts_per_cell"], "att")
-        for rk in ["robust_rank", "robust_rank_length_removed", "robust_rank_no_overflow", "robust_rank_high_precision", "robust_drop_heavy"]:
+        for rk in ["robust_rank", "robust_rank_length_removed", "robust_rank_no_overflow", "robust_rank_high_precision", "robust_rank_v2", "robust_drop_heavy"]:
             if rk in VC[tag]:
                 print("    ", rk, {k: f"{v:.2f} [{VC[tag][rk]['ci95'][k][0]:.2f},{VC[tag][rk]['ci95'][k][1]:.2f}]" for k, v in VC[tag][rk]["point"].items()})
         for c in ["waste_rate", "resolved"]:
