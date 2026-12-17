@@ -361,8 +361,8 @@ single-attempt data. We add:
 - **R3 (benchmark maintainers).** Publish at least 3–5 attempts per (agent, task), so that the
   run-level part can be separated from agent and task.
 - **R4 (agent developers).** Treat waste as an agent defect to engineer out, through model,
-  scaffold, effort setting and provider choice. It moves by up to tens of points across agents,
-  and not with the task.
+  scaffold and provider choice; effort settings move it by under a point. It moves by up to tens
+  of points across agents, and barely with the task.
 - **R5 (practitioners seeking compute savings).** Prefer pre-execution triage of (agent, task)
   pairs over run-level stop rules. On our data it saves 2–13× more compute at matched loss.
 
@@ -372,7 +372,8 @@ single-attempt data. We add:
 - SWE-bench Verified has one attempt per agent.
 - Terminal-Bench balanced subsets cover its easier tasks.
 - Agent-change pairs share configs, so their correlations are descriptive.
-- The effort evidence rests on two model families.
+- The effort evidence rests on two model families, and its significance depends on the detector
+  definition.
 - We do not test interventions that reduce waste, so the causal claim rests on observational
   agent changes.
 
