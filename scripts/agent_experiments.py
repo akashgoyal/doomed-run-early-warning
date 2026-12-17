@@ -397,11 +397,15 @@ def main(data, results):
         # detector audit: output_overflow flags were not waste (0/15 and 0/20 precision); drop them
         rr["waste_rank_no_overflow"] = ((rr.n_wasted - rr.n_output_overflow) / rr.n_steps.clip(lower=1)).rank(pct=True)
         VC[tag]["robust_rank_no_overflow"] = var_components(rr, np.random.default_rng(0), cols=("waste_rank_no_overflow",))["waste_rank_no_overflow"]
+        # second label pass (full context, results/labelling_recheck): only format errors (0.94) and
+        # exact repeats (1.00) keep high precision; timeouts and redundant views drop to 0.32 and 0.66
+        rr["waste_rank_high_precision"] = ((rr.n_format_error + rr.n_exact_repeat) / rr.n_steps.clip(lower=1)).rank(pct=True)
+        VC[tag]["robust_rank_high_precision"] = var_components(rr, np.random.default_rng(0), cols=("waste_rank_high_precision",))["waste_rank_high_precision"]
         if (cw > 0.25).any() and (cw <= 0.25).sum() > 2:
             VC[tag]["robust_drop_heavy"] = dict(dropped=sorted(cw[cw > 0.25].index),
                                                 **var_components(r[r.agent_config_id.isin(cw[cw <= 0.25].index)], np.random.default_rng(0), cols=("waste_rate",))["waste_rate"])
         print(label, VC[tag]["configs"], "cfgs", VC[tag]["tasks"], "tasks", VC[tag]["attempts_per_cell"], "att")
-        for rk in ["robust_rank", "robust_rank_length_removed", "robust_rank_no_overflow", "robust_drop_heavy"]:
+        for rk in ["robust_rank", "robust_rank_length_removed", "robust_rank_no_overflow", "robust_rank_high_precision", "robust_drop_heavy"]:
             if rk in VC[tag]:
                 print("    ", rk, {k: f"{v:.2f} [{VC[tag][rk]['ci95'][k][0]:.2f},{VC[tag][rk]['ci95'][k][1]:.2f}]" for k, v in VC[tag][rk]["point"].items()})
         for c in ["waste_rate", "resolved"]:

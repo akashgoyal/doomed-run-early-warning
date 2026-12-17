@@ -97,9 +97,12 @@ A *config* (agent) is a model with a scaffold, effort setting and serving provid
 - timeouts;
 - output overflow.
 
-Run waste rate = flagged steps / steps. A blind audit of 413 steps finds precision ≥0.95 for four
-detectors and recall of about 0.5, so prevalence is a lower bound. The audit also found that
-output-overflow flags are not waste; every result below holds without them.
+Run waste rate = flagged steps / steps. Two blind label passes cover 413 steps: a windowed pass,
+and a full-run pass at higher reasoning effort, which agree at κ = 0.79. Under both, format errors
+and exact repeats have precision ≥0.94. Timeouts and redundant views are less reliable, and
+output-overflow flags are not waste. Recall is 0.25–0.5, so prevalence is a lower bound. Every
+result below holds when waste is restricted to format errors and exact repeats. On that definition
+the agent explains 0.16–0.77 of waste variance and the task 0.00–0.07, Terminal-Bench included.
 
 **Variance components.** Random-effects ANOVA on balanced config × task × attempt cubes. Waste is
 rank-transformed, and intervals come from 500 half-samples. Pass/fail is also fitted on the logit
@@ -277,7 +280,7 @@ single-attempt data. We add:
 
 ## 7. Limitations
 
-- Detector labels were audited by a model, not a person.
+- Detector labels were audited by a model (two passes, κ = 0.79), not a person.
 - SWE-bench Verified has one attempt per agent.
 - Terminal-Bench balanced subsets cover its easier tasks.
 - Agent-change pairs share configs, so their correlations are descriptive.

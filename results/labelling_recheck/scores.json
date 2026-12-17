@@ -1,0 +1,553 @@
+{
+ "labeller": "Claude subagents at higher reasoning effort, full run context, blind to flags, strata and earlier labels; not a human",
+ "n": 413,
+ "label_counts": {
+  "no": 246,
+  "yes": 167
+ },
+ "precision": {
+  "format_error": {
+   "swebench": {
+    "n": 10,
+    "yes": 10,
+    "unsure": 0,
+    "no": 0,
+    "rate_strict": 1.0,
+    "rate_lenient": 1.0,
+    "ci_strict": [
+     0.722,
+     1.0
+    ]
+   },
+   "rebench": {
+    "n": 10,
+    "yes": 10,
+    "unsure": 0,
+    "no": 0,
+    "rate_strict": 1.0,
+    "rate_lenient": 1.0,
+    "ci_strict": [
+     0.722,
+     1.0
+    ]
+   },
+   "cli": {
+    "n": 15,
+    "yes": 13,
+    "unsure": 0,
+    "no": 2,
+    "rate_strict": 0.867,
+    "rate_lenient": 0.867,
+    "ci_strict": [
+     0.621,
+     0.963
+    ]
+   },
+   "all": {
+    "n": 35,
+    "yes": 33,
+    "unsure": 0,
+    "no": 2,
+    "rate_strict": 0.943,
+    "rate_lenient": 0.943,
+    "ci_strict": [
+     0.814,
+     0.984
+    ]
+   }
+  },
+  "exact_repeat": {
+   "swebench": {
+    "n": 10,
+    "yes": 10,
+    "unsure": 0,
+    "no": 0,
+    "rate_strict": 1.0,
+    "rate_lenient": 1.0,
+    "ci_strict": [
+     0.722,
+     1.0
+    ]
+   },
+   "rebench": {
+    "n": 10,
+    "yes": 10,
+    "unsure": 0,
+    "no": 0,
+    "rate_strict": 1.0,
+    "rate_lenient": 1.0,
+    "ci_strict": [
+     0.722,
+     1.0
+    ]
+   },
+   "cli": {
+    "n": 15,
+    "yes": 15,
+    "unsure": 0,
+    "no": 0,
+    "rate_strict": 1.0,
+    "rate_lenient": 1.0,
+    "ci_strict": [
+     0.796,
+     1.0
+    ]
+   },
+   "all": {
+    "n": 35,
+    "yes": 35,
+    "unsure": 0,
+    "no": 0,
+    "rate_strict": 1.0,
+    "rate_lenient": 1.0,
+    "ci_strict": [
+     0.901,
+     1.0
+    ]
+   }
+  },
+  "repeated_error": {
+   "swebench": {
+    "n": 10,
+    "yes": 9,
+    "unsure": 0,
+    "no": 1,
+    "rate_strict": 0.9,
+    "rate_lenient": 0.9,
+    "ci_strict": [
+     0.596,
+     0.982
+    ]
+   },
+   "rebench": {
+    "n": 10,
+    "yes": 3,
+    "unsure": 0,
+    "no": 7,
+    "rate_strict": 0.3,
+    "rate_lenient": 0.3,
+    "ci_strict": [
+     0.108,
+     0.603
+    ]
+   },
+   "cli": {
+    "n": 15,
+    "yes": 5,
+    "unsure": 0,
+    "no": 10,
+    "rate_strict": 0.333,
+    "rate_lenient": 0.333,
+    "ci_strict": [
+     0.152,
+     0.583
+    ]
+   },
+   "all": {
+    "n": 35,
+    "yes": 17,
+    "unsure": 0,
+    "no": 18,
+    "rate_strict": 0.486,
+    "rate_lenient": 0.486,
+    "ci_strict": [
+     0.33,
+     0.644
+    ]
+   }
+  },
+  "redundant_view": {
+   "swebench": {
+    "n": 10,
+    "yes": 8,
+    "unsure": 0,
+    "no": 2,
+    "rate_strict": 0.8,
+    "rate_lenient": 0.8,
+    "ci_strict": [
+     0.49,
+     0.943
+    ]
+   },
+   "rebench": {
+    "n": 10,
+    "yes": 9,
+    "unsure": 0,
+    "no": 1,
+    "rate_strict": 0.9,
+    "rate_lenient": 0.9,
+    "ci_strict": [
+     0.596,
+     0.982
+    ]
+   },
+   "cli": {
+    "n": 15,
+    "yes": 6,
+    "unsure": 0,
+    "no": 9,
+    "rate_strict": 0.4,
+    "rate_lenient": 0.4,
+    "ci_strict": [
+     0.198,
+     0.643
+    ]
+   },
+   "all": {
+    "n": 35,
+    "yes": 23,
+    "unsure": 0,
+    "no": 12,
+    "rate_strict": 0.657,
+    "rate_lenient": 0.657,
+    "ci_strict": [
+     0.492,
+     0.792
+    ]
+   }
+  },
+  "timeout": {
+   "swebench": {
+    "n": 10,
+    "yes": 2,
+    "unsure": 0,
+    "no": 8,
+    "rate_strict": 0.2,
+    "rate_lenient": 0.2,
+    "ci_strict": [
+     0.057,
+     0.51
+    ]
+   },
+   "rebench": {
+    "n": 10,
+    "yes": 7,
+    "unsure": 0,
+    "no": 3,
+    "rate_strict": 0.7,
+    "rate_lenient": 0.7,
+    "ci_strict": [
+     0.397,
+     0.892
+    ]
+   },
+   "cli": {
+    "n": 8,
+    "yes": 0,
+    "unsure": 0,
+    "no": 8,
+    "rate_strict": 0.0,
+    "rate_lenient": 0.0,
+    "ci_strict": [
+     0.0,
+     0.324
+    ]
+   },
+   "all": {
+    "n": 28,
+    "yes": 9,
+    "unsure": 0,
+    "no": 19,
+    "rate_strict": 0.321,
+    "rate_lenient": 0.321,
+    "ci_strict": [
+     0.179,
+     0.507
+    ]
+   }
+  },
+  "output_overflow": {
+   "swebench": {
+    "n": 10,
+    "yes": 0,
+    "unsure": 0,
+    "no": 10,
+    "rate_strict": 0.0,
+    "rate_lenient": 0.0,
+    "ci_strict": [
+     -0.0,
+     0.278
+    ]
+   },
+   "rebench": {
+    "n": 10,
+    "yes": 0,
+    "unsure": 0,
+    "no": 10,
+    "rate_strict": 0.0,
+    "rate_lenient": 0.0,
+    "ci_strict": [
+     -0.0,
+     0.278
+    ]
+   },
+   "cli": {
+    "n": 15,
+    "yes": 0,
+    "unsure": 0,
+    "no": 15,
+    "rate_strict": 0.0,
+    "rate_lenient": 0.0,
+    "ci_strict": [
+     -0.0,
+     0.204
+    ]
+   },
+   "all": {
+    "n": 35,
+    "yes": 0,
+    "unsure": 0,
+    "no": 35,
+    "rate_strict": 0.0,
+    "rate_lenient": 0.0,
+    "ci_strict": [
+     0.0,
+     0.099
+    ]
+   }
+  }
+ },
+ "unflagged_waste_rate": {
+  "swebench": {
+   "n": 60,
+   "yes": 9,
+   "unsure": 0,
+   "no": 51,
+   "rate_strict": 0.15,
+   "rate_lenient": 0.15,
+   "ci_strict": [
+    0.081,
+    0.261
+   ]
+  },
+  "rebench": {
+   "n": 60,
+   "yes": 13,
+   "unsure": 0,
+   "no": 47,
+   "rate_strict": 0.217,
+   "rate_lenient": 0.217,
+   "ci_strict": [
+    0.131,
+    0.336
+   ]
+  },
+  "cli": {
+   "n": 60,
+   "yes": 2,
+   "unsure": 0,
+   "no": 58,
+   "rate_strict": 0.033,
+   "rate_lenient": 0.033,
+   "ci_strict": [
+    0.009,
+    0.114
+   ]
+  }
+ },
+ "pf_only": {
+  "swebench": {
+   "n": 10,
+   "yes": 9,
+   "unsure": 0,
+   "no": 1,
+   "rate_strict": 0.9,
+   "rate_lenient": 0.9,
+   "ci_strict": [
+    0.596,
+    0.982
+   ]
+  },
+  "rebench": {
+   "n": 10,
+   "yes": 10,
+   "unsure": 0,
+   "no": 0,
+   "rate_strict": 1.0,
+   "rate_lenient": 1.0,
+   "ci_strict": [
+    0.722,
+    1.0
+   ]
+  },
+  "cli": {
+   "n": 10,
+   "yes": 7,
+   "unsure": 0,
+   "no": 3,
+   "rate_strict": 0.7,
+   "rate_lenient": 0.7,
+   "ci_strict": [
+    0.397,
+    0.892
+   ]
+  },
+  "all": {
+   "n": 30,
+   "yes": 26,
+   "unsure": 0,
+   "no": 4,
+   "rate_strict": 0.867,
+   "rate_lenient": 0.867,
+   "ci_strict": [
+    0.703,
+    0.947
+   ]
+  }
+ },
+ "recall_est": {
+  "swebench": {
+   "rate_strict": 0.344,
+   "rate_lenient": 0.344
+  },
+  "rebench": {
+   "rate_strict": 0.246,
+   "rate_lenient": 0.246
+  },
+  "cli": {
+   "rate_strict": 0.359,
+   "rate_lenient": 0.359
+  }
+ },
+ "flagged_precision_weighted_strict": {
+  "swebench": 0.724,
+  "rebench": 0.922,
+  "cli": 0.485
+ },
+ "agreement_with_earlier": {
+  "kappa_3class": 0.741,
+  "agreement_3class": 0.867,
+  "kappa_yes_vs_not": 0.79,
+  "agreement_yes_vs_not": 0.898,
+  "confusion_earlier_by_new": {
+   "no->no": 209,
+   "no->yes": 10,
+   "unsure->no": 13,
+   "unsure->yes": 8,
+   "yes->no": 24,
+   "yes->yes": 149
+  },
+  "by_audit": {
+   "first_audit": {
+    "kappa_yes_vs_not": 0.759,
+    "agreement_yes_vs_not": 0.883
+   },
+   "cli_audit": {
+    "kappa_yes_vs_not": 0.833,
+    "agreement_yes_vs_not": 0.919
+   }
+  }
+ },
+ "earlier_precision_all": {
+  "format_error": {
+   "n": 35,
+   "yes": 34,
+   "unsure": 0,
+   "no": 1,
+   "rate_strict": 0.971,
+   "rate_lenient": 0.971,
+   "ci_strict": [
+    0.855,
+    0.995
+   ]
+  },
+  "exact_repeat": {
+   "n": 35,
+   "yes": 35,
+   "unsure": 0,
+   "no": 0,
+   "rate_strict": 1.0,
+   "rate_lenient": 1.0,
+   "ci_strict": [
+    0.901,
+    1.0
+   ]
+  },
+  "repeated_error": {
+   "n": 35,
+   "yes": 12,
+   "unsure": 2,
+   "no": 21,
+   "rate_strict": 0.343,
+   "rate_lenient": 0.4,
+   "ci_strict": [
+    0.208,
+    0.508
+   ]
+  },
+  "redundant_view": {
+   "n": 35,
+   "yes": 31,
+   "unsure": 0,
+   "no": 4,
+   "rate_strict": 0.886,
+   "rate_lenient": 0.886,
+   "ci_strict": [
+    0.74,
+    0.955
+   ]
+  },
+  "timeout": {
+   "n": 28,
+   "yes": 21,
+   "unsure": 0,
+   "no": 7,
+   "rate_strict": 0.75,
+   "rate_lenient": 0.75,
+   "ci_strict": [
+    0.566,
+    0.873
+   ]
+  },
+  "output_overflow": {
+   "n": 35,
+   "yes": 0,
+   "unsure": 11,
+   "no": 24,
+   "rate_strict": 0.0,
+   "rate_lenient": 0.314,
+   "ci_strict": [
+    0.0,
+    0.099
+   ]
+  }
+ },
+ "earlier_unflagged_waste_rate": {
+  "swebench": {
+   "n": 60,
+   "yes": 4,
+   "unsure": 3,
+   "no": 53,
+   "rate_strict": 0.067,
+   "rate_lenient": 0.117,
+   "ci_strict": [
+    0.026,
+    0.159
+   ]
+  },
+  "rebench": {
+   "n": 60,
+   "yes": 6,
+   "unsure": 3,
+   "no": 51,
+   "rate_strict": 0.1,
+   "rate_lenient": 0.15,
+   "ci_strict": [
+    0.047,
+    0.201
+   ]
+  },
+  "cli": {
+   "n": 60,
+   "yes": 2,
+   "unsure": 0,
+   "no": 58,
+   "rate_strict": 0.033,
+   "rate_lenient": 0.033,
+   "ci_strict": [
+    0.009,
+    0.114
+   ]
+  }
+ }
+}

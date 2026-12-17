@@ -139,6 +139,10 @@ controlled studies used (0.500 over 67k runs). Across eight datasets the AUROC f
 - Latent-scale pass/fail shares (`scripts/latent_passfail.py`): task 0.50–0.81, config 0.01–0.16;
   the waste vs pass/fail contrast holds. TB2 other-task placebo explained by wall-clock timeouts.
 
+- Second label pass (`results/labelling_recheck/`): κ = 0.79 with the first; format errors and exact
+  repeats ≥0.94 precision, timeouts 0.32, redundant views 0.66; recall 0.25–0.36. Headline holds,
+  and is stronger, on the high-precision types only.
+
 ## Open / next
 - Position-paper draft v1: `docs/paper/draft.md` (award-paper structure: nutshell and novelty
   boxes, AV1–AV5, R1–R5). Next: figures into the draft, LaTeX in the ICML template.

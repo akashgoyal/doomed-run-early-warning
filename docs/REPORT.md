@@ -782,6 +782,12 @@ What else holds:
   medium → xhigh (+0.75 points [0.41, 1.11]). Resolve rises in both. Scaffold swaps move waste both ways, with no consistent link to
   success.
 
+- **Second label pass** (`results/labelling_recheck/README.md`): 413 steps relabelled with full run
+  context at higher reasoning effort. κ = 0.79 with the first pass. Only format errors (0.94) and
+  exact repeats (1.00) keep high precision; timeouts drop to 0.32 and redundant views to 0.66.
+  Recall is 0.25–0.36. Restricted to the two high-precision types, agent 0.16–0.77 vs task
+  0.00–0.07 on every multi-config dataset (Terminal-Bench 0.45 vs 0.03). Within-(agent, task)
+  AUROC is 0.47–0.53.
 - **Pass/fail on the latent scale.** A logistic mixed model (crossed config, task and config ×
   task intercepts, variational Bayes; `scripts/latent_passfail.py`) gives task shares of 0.50–0.81
   and config shares of 0.01–0.16 on all 7 datasets, the same contrast as the 0/1 ANOVA.

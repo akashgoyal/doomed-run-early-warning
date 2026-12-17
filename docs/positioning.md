@@ -279,8 +279,13 @@ Run before drafting:
    0.75 / 0.01, TB2 Terminus-2 0.59 / 0.14, TB2 harnesses 0.50 / 0.16. The mirror image with waste
    holds on the latent scale.
 6. **Still not done:**
-   - The detector labels were checked by Claude, not a person (precision ≥0.95 for four detectors,
-     recall about 0.5). A human check of a sample remains open.
+   - The detector labels were checked by Claude, not a person. A second pass over all 413 audited
+     steps (full run context, higher reasoning effort, `results/labelling_recheck/`) agrees with
+     the first at κ = 0.79. Format errors (0.94) and exact repeats (1.00) keep high precision, but
+     timeouts (0.32) and redundant views (0.66) drop, and recall falls to 0.25–0.36. Restricted to
+     the two high-precision types, the agent share of waste is 0.16–0.77 and the task share
+     0.00–0.07 on every multi-config dataset, Terminal-Bench included. Within-(agent, task) AUROC is
+     0.47–0.53. A human check of a sample remains open.
    - Agent-change correlations use overlapping pairs and are descriptive.
    - The effort result rests on one model family plus GPT-5.5.
 7. **Leave-one-out null bias** in the reference score: found by a permutation check and fixed by
