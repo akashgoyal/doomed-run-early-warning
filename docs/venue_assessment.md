@@ -1,0 +1,76 @@
+# Venue and contribution assessment (2026-12-17)
+
+Purpose: decide what this work is, which venue category fits, and which results are still needed.
+No paper formatting until this is settled.
+
+## 1. The three detector "novelties": honest status
+
+| Claimed novelty | Status | Strength as a contribution |
+|---|---|---|
+| Two new waste types (malformed/rejected tool calls; hung commands) | Format errors: precision ≥0.94 in both label passes and held-out. Hung commands: first timeouts are **not** reliably waste (precision 0.32); v2 keeps only repeated timeouts, which are rare. Wink (2602.17037) already tracks tool-call failures as misbehaviour. | **Weak.** One solid type, partly prior art. |
+| Detector-level validation | Done per detector: 413 steps × two blind passes (κ = 0.79), plus a 314-step held-out sample for v2 (precision 0.91, recall ≈ 0.3). All labels are by a model, not by people. | **Moderate.** Needs a human label sample to count. |
+| Causal and online | True by construction (rules use only current and earlier steps). Never demonstrated in a live loop. Our own result is that online run-level use does **not** predict failure. | **Weak, and in tension with the thesis.** Its real value: no outcome leakage, so it is a valid measurement. |
+
+**Conclusion:** the detectors are supporting infrastructure, not the headline. Rule-based,
+action-level waste detection already exists (2609.30725). A reviewer will not accept them as the
+main novelty.
+
+## 2. What is actually strong
+
+1. **Scale and design:** 125k runs, 71 configs, 8 datasets, 7 with repeated attempts, which
+   separates agent, task and run.
+2. **Waste is agent-level and pass/fail is task-level.** Agent 0.18–0.75 vs task 0.01–0.06 (v2).
+   Holds under v1, v2 and the high-precision rules.
+3. **A tight run-level null:** pooled within-(agent, task) AUROC 0.505 [0.494, 0.514] (v1);
+   0.510 [0.498, 0.520] (v2, with run length partialled out). A perfect-recall detector would reach
+   at most about 0.535 under missing at random.
+4. **Agent changes move waste and reruns do not.** 29–32 of 43 pairs move it; the placebo is null.
+5. **Landscape:** 21 of 31 papers evaluate pooled; none reports a signal's level per agent.
+6. **Positive, usable results:**
+   - Pre-execution skipping of (agent, task) pairs beats waste stop rules by 13–30 points.
+   - Ranking agents with few tasks: with 10 tasks, ranking by waste predicts held-out resolve as
+     well as resolve itself does, or better, on SWE-rebench (0.73 vs 0.67), SWE-rebench
+     multilingual (0.91 vs 0.76) and the CLIs (0.37 vs 0.22). It does worse on SWE-bench Verified
+     and Terminal-Bench.
+   - Same-task reference signal: excess of +0.06 to +0.16 over the null on the full run.
+
+This is an **empirical evaluation-methodology** contribution: "run-level failure signals in coding
+agents mostly identify the agent; here is the protocol that exposes it, and the bound."
+
+## 3. Category fit
+
+| Category | Fit now | Main risk | What would make it fit |
+|---|---|---|---|
+| **Position track (ICML)** | Medium-low. The stance ("evaluate within agent and task; report waste per agent") is narrow and reads as a protocol fix. The body is mostly empirical. | "Not a position, just an analysis"; or "obvious once stated". | A broader stance, e.g. "agent-trajectory benchmarks must publish repeated attempts, and failure-prediction claims without within-(agent, task) evaluation should not be accepted", backed by the landscape. |
+| **Main track, empirical / evaluation paper (ICML)** | **Best fit, after 2–3 more results.** | "Negative result on hand-crafted features; a learned or LLM monitor would work." | (a) Re-evaluate learned and LLM-judge monitors under the protocol and show they collapse too; (b) human label validation; (c) release of the protocol, labels and code. |
+| **Industry / applied track** | Plausible, but not at ICML: I don't know of an ICML industry track. Candidates: KDD Applied Data Science, MLSys, ACL/EMNLP/NAACL industry tracks. | Needs a deployment-style story: dollars, latency, operator decisions. | Cost accounting in dollars per agent; a triage policy evaluated as a deployable system; ideally one live intervention showing that cutting agent-level waste lowers cost at equal resolve. |
+
+**Recommendation:** retarget to the **ICML main track as an empirical/evaluation paper**. Keep a
+short version of the position as the discussion section. Keep the industry version as a fallback
+built from the same evidence plus the cost and intervention results.
+
+## 4. Results still needed (ordered by value for the main track)
+
+| # | Result | Why reviewers need it | Feasible here? |
+|---|---|---|---|
+| N1 | **Learned monitor under the protocol:** train a sequence or feature model (e.g. gradient boosting on step features, a small transformer over action sequences) on training tasks; report pooled vs within-(agent, task) AUROC on held-out tasks. | Kills "your features are too simple". Turns the null into a general claim about run-level monitors. | **Yes, CPU.** |
+| N2 | **LLM-judge monitor under the protocol:** a model reads the prefix and predicts failure; pooled vs within. | The landscape's strongest pooled results use learned or LLM monitors. | Partly: on a sample with subagents now; at scale it needs a GPU for gpt-oss-20b. |
+| N3 | **Re-score published monitors' own setups:** where papers release predictions or code (PrefixGuard, FailFast-RestartSmart), recompute within-(agent, task). | Shows that published claims shrink, which is the most persuasive result. | Depends on releases; check first. |
+| N4 | **Human label validation:** 2 annotators × about 150 steps (start with the 55 disagreements). | Every label is currently by a model; κ between two model passes is not human agreement. | **Needs you or annotators.** |
+| N5 | **Intervention:** change the agent (scaffold fix for format errors or repeats) and show lower waste, lower cost and unchanged resolve. | Causal support for "fix the agent, not the run". | Blocked on a GPU. |
+| N6 | **Release:** per-run waste labels for all 125k runs, the within-(agent, task) evaluation harness, and the splits. | A main-track evaluation paper is stronger with a reusable artefact. | Yes. |
+| N7 | **Cost accounting in dollars per agent** (for the industry variant). | Industry tracks want operator-facing numbers. | Yes, partly done (5–11% of tokens). |
+
+N1 and N6 can start now. N2 can start on a sample. N4 and N5 need you or hardware.
+
+## 5. Reframed contributions (main-track version)
+
+1. A protocol for evaluating run-level failure signals of agents: within (agent, task), against a
+   permutation null, with a pooled bound. Plus evidence from a 31-paper landscape that most
+   evaluations skip it.
+2. A large-scale variance decomposition showing that waste is an agent trait and pass/fail a task
+   trait. This explains why pooled monitors look good.
+3. Bounds: hand-crafted, learned (N1) and LLM (N2) monitors stay within about 0.03 of chance once
+   agent and task are fixed. Only same-task references on finished runs carry signal.
+4. What does work: agent-level waste as a cheap evaluation metric, and pre-execution triage.
+5. Validated causal detectors and released labels (supporting).
