@@ -1,0 +1,20 @@
+{"id": "J018", "p_fail": 55, "reason": "Round-robin implemented and basic checks pass, but its own tests keep failing on exact order and start slot, and hidden tests check exact order."}
+{"id": "J047", "p_fail": 68, "reason": "Vague issue with no interface; it reproduced the type error but is still reading typecheck internals at step 19 with no edit."}
+{"id": "J077", "p_fail": 68, "reason": "Hard compressed-HDU update bug; still browsing many files with no reproduction or edit."}
+{"id": "J106", "p_fail": 30, "reason": "Subclass added, exported and tested, and existing tests pass; a simple additive feature."}
+{"id": "J136", "p_fail": 42, "reason": "Simple wrapper feature with the right code located, but no edits yet and some navigation errors."}
+{"id": "J168", "p_fail": 50, "reason": "Reproduced the bug and is editing the graph traversal, but hidden tests may need exact op lists and model behaviour."}
+{"id": "J202", "p_fail": 50, "reason": "Reproduced both errors and found the code, but no edit yet, and the reset-to-universe-0-in-problem semantics add risk."}
+{"id": "J237", "p_fail": 58, "reason": "Thorough investigation of isort comment handling, but the fix touches tricky parse/output logic and no edit yet."}
+{"id": "J238", "p_fail": 68, "reason": "Loosely scoped feature; reading many files without a clear plan or any edit after 20 steps."}
+{"id": "J278", "p_fail": 40, "reason": "Fixed update_alias to resolve ARNs; create path and test environment problems leave some uncertainty."}
+{"id": "J306", "p_fail": 65, "reason": "Async slot-lifecycle bug; flailing with test setup and a speculative context.py patch that has not yet passed."}
+{"id": "J308", "p_fail": 42, "reason": "Root cause clearly found in extract_base_python; the fix is straightforward despite trouble with the edit tool."}
+{"id": "J329", "p_fail": 55, "reason": "Vague scope on which base classes and hooks; still prototyping the abc approach with no edit."}
+{"id": "J330", "p_fail": 70, "reason": "Package already seems lazy and the issue is vague; unclear what the hidden tests expect, and no edits."}
+{"id": "J331", "p_fail": 45, "reason": "Schema edited to string-or-array of subs, but replace-if objects in deps still fail validation."}
+{"id": "J357", "p_fail": 55, "reason": "Schema edited to oneOf string or array of plain strings only; misses object substitutions in arrays."}
+{"id": "J377", "p_fail": 45, "reason": "PEP 610 check implemented and verified with fake dists; elaborate URL/hash logic may not match how hidden tests mock things."}
+{"id": "J393", "p_fail": 62, "reason": "Feature migration still at exploration; it needs the real DeepSeek token IDs and router changes, with nothing edited."}
+{"id": "J394", "p_fail": 60, "reason": "Fix separates out oversized texts rather than truncating or splitting; may not match what the hidden tests expect, and its own verification failed."}
+{"id": "J416", "p_fail": 32, "reason": "Symlink rejection added and verified, and all existing tests pass; the error code may differ from the hidden tests."}

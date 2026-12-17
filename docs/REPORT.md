@@ -822,6 +822,14 @@ What else holds:
   0.491 [0.481, 0.500], S4 pairwise-ngram 0.503 [0.493, 0.512]; k = 10 0.497–0.507. Per-dataset
   within values 0.42–0.60 on small datasets (TB2 S1 0.60 at k = 20 on 1,431 runs), 0.49–0.52 on
   SWE-rebench and OpenHands. Pooled AUROC 0.47–0.63.
+- **LLM-judge monitor (N2)** (`scripts/build_llm_judge.py`, `scripts/score_llm_judge.py`,
+  `results/llm_judge/` packets, key, labels, `scores.json`; pre-specified): SWE-rebench runs alive at
+  step 20; 25 chunks judged by Claude subagents (default effort); 450/450 labelled, p_fail mean 55,
+  SD 14.5, range 15–85. Within-pair (150 mixed pairs, judged by different judges) 0.523 [0.453,
+  0.593]; pooled on 150 uniform runs 0.617 [0.524, 0.708]. Same runs: M1 k = 20 0.513 / 0.568;
+  waste rate at k = 20 0.490 / 0.497. Deviation from spec: observations clipped to 500 chars, not
+  700, after the packet bug fix (the first build showed the scaffold system prompt instead of the
+  issue). Judging ran in two batches because of a rate limit (19 chunks, then 6); same instructions.
 - **Pooled run-level null** (`scripts/run_level_null.py`, `results/agent_level/run_level_null.json`):
   within-(agent, task) AUROC pooled over 7 datasets with a (dataset, task) cluster bootstrap is
   0.505 [0.494, 0.514] (v1) and 0.515 [0.504, 0.526] (v2). Per agent (62 with ≥20 mixed groups):

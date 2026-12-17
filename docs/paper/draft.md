@@ -317,6 +317,15 @@ bootstrap. Prefix rows use runs still running at that step.*
   S3 0.491 [0.481, 0.500], S4 0.503 [0.493, 0.512]; at 10 steps 0.497–0.507. Pooled, the same
   models reach 0.52–0.63. (Sequence models are sklearn; no recurrent or transformer model was run.)
 
+- **An LLM judge does no better within pairs.** Claude subagents read the issue and the first 20
+  steps of SWE-rebench runs (no agent name or outcome) and give P(fail). On 150 (agent, task)
+  pairs, one failed and one solved run judged by different judges, the failed run gets the higher
+  P in 0.523 [0.453, 0.593] of pairs. On 150 uniformly drawn runs the same judge scores 0.617
+  [0.524, 0.708] pooled. M1 at 20 steps on the same runs: 0.513 within pairs, 0.568 pooled; the
+  waste rate: 0.490 and 0.497. The judge sees difficulty and agent style, as the feature monitors
+  do, and not which attempt fails. This is a 450-run sample; the within-pair interval rules out
+  more than about 0.59.
+
 ### 4.5 Where run-level signal does exist
 
 The landscape (Section 5) finds two positive within-(agent, task) results, and both compare the

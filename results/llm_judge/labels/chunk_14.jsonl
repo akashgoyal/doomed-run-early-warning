@@ -1,0 +1,20 @@
+{"id": "J014", "p_fail": 65, "reason": "Subtle layout/share-label bug; agent only browsing legend code without a confirmed reproduction."}
+{"id": "J042", "p_fail": 60, "reason": "Located T_ref code but repro did not clearly fail and fix needs changes to starting-value logic."}
+{"id": "J049", "p_fail": 70, "reason": "Visibility checks failed to reproduce the bug; agent wandering through share settings with tool errors."}
+{"id": "J069", "p_fail": 35, "reason": "Root cause and fix (text_only_columns) clearly given; agent is investigating the right catalog code."}
+{"id": "J101", "p_fail": 65, "reason": "Shared-evaluation caching in rx DAG is a deep design change; agent still reading code with no repro."}
+{"id": "J131", "p_fail": 70, "reason": "Vague issue with empty interface section; hidden tests likely expect a specific new API parameter."}
+{"id": "J163", "p_fail": 30, "reason": "Simple util fix done and verified; only an outdated test expecting the old rejection fails."}
+{"id": "J186", "p_fail": 70, "reason": "Open-ended CLI feature where hidden tests likely depend on specific grouping API/output."}
+{"id": "J197", "p_fail": 50, "reason": "Found the ISA factor change and a factor-filter anomaly, but the link to the quoting symptom is not yet established."}
+{"id": "J232", "p_fail": 60, "reason": "Behavior/design change in negative generation or checks; agent exploring many places with no clear plan."}
+{"id": "J255", "p_fail": 40, "reason": "Small schema edit done and valid, but other sections or generated-schema tests may not match."}
+{"id": "J267", "p_fail": 75, "reason": "New typed expression classes needed; hidden tests likely require exact class names and arg layouts."}
+{"id": "J268", "p_fail": 65, "reason": "Same tricky ultraplot layout bug; agent still browsing without a confirmed root cause."}
+{"id": "J290", "p_fail": 30, "reason": "Clear security fix done with os.startfile and scheme guard, tested with mocks; the one test failure predates the change."}
+{"id": "J305", "p_fail": 30, "reason": "Round-robin tie-breaking implemented to the stated interface, including rotation after slot removal; existing tests pass."}
+{"id": "J319", "p_fail": 60, "reason": "Coverage-phase negative generation for binary is complex; agent still locating the code path."}
+{"id": "J370", "p_fail": 60, "reason": "Small feature but hidden tests need the right function name and location; nothing implemented yet."}
+{"id": "J387", "p_fail": 70, "reason": "Underspecified interface for custom-protocol leaf types; agent still exploring basic structure."}
+{"id": "J410", "p_fail": 65, "reason": "Autofix implemented with a self-invented config option name that hidden tests likely won't match."}
+{"id": "J431", "p_fail": 70, "reason": "Multiple parsers affected; agent iterating on the gemma4 parser alone and still producing wrong output."}

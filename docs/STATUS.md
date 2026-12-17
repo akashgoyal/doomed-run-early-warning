@@ -128,6 +128,11 @@
     drops to 1/7 → effort demoted to weakest lever (`agent_changes_v2.py`);
   - paper: v2 columns in Table 4.1, three-panel Figure 1 (v1, v2, pass/fail), abstract and AV2/AV3
     updated, consistency pass (draft v2).
+- 2026-12-17 main-track monitor tests (all pre-specified; `results/learned_monitor/`, `results/llm_judge/`):
+  - N1 learned monitors (4 feature models): within-(agent, task) 0.495–0.503 at 10/20 steps; full-run
+    excess is abnormal termination; positive control recovers a planted 0.536;
+  - N1b order-aware monitors (sequence GBM, MLP, n-gram GBM, pairwise): 0.491–0.504 at 20 steps;
+  - N2 LLM judge (450 SWE-rebench runs at step 20): within-pair 0.523 [0.453, 0.593] vs pooled 0.617.
 
 ## Headline
 Paper claim: wasted effort is a property of the agent, not of the run (`docs/positioning.md`).
@@ -162,8 +167,9 @@ controlled studies used (0.500 over 67k runs). Across eight datasets the AUROC f
   0.47–0.52). Paper has a related-work section (definitions table, for/against camps).
 
 ## Open / next
-- Position-paper draft v2: `docs/paper/draft.md` (award-paper structure: nutshell and novelty
-  boxes, AV1–AV5, R1–R5). Next: figures into the draft, LaTeX in the ICML template.
+- Target: ICML main track (docs/venue_assessment.md). Evidence first, no formatting yet.
+  Remaining: N3 (re-score published monitors, if releases exist), N6 (release artefact),
+  N7 (dollar cost per agent); N4 human labels needs annotators; N5 needs a GPU.
 - Human spot-check of both Claude label sets; if confirmed, adopt per-file redundancy and drop
   overflow in the main definition (conclusions unchanged either way).
 - **Blocked on a GPU:** the pilot and then the confirmatory intervention run (`docs/gpu_runbook.md`).

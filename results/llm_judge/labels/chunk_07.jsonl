@@ -1,0 +1,21 @@
+{"id": "J007", "p_fail": 40, "reason": "Located _build_map_helper and understood the bug; simple targeted fix likely, though clone_model edge cases may matter."}
+{"id": "J034", "p_fail": 40, "reason": "Implemented --fix mapping to -fix with docs and passing tests, but hidden tests may expect specific arg ordering or behavior."}
+{"id": "J062", "p_fail": 72, "reason": "Hard coordinate-alignment bug; synthetic repro hits unrelated environment errors and no fix yet."}
+{"id": "J094", "p_fail": 50, "reason": "Reproduced deserialization failure and is inspecting load ordering; fix plausible but not yet started."}
+{"id": "J122", "p_fail": 40, "reason": "Changed cond to min(shape)*eps, fixes repro and existing tests pass, but chosen threshold may differ from expected hidden test behavior."}
+{"id": "J156", "p_fail": 82, "reason": "Open-ended Cypher lowering feature in huge codebase; agent still exploring with no clear plan."}
+{"id": "J187", "p_fail": 75, "reason": "Vague feature requiring group-aware containerize; agent only exploring and found no groups schema yet."}
+{"id": "J223", "p_fail": 82, "reason": "Same hard open-ended multi-source Cypher projection task; still exploring after 20 steps."}
+{"id": "J259", "p_fail": 60, "reason": "Pattern is clear (like Qwen3) but needs correct DeepSeek token IDs; agent still searching for them."}
+{"id": "J300", "p_fail": 80, "reason": "Feature with specific expected ordering; agent flailing with repeated failing mock scripts and no edits."}
+{"id": "J337", "p_fail": 50, "reason": "Found the disconnect/askpass path; fix plausible but not yet made and hidden test expectations unknown."}
+{"id": "J350", "p_fail": 65, "reason": "Reproduced, but Click flag default semantics are subtle with many parametrized tests; no fix yet."}
+{"id": "J355", "p_fail": 70, "reason": "New feature with unspecified config option for quote style; hidden tests likely depend on exact names."}
+{"id": "J402", "p_fail": 55, "reason": "Exploring linter internals without reproduction; fix location not yet identified."}
+{"id": "J418", "p_fail": 45, "reason": "Skeleton task with clear interface; agent understands IR types, but hook wiring/name expectations add risk."}
+{"id": "J420", "p_fail": 55, "reason": "Writing new grdmask wrapper with aliases; reasonable but hidden tests may require exact parameter semantics."}
+{"id": "J424", "p_fail": 45, "reason": "Implemented PEP 610 origin check that fixes repro and passes tests, but complex logic may diverge from expected behavior."}
+{"id": "J434", "p_fail": 60, "reason": "Reproduced the oversized batch issue synthetically, but the correct fix (split vs truncate, where) is ambiguous."}
+{"id": "J443", "p_fail": 35, "reason": "Quickly located _get_cli_args using cwd project; straightforward fix to use -p path."}
+{"id": "J445", "p_fail": 50, "reason": "Simulated bug and found TestRunner; fix in asyncio runner task cancellation is moderately tricky."}
+{"id": "J447", "p_fail": 82, "reason": "No commands execute at all (exit n/a throughout); agent is stuck in a broken loop."}

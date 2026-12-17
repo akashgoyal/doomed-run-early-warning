@@ -1,0 +1,21 @@
+{"id": "J022", "p_fail": 72, "reason": "Complex compiler bug; agent spent steps fighting environment and has not located root cause."}
+{"id": "J052", "p_fail": 65, "reason": "Subtle schemathesis negative-data logic; agent still exploring without reproduction or edit."}
+{"id": "J082", "p_fail": 60, "reason": "Reproduced bug but repeated malformed edit calls; rotation-after-removal semantics are specific."}
+{"id": "J110", "p_fail": 55, "reason": "Quick fix passes repro, but keeps substring matching in one direction which hidden tests may reject."}
+{"id": "J128", "p_fail": 42, "reason": "Making __new__ args optional fixes deepcopy in repro; somewhat hacky but likely passes."}
+{"id": "J141", "p_fail": 50, "reason": "Fixed template filters to accept datetime objects; hidden tests might target manager output instead."}
+{"id": "J150", "p_fail": 50, "reason": "Implemented PEP 610 URL comparison with repro working; exact matching semantics may differ from tests."}
+{"id": "J172", "p_fail": 45, "reason": "Understood root cause clearly but no edit yet; fix is fairly straightforward."}
+{"id": "J180", "p_fail": 65, "reason": "Implementing inlined reference support is non-trivial and edits are failing with syntax errors."}
+{"id": "J207", "p_fail": 25, "reason": "Clean __copy__/__deepcopy__ via __getnewargs__, verified deep copies, pickle, and existing tests pass."}
+{"id": "J245", "p_fail": 55, "reason": "Located relevant code but no edits or reproduction after 20 steps."}
+{"id": "J247", "p_fail": 50, "reason": "Reproduced the leak and found the translator; moderate streaming-state fix still ahead."}
+{"id": "J272", "p_fail": 65, "reason": "Feature requiring plumbing req_type into cooldown resolution; hidden test API likely specific."}
+{"id": "J282", "p_fail": 62, "reason": "Open-ended feature migration with hidden tests using specific token IDs; only exploring so far."}
+{"id": "J296", "p_fail": 72, "reason": "Broad CLI help-format feature with unspecified grouping/API; agent still exploring."}
+{"id": "J332", "p_fail": 60, "reason": "Vague cleanup issue; edit tool calls failing and expected test behavior is unclear."}
+{"id": "J340", "p_fail": 30, "reason": "Implemented EmbeddingsWithScores matching the interface and existing tests pass."}
+{"id": "J383", "p_fail": 58, "reason": "Spent most steps trying to build a repro via CLI; no edits yet."}
+{"id": "J426", "p_fail": 70, "reason": "Feature with unspecified parameter names for writing pixel directories; no edits yet."}
+{"id": "J433", "p_fail": 65, "reason": "Multi-parser streaming boundary fix across several files; only reading so far."}
+{"id": "J439", "p_fail": 78, "reason": "Research-level optimization feature with unknown expected API; rewrote module and changed sign convention."}

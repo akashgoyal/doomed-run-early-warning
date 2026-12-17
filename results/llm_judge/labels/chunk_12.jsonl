@@ -1,0 +1,19 @@
+{"id": "J012", "p_fail": 62, "reason": "Fix gates askpass cleanup on host.connected, which may still be True after the reboot drops the link; unclear it matches the expected fix."}
+{"id": "J040", "p_fail": 60, "reason": "Exploring thoroughly but no edits yet on a feature request whose hidden tests likely expect a specific API."}
+{"id": "J067", "p_fail": 50, "reason": "New grdmask wrapper modeled on grdlandmask looks plausible, but parameter details and test expectations are uncertain."}
+{"id": "J099", "p_fail": 25, "reason": "Agent found the upstream fix commit and is porting it into the handler."}
+{"id": "J127", "p_fail": 72, "reason": "Edit-tool calls keep failing to parse and no fix has landed yet."}
+{"id": "J129", "p_fail": 65, "reason": "Bug no longer reproduces as written; the agent has not settled what NaT semantics to implement and has made no edits."}
+{"id": "J149", "p_fail": 65, "reason": "Repeated probing with no clear target behavior or edits; the expected NaT -1 semantics across methods are subtle."}
+{"id": "J161", "p_fail": 50, "reason": "Reproduced the issue and is tracing map_graph; the fix location is plausible but not yet implemented."}
+{"id": "J195", "p_fail": 60, "reason": "Feature work with API naming choices, still exploring hats helpers and no edits yet."}
+{"id": "J199", "p_fail": 50, "reason": "Good reproduction and a state-machine rewrite of the gemma4 parser, but other parsers may also be tested and an edit just failed."}
+{"id": "J220", "p_fail": 65, "reason": "Complex decomposition-graph work-wire logic; still exploring without a clear root cause."}
+{"id": "J229", "p_fail": 50, "reason": "Implemented an optimizer with passing local tests, but hidden tests may expect a different API or values."}
+{"id": "J265", "p_fail": 75, "reason": "Many malformed tool calls and no progress toward the required enum and pagination changes."}
+{"id": "J285", "p_fail": 55, "reason": "Reproduced the error and is reading parser internals, but there is no fix approach yet."}
+{"id": "J294", "p_fail": 55, "reason": "Still reading parser code with no edits; the fix is moderately tricky."}
+{"id": "J316", "p_fail": 35, "reason": "Reproduced the symlink bypass and is adding symlink rejection in the validator as the issue prescribes."}
+{"id": "J363", "p_fail": 65, "reason": "Hard dagster regression; the agent is still exploring git history without a located cause."}
+{"id": "J366", "p_fail": 40, "reason": "Found the single asdict call site; a compatibility fix is likely simple."}
+{"id": "J408", "p_fail": 65, "reason": "The interface section is empty, so hidden tests probably need a specific new parameter the agent must guess."}

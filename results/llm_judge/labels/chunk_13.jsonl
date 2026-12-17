@@ -1,0 +1,19 @@
+{"id": "J013", "p_fail": 55, "reason": "Reproduced the symlink bypass but the first fix attempt still let it through (relative-path walk bug), and it re-validates canonical paths instead of rejecting symlinks as the issue asks."}
+{"id": "J041", "p_fail": 50, "reason": "Located the relevant validators and tests but has made no edits or reproduction by step 20."}
+{"id": "J068", "p_fail": 25, "reason": "Normalized the ARN in update_alias and confirmed it with both a backend-level and a CloudFormation reproduction; KMS tests pass."}
+{"id": "J079", "p_fail": 50, "reason": "Reproduced the TSV output and began editing the converter; the exact column layout and when to include it are unclear."}
+{"id": "J100", "p_fail": 55, "reason": "Threading req_type into resolve_package_cooldown looks plausible, but the hidden-test interface and the top-level-only == logic are uncertain."}
+{"id": "J111", "p_fail": 80, "reason": "Complex Cypher lowering change spanning several query shapes; only reproduction and exploration so far."}
+{"id": "J130", "p_fail": 55, "reason": "Reproduced the round-robin issue, but the prototype logic gets the rotation order wrong and tool calls keep failing."}
+{"id": "J162", "p_fail": 60, "reason": "Tricky asyncio interrupt fix; the reproduction is ambiguous, and the approach of tracking the inner task is not yet verified."}
+{"id": "J196", "p_fail": 40, "reason": "Reproduced the error and prototyped a drop_idx_-aware mapping, but output column naming may not match the hidden tests."}
+{"id": "J222", "p_fail": 70, "reason": "Vague interface (the Interface section is empty); the agent is still exploring with no design and must guess the new API."}
+{"id": "J230", "p_fail": 55, "reason": "Quick edits, but it lowercases network names and its IP extraction may not handle user-defined networks; no tests run yet."}
+{"id": "J266", "p_fail": 45, "reason": "Found the right function and the edit is underway, though it introduced a pypy-3.10 conflict regression that still needs fixing."}
+{"id": "J315", "p_fail": 50, "reason": "Located _get_schema_for_catalog, but the reproduction attempt failed to trigger the bug and no fix yet."}
+{"id": "J317", "p_fail": 75, "reason": "Vague timing bug in streaming STT; only reading git history so far, with no clear root cause."}
+{"id": "J333", "p_fail": 15, "reason": "Simple fix adding RecoveryPeriodInDays with a default of 35; the reproduction test passes."}
+{"id": "J368", "p_fail": 85, "reason": "Agent emits garbage and failed tool calls, and has barely found the Ref class."}
+{"id": "J409", "p_fail": 25, "reason": "Reproduced the bug and pinpointed update_alias with the get_key_id fix available; simple change."}
+{"id": "J415", "p_fail": 30, "reason": "Straightforward additive wrappers with a clear interface; the agent has studied the existing methods and tests."}
+{"id": "J442", "p_fail": 60, "reason": "Fixes the reported case, but existing flag_value tests now fail, and upstream semantics may differ from this special-case tweak."}
