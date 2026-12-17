@@ -786,6 +786,12 @@ What else holds:
   medium → xhigh (+0.75 points [0.41, 1.11]). Resolve rises in both. Scaffold swaps move waste both ways, with no consistent link to
   success.
 
+- **Recall ceiling** (`scripts/recall_ceiling.py`, `results/agent_level/recall_ceiling.json`):
+  with true counts T = detected/recall and detection ~ Binomial(T, recall), the within-(config,
+  task) correlation of detected with true waste rate is 0.745 / 0.781 / 0.819 at recall 0.2 / 0.32
+  / 0.45. Disattenuating the pooled v2 upper bound (0.526) under a binormal model gives a true
+  within-group AUROC of at most 0.535 / 0.533 / 0.531. Assumes misses are at random among wasted
+  steps; systematically missed waste types are not covered.
 - **Agent changes under v2** (`scripts/agent_changes_v2.py`, `results/agent_level/agent_changes_v2.json`):
   significant pairs 31/43 (v1), 29/43 (v2 final), 32/43 (high-precision rules). Model upgrades
   8/10, 8/10, 9/10; scaffold swaps 18/26, 20/26, 20/26; effort 5/7, 1/7, 3/7. Effort effects are

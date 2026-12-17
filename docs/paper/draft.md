@@ -332,6 +332,10 @@ and benchmarks studied.
 *Response.* Possible: by our audits the detectors catch only about a third of wasted steps. But:
 - the v2 detectors raise held-out precision from 0.79 to 0.91 and leave the within-(agent, task)
   AUROC where it was (pooled 0.515 [0.504, 0.526]);
+- low recall alone cannot hide much: if missed wasted steps are missed at random, simulated
+  thinning at recall 0.2–0.45 keeps a within-group correlation of 0.75–0.82 with the true waste
+  rate, so a perfect-recall detector would reach at most 0.53–0.54. Waste the detectors miss
+  *systematically* (for example, unproductive exploration) is not covered by this bound;
 - a per-file redundancy rule that lifts recall to about 0.75 moves no within-group AUROC by more
   than 0.01;
 - learned monitors in the landscape also report nulls within (agent, task);
