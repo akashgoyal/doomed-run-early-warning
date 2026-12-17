@@ -1,0 +1,90 @@
+{
+ "swebench": {
+  "runs": 21998,
+  "agents": 44,
+  "tasks": 500,
+  "resolved_known": 21492,
+  "resolve_rate": 0.6272,
+  "mixed_agent_task_groups": 0,
+  "v2_coverage": 1.0,
+  "token_coverage": 0.8178
+ },
+ "rebench": {
+  "runs": 15388,
+  "agents": 28,
+  "tasks": 110,
+  "resolved_known": 15388,
+  "resolve_rate": 0.4467,
+  "mixed_agent_task_groups": 952,
+  "v2_coverage": 1.0,
+  "token_coverage": 0.9992
+ },
+ "rebench_ml": {
+  "runs": 7215,
+  "agents": 13,
+  "tasks": 111,
+  "resolved_known": 7215,
+  "resolve_rate": 0.4801,
+  "mixed_agent_task_groups": 537,
+  "v2_coverage": 1.0,
+  "token_coverage": 1.0
+ },
+ "cli": {
+  "runs": 3080,
+  "agents": 8,
+  "tasks": 110,
+  "resolved_known": 3080,
+  "resolve_rate": 0.5815,
+  "mixed_agent_task_groups": 184,
+  "v2_coverage": 1.0,
+  "token_coverage": 0.9893
+ },
+ "cli_ml": {
+  "runs": 1665,
+  "agents": 3,
+  "tasks": 111,
+  "resolved_known": 1665,
+  "resolve_rate": 0.567,
+  "mixed_agent_task_groups": 96,
+  "v2_coverage": 1.0,
+  "token_coverage": 0.997
+ },
+ "tb2": {
+  "runs": 3510,
+  "agents": 8,
+  "tasks": 89,
+  "resolved_known": 3510,
+  "resolve_rate": 0.4484,
+  "mixed_agent_task_groups": 243,
+  "v2_coverage": 1.0,
+  "token_coverage": 0.8701
+ },
+ "tb2h": {
+  "runs": 4841,
+  "agents": 11,
+  "tasks": 89,
+  "resolved_known": 4841,
+  "resolve_rate": 0.7348,
+  "mixed_agent_task_groups": 271,
+  "v2_coverage": 1.0,
+  "token_coverage": 0.7279
+ },
+ "oh": {
+  "runs": 66994,
+  "agents": 1,
+  "tasks": 6306,
+  "resolved_known": 66994,
+  "resolve_rate": 0.4796,
+  "mixed_agent_task_groups": 1736,
+  "v2_coverage": 1.0,
+  "token_coverage": 0.0
+ },
+ "_total_runs": 124691,
+ "_folds": {
+  "0": 1498,
+  "1": 1488,
+  "2": 1464,
+  "3": 1562,
+  "4": 1414
+ }
+}

@@ -43,3 +43,13 @@ Notes:
   without internet inside the containers, even for the gold patch.
 - Commit `runs/*/results.jsonl` and the analysis JSON. The trajectories are large: compress them
   or keep them outside git.
+
+## Optional: re-score a published monitor (N3, StopLoss)
+
+StopLoss (arXiv 2610.25525) releases fine-tuned 7B monitors (`TIGER-Lab/StopLoss-Qwen2.5-7B-Instruct`)
+and code (github.com/TIGER-AI-Lab/StopLoss). It was trained on SWE-rebench runs, so first remove
+our runs that appear in its `train.jsonl`. Then build windows from `data/rebench_steps.parquet` at
+checks k = 5, 8, 11, ... with its `scripts/build_windows.py`, score them with
+`scripts/score_windows.py`, and evaluate with `release/eval_within.py` at the same k as its paper.
+This needs one GPU with at least 24 GB.
+

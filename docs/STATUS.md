@@ -133,6 +133,8 @@
     excess is abnormal termination; positive control recovers a planted 0.536;
   - N1b order-aware monitors (sequence GBM, MLP, n-gram GBM, pairwise): 0.491–0.504 at 20 steps;
   - N2 LLM judge (450 SWE-rebench runs at step 20): within-pair 0.523 [0.453, 0.593] vs pooled 0.617.
+  - N3 not feasible here (no published per-run scores on repeated attempts; StopLoss needs a GPU);
+  - N6 release in `release/` (labels for 124,691 runs, split, harness reproducing the pooled null).
 
 ## Headline
 Paper claim: wasted effort is a property of the agent, not of the run (`docs/positioning.md`).
@@ -168,8 +170,8 @@ controlled studies used (0.500 over 67k runs). Across eight datasets the AUROC f
 
 ## Open / next
 - Target: ICML main track (docs/venue_assessment.md). Evidence first, no formatting yet.
-  Remaining: N3 (re-score published monitors, if releases exist), N6 (release artefact),
-  N7 (dollar cost per agent); N4 human labels needs annotators; N5 needs a GPU.
+  Remaining: N4 human labels (needs annotators); N5 intervention and N3 StopLoss re-score
+  (need a GPU); N7 dollars deprioritised; public release of `release/` is the user's call.
 - Human spot-check of both Claude label sets; if confirmed, adopt per-file redundancy and drop
   overflow in the main definition (conclusions unchanged either way).
 - **Blocked on a GPU:** the pilot and then the confirmatory intervention run (`docs/gpu_runbook.md`).
