@@ -1,0 +1,18 @@
+{"id": "T011", "p_fail": 45, "reason": "Explored data well and is training; accuracy/size targets plausible but unverified."}
+{"id": "T031", "p_fail": 25, "reason": "Bare repo, post-receive hook and nginx on 8080 set up and verified end to end locally."}
+{"id": "T053", "p_fail": 92, "reason": "Extremely hard task; hand-written code has wrong offsets and fails to link."}
+{"id": "T074", "p_fail": 50, "reason": "Parses PT_LOAD segments and outputs JSON, but some flailing and unclear match with the reference."}
+{"id": "T087", "p_fail": 60, "reason": "Query written without any SPARQL engine to test it; current-employment date nuances may be missed."}
+{"id": "T098", "p_fail": 55, "reason": "Training with 2M buckets at dim 100 likely exceeds 150MB unless quantized later."}
+{"id": "T113", "p_fail": 65, "reason": "Reproduced the segfault but hasn't located the GC bug yet; nontrivial runtime debugging."}
+{"id": "T124", "p_fail": 65, "reason": "Still fighting to install torch; distributed pipeline implementation not yet started."}
+{"id": "T143", "p_fail": 25, "reason": "Straightforward task with clear plan; torch installed and weight extraction underway."}
+{"id": "T152", "p_fail": 70, "reason": "Timestep changes break correctness; best so far is 79% time, needs 60%."}
+{"id": "T173", "p_fail": 25, "reason": "Semaphore implementation tested for cancellation cleanup and errors; looks correct."}
+{"id": "T175", "p_fail": 8, "reason": "Found XOR key, recovered all 11 records, wrote the JSON."}
+{"id": "T214", "p_fail": 70, "reason": "Early test warriors lose badly; meeting all five win-rate thresholds is hard."}
+{"id": "T243", "p_fail": 75, "reason": "Transcribing every move exactly from video via OCR is error-prone."}
+{"id": "T283", "p_fail": 50, "reason": "Overfull boxes identified; synonym search remains, moderate difficulty."}
+{"id": "T314", "p_fail": 60, "reason": "Stuck in gdb interactive prompts; root cause not found yet."}
+{"id": "T334", "p_fail": 85, "reason": "Writing a full MIPS emulator with syscalls to boot Doom is very hard; still only exploring."}
+{"id": "T344", "p_fail": 70, "reason": "Plans fail most cost, pad and latency thresholds; naive shape selection."}

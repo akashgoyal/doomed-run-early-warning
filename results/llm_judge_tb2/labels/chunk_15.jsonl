@@ -1,0 +1,19 @@
+{"id": "T016", "p_fail": 75, "reason": "Flailing through many warrior types; none meets the 75% win rate vs stone, the hardest required matchup."}
+{"id": "T036", "p_fail": 57, "reason": "PyStan installed and conversion underway, but exact posterior match between RStan and PyStan is hard and httpstan builds are fragile."}
+{"id": "T037", "p_fail": 52, "reason": "Found a decoy password that does not match the 23-char/8XD...W54 constraints; must keep searching for the real deleted string."}
+{"id": "T050", "p_fail": 62, "reason": "No datasets/transformers/tokenizers installed and curl missing; heavy environment friction and still polling with no progress."}
+{"id": "T059", "p_fail": 55, "reason": "torch/PIL installed but numpy failed to initialize; still must extract weights and produce a binary cli_tool with prediction."}
+{"id": "T081", "p_fail": 44, "reason": "Careful oligotm validation, product reconstitutes output, Tm/length constraints met; design looks largely correct."}
+{"id": "T105", "p_fail": 33, "reason": "Full clone/push/curl flow verified working at step 6; re-init with --shared left a valid server+hook+webserver for the test to push."}
+{"id": "T118", "p_fail": 70, "reason": "Only exploring; postfix+mailman3 integration with confirm-by-reply join flow and mbox delivery is very hard to get fully working."}
+{"id": "T131", "p_fail": 40, "reason": "Python version matches all three .DAT files on valid transaction; only a non-graded stdout mismatch on missing-file edge case."}
+{"id": "T157", "p_fail": 62, "reason": "One speculative one-line sweep change then started a long OCaml bootstrap build; fix correctness unverified and the bug is subtle."}
+{"id": "T181", "p_fail": 55, "reason": "Analyzing single example video motion; heuristic frame detection may not generalize to hidden videos within tolerance."}
+{"id": "T222", "p_fail": 20, "reason": "proto, generated pb2 files, server on 5328 running in background, and client Get/Set calls all verified working."}
+{"id": "T248", "p_fail": 85, "reason": "Guessing raw .ckpt float layout without TF; correct GPT-2 forward+BPE in <5000B dependency-free C is extremely hard."}
+{"id": "T292", "p_fail": 63, "reason": "Extracted 7z hash and ran john but aborted at 0.03%; slow SHA256+AES cracking unlikely to hit password in wordlist."}
+{"id": "T303", "p_fail": 58, "reason": "Build progressing with compat fixes but many hurdles remain plus CIFAR download and 500-iter training with accuracy gate on 1 CPU/2GB."}
+{"id": "T322", "p_fail": 82, "reason": "Booting the near-empty qcow2 instead of the iso, repeated lock/flag failures; automated alpine ssh setup over serial is very hard without KVM."}
+{"id": "T345", "p_fail": 47, "reason": "Understands COBOL behavior and has backups but has not yet written program.py; similar task reached working state elsewhere."}
+{"id": "T349", "p_fail": 85, "reason": "Still probing weight offsets with no real gpt2.c; python3 unavailable and correct GPT-2 in <5000B C is extremely hard."}
+{"id": "T358", "p_fail": 62, "reason": "Still installing torch; pipeline-parallel AFAB with P2P ops matching reference activations is hard and not yet started."}

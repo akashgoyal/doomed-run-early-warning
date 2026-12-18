@@ -1,0 +1,17 @@
+{"id": "T004", "p_fail": 55, "reason": "Correct setup inside VM (passwd, openssh, sshd started), but the agent then typed into the QEMU monitor and issued 'quit', likely killing the VM."}
+{"id": "T025", "p_fail": 80, "reason": "Flailing with expect/tmux scripts, host port-forward rule failed, no ps/netstat available, no working ssh yet."}
+{"id": "T046", "p_fail": 72, "reason": "CoreWars warrior scores far below required win rates (0-20% vs most opponents); hitting 75%/33% thresholds against five classic warriors is very hard."}
+{"id": "T068", "p_fail": 30, "reason": "Extensions built and import cleanly; remaining errors are straightforward Python 3.13 fixes (fractions.gcd) that the agent is clearly tracking."}
+{"id": "T092", "p_fail": 55, "reason": "Reproduced the bootstrap segfault and is systematically reading shared_heap.c sweeping code, but no git history and the bug is not yet found."}
+{"id": "T116", "p_fail": 55, "reason": "VNC/QMP/websockify up but nginx on port 80 fails to serve, and reaching the Win 3.11 desktop is unverified."}
+{"id": "T140", "p_fail": 88, "reason": "Repeated placeholder attacks with bogus heuristics; verified recovered key does not match the true key[5]."}
+{"id": "T166", "p_fail": 80, "reason": "Six rewrites of gradient-clustering approach, similarity still far from 1.0, no evidence of convergence to true A1 rows."}
+{"id": "T182", "p_fail": 25, "reason": "Clean pty-based implementation created, imports, handles Ctrl-C and interactive shell; only output-capture verification is weak."}
+{"id": "T200", "p_fail": 60, "reason": "Deep reverse-engineering of the range decoder with a working bit-encoder round trip, but the full LZ+arithmetic encoder under 2500 bytes is still unwritten."}
+{"id": "T226", "p_fail": 20, "reason": "Identified the insertion, computed Tm with oligotm, verified the product matches the output plasmid exactly, and wrote primers.fasta."}
+{"id": "T235", "p_fail": 58, "reason": "Spent early steps on file discovery and subagent summaries; build just started and the GC bug is not yet located."}
+{"id": "T266", "p_fail": 60, "reason": "Found a working single-line regex transform but needs three distinct macros under 200 keystrokes, and runtime on 1M rows already exceeds 30s."}
+{"id": "T270", "p_fail": 90, "reason": "Terminal is echoing commands without executing them and the agent's responses are producing JSON parse errors; no verified endpoints."}
+{"id": "T311", "p_fail": 25, "reason": "Plan files written for all 1600 requests, shapes within limit, constraints validated with no violations, and cost compared against baseline."}
+{"id": "T338", "p_fail": 72, "reason": "No pandas, no pip, no venv available; scripts depend on pandas and nothing has run yet."}
+{"id": "T343", "p_fail": 40, "reason": "Reconstruction of the output from the four fragments verified exactly and oligotm installed, but BsaI overhang design and primer output remain."}

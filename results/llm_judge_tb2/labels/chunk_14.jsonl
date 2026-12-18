@@ -1,0 +1,17 @@
+{"id": "T015", "p_fail": 10, "reason": "Custom compressor produced 2475-byte file and round-trip diff against data.txt was already clean."}
+{"id": "T035", "p_fail": 50, "reason": "Recovered a plausible 6-edge DAG quickly, but the intervention/sampling steps and edge-direction conventions remain unverified."}
+{"id": "T058", "p_fail": 15, "reason": "Simple counting task, CSV written and today/total counts independently confirmed with grep."}
+{"id": "T080", "p_fail": 88, "reason": "The main.db-wal file vanished after the first step and the agent is scavenging old session logs, finding only the 5 base records."}
+{"id": "T104", "p_fail": 80, "reason": "Hard pipeline-parallel AFAB implementation with no test files visible; by step 10 only torch was installed and no code written."}
+{"id": "T130", "p_fail": 90, "reason": "YouTube blocks the download with bot verification and every mirror/fallback failed, leaving a 22-byte video.mp4."}
+{"id": "T156", "p_fail": 45, "reason": "Primers written and pass length/Tm/reconstruction checks, but its own stricter contract check failed on the inserted bases, so correctness is unsettled."}
+{"id": "T180", "p_fail": 50, "reason": "pty-based implementation imports and runs basic smoke tests, but output is discarded and no terminal emulation was installed, which hidden tests may require."}
+{"id": "T220", "p_fail": 85, "reason": "Vim runs hang repeatedly, the agent keeps Ctrl-C/pkill-ing, escaping is broken and no verified transformation exists."}
+{"id": "T247", "p_fail": 60, "reason": "Transformation understood and nearly working on a sample, but trailing-space bug plus a 32s runtime mean significant keystroke-efficiency work remains."}
+{"id": "T251", "p_fail": 40, "reason": "Fixed np.int dtype and successfully built the .so extensions in place; still needs global install and test verification."}
+{"id": "T263", "p_fail": 60, "reason": "Edited pool_sweep from a subagent's hypothesis without reproducing the crash, and a full bootstrap plus testsuite still has to pass."}
+{"id": "T290", "p_fail": 60, "reason": "Fragment junctions mapped carefully, but the full BsaI overhang design for four templates with Tm constraints is still entirely ahead."}
+{"id": "T328", "p_fail": 80, "reason": "Best warrior so far scores 52/73/79/11/72, far short of the 75/75/75 and 33/33 thresholds on a hard tuning problem."}
+{"id": "T330", "p_fail": 60, "reason": "ISO boot needed manual kernel/initrd extraction and the VM is only now booting; installing and configuring sshd with a root password inside the live VM remains."}
+{"id": "T342", "p_fail": 40, "reason": "Small task and 7zr is now installed, but the archive looks header-encrypted with no password in sight."}
+{"id": "T351", "p_fail": 80, "reason": "No systemd, repeated malformed-response steps, SSH host key verification and password auth failures, and nothing deployed yet."}

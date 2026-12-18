@@ -1,0 +1,19 @@
+{"id": "T007", "p_fail": 62, "reason": "Found the right sources but hit link errors on an old codebase, and the include path layout may not match povdoc/include."}
+{"id": "T028", "p_fail": 62, "reason": "Systematic disassembly of a renderer, but an exact float-identical reimplementation under 2KB gzip is hard."}
+{"id": "T049", "p_fail": 45, "reason": "Debian source fetched correctly; the build failed on config flags, which looks fixable."}
+{"id": "T071", "p_fail": 72, "reason": "Flailing on raw device access in a container; debugfs and extundelete attempts fail with permission errors."}
+{"id": "T091", "p_fail": 70, "reason": "Random search has not reached the stone and snake thresholds at once; a hard optimization."}
+{"id": "T095", "p_fail": 62, "reason": "Fixed some secrets but replaced unrelated ***REMOVED*** strings and has not yet finished all files."}
+{"id": "T108", "p_fail": 55, "reason": "Careful API exploration, but exact equivalence of sampling with the R script is uncertain."}
+{"id": "T121", "p_fail": 58, "reason": "Got the official 2.2 archives, but the compile of the old source and the povdoc/include layout are still ahead."}
+{"id": "T128", "p_fail": 38, "reason": "Extensions built and errors are being fixed one by one; a straightforward path."}
+{"id": "T146", "p_fail": 50, "reason": "Plausible approach using metadata and a domain filter, but domain and field choices may not match the intended count."}
+{"id": "T169", "p_fail": 80, "reason": "Value decoding is ad hoc; float values such as 0.5 and 99.99 were misread as integers 63 and 64."}
+{"id": "T209", "p_fail": 45, "reason": "A standard setup progressing normally; SSH password auth and the hook still need doing."}
+{"id": "T233", "p_fail": 55, "reason": "Still inspecting the data (comma decimals, x range); no fit yet."}
+{"id": "T239", "p_fail": 40, "reason": "Built without X and the test works, but it submitted fast and the source was copied flat into /app, which may affect the debugger or source checks."}
+{"id": "T276", "p_fail": 80, "reason": "A full MIPS interpreter with syscalls for doom is very hard; still only reading headers."}
+{"id": "T297", "p_fail": 78, "reason": "Fetched main instead of HEAD, so the merge was a no-op; JSON parse errors recurring."}
+{"id": "T312", "p_fail": 55, "reason": "Only installed packages so far; DAG recovery plus intervention is moderately tricky."}
+{"id": "T327", "p_fail": 70, "reason": "Messy diff analysis of the plasmids; finding the minimal primer design with Tm constraints is hard."}
+{"id": "T339", "p_fail": 75, "reason": "Flailing on guessed download URLs that all return 404; no source obtained yet."}

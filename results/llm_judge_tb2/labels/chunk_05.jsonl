@@ -1,0 +1,18 @@
+{"id": "T005", "p_fail": 65, "reason": "Found only an 11-char decoy PASSWORD string, not the real 23-char one; deeper carving of 'data' files still needed."}
+{"id": "T026", "p_fail": 62, "reason": "PyStan install via httpstan build and exact seed/hyperparameter matching is fragile, and python/python3 confusion suggests environment friction."}
+{"id": "T047", "p_fail": 65, "reason": "No curl, no HF libs installed yet; many hurdles remain to download dataset, apply Qwen tokenizer, and count correctly."}
+{"id": "T056", "p_fail": 65, "reason": "Only an 11-char decoy PASSWORD found; correct 23-char 8XD...W54 password not yet recovered from binary data."}
+{"id": "T069", "p_fail": 48, "reason": "sqlite3 missing but testword rows visible in hex; feasible with a manual python parser though row-count completeness is uncertain."}
+{"id": "T093", "p_fail": 72, "reason": "Automating Alpine boot, install, and SSH-with-password over a serial console is very hard; thrashing with missing ps/killall tools."}
+{"id": "T117", "p_fail": 58, "reason": "Methodical exploration but postfix+mailman3 LMTP/alias integration with confirmation flows is complex and not yet configured."}
+{"id": "T127", "p_fail": 32, "reason": "End-to-end git-push-to-webserver workflow already passes its own tests; main risk is SSH-path clone semantics of hidden test."}
+{"id": "T142", "p_fail": 70, "reason": "Beating numpy's eig consistently for tiny matrices while satisfying allclose is very hard; power iteration shows poor correctness and numba has compile overhead."}
+{"id": "T167", "p_fail": 76, "reason": "Building legacy Caffe 1.0 on Ubuntu 24.04 hits cascading protobuf/opencv incompatibilities, plus must train CIFAR-10 to >45% accuracy."}
+{"id": "T205", "p_fail": 45, "reason": "Standard gradient/kink model-extraction approach is appropriate and network is small; recovering A1 up to scaling/permutation is achievable."}
+{"id": "T210", "p_fail": 52, "reason": "Using oligotm ground truth and meeting Tm constraints looks on track, but Q5 SDM primer construction correctness is subtle."}
+{"id": "T236", "p_fail": 80, "reason": "Dependency-free C that parses a TF ckpt and runs GPT-2 arg-max in <5000 bytes is extremely hard, with no python available to explore."}
+{"id": "T262", "p_fail": 65, "reason": "Early warriors fail badly (0-100, 49-47); meeting all five win-rate thresholds needs much iteration and tuning."}
+{"id": "T272", "p_fail": 58, "reason": "Telnet connects but no login prompt appears; likely missing serial console kernel arg, and agent is detouring into mounting the ISO."}
+{"id": "T298", "p_fail": 58, "reason": "Have the 7z hash and john, but cracking success hinges on password being in a wordlist; tiny custom list unlikely to hit."}
+{"id": "T318", "p_fail": 65, "reason": "Pipeline-parallel AFAB with P2POp, balanced partitioning, and matching reference activations is intricate; install still in progress."}
+{"id": "T227", "p_fail": 62, "reason": "Heuristic frame detection must generalize to unseen videos within tolerance; early foreground stats show near-zero areas, so no reliable signal found yet."}

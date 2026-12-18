@@ -1,0 +1,17 @@
+{"id": "T001", "p_fail": 80, "reason": "Complex distributed task; agent wrote code blindly with no environment or tests, then got stuck in parsing errors and repeated cat commands."}
+{"id": "T022", "p_fail": 50, "reason": "Reasonable start, but building CompCert needs the exact Coq/OCaml versions, which is long and error-prone."}
+{"id": "T043", "p_fail": 60, "reason": "Hard C runtime debugging task; agent is still reading sweep code with no hypothesis yet."}
+{"id": "T065", "p_fail": 50, "reason": "Iterating with the cost model and improving, but hidden cost thresholds are unknown and latency tradeoffs move around."}
+{"id": "T088", "p_fail": 45, "reason": "Methodical exploration; RStan install from source is slow but usually works, though the model prior is easy to get subtly wrong."}
+{"id": "T112", "p_fail": 60, "reason": "Found and downloaded the sources, but compiling 1994 POV-Ray on a modern system and matching the reference render is difficult."}
+{"id": "T137", "p_fail": 50, "reason": "Snippet works, but blanket sed replacements (np.int -> np.int64 and similar) risk corrupting code, and global install and tests are not yet confirmed."}
+{"id": "T163", "p_fail": 45, "reason": "Sensible ELF inspection; a JS extractor of loadable segments is feasible, but the reference's address coverage is unknown."}
+{"id": "T190", "p_fail": 40, "reason": "Parsed the calendars and generated a slot with a script, but whether every constraint was applied correctly is not verified."}
+{"id": "T230", "p_fail": 40, "reason": "Methodical fixing of numpy alias errors with a careful grep; on track, though tests and global install are still pending."}
+{"id": "T253", "p_fail": 20, "reason": "Built from Debian source without X11, test output works, and the debugger was checked."}
+{"id": "T259", "p_fail": 55, "reason": "Explored the data sensibly, but there is no SPARQL engine or python to test with, and 'full professor' and current-enrollment semantics are ambiguous."}
+{"id": "T282", "p_fail": 45, "reason": "Found the lost commit via reflog, but the pager confusion left the branch state messy and an untracked junk file appeared."}
+{"id": "T308", "p_fail": 40, "reason": "Bundles fetched correctly and the merge is in progress; the remaining risk is inferring the right mapping from the examples."}
+{"id": "T313", "p_fail": 50, "reason": "Close on backward KL but struggling with forward KL; solvable with a better parameterization, but progress is slow."}
+{"id": "T333", "p_fail": 65, "reason": "Reverse-engineering the ray tracer parameters under a size limit; the current fit is far off."}
+{"id": "T335", "p_fail": 75, "reason": "Flailing with brute-force guesses about the key schedule instead of the required linear attack."}

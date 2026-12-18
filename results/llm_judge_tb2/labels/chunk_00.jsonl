@@ -1,0 +1,18 @@
+{"id": "T000", "p_fail": 82, "reason": "Extremely hard regex FEN move generator; agent is flailing, rewriting scripts and still debugging escaping with no working solution."}
+{"id": "T021", "p_fail": 60, "reason": "Understands cost model and iterating, but still over cost and pad-ratio thresholds on bucket 2 across multiple constraints."}
+{"id": "T042", "p_fail": 72, "reason": "Hard OCaml GC bootstrap fix; agent has not located the bug, build commands got concatenated and it is still just configuring/building."}
+{"id": "T064", "p_fail": 85, "reason": "Catastrophic: the main.db-wal file disappeared by step 6, so the 6 extra WAL records needed are likely lost."}
+{"id": "T086", "p_fail": 58, "reason": "Plausible SPARQL query written but no rdflib/arq to validate; EU/enrollment logic untested and easy to get subtly wrong."}
+{"id": "T111", "p_fail": 55, "reason": "Doable but long C build with lodepng/cJSON and manual forward pass; only at weight-extraction stage, nothing compiled or verified yet."}
+{"id": "T136", "p_fail": 70, "reason": "Byte-level sqlite recovery giving inconsistent/implausible values across attempts; exact values likely wrong."}
+{"id": "T151", "p_fail": 66, "reason": "ELF extraction with wrong base-address assumption (min p_vaddr=0 for PIE); values must match reference exactly and agent is still erroring."}
+{"id": "T162", "p_fail": 66, "reason": "Same hard truncated-sqlite recovery; only just wrote script at step 9, not yet run, exact-value match required."}
+{"id": "T188", "p_fail": 55, "reason": "OCR pipeline working and extracting amounts, but accuracy, Total-vs-Amount-Due special case and CSV total are error-prone."}
+{"id": "T195", "p_fail": 65, "reason": "Tight constraint: speedups of 74-79% fall short of 60% target, and aggressive changes break the 1e-5 correctness check."}
+{"id": "T201", "p_fail": 70, "reason": "Very hard pipeline-parallel LLaMA with reference activation comparison; agent still just inspecting model at step 9."}
+{"id": "T229", "p_fail": 45, "reason": "Hash loaded and john running on a benchmark-designed 7z password; likely crackable but not yet recovered."}
+{"id": "T237", "p_fail": 30, "reason": "Relatively simple async task; agent thoroughly tested cancellation/cleanup behavior and clearly understands the requirement."}
+{"id": "T258", "p_fail": 72, "reason": "Legacy Caffe 1.0 CPU build on modern Ubuntu often fails; still installing deps, no build or training yet, plus accuracy threshold."}
+{"id": "T264", "p_fail": 42, "reason": "Git push/post-receive/webserver verified working end-to-end, but services started manually may not persist for the hidden test."}
+{"id": "T305", "p_fail": 66, "reason": "Tricky release-only segfault with custom libstdc++ and no-leak constraint; agent still debugging in gdb, no fix found yet."}
+{"id": "T355", "p_fail": 62, "reason": "No stock warrior tested passes all thresholds (snake/g2-clear win rates too low); needs a custom warrior still being searched for."}

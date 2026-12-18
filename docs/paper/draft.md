@@ -325,6 +325,12 @@ bootstrap. Prefix rows use runs still running at that step.*
   waste rate: 0.490 and 0.497. The judge sees difficulty and agent style, as the feature monitors
   do, and not which attempt fails. This is a 450-run sample; the within-pair interval rules out
   more than about 0.59.
+- **The same holds on Terminal-Bench, where pooled scores are highest.** A pre-specified
+  replication on Terminal-Bench 2 (Terminus-2 and 11 other harnesses, first 10 steps, 120 pairs,
+  360 runs, canonical task wording so no scaffold preamble identifies the agent): the judge scores
+  0.816 [0.740, 0.884] pooled and 0.517 [0.433, 0.604] within pairs. M1 at 10 steps: 0.810 pooled,
+  0.500 within pairs. The pooled number is large because the uniform sample mixes harnesses with
+  failure rates of 27% and 73%; recognising the harness is enough.
 
 ### 4.5 Where run-level signal does exist
 

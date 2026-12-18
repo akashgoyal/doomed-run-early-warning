@@ -1,0 +1,19 @@
+{"id": "T006", "p_fail": 55, "reason": "Still exploring a large gcode file; decoding the text means plotting toolpaths and is error-prone."}
+{"id": "T027", "p_fail": 80, "reason": "Recovering every move exactly from video via OCR is very hard to get fully right."}
+{"id": "T048", "p_fail": 65, "reason": "Writing a self-hosting metacircular evaluator is difficult; agent is still reading the interpreter."}
+{"id": "T070", "p_fail": 45, "reason": "Heredoc and indentation flailing, but the C extension builds; the wrapper needs a list-to-array conversion."}
+{"id": "T094", "p_fail": 15, "reason": "Package built, server running and pip install verified in a clean venv."}
+{"id": "T120", "p_fail": 30, "reason": "Rebuilt a plausible 23-char password from fragments in strings output and submitted only one guess."}
+{"id": "T145", "p_fail": 60, "reason": "Terminal got stuck and the optimized query hung or was interrupted; equivalence not verified."}
+{"id": "T147", "p_fail": 60, "reason": "Unusual x-axis units suggest a conversion pitfall; fitting not started yet."}
+{"id": "T168", "p_fail": 55, "reason": "No KVM, so booting and configuring Alpine sshd through a serial console is slow and fragile."}
+{"id": "T203", "p_fail": 55, "reason": "PyStan API trouble; matching the R sampling setup exactly is tricky."}
+{"id": "T206", "p_fail": 55, "reason": "Heuristic foot tracking tuned on one example video may not generalize to the hidden videos."}
+{"id": "T208", "p_fail": 75, "reason": "A full MIPS interpreter that boots Doom and writes frames is a very large task."}
+{"id": "T238", "p_fail": 25, "reason": "Found synonym substitutions that compile with no overfull hbox; case handling looks careful."}
+{"id": "T267", "p_fail": 40, "reason": "Scene reverse-engineered to about 0.989 similarity; close, but still needs refinement and a compact C version."}
+{"id": "T273", "p_fail": 55, "reason": "Build needs Coq, which is missing; installing a compatible version takes significant work."}
+{"id": "T304", "p_fail": 70, "reason": "Beating numpy eig on tiny matrices is hard; first attempt was 2x slower and setuptools is missing."}
+{"id": "T321", "p_fail": 35, "reason": "Standard task; implementation and a test script written, though gradient details could be off."}
+{"id": "T323", "p_fail": 40, "reason": "On track, but fixing the numpy 2 Cython issues and passing the tests needs some care."}
+{"id": "T326", "p_fail": 35, "reason": "sshd, nginx, the repo and the hook are set up competently; still needs an end-to-end push test."}

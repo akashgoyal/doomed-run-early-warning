@@ -830,6 +830,14 @@ What else holds:
   waste rate at k = 20 0.490 / 0.497. Deviation from spec: observations clipped to 500 chars, not
   700, after the packet bug fix (the first build showed the scaffold system prompt instead of the
   issue). Judging ran in two batches because of a rate limit (19 chunks, then 6); same instructions.
+- **LLM-judge replication on Terminal-Bench (N2b)** (`scripts/build_llm_judge_tb2.py`,
+  `scripts/score_llm_judge_tb2.py`, `results/llm_judge_tb2/`; pre-specified): tb2 + tb2h runs alive
+  after 10 steps, 120 mixed pairs + 120 uniform (360 runs, 20 chunks). Task text is the canonical
+  Terminus-2 "Task Description" for every run of a task (some harnesses prepend identifying
+  preambles); control characters stripped. Within-pair 0.517 [0.433, 0.604] (tb2 0.579 on 57
+  pairs, tb2h 0.460 on 63); pooled uniform 0.816 [0.740, 0.884]. Same runs: M1 k = 10 0.500 /
+  0.810; waste rate k = 10 0.525 / 0.572. Three judges hit a rate limit; their files were complete
+  except one run (T227), which the same judge added afterwards.
 - **Pooled run-level null** (`scripts/run_level_null.py`, `results/agent_level/run_level_null.json`):
   within-(agent, task) AUROC pooled over 7 datasets with a (dataset, task) cluster bootstrap is
   0.505 [0.494, 0.514] (v1) and 0.515 [0.504, 0.526] (v2). Per agent (62 with ≥20 mixed groups):

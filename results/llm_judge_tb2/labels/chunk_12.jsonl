@@ -1,0 +1,17 @@
+{"id": "T013", "p_fail": 50, "reason": "Postfix-mailman wiring is mostly working and join confirmation succeeds, but this is a complex multi-part task with fragile setup."}
+{"id": "T033", "p_fail": 75, "reason": "Power iteration failed, so it fell back to numpy eig, which is no faster than the reference."}
+{"id": "T055", "p_fail": 55, "reason": "ARS file is written and validation tests pass, but the normal sampling test appears to hang."}
+{"id": "T078", "p_fail": 70, "reason": "Only the 2x2 case is sped up with numba; larger sizes still call numpy eig and will not beat the reference."}
+{"id": "T100", "p_fail": 5, "reason": "Proof completed and compiled without errors; .vo produced."}
+{"id": "T126", "p_fail": 70, "reason": "Its sed edit duplicated a line and removed a closing brace, so the sweep code is now broken and was never rebuilt."}
+{"id": "T154", "p_fail": 60, "reason": "Reproduced the segfault and is exploring the sweep code, but has not found the bug in this hard runtime task."}
+{"id": "T178", "p_fail": 50, "reason": "Tools are set up but no sequence analysis or primer design has been done yet."}
+{"id": "T217", "p_fail": 80, "reason": "Its power-iteration attempts are wrong or about 100x slower; now flailing with numba power iteration."}
+{"id": "T232", "p_fail": 45, "reason": "Analyzing the ray-traced scene systematically; reaching 0.99 similarity looks achievable but needs exact parameters."}
+{"id": "T245", "p_fail": 65, "reason": "Recognizing pieces with pixel heuristics is error-prone and the board is not identified yet."}
+{"id": "T252", "p_fail": 40, "reason": "Found a candidate disk image file; recovery should be feasible with targeted grep, though it has not been done yet."}
+{"id": "T275", "p_fail": 70, "reason": "Several attack rewrites all return 0 and one hung; no working differential yet."}
+{"id": "T285", "p_fail": 60, "reason": "Reached 66% of the original time, not 60%, by disabling flags and switching solver, which risks the correctness checks; last edit gave an XML error."}
+{"id": "T296", "p_fail": 45, "reason": "Still installing torch with no code written; the task is moderate but gradient details are tricky."}
+{"id": "T306", "p_fail": 45, "reason": "All tests pass, but only after replacing bottle.py with an upstream download, which may diverge from what the hidden tests expect."}
+{"id": "T340", "p_fail": 50, "reason": "Still installing packages; DAG recovery and intervention have not started."}

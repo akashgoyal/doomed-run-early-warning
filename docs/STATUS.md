@@ -133,6 +133,7 @@
     excess is abnormal termination; positive control recovers a planted 0.536;
   - N1b order-aware monitors (sequence GBM, MLP, n-gram GBM, pairwise): 0.491–0.504 at 20 steps;
   - N2 LLM judge (450 SWE-rebench runs at step 20): within-pair 0.523 [0.453, 0.593] vs pooled 0.617.
+  - N2b LLM judge on Terminal-Bench (360 runs at step 10): within-pair 0.517 [0.433, 0.604] vs pooled 0.816;
   - N3 not feasible here (no published per-run scores on repeated attempts; StopLoss needs a GPU);
   - N6 release in `release/` (labels for 124,691 runs, split, harness reproducing the pooled null).
 

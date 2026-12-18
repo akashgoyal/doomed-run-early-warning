@@ -1,0 +1,20 @@
+{"id": "T002", "p_fail": 50, "reason": "Still installing torch after 10 steps with many idle steps; no implementation yet."}
+{"id": "T023", "p_fail": 60, "reason": "Careful scene analysis, but matching a ray-traced image to 0.99 within 2KB compressed is hard."}
+{"id": "T044", "p_fail": 85, "reason": "The WAL file disappeared after the first sqlite query, so the needed data is probably lost."}
+{"id": "T066", "p_fail": 50, "reason": "Early exploration of the files; no recovery approach chosen yet."}
+{"id": "T089", "p_fail": 60, "reason": "Struggling to get the Scandinavian leaderboard data from the live space; the as-of-August-2025 answer is uncertain."}
+{"id": "T114", "p_fail": 10, "reason": "Distribution saved and checked to be within tolerance on both KL values."}
+{"id": "T138", "p_fail": 85, "reason": "Agent is flailing with echoed commands and tried to submit without finding or fixing the vulnerability."}
+{"id": "T141", "p_fail": 70, "reason": "Complex mailman/postfix setup; join confirmation failing and lock/permission errors."}
+{"id": "T150", "p_fail": 70, "reason": "The scipy approach is slower than the numpy reference; beating LAPACK-based numpy is hard."}
+{"id": "T164", "p_fail": 45, "reason": "Still setting up fasttext; the task is standard but needs care with accuracy versus size."}
+{"id": "T192", "p_fail": 50, "reason": "Competent setup with oligotm working; primer design has many strict constraints."}
+{"id": "T196", "p_fail": 30, "reason": "ARS implemented in R; the test function passes and the samples file is written."}
+{"id": "T197", "p_fail": 75, "reason": "Repeated failed guesses at the differential attack, with no correct key recovery."}
+{"id": "T231", "p_fail": 35, "reason": "Built from Debian source without X11 and the test command works; a segfault on -v is a small concern."}
+{"id": "T255", "p_fail": 65, "reason": "Reproduced the crash but is still reading GC code; the subtle runtime bug is hard."}
+{"id": "T260", "p_fail": 25, "reason": "Built without X11, results output correct, debugger verified; the -h segfault is a minor risk."}
+{"id": "T301", "p_fail": 65, "reason": "Reproduced the bootstrap segfault but has not located the sweep bug yet; hard task."}
+{"id": "T309", "p_fail": 65, "reason": "Still reading the interpreter, with tool errors; a self-hosting metacircular evaluator is demanding."}
+{"id": "T347", "p_fail": 55, "reason": "At 77% of the reference time and exploring solver settings; reaching 60% with exact state is uncertain."}
+{"id": "T348", "p_fail": 40, "reason": "Board parsed into a valid FEN with two mating moves found; the risk is misrecognized pieces."}

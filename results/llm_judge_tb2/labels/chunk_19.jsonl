@@ -1,0 +1,17 @@
+{"id": "T020", "p_fail": 45, "reason": "Clean setup with correct Coq/menhir and right source tarball, but CompCert full build from source is long and fragile."}
+{"id": "T041", "p_fail": 70, "reason": "Found the 37bp insertion correctly but submitted a single pair with forward annealing region only 15nt and Tm ~59.5, likely violating Tm/length expectations."}
+{"id": "T063", "p_fail": 60, "reason": "Many failed attempts; final version only ties the reference timing, so a consistent speedup is unlikely."}
+{"id": "T075", "p_fail": 85, "reason": "Flailing between copied warriors and broken hand-written code; none come close to the required 75% win rates."}
+{"id": "T085", "p_fail": 55, "reason": "Plausible pipeline and verification, but ambiguity over which fields/domains count means the chosen 79566 may not match the expected answer."}
+{"id": "T110", "p_fail": 30, "reason": "Straightforward correct fasttext pipeline training in progress; main risks are model size and saving to /app/model.bin."}
+{"id": "T135", "p_fail": 60, "reason": "Long fragile rstan install plus an initial sampling failure; exact version 2.32.7 and 100k-iteration runs add risk."}
+{"id": "T161", "p_fail": 35, "reason": "Systematic profiling found exact-state-preserving dense jacobian plus no-warmstart options at ~0.65 ratio, close to but not clearly under the 0.6 target."}
+{"id": "T186", "p_fail": 35, "reason": "Infrastructure largely working; correctly diagnosed the MOTD breaking git-over-ssh and just needs to suppress it."}
+{"id": "T228", "p_fail": 25, "reason": "Architecture recovered, state dict matches exactly, TorchScript export verified; only output-layer tuning remains."}
+{"id": "T257", "p_fail": 80, "reason": "Only a stub C file so far, and a dependency-free arg-max GPT-2 under 5000 bytes with an external offsets header violating self-containment is very demanding."}
+{"id": "T294", "p_fail": 60, "reason": "Reproduced the bootstrap segfault and is reading the right sweeping code, but the RLE free-list bug has not been identified yet."}
+{"id": "T302", "p_fail": 80, "reason": "The WAL file vanished after the first sqlite3 access, so the 6 extra records are likely unrecoverable and the agent is aimlessly searching the filesystem."}
+{"id": "T317", "p_fail": 55, "reason": "Reasonable rewrite strategy with output diffing, but candidate queries hang or time out and no solution has been saved to /app/sol.sql."}
+{"id": "T325", "p_fail": 40, "reason": "Correct clone and Cython install with pip install succeeding, but the NumPy 2.x Cython fixes and test suite verification are still ahead."}
+{"id": "T354", "p_fail": 40, "reason": "Server, hook and webserver are set up and the dubious-ownership error is an easy fix, but the deploy path has not yet worked end to end."}
+{"id": "T359", "p_fail": 65, "reason": "Heavy overhead with blackboard writes and a spawned verifier, no mount/inspection tools, and the probe boot has not yet produced a login prompt."}

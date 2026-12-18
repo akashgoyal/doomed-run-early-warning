@@ -1,0 +1,19 @@
+{"id": "T003", "p_fail": 35, "reason": "RStan installed and a correct model and script written; the risk is the unpinned version and the long sampling run."}
+{"id": "T024", "p_fail": 70, "reason": "Struggling to automate the QEMU boot, the expect script timed out, and the SSH setup is still far off."}
+{"id": "T045", "p_fail": 60, "reason": "PyStan install still in progress and the conversion not started; matching the R sampling exactly is hard."}
+{"id": "T067", "p_fail": 60, "reason": "Fighting the PyStan sampling arguments; matching the RStan hyperparameters exactly is uncertain."}
+{"id": "T090", "p_fail": 40, "reason": "Parses ELF segments correctly and dumps loadable data; plausible approach but the reference coverage is unknown."}
+{"id": "T115", "p_fail": 85, "reason": "A full GPT-2 inference in under 5000 bytes of C is extremely hard, and progress is only exploratory."}
+{"id": "T139", "p_fail": 60, "reason": "oligotm installed but python is missing; primer design for a multi-site change remains error-prone."}
+{"id": "T144", "p_fail": 45, "reason": "Found password fragments in a data file, but the password appears split and reconstruction is uncertain."}
+{"id": "T165", "p_fail": 70, "reason": "A complex multi-constraint gBlock design with heavy orchestration overhead and no component identification yet."}
+{"id": "T191", "p_fail": 55, "reason": "Board parsed heuristically into a FEN of uncertain accuracy, and the chess library is unavailable."}
+{"id": "T198", "p_fail": 45, "reason": "Transformation understood; a doable but finicky macro task, and the agent is spending time on orchestration overhead."}
+{"id": "T212", "p_fail": 45, "reason": "Found that a dense Jacobian gives a large speedup with an exact state match; the 60% target may still need more tuning."}
+{"id": "T221", "p_fail": 60, "reason": "QEMU is running but no login prompt appears on the serial console; the kernel console likely is not on serial."}
+{"id": "T234", "p_fail": 85, "reason": "YouTube download repeatedly blocked with 403, so a transcription is unlikely."}
+{"id": "T269", "p_fail": 65, "reason": "First fit is clearly wrong (peak at the data edge, negative gamma); the axis units and peak windows look misunderstood."}
+{"id": "T271", "p_fail": 30, "reason": "Implementation tested with a real SIGINT, and cleanup runs for the running tasks."}
+{"id": "T307", "p_fail": 20, "reason": "Branches created, merge done, and algo.py passes all the examples."}
+{"id": "T310", "p_fail": 30, "reason": "Packer written and plans meet all thresholds on both buckets in its own evaluation."}
+{"id": "T356", "p_fail": 35, "reason": "Implementation tested for concurrency and cleanup on cancel; behavior looks reasonable."}

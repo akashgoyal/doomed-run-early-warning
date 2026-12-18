@@ -1,0 +1,17 @@
+{"id": "T019", "p_fail": 55, "reason": "Only profiling and gradient checks done so far; no extraction algorithm yet."}
+{"id": "T040", "p_fail": 70, "reason": "Agent is flailing with qemu flags, has no serial console login yet and left a stale process holding the port."}
+{"id": "T062", "p_fail": 75, "reason": "QEMU is not installed and the task needs VNC, nginx, a monitor and a boot to the desktop."}
+{"id": "T084", "p_fail": 35, "reason": "Careful analysis; the WAL looks XOR-obfuscated with 0x42, which is tractable."}
+{"id": "T109", "p_fail": 60, "reason": "Sources were found and extracted, but compiling 1993-era code on a modern system is tricky."}
+{"id": "T134", "p_fail": 55, "reason": "The text layer is extracted and rendered, but reading the text from an SVG without seeing it is uncertain."}
+{"id": "T160", "p_fail": 70, "reason": "No disk access or tools; flailing over /proc with no lead on the deleted data."}
+{"id": "T176", "p_fail": 65, "reason": "Good progress, but castling-rights tests already fail, and full correctness on hidden positions is hard."}
+{"id": "T185", "p_fail": 45, "reason": "The query runs and returns results, but date and current-employment nuances may be missed."}
+{"id": "T187", "p_fail": 40, "reason": "R is installed and a modular implementation exists; it is debugging a hull bug."}
+{"id": "T225", "p_fail": 45, "reason": "The secret is known but secret.txt is currently empty and the repo was gc'd; still fixable."}
+{"id": "T256", "p_fail": 55, "reason": "The rstan install failed; the model is correct, but setup and long sampling remain."}
+{"id": "T268", "p_fail": 55, "reason": "Identified a raytracer with symbols; exact pixel-identical reproduction under the size limit is moderately hard."}
+{"id": "T300", "p_fail": 50, "reason": "The proto names the field 'val' rather than 'value', and the server is not yet confirmed listening on 5328."}
+{"id": "T315", "p_fail": 60, "reason": "Reproduced the segfault but has not yet found the bug in the hard GC runtime code."}
+{"id": "T331", "p_fail": 25, "reason": "Extracted all 20 neurons and verified them against the true A1."}
+{"id": "T357", "p_fail": 40, "reason": "Each compiler works separately, but no polyglot works for both yet; a known trick exists."}

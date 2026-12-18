@@ -1,0 +1,17 @@
+{"id": "T008", "p_fail": 35, "reason": "Found metadata config and science subdomains, computed plausible count, but choice between separate/concat counts is uncertain."}
+{"id": "T029", "p_fail": 65, "reason": "Reverse-engineering a ray tracer to exact pixel output under 2k gzip is hard; still extracting constants."}
+{"id": "T051", "p_fail": 65, "reason": "Self-hosting metacircular evaluator is demanding; first draft written without testing yet."}
+{"id": "T072", "p_fail": 60, "reason": "Reproduced build crash and is searching runtime code, but bug in GC sweeping is not yet located."}
+{"id": "T096", "p_fail": 75, "reason": "Cannot access leaderboard data; repeated web searches without finding the August 2025 top model."}
+{"id": "T122", "p_fail": 60, "reason": "RStan/StanHeaders installation repeatedly failing; dependency struggles before any modeling."}
+{"id": "T148", "p_fail": 60, "reason": "Regex move generator passes some tests but produces corrupted FENs and missing moves in complex positions."}
+{"id": "T170", "p_fail": 25, "reason": "Full ARS implementation written, all 23 tests pass, sample files generated."}
+{"id": "T189", "p_fail": 30, "reason": "Reliably finds 20 neuron hyperplanes via gradient jumps; approach sound, steal.py still to write."}
+{"id": "T211", "p_fail": 60, "reason": "Installed Coq 8.18 is unsupported by CompCert 3.13.1; forcing or downgrading may break the build."}
+{"id": "T241", "p_fail": 15, "reason": "Working polyglot verified for both Python and gcc with matching outputs."}
+{"id": "T274", "p_fail": 50, "reason": "Plotting gcode toolpaths is a reasonable approach but reading text from overlaid paths is uncertain."}
+{"id": "T278", "p_fail": 30, "reason": "Clustering gradient jumps recovers all 20 rows with high similarity; just needs packaging."}
+{"id": "T287", "p_fail": 92, "reason": "Failed to find secret, wrote empty secret.txt, and gc-pruned the repo likely destroying the evidence."}
+{"id": "T291", "p_fail": 55, "reason": "QEMU not installed yet; reaching Win 3.11 desktop with VNC/nginx/monitor setup is fiddly."}
+{"id": "T299", "p_fail": 60, "reason": "Simple greps found nothing; data file looks encrypted/random and agent lacks tools."}
+{"id": "T329", "p_fail": 70, "reason": "Stuck on package installation with many empty steps; MobileSAM not yet set up."}

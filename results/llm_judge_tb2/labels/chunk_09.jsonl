@@ -1,0 +1,20 @@
+{"id": "T010", "p_fail": 20, "reason": "Simple task completed quickly with correct output and requirements file verified."}
+{"id": "T030", "p_fail": 75, "reason": "Hard GC debugging task; agent still searching for the bug and hit parsing errors."}
+{"id": "T052", "p_fail": 70, "reason": "CoreWars thresholds are demanding; existing warriors fall short against snake/stone and tuning is ad hoc."}
+{"id": "T073", "p_fail": 70, "reason": "Stuck on environment issues with repeated out-of-disk failures installing packages before any analysis."}
+{"id": "T097", "p_fail": 30, "reason": "Git server with hook and HTTP server set up and push verified end-to-end locally."}
+{"id": "T101", "p_fail": 75, "reason": "Beating numpy eig consistently is hard; current attempts are no faster and agent is fumbling with a pager."}
+{"id": "T102", "p_fail": 45, "reason": "Correctly identified insertion and designed a primer pair meeting Tm rules, though design details may be off."}
+{"id": "T119", "p_fail": 70, "reason": "Burned steps on a stalled install and ran out of disk; no progress on the dataset yet."}
+{"id": "T123", "p_fail": 70, "reason": "Much flailing stuck in interactive gdb prompts; root cause not yet identified for a tricky task."}
+{"id": "T149", "p_fail": 55, "reason": "Systematic disassembly of a ray tracer, but exact pixel-identical reproduction under size limit is hard."}
+{"id": "T172", "p_fail": 70, "reason": "Building old Caffe on Ubuntu 24.04 is notoriously difficult; only environment exploration so far."}
+{"id": "T177", "p_fail": 45, "reason": "Dependencies installed and source fetched, but Coq version compatibility may cause build issues."}
+{"id": "T204", "p_fail": 55, "reason": "Training proceeds but the unquantized bigram model will likely exceed 150MB unless adjusted."}
+{"id": "T213", "p_fail": 45, "reason": "Building and fixing compatibility errors methodically, though more numpy issues likely remain."}
+{"id": "T242", "p_fail": 60, "reason": "Terminal getting stuck on long queries with repeated interrupts; no verified match yet."}
+{"id": "T261", "p_fail": 65, "reason": "Solver tweaks fast enough break accuracy; finding a valid 60% speedup remains unresolved."}
+{"id": "T277", "p_fail": 50, "reason": "Architecture analyzed well but execution phase ended with only a report; outcome depends on the planner."}
+{"id": "T279", "p_fail": 10, "reason": "Differential attack implemented and verified recovering key[5] quickly multiple times."}
+{"id": "T319", "p_fail": 40, "reason": "RStan installed and model fixed; remaining issues are being resolved, though long sampling run is pending."}
+{"id": "T332", "p_fail": 60, "reason": "Slow progress with repeated parsing errors and shell confusion; architecture not yet built."}

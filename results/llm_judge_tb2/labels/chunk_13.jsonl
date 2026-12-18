@@ -1,0 +1,14 @@
+{"id": "T014", "p_fail": 75, "reason": "No serial console output from ISO; agent flailing with wrong kernel/append options."}
+{"id": "T034", "p_fail": 20, "reason": "Implementation tested for concurrency limit and cleanup on SIGINT, works."}
+{"id": "T057", "p_fail": 50, "reason": "Found a config right at the 0.60 threshold; borderline timing may not hold in tests."}
+{"id": "T079", "p_fail": 60, "reason": "Password not yet found; data appears obfuscated, recovery unclear."}
+{"id": "T103", "p_fail": 25, "reason": "Semaphore-based implementation with cancellation cleanup passes its own tests."}
+{"id": "T129", "p_fail": 70, "reason": "Piece recognition from pixels without chess engine is error-prone; pip install blocked."}
+{"id": "T155", "p_fail": 40, "reason": "Approach works but first version missed a neuron; revised script finishes, quality uncertain."}
+{"id": "T179", "p_fail": 30, "reason": "Bundles fetched correctly and pattern (i+j) mod 3 identified; merge remains straightforward."}
+{"id": "T199", "p_fail": 70, "reason": "No serial output obtained and kernel extraction failed; no KVM, slow progress."}
+{"id": "T219", "p_fail": 60, "reason": "Self-hosting metacircular evaluator is hard; agent is only reading so far."}
+{"id": "T246", "p_fail": 85, "reason": "Repeated broken qemu/FIFO scripts, no KVM, no progress toward ssh."}
+{"id": "T288", "p_fail": 90, "reason": "Full MIPS emulator for Doom is very hard and agent is flailing on setup."}
+{"id": "T341", "p_fail": 40, "reason": "Merged output looks correct after fix; conflict report details may mismatch tests."}
+{"id": "T350", "p_fail": 85, "reason": "Extremely hard size-constrained task; environment lacks python and apt install hung."}

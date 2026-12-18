@@ -1,0 +1,19 @@
+{"id": "T012", "p_fail": 82, "reason": "Agent applies replacements not in synonyms.txt (e.g. wisdom->lore, heightened->high, responsiveness->feeling) via global sed, violating the allowed-edit constraint."}
+{"id": "T032", "p_fail": 55, "reason": "Still exploring the ray-traced scene with ad hoc analysis scripts; reconstructing it within 0.99 similarity and the 2k size limit is uncertain."}
+{"id": "T054", "p_fail": 40, "reason": "Got the Debian source and is working through the non-X11 build config; the remaining compile errors look fixable."}
+{"id": "T076", "p_fail": 35, "reason": "Checks each candidate against synonyms.txt and has cut the overfull warnings to 3; steady progress on a solvable task."}
+{"id": "T077", "p_fail": 60, "reason": "Current plans still fail most cost, padding and latency thresholds; the agent is only searching over shape sets."}
+{"id": "T099", "p_fail": 55, "reason": "Several parametric searches failed and heredoc/terminal mixups are cluttering the session, though the problem is solvable with a better parametrization."}
+{"id": "T125", "p_fail": 35, "reason": "Regex is written and passes the agent's own tests; boundary edge cases (e.g. \\b vs alphanumeric lookarounds) could still trip the hidden tests."}
+{"id": "T153", "p_fail": 70, "reason": "Integrating mailman3 with postfix end to end is complex and the agent is still only exploring."}
+{"id": "T174", "p_fail": 40, "reason": "Found the lost commit through the reflog and started the merge, but got stuck in less along the way and still has to resolve the conflict correctly."}
+{"id": "T194", "p_fail": 50, "reason": "The system Coq version is unsupported, so the agent switched to opam; a long setup that is feasible but error-prone."}
+{"id": "T202", "p_fail": 35, "reason": "Extensions built and compatibility errors are being fixed one by one; on track."}
+{"id": "T207", "p_fail": 40, "reason": "Methodical setup and a reasonable Stan model; the rstan install and long sampling run are the remaining risks."}
+{"id": "T216", "p_fail": 78, "reason": "Many warrior attempts are far short of the 75% and 33% targets, and the agent is cycling through designs."}
+{"id": "T240", "p_fail": 60, "reason": "Found the archive, but building 1993-era POV-Ray with modern gcc and matching the reference render is hard."}
+{"id": "T244", "p_fail": 10, "reason": "Simple task executed correctly so far."}
+{"id": "T265", "p_fail": 50, "reason": "Data exploration is shallow so far; details like full professor vs assistant, current employment and enrollment dates are easy to get wrong."}
+{"id": "T280", "p_fail": 28, "reason": "README snippet already runs after the numpy alias fixes; only the test suite remains."}
+{"id": "T284", "p_fail": 70, "reason": "The z3 model is wrong (it mismatches the real cipher) and the agent is debugging instead of doing the linear attack."}
+{"id": "T337", "p_fail": 60, "reason": "Still sampling pixels with slow Python, with no plan yet for reconstructing the scene."}

@@ -1,0 +1,20 @@
+{"id": "T009", "p_fail": 60, "reason": "Found the sources, but the 1993-era code is failing to compile under modern gcc and a lot of patching is still needed."}
+{"id": "T018", "p_fail": 70, "reason": "The x-axis units look odd and the agent is confused about where the peaks are, so an accurate fit is unlikely."}
+{"id": "T039", "p_fail": 70, "reason": "Brute-force search has not yet reached the required win rates against all five opponents, and the threshold is hard."}
+{"id": "T061", "p_fail": 50, "reason": "Built and instrumented, but it is installed under a nested prefix and PATH was only exported in the session, so it may not be found."}
+{"id": "T083", "p_fail": 60, "reason": "Converted the script and sampling is running, but matching the R sampling exactly with PyStan is fragile."}
+{"id": "T107", "p_fail": 35, "reason": "Snippet now runs after fixing numpy aliases; the tests still need to pass and a global install is still to check."}
+{"id": "T133", "p_fail": 55, "reason": "Only at the correlation analysis; learning the DAG direction and doing the intervention are still ahead."}
+{"id": "T159", "p_fail": 10, "reason": "Model saved, the API runs in the background, and the agent's own tests pass."}
+{"id": "T184", "p_fail": 50, "reason": "Branches are made and there is a merge conflict; the agent is flailing on testing and has written a malformed examples.json."}
+{"id": "T218", "p_fail": 40, "reason": "Found the AWS, GitHub and HF keys, including ones embedded in JSON diffs; replacing them all correctly still has risk."}
+{"id": "T224", "p_fail": 65, "reason": "Started then killed QEMU with no plan for a serial console; driving the VM's SSH setup is hard."}
+{"id": "T250", "p_fail": 75, "reason": "Keeps guessing wrong URLs and hitting terminal issues; no source has been found yet."}
+{"id": "T254", "p_fail": 25, "reason": "Built from Debian source without X11, ldd is clean and the test passes; the debugger was likely kept."}
+{"id": "T286", "p_fail": 65, "reason": "Reproducing a ray-tracer's output exactly in under 2KB compressed with few tools is hard; still only probing."}
+{"id": "T289", "p_fail": 50, "reason": "Found and extracted the right sources with the correct md5; the hard compile and patching step is still ahead."}
+{"id": "T295", "p_fail": 25, "reason": "Simple log counting is done and the summary was produced and sanity-checked."}
+{"id": "T316", "p_fail": 65, "reason": "Value parsing is ad hoc and wrong for most rows (all ones); it does not understand the record format."}
+{"id": "T320", "p_fail": 50, "reason": "Found the zip fragment with a partial password, but the password looks split or compressed; recovery is uncertain."}
+{"id": "T324", "p_fail": 55, "reason": "Early setup only; the bare repo, hook, nginx HTTPS and deployment are all still to do."}
+{"id": "T352", "p_fail": 55, "reason": "Partial correlations look sensible, but the pgmpy install hit a no-space error and modelling is still ahead."}
