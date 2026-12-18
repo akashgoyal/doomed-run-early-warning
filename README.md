@@ -34,6 +34,12 @@ uv run python tests/test_analyze.py       # quick self-check, no data needed
 
 ## 2. Analyse your own agent runs (no downloads needed)
 
+[`examples/`](examples/README.md) has one real sample per input format: SWE-bench (mini-SWE-agent),
+Terminal-Bench (Harbor, with tool calls and with Terminus keystrokes) and OpenHands, plus
+hand-written generic files. Their expected outputs are in `examples/expected/`. Try them all at
+once with `uv run drw-waste examples --html --out /tmp/waste_report`, and check against the
+committed outputs with `uv run python tests/test_examples.py`.
+
 ```bash
 # bundled example (generic JSONL: one run per line)
 uv run drw-waste examples/generic_runs.jsonl --out waste_report

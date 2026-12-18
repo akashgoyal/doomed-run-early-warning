@@ -1,0 +1,22 @@
+{
+  "n_runs": 8,
+  "n_steps": 118,
+  "n_wasted": 24,
+  "waste_rate_pooled": 0.2034,
+  "waste_rate_median_run": 0.2353,
+  "runs_with_any_waste": 7,
+  "by_rule": {
+    "format_error": 6,
+    "exact_repeat": 6,
+    "repeated_error": 2,
+    "redundant_view": 5,
+    "timeout": 5
+  },
+  "n_rerun_unchanged": 1,
+  "wasted_output_share_mean": 0.1613,
+  "wasted_cost_share_mean": 0.2596,
+  "waste_rate_resolved": 0.1389,
+  "waste_rate_unresolved": 0.2308,
+  "files_failed": [],
+  "files_skipped_not_runs": []
+}

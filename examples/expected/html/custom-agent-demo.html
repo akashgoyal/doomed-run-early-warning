@@ -1,0 +1,139 @@
+<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Waste report: custom-agent-demo</title><style>
+:root{--bg:#fafaf9;--card:#fff;--ink:#1c1917;--muted:#57534e;--line:#e7e5e4;--code:#f5f5f4;--ok:#d6d3d1}
+@media (prefers-color-scheme:dark){:root{--bg:#1c1917;--card:#262321;--ink:#f5f5f4;--muted:#a8a29e;--line:#3f3a36;--code:#1f1c1a;--ok:#57534e}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:1080px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:32px 0 10px}.muted{color:var(--muted)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.tile b{display:block;font-size:24px;font-variant-numeric:tabular-nums}.tile span{color:var(--muted);font-size:12px}
+.strip{display:flex;gap:2px;flex-wrap:wrap;margin:8px 0 6px}
+.strip a{display:block;width:22px;height:30px;border-radius:4px;background:var(--ok);color:#fff;font-size:10px;text-align:center;line-height:30px;text-decoration:none}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+pre{background:var(--code);border:1px solid var(--line);border-radius:8px;padding:10px 12px;overflow:auto;max-height:340px;margin:6px 0;font:12px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;word-break:break-word}
+details>summary{cursor:pointer;color:var(--muted);font-size:12px}
+.step{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:10px;padding:10px 14px;margin:10px 0;scroll-margin-top:14px}
+.step:target{outline:2px solid var(--muted)}
+.head{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.idx{font-weight:600;font-variant-numeric:tabular-nums}
+.kind{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.badge{white-space:nowrap;font-size:12px;font-weight:600;color:#fff;border-radius:999px;padding:1px 9px}
+.why{margin:6px 0 2px;font-size:13px}.why a{color:inherit}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media (max-width:820px){.cols{grid-template-columns:1fr}}
+table{border-collapse:collapse;font-size:13px}td,th{padding:4px 10px;border-bottom:1px solid var(--line);text-align:left}
+</style></head><body><main><h1>Waste report: custom-agent-demo</h1><div class='muted'> input format <b>generic</b> · examples/generic_runs.json · outcome: <b>not resolved</b></div><div class='tiles'><div class='tile'><b>11</b><span>steps parsed</span></div><div class='tile'><b>3</b><span>wasted steps</span></div><div class='tile'><b>27%</b><span>waste rate</span></div><div class='tile'><b>4.3%</b><span>of tool output from wasted steps</span></div></div><h2>Run timeline</h2><div class='muted' style='font-size:12px'>One box per step; colored boxes are wasted. Click a box to jump to it.</div><div class='strip'><a href='#s0' title='step 0: view'>0</a><a href='#s1' title='step 1: run'>1</a><a href='#s2' title='step 2: run, repeated error' style=background:#be185d>2</a><a href='#s3' title='step 3: other'>3</a><a href='#s4' title='step 4: run'>4</a><a href='#s5' title='step 5: run'>5</a><a href='#s6' title='step 6: view'>6</a><a href='#s7' title='step 7: run'>7</a><a href='#s8' title='step 8: run, timeout' style=background:#0f766e>8</a><a href='#s9' title='step 9: none, format error' style=background:#b45309>9</a><a href='#s10' title='step 10: run'>10</a></div><div class='legend'><span><i style='background:var(--ok)'></i>not wasted</span><span><i style='background:#b45309'></i>format error (1)</span><span><i style='background:#be185d'></i>repeated error (1)</span><span><i style='background:#0f766e'></i>timeout (1)</span></div><h2>Findings</h2><table><tr><th>Step</th><th>Rule</th><th>Why it is waste</th></tr><tr><td><a href='#s2'>2</a></td><td><span class='badge' style='background:#be185d'>repeated error</span></td><td>Same error as step 1 (&quot;ModuleNotFoundError: No module named &#x27;torch&#x27;&quot;), from a near-identical command.</td></tr><tr><td><a href='#s8'>8</a></td><td><span class='badge' style='background:#0f766e'>timeout</span></td><td>Step 7 already timed out on this command.</td></tr><tr><td><a href='#s9'>9</a></td><td><span class='badge' style='background:#b45309'>format error</span></td><td>Reply rejected by the scaffold: &quot;Error: tool call arguments were not valid JSON&quot;</td></tr></table><details style='margin-top:10px'><summary>What each rule means</summary><table><tr><td>format error</td><td>The scaffold rejected the agent&#x27;s reply (no runnable command or a malformed tool call), so nothing ran.</td></tr><tr><td>exact repeat</td><td>Same command as an earlier step, with identical output and no effective edit in between.</td></tr><tr><td>repeated error</td><td>Fails with the same error as an earlier, near-identical command, with no effective change in between.</td></tr><tr><td>redundant view</td><td>At least 80% of the lines this read shows were already shown since the file was last edited.</td></tr><tr><td>timeout</td><td>Times out again on a command that already timed out, with nothing changed.</td></tr></table></details><h2>Input (as read from the file)</h2><div class='muted' style='font-size:12px'>The first records of the trajectory, long strings clipped. The parser turns each executed action into one step: the command, its output and exit code.</div><pre>{
+  &quot;run_id&quot;: &quot;custom-agent-demo&quot;,
+  &quot;resolved&quot;: false,
+  &quot;steps&quot;: [
+    {
+      &quot;cmd&quot;: &quot;read_file(path=&#x27;train.py&#x27;)&quot;,
+      &quot;output&quot;: &quot;  1  line 1 of train.py: config and model setup\n  2  line 2 of train.py: config and model setup\n  3  line 3 of train.py: config and model setup\n  4  line 4 of train.py: config and model setup\n  5  line 5 of train.py: config and model setup\n  6  line 6 of train.py: config and model setup\n  7  line 7 of train.py: config and model setup\n  8  line 8 of train.py: config and model setup\n  9  line 9 of train.py: config and model setup\n 10  line 10 of train.py: config and model setup\n 11  line 11 of train.py: config and model setup\n 12  line 12 of train.py: config and model setup\n 13  line 13 of train [... 1,350 chars]&quot;,
+      &quot;exit_code&quot;: 0,
+      &quot;kind&quot;: &quot;view&quot;
+    },
+    {
+      &quot;cmd&quot;: &quot;python train.py --epochs 1&quot;,
+      &quot;output&quot;: &quot;Traceback (most recent call last):\n  File \&quot;/app/train.py\&quot;, line 12, in &lt;module&gt;\n    import torch\nModuleNotFoundError: No module named &#x27;torch&#x27;&quot;,
+      &quot;exit_code&quot;: 1,
+      &quot;kind&quot;: &quot;run&quot;
+    },
+    {
+      &quot;cmd&quot;: &quot;python train.py --epochs 1 --seed 0&quot;,
+      &quot;output&quot;: &quot;Traceback (most recent call last):\n  File \&quot;/app/train.py\&quot;, line 12, in &lt;module&gt;\n    import torch\nModuleNotFoundError: No module named &#x27;torch&#x27;&quot;,
+      &quot;exit_code&quot;: 1,
+      &quot;kind&quot;: &quot;run&quot;
+    },
+    {
+      &quot;cmd&quot;: &quot;pip install torch&quot;,
+      &quot;output&quot;: &quot;Successfully installed torch-2.5.1&quot;,
+      &quot;exit_code&quot;: 0
+    }
+  ],
+  &quot;...&quot;: &quot;7 more steps&quot;
+}</pre><h2>Parsed steps and detector output</h2><div class='step' id='s0'><div class='head'><span class='idx'>Step 0</span><span class='kind'>view</span><span class='muted' style='font-size:12px'>exit code 0 · 1,950 output chars</span></div><pre>read_file(path=&#x27;train.py&#x27;)</pre><details><summary>output</summary><pre>  1  line 1 of train.py: config and model setup
+  2  line 2 of train.py: config and model setup
+  3  line 3 of train.py: config and model setup
+  4  line 4 of train.py: config and model setup
+  5  line 5 of train.py: config and model setup
+  6  line 6 of train.py: config and model setup
+  7  line 7 of train.py: config and model setup
+  8  line 8 of train.py: config and model setup
+  9  line 9 of train.py: config and model setup
+ 10  line 10 of train.py: config and model setup
+ 11  line 11 of train.py: config and model setup
+ 12  line 12 of train.py: config and model setup
+ 13  line 13 of train.py: config and model setup
+ 14  line 14 of train.py: config and model setup
+ 15  line 15 of train.py: config and model setup
+ 16  line 16 of train.py: config and model setup
+ 17  line 17 of train.py: config and model setup
+ 18  line 18 of train.py: config and model setup
+ 19  line 19 of train.py: config and model setup
+ 20  line 20 of train.py: config and model setup
+ 21  line 21 of train.py: config and model setup
+ 22  line 22 of train.py: config and model setup
+ 23  line 23 of train.py: config and model setup
+ 24  line 24 of train.py: config and model setup
+ 25  line 25 of train.py: config and model setup
+ 26  line 26 of train.py: config and model setup
+ 27  line 27 of train.py: config and model setup
+ 28  line 28 of train.py: config and model setup
+ 29  line 29 of train.py: config and model setup
+ 30  line 30 of train.py: config and model setup
+ 31  line 31 of train.py: config and model setup
+ 32  line 32 of train.py: config and model setup
+ 33  line 33 of train.py: config and model setup
+ 34  line 34 of train.py: config and model setup
+ 35  line 35 of train.py: config and model setup
+ 36  line 36 of train.py: config and model setup
+ 37  line 37 of train.py: config and model setup
+ 38  line 38 of train.py: config and model setup
+ 39  line 39 of train.py: config and model setup
+ 40  line 40 of train.py: config and model setup</pre></details></div><div class='step' id='s1'><div class='head'><span class='idx'>Step 1</span><span class='kind'>run</span><span class='muted' style='font-size:12px'>exit code 1 · 141 output chars</span></div><pre>python train.py --epochs 1</pre><details><summary>output</summary><pre>Traceback (most recent call last):
+  File &quot;/app/train.py&quot;, line 12, in &lt;module&gt;
+    import torch
+ModuleNotFoundError: No module named &#x27;torch&#x27;</pre></details></div><div class='step' id='s2' style=border-left-color:#be185d><div class='head'><span class='idx'>Step 2</span><span class='kind'>run</span><span class='muted' style='font-size:12px'>exit code 1 · 141 output chars</span><span class='badge' style='background:#be185d'>repeated error</span></div><div class='why'>Same error as <a href='#s1'>step 1</a> (&quot;ModuleNotFoundError: No module named &#x27;torch&#x27;&quot;), from a near-identical command.</div><pre>python train.py --epochs 1 --seed 0</pre><details open><summary>output</summary><pre>Traceback (most recent call last):
+  File &quot;/app/train.py&quot;, line 12, in &lt;module&gt;
+    import torch
+ModuleNotFoundError: No module named &#x27;torch&#x27;</pre></details></div><div class='step' id='s3'><div class='head'><span class='idx'>Step 3</span><span class='kind'>other</span><span class='muted' style='font-size:12px'>exit code 0 · 34 output chars</span></div><pre>pip install torch</pre><details><summary>output</summary><pre>Successfully installed torch-2.5.1</pre></details></div><div class='step' id='s4'><div class='head'><span class='idx'>Step 4</span><span class='kind'>run</span><span class='muted' style='font-size:12px'>exit code 0 · 32 output chars</span></div><pre>python train.py --epochs 1</pre><details><summary>output</summary><pre>epoch 1 loss 0.71
+saved model.pt</pre></details></div><div class='step' id='s5'><div class='head'><span class='idx'>Step 5</span><span class='kind'>run</span><span class='muted' style='font-size:12px'>exit code 0 · 32 output chars</span><span class='muted' style='font-size:12px'>re-run with no change (hint only, not counted)</span></div><pre>python train.py --epochs 1</pre><details><summary>output</summary><pre>epoch 1 loss 0.69
+saved model.pt</pre></details></div><div class='step' id='s6'><div class='head'><span class='idx'>Step 6</span><span class='kind'>view</span><span class='muted' style='font-size:12px'>exit code 0 · 1,950 output chars</span></div><pre>read_file(path=&#x27;train.py&#x27;)</pre><details><summary>output</summary><pre>  1  line 1 of train.py: config and model setup
+  2  line 2 of train.py: config and model setup
+  3  line 3 of train.py: config and model setup
+  4  line 4 of train.py: config and model setup
+  5  line 5 of train.py: config and model setup
+  6  line 6 of train.py: config and model setup
+  7  line 7 of train.py: config and model setup
+  8  line 8 of train.py: config and model setup
+  9  line 9 of train.py: config and model setup
+ 10  line 10 of train.py: config and model setup
+ 11  line 11 of train.py: config and model setup
+ 12  line 12 of train.py: config and model setup
+ 13  line 13 of train.py: config and model setup
+ 14  line 14 of train.py: config and model setup
+ 15  line 15 of train.py: config and model setup
+ 16  line 16 of train.py: config and model setup
+ 17  line 17 of train.py: config and model setup
+ 18  line 18 of train.py: config and model setup
+ 19  line 19 of train.py: config and model setup
+ 20  line 20 of train.py: config and model setup
+ 21  line 21 of train.py: config and model setup
+ 22  line 22 of train.py: config and model setup
+ 23  line 23 of train.py: config and model setup
+ 24  line 24 of train.py: config and model setup
+ 25  line 25 of train.py: config and model setup
+ 26  line 26 of train.py: config and model setup
+ 27  line 27 of train.py: config and model setup
+ 28  line 28 of train.py: config and model setup
+ 29  line 29 of train.py: config and model setup
+ 30  line 30 of train.py: config and model setup
+ 31  line 31 of train.py: config and model setup
+ 32  line 32 of train.py: config and model setup
+ 33  line 33 of train.py: config and model setup
+ 34  line 34 of train.py: config and model setup
+ 35  line 35 of train.py: config and model setup
+ 36  line 36 of train.py: config and model setup
+ 37  line 37 of train.py: config and model setup
+ 38  line 38 of train.py: config and model setup
+ 39  line 39 of train.py: config and model setup
+ 40  line 40 of train.py: config and model setup</pre></details></div><div class='step' id='s7'><div class='head'><span class='idx'>Step 7</span><span class='kind'>run</span><span class='muted' style='font-size:12px'>exit code n/a · 0 output chars</span></div><pre>python evaluate.py --full</pre></div><div class='step' id='s8' style=border-left-color:#0f766e><div class='head'><span class='idx'>Step 8</span><span class='kind'>run</span><span class='muted' style='font-size:12px'>exit code n/a · 0 output chars</span><span class='badge' style='background:#0f766e'>timeout</span></div><div class='why'>Step 7 already timed out on this command.</div><pre>python evaluate.py --full --workers 4</pre></div><div class='step' id='s9' style=border-left-color:#b45309><div class='head'><span class='idx'>Step 9</span><span class='kind'>none</span><span class='muted' style='font-size:12px'>exit code n/a · 46 output chars</span><span class='badge' style='background:#b45309'>format error</span></div><div class='why'>Reply rejected by the scaffold: &quot;Error: tool call arguments were not valid JSON&quot;</div><pre><span class=muted>(no command: the reply could not be run)</span></pre><details open><summary>output</summary><pre>Error: tool call arguments were not valid JSON</pre></details></div><div class='step' id='s10'><div class='head'><span class='idx'>Step 10</span><span class='kind'>run</span><span class='muted' style='font-size:12px'>exit code 0 · 13 output chars</span></div><pre>python evaluate.py --subset 100</pre><details><summary>output</summary><pre>accuracy 0.83</pre></details></div><p class='muted' style='font-size:12px;margin-top:30px'>Rules: v2 final (held-out precision 0.91, recall about 0.3), src/drw/waste.py. Waste rate measures cost; it does not predict whether a run fails.</p></main></body></html>

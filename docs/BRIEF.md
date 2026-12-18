@@ -299,6 +299,9 @@ uv sync                       # or: pip install -e .
 
 ### 5.2 Command line
 
+Sample inputs for every format, with expected outputs, are in `examples/` (see
+`examples/README.md`). `uv run python tests/test_examples.py` checks that the tool reproduces them.
+
 ```bash
 # a directory of trajectories (recursive); format is detected per file
 uv run drw-waste path/to/runs/ --out waste_report

@@ -275,7 +275,11 @@ def analyze_file(path: str, fmt: str = "auto", keep_text: bool = False) -> list[
 def _files(paths):
     for p in paths:
         if os.path.isdir(p):
-            for root, _, names in os.walk(p):
+            for root, dirs, names in os.walk(p):
+                if "runs.csv" in names and "summary.json" in names:  # an earlier drw-waste report
+                    dirs[:] = []
+                    continue
+                dirs.sort()
                 for n in sorted(names):
                     if n.endswith((".json", ".jsonl")) and n not in ("config.json", "result.json", "results.json"):
                         yield os.path.join(root, n)

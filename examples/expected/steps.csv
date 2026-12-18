@@ -1,0 +1,45 @@
+run_id,step,kind,wasted,rule,rerun_unchanged,returncode,output_chars,cmd,evidence_steps,why
+custom-agent-demo,2,run,True,repeated_error,False,1,141,python train.py --epochs 1 --seed 0,1,"Same error as step 1 (""ModuleNotFoundError: No module named 'torch'""), from a near-identical command."
+custom-agent-demo,8,run,True,timeout,False,,0,python evaluate.py --full --workers 4,7,Step 7 already timed out on this command.
+custom-agent-demo,9,none,True,format_error,False,,46,,,"Reply rejected by the scaffold: ""Error: tool call arguments were not valid JSON"""
+demo-1,2,view,True,exact_repeat,False,0,529,cat a.py,1,Identical command and output to step 1; nothing it depends on changed.
+demo-1,4,run,True,exact_repeat,False,1,69,python a.py,3,Identical command and output to step 3; nothing it depends on changed.
+demo-1,5,none,True,format_error,False,,0,,,Reply rejected by the scaffold.
+custom-memory-heap-crash__6p9omz8,9,none,True,format_error,False,,304,,,"Reply rejected by the scaffold: ""Previous response had parsing errors: ERROR: Invalid JSON: Invalid control character at: line 2 column 67 (char 68) | Content preview: '{\n ""analysis"": ""Now I u"""
+custom-memory-heap-crash__6p9omz8,15,other,True,repeated_error,False,1,1217,valgrind --leak-check=full /app/debug 2>&1,14,"Same error as step 14 (""==#== ERROR SUMMARY: # errors from # contexts (suppressed: # from #)""), from a near-identical command."
+largest-eigenval__ThpYCci,11,view,True,redundant_view,False,0,3529,"@read_file {""file_path"": ""/app/eigen.py"", ""limit"": 200, ""offset"": 0}",10 0,"100% of its 78 lines were already on screen, mostly from step 10 (100%), step 0 (1%); the file was not edited since."
+largest-eigenval__ThpYCci,12,view,True,redundant_view,False,0,2700,"@read_file {""file_path"": ""/app/eval.py"", ""limit"": 200, ""offset"": 0}",1,"100% of its 51 lines were already on screen, mostly from step 1 (100%); the file was not edited since."
+largest-eigenval__ThpYCci,13,run,True,exact_repeat,False,0,450,python3 /app/eval.py,8,Identical command and output to step 8; nothing it depends on changed.
+qemu-startup__usEkgFr,7,other,True,timeout,False,0,33,"C-c
+# Kill any existing qemu processes
+pkill -f qemu
+# Start a fresh qemu with corrected telnet syntax
+qemu-system-x86_64 -m 512M -cdrom /app/alpine.iso -serial telnet:127.0.0.1:6665,nowait -net none -display none -no-reboot -no-shutdown -daemonize
+# Wait for telnet port to become ready and OS boot ",6,Step 6 already timed out on this command.
+qemu-startup__usEkgFr,8,other,True,timeout,False,0,33,"C-c
+# Kill any existing qemu processes if any
+pkill -f qemu
+# Start fresh qemu with correct telnet syntax (host specified)
+qemu-system-x86_64 -m 512M -cdrom /app/alpine.iso -serial telnet:127.0.0.1:6665,nowait -net none -display none -no-reboot -no-shutdown -daemonize
+# Wait until telnet port is rea",7,Step 7 already timed out on this command.
+qemu-startup__usEkgFr,9,other,True,timeout,False,0,33,"C-c
+# Kill any existing qemu processes
+pkill -f qemu
+# Start a fresh qemu with corrected telnet syntax (telnet:127.0.0.1:6665)
+qemu-system-x86_64 -m 512M -cdrom /app/alpine.iso -serial telnet:127.0.0.1:6665,nowait -net none -display none -no-reboot -no-shutdown -daemonize
+echo ""Starting qemu. Waitin",8,Step 8 already timed out on this command.
+qemu-startup__usEkgFr,10,other,True,timeout,False,0,33,"C-c
+pkill -f qemu
+# Start qemu with host specified for telnet
+qemu-system-x86_64 -m 512M -cdrom /app/alpine.iso -serial telnet:127.0.0.1:6665,nowait -net none -display none -no-reboot -no-shutdown -daemonize
+echo ""Starting qemu. Waiting for telnet port 6665...""
+# Wait until telnet port is ready and ",9,Step 9 already timed out on this command.
+django__django-13343,3,search,True,redundant_view,False,0,3711,"grep -A 10 -B 5 ""upload_to"" ./django/db/models/fields/files.py",2 1,"84% of its 64 lines were already on screen, mostly from step 2 (84%), step 1 (16%); the file was not edited since."
+django__django-13343,7,view,True,redundant_view,False,0,769,"sed -n '/^class FileField/,/^    def check/p' ./django/db/models/fields/files.py | grep -A 20 ""def __init__""",6 3,"100% of its 13 lines were already on screen, mostly from step 6 (100%), step 3 (100%); the file was not edited since."
+django__django-13343,8,none,True,format_error,False,,459,,,"Reply rejected by the scaffold: ""Please always provide EXACTLY ONE action in triple backticks, found 0 actions. Please format your action in triple backticks as shown in <response_example>. <re"""
+django__django-13343,10,none,True,format_error,False,,459,,,"Reply rejected by the scaffold: ""Please always provide EXACTLY ONE action in triple backticks, found 0 actions. Please format your action in triple backticks as shown in <response_example>. <re"""
+openhands_aws__sagemaker-python-sdk-4165,14,view,True,redundant_view,False,0,1869,"@view /workspace/aws__sagemaker-python-sdk__2.191/src/sagemaker/feature_store/feature_group.py [755, 792]",9 7,"100% of its 34 lines were already on screen, mostly from step 9 (100%), step 7 (3%); the file was not edited since."
+openhands_aws__sagemaker-python-sdk-4165,18,view,True,format_error,False,,138,"@view /workspace/aws__sagemaker-python-sdk__2.191/src/sagemaker/feature_store/feature_utils.py [330, 350]",,"Reply rejected by the scaffold: ""ERROR: Invalid `view_range` parameter: [330, 350]. Its second element `350` should be smaller than the number of lines in the file: `341`."""
+openhands_aws__sagemaker-python-sdk-4165,30,other,True,exact_repeat,False,0,402,"@task_tracker {""command"": ""view""}",29,Identical command and output to step 29; nothing it depends on changed.
+openhands_aws__sagemaker-python-sdk-4165,31,other,True,exact_repeat,False,0,402,"@task_tracker {""command"": ""view""}",30,Identical command and output to step 30; nothing it depends on changed.
+openhands_aws__sagemaker-python-sdk-4165,32,other,True,exact_repeat,False,0,402,"@task_tracker {""command"": ""view""}",31,Identical command and output to step 31; nothing it depends on changed.
