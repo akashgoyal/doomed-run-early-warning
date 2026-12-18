@@ -86,6 +86,46 @@ def smoke_model(task: dict):
     return DeterministicModel(outputs=outs, model_name="smoke", cost_per_call=0.0)
 
 
+# Failures of the machinery rather than of the agent: model server down or overloaded, Docker gone.
+# A job that hits one is not recorded, so a restart reruns it (its seed is fixed, so the rerun is the
+# same draw). A context-window overflow is an agent outcome and is recorded as usual.
+INFRA_ERRORS = ("APIConnectionError", "ServiceUnavailableError", "InternalServerError", "BadGatewayError",
+                "RateLimitError", "Timeout", "ConnectionError", "ConnectionRefused", "Cannot connect to the Docker daemon",
+                "docker pull failed", "No such container", "Connection reset", "Server disconnected")
+STOP = threading.Event()
+
+
+def is_infra_error(row: dict) -> bool:
+    err = row.get("error") or ""
+    return bool(err) and "ContextWindowExceeded" not in err and any(k in err for k in INFRA_ERRORS)
+
+
+def cleanup_stale_containers():
+    """Remove containers left behind by a run that was killed (agent sandboxes and evaluation containers)."""
+    out = subprocess.run(["docker", "ps", "-a", "--format", "{{.ID}} {{.Names}} {{.Image}}"], capture_output=True, text=True).stdout
+    stale = [l.split()[0] for l in out.splitlines()
+             if l.split()[1].startswith(("minisweagent-", "drw-eval-")) or l.split()[2].startswith("swerebench/sweb.eval")]
+    if stale:
+        subprocess.run(["docker", "rm", "-f", *stale], capture_output=True)
+        print(f"removed {len(stale)} container(s) left by an earlier, interrupted run", flush=True)
+
+
+def read_done(res_path: Path) -> set:
+    done = set()
+    if res_path.exists():
+        text = res_path.read_text()
+        if text and not text.endswith("\n"):  # a write cut off by a crash: end that line so new rows start clean
+            with open(res_path, "a") as f:
+                f.write("\n")
+        for line in text.splitlines():
+            try:
+                r = json.loads(line)
+            except json.JSONDecodeError:  # a line cut short by a hard kill: that job reruns
+                continue
+            done.add((r["task"], r["arm"], r["run"]))
+    return done
+
+
 def run_job(task_id: str, task: dict, arm: str, run: int, args, config: dict) -> dict:
     out = Path(args.out)
     traj = out / "trajs" / task_id / f"{arm}-{run}.traj.json"
@@ -139,6 +179,7 @@ def main():
     ap.add_argument("--limit-tasks", type=int, default=0)
     ap.add_argument("--arms", default="control,intervene")
     ap.add_argument("--runs", type=int, default=5)
+    ap.add_argument("--infra-backoff", type=float, default=60, help="seconds before retrying after a server/Docker failure (doubles each try)")
     ap.add_argument("--model", default="hosted_vllm/openai/gpt-oss-20b")
     ap.add_argument("--api-base", default="http://localhost:8000/v1")
     ap.add_argument("--temperature", type=float, default=1.0)
@@ -164,11 +205,9 @@ def main():
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     res_path = out / "results.jsonl"
-    done = set()
-    if res_path.exists():
-        for line in res_path.read_text().splitlines():
-            r = json.loads(line)
-            done.add((r["task"], r["arm"], r["run"]))
+    done = read_done(res_path)
+    cleanup_stale_containers()
+    print(f"{len(done)} job(s) already finished; resuming", flush=True)
     (out / "run_config.json").write_text(json.dumps(dict(vars(args), mini_swe_agent=minisweagent.__version__,
                                                          n_tasks=len(ids)), indent=1))
 
@@ -177,12 +216,30 @@ def main():
         jobs = [(a, r) for r in range(args.runs) for a in args.arms.split(",") if (tid, a, r) not in done]
         if not jobs:
             return
+        if STOP.is_set():
+            return
         pull(task["docker_image"])
         for a, r in jobs:
-            row = run_job(tid, task, a, r, args, config)
+            for attempt in range(4):
+                if STOP.is_set():
+                    return
+                row = run_job(tid, task, a, r, args, config)
+                if not is_infra_error(row):
+                    break
+                with LOCK:
+                    with open(out / "infra_errors.jsonl", "a") as f:
+                        f.write(json.dumps(row) + "\n")
+                print(f"infrastructure error on {tid} {a}-{r} (try {attempt + 1}/4); not recorded: {row['error'][:200]}", flush=True)
+                time.sleep(args.infra_backoff * 2 ** attempt)
+            else:
+                print("infrastructure keeps failing; stopping. Fix it and rerun the same command to resume.", flush=True)
+                STOP.set()
+                return
             with LOCK:
                 with open(res_path, "a") as f:
                     f.write(json.dumps(row) + "\n")
+                    f.flush()
+                    os.fsync(f.fileno())
             print(json.dumps(row)[:300], flush=True)
         if args.prune_images:
             subprocess.run(["docker", "rmi", "-f", task["docker_image"]], capture_output=True)
