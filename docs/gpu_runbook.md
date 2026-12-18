@@ -75,10 +75,10 @@ bash scripts/serve_replicas.sh check                            # model id + a t
 # T4 / Turing GPUs: ENGINE=llamacpp GGUF=/data/drw_bundle/model/gguf/<file>.gguf (needs llama-server built)
 
 # D. Gold-patch check on this machine, pilot, then the confirmatory run
-uv run --offline python scripts/validate_rebench_eval.py data results 110 1   # every gold patch must pass
+uv run --offline python scripts/check_gold_offline.py runs/gold_check --workers 8   # gold passes, empty fails -> tasks_ok.txt
 uv run --offline python scripts/run_experiment.py --out runs/pilot --tasks dev --limit-tasks 20 --runs 2 \
     --offline --api-base $(cat runs/servers/api_bases.txt) --workers 16 --jobs-per-task 2
-uv run --offline python scripts/run_experiment.py --out runs/exp1 --tasks all --runs 5 \
+uv run --offline python scripts/run_experiment.py --out runs/exp1 --tasks @runs/gold_check/tasks_ok.txt --runs 5 \
     --offline --api-base $(cat runs/servers/api_bases.txt) --workers 16 --jobs-per-task 2
 uv run --offline python scripts/monitor_experiment.py runs/exp1 --every 900 --recheck 3   # second shell
 ```
