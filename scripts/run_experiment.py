@@ -15,6 +15,20 @@ Each finished job appends one JSON line to <out>/results.jsonl and writes the tr
 Usage:
   uv run python scripts/run_experiment.py --out runs/exp1 --tasks all --runs 5 \
       --model hosted_vllm/openai/gpt-oss-20b --api-base http://localhost:8000/v1 --workers 8
+  # several model servers (e.g. one per GPU or GPU pair, started by scripts/serve_replicas.sh):
+  uv run python scripts/run_experiment.py --out runs/exp1 --tasks all --runs 5 \
+      --api-base http://localhost:8000/v1,http://localhost:8001/v1,http://localhost:8002/v1 \
+      --workers 12 --jobs-per-task 2 --prefetch 3 --prune-images
+
+Scheduling: each task is pinned to one server for all its jobs (5 runs x 2 arms), so the server's
+prefix cache reuses the shared system and task prompt, and every call of a run hits the same
+server's cache. A task goes to the server with the fewest active tasks; list a server twice to
+give it twice the share. Task images are pulled ahead in the background (--prefetch). Jobs in
+progress are marked in <out>/running/ for scripts/monitor_experiment.py. Model answers are never
+cached: every attempt is an independent sample.
+  # office / air-gapped machine: everything was loaded from the offline bundle (scripts/offline_bundle.sh)
+  uv run --offline python scripts/run_experiment.py --out runs/exp1 --tasks all --runs 5 --offline \
+      --api-base $(cat runs/servers/api_bases.txt) --workers 16 --jobs-per-task 2
   # smoke test without an LLM (scripted actions, one task):
   uv run python scripts/run_experiment.py --out runs/smoke --tasks tox-dev__tox-3904 --runs 1 --smoke
 """
@@ -26,6 +40,7 @@ import glob
 import hashlib
 import json
 import os
+import shutil
 import subprocess
 import sys
 import threading
@@ -35,6 +50,9 @@ from pathlib import Path
 
 import pandas as pd
 import yaml
+
+# litellm otherwise fetches its model price table from GitHub on import; the experiment needs no prices
+os.environ.setdefault("LITELLM_LOCAL_MODEL_COST_MAP", "True")
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
@@ -62,7 +80,67 @@ def seed_of(task: str, run: int) -> int:
     return int(hashlib.sha256(f"{task}:{run}".encode()).hexdigest(), 16) % (2**31)
 
 
+class Router:
+    """Pin each task to one model server: the least loaded, weighted by how often it is listed."""
+
+    def __init__(self, bases: list[str]):
+        self.weight = {b: bases.count(b) for b in dict.fromkeys(bases)}
+        self.active = {b: 0 for b in self.weight}
+        self.lock = threading.Lock()
+
+    def acquire(self) -> str:
+        with self.lock:
+            b = min(self.weight, key=lambda x: (self.active[x] / self.weight[x], list(self.weight).index(x)))
+            self.active[b] += 1
+            return b
+
+    def release(self, b: str):
+        with self.lock:
+            self.active[b] -= 1
+
+
+class ImageCache:
+    """Pull task images once, a few tasks ahead of use, in a small background pool."""
+
+    def __init__(self, workers: int = 2):
+        self.pool = cf.ThreadPoolExecutor(max(workers, 1))
+        self.futs: dict[str, cf.Future] = {}
+        self.lock = threading.Lock()
+
+    def get(self, image: str) -> cf.Future:
+        with self.lock:
+            f = self.futs.get(image)
+            if f is None or (f.done() and f.exception() is not None):
+                f = self.futs[image] = self.pool.submit(pull, image)
+            return f
+
+    def forget(self, image: str):
+        with self.lock:
+            self.futs.pop(image, None)
+
+
+def have_image(image: str) -> bool:
+    return subprocess.run(["docker", "image", "inspect", image], capture_output=True).returncode == 0
+
+
+def server_fingerprint(base: str) -> dict:
+    """What the server says it serves, recorded in run_config.json (model id, max length, owner)."""
+    import urllib.request
+    try:
+        with urllib.request.urlopen(base.rstrip("/") + "/models", timeout=10) as r:
+            return json.loads(r.read())
+    except Exception as e:  # noqa: BLE001
+        return {"error": repr(e)[:200]}
+
+
+OFFLINE = False  # set by --offline: never contact a registry; every image must already be loaded
+
+
 def pull(image: str, tries: int = 6):
+    if have_image(image):
+        return
+    if OFFLINE:
+        raise RuntimeError(f"docker pull failed for {image}: not loaded and --offline is set (load the image bundle first)")
     for k in range(tries):
         r = subprocess.run(["docker", "pull", "-q", image], capture_output=True, text=True)
         if r.returncode == 0:
@@ -126,7 +204,7 @@ def read_done(res_path: Path) -> set:
     return done
 
 
-def run_job(task_id: str, task: dict, arm: str, run: int, args, config: dict) -> dict:
+def run_job(task_id: str, task: dict, arm: str, run: int, args, config: dict, api_base: str | None = None) -> dict:
     out = Path(args.out)
     traj = out / "trajs" / task_id / f"{arm}-{run}.traj.json"
     agent_cfg = {**config["agent"], "arm": arm, "output_path": traj, "cost_limit": 0}
@@ -138,7 +216,7 @@ def run_job(task_id: str, task: dict, arm: str, run: int, args, config: dict) ->
         mcfg = dict(config["model"])
         mcfg.update(model_name=args.model, cost_tracking="ignore_errors")
         mk = dict(mcfg.get("model_kwargs") or {})
-        mk.update(api_base=args.api_base, seed=seed_of(task_id, run), temperature=args.temperature)
+        mk.update(api_base=api_base or args.api_base, seed=seed_of(task_id, run), temperature=args.temperature)
         mk.pop("parallel_tool_calls", None) if args.no_parallel_tools else None
         mcfg["model_kwargs"] = mk
         model = get_model(config=mcfg)
@@ -168,7 +246,8 @@ def run_job(task_id: str, task: dict, arm: str, run: int, args, config: dict) ->
                 completion_tokens=sum(u.get("completion_tokens") or 0 for u in usage),
                 true_obs_chars=sum(d.get("true_chars", 0) for d in drw),
                 shown_obs_chars=sum(d.get("shown_chars", 0) for d in drw),
-                f2p=f"{ev.get('f2p_passed')}/{ev.get('f2p_total')}", wall_s=round(time.time() - t0, 1))
+                f2p=f"{ev.get('f2p_passed')}/{ev.get('f2p_total')}", wall_s=round(time.time() - t0, 1),
+                api_base="smoke" if args.smoke else (api_base or args.api_base), finished_at=round(time.time(), 1))
 
 
 def main():
@@ -186,8 +265,17 @@ def main():
     ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--no-parallel-tools", action="store_true")
     ap.add_argument("--prune-images", action="store_true", help="remove a task's image once its jobs are done")
+    ap.add_argument("--jobs-per-task", type=int, default=1, help="jobs of one task run at the same time (same server)")
+    ap.add_argument("--prefetch", type=int, default=2, help="pull this many upcoming task images ahead of use")
     ap.add_argument("--smoke", action="store_true")
+    ap.add_argument("--offline", action="store_true",
+                    help="no downloads: check that every task image is loaded before starting, never pull, keep images")
     args = ap.parse_args()
+    global OFFLINE
+    OFFLINE = args.offline
+    if args.offline and args.prune_images:
+        print("--offline: ignoring --prune-images (a removed image could not be fetched again)", flush=True)
+        args.prune_images = False
 
     from analyze import split_of
     tasks = load_tasks(args.data)
@@ -199,8 +287,17 @@ def main():
         ids = [x.strip() for x in open(args.tasks[1:]) if x.strip()]
     else:
         ids = args.tasks.split(",")
+    unknown = [i for i in ids if i not in tasks.index]
+    if unknown:
+        sys.exit(f"not among the {len(tasks)} experiment tasks: {', '.join(unknown[:5])}")
     if args.limit_tasks:
         ids = ids[: args.limit_tasks]
+    if args.offline:
+        missing = sorted({tasks.loc[i, "docker_image"] for i in ids if not have_image(tasks.loc[i, "docker_image"])})
+        if missing:
+            sys.exit(f"--offline: {len(missing)} task image(s) not loaded, e.g. {missing[0]}. "
+                     "Run scripts/offline_bundle.sh load first.")
+        print(f"--offline: all {len(ids)} task images are loaded", flush=True)
     config = yaml.safe_load(CONFIG.read_text())
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -208,44 +305,65 @@ def main():
     done = read_done(res_path)
     cleanup_stale_containers()
     print(f"{len(done)} job(s) already finished; resuming", flush=True)
-    (out / "run_config.json").write_text(json.dumps(dict(vars(args), mini_swe_agent=minisweagent.__version__,
-                                                         n_tasks=len(ids)), indent=1))
+    bases = [b.strip() for b in args.api_base.split(",") if b.strip()]
+    router = Router(bases)
+    (out / "run_config.json").write_text(json.dumps(dict(
+        vars(args), mini_swe_agent=minisweagent.__version__, n_tasks=len(ids), task_ids=ids, started_at=time.time(),
+        servers={} if args.smoke else {b: server_fingerprint(b) for b in router.weight}), indent=1))
+    running = out / "running"
+    shutil.rmtree(running, ignore_errors=True)  # markers of jobs killed by an earlier crash: those jobs rerun
+    running.mkdir()
+    images = ImageCache(workers=min(args.prefetch, 2) if args.prefetch else 1)
+    todo = [tid for tid in ids if any((tid, a, r) not in done for r in range(args.runs) for a in args.arms.split(","))]
+    pos = {tid: k for k, tid in enumerate(todo)}
+
+    def one_job(tid, task, a, r, base):
+        marker = running / f"{tid}__{a}-{r}.json"
+        for attempt in range(4):
+            if STOP.is_set():
+                return
+            marker.write_text(json.dumps(dict(task=tid, arm=a, run=r, api_base=base, started_at=time.time())))
+            row = run_job(tid, task, a, r, args, config, api_base=base)
+            if not is_infra_error(row):
+                break
+            with LOCK:
+                with open(out / "infra_errors.jsonl", "a") as f:
+                    f.write(json.dumps(row) + "\n")
+            print(f"infrastructure error on {tid} {a}-{r} via {base} (try {attempt + 1}/4); not recorded: {row['error'][:200]}", flush=True)
+            time.sleep(args.infra_backoff * 2 ** attempt)
+        else:
+            print("infrastructure keeps failing; stopping. Fix it and rerun the same command to resume.", flush=True)
+            STOP.set()
+            marker.unlink(missing_ok=True)
+            return
+        with LOCK:
+            with open(res_path, "a") as f:
+                f.write(json.dumps(row) + "\n")
+                f.flush()
+                os.fsync(f.fileno())
+        marker.unlink(missing_ok=True)
+        print(json.dumps(row)[:300], flush=True)
 
     def do_task(tid):
-        task = tasks.loc[tid].to_dict()
-        jobs = [(a, r) for r in range(args.runs) for a in args.arms.split(",") if (tid, a, r) not in done]
-        if not jobs:
-            return
         if STOP.is_set():
             return
-        pull(task["docker_image"])
-        for a, r in jobs:
-            for attempt in range(4):
-                if STOP.is_set():
-                    return
-                row = run_job(tid, task, a, r, args, config)
-                if not is_infra_error(row):
-                    break
-                with LOCK:
-                    with open(out / "infra_errors.jsonl", "a") as f:
-                        f.write(json.dumps(row) + "\n")
-                print(f"infrastructure error on {tid} {a}-{r} (try {attempt + 1}/4); not recorded: {row['error'][:200]}", flush=True)
-                time.sleep(args.infra_backoff * 2 ** attempt)
-            else:
-                print("infrastructure keeps failing; stopping. Fix it and rerun the same command to resume.", flush=True)
-                STOP.set()
-                return
-            with LOCK:
-                with open(res_path, "a") as f:
-                    f.write(json.dumps(row) + "\n")
-                    f.flush()
-                    os.fsync(f.fileno())
-            print(json.dumps(row)[:300], flush=True)
-        if args.prune_images:
+        task = tasks.loc[tid].to_dict()
+        jobs = [(a, r) for r in range(args.runs) for a in args.arms.split(",") if (tid, a, r) not in done]
+        for nxt in todo[pos[tid] + 1: pos[tid] + 1 + args.prefetch]:  # pull ahead while this task runs
+            images.get(tasks.loc[nxt, "docker_image"])
+        images.get(task["docker_image"]).result()
+        base = router.acquire()
+        try:
+            with cf.ThreadPoolExecutor(max(args.jobs_per_task, 1)) as jx:
+                list(jx.map(lambda ar: one_job(tid, task, ar[0], ar[1], base), jobs))
+        finally:
+            router.release(base)
+        if args.prune_images and not STOP.is_set():
             subprocess.run(["docker", "rmi", "-f", task["docker_image"]], capture_output=True)
+            images.forget(task["docker_image"])
 
     with cf.ThreadPoolExecutor(args.workers) as ex:
-        list(ex.map(do_task, ids))
+        list(ex.map(do_task, todo))
 
 
 if __name__ == "__main__":

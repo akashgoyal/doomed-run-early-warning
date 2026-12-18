@@ -187,3 +187,4 @@ controlled studies used (0.500 over 67k runs). Across eight datasets the AUROC f
 - `drw-waste` / `python -m drw.analyze`: waste reports for generic JSONL, mini-SWE-agent, Harbor ATIF and OpenHands runs. `tests/test_analyze.py` passes; `scripts/check_analyze.py` matches pipeline labels on 160/160 runs.
 - N2b (Terminal-Bench LLM judge) done and written up.
 - Still open: N4 human label audit (needs annotators); N5 live intervention and StopLoss re-scoring (need a GPU).
+- GPU experiment (N5) ready for an offline multi-GPU machine: `scripts/offline_bundle.sh` (make/verify/load), `scripts/serve_replicas.sh` (one server per GPU group), multi-server runner with `--offline`, `scripts/monitor_experiment.py`. Runbook: docs/gpu_runbook.md, office section. Next: probe output from the office machine, then build the full bundle.

@@ -10,7 +10,7 @@ import json
 import os
 import sys
 import time
-from http.server import BaseHTTPRequestHandler, HTTPServer
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 
 def script():
@@ -43,9 +43,17 @@ class H(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(out)
 
+    def do_GET(self):  # /health and /v1/models, as vLLM serves them
+        out = json.dumps({"object": "list", "data": [{"id": "mock-gpt-oss-20b", "object": "model", "max_model_len": 131072}]}).encode()
+        self.send_response(200)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(out)))
+        self.end_headers()
+        self.wfile.write(out)
+
     def log_message(self, *a):
         pass
 
 
 if __name__ == "__main__":
-    HTTPServer(("127.0.0.1", int(sys.argv[1])), H).serve_forever()
+    ThreadingHTTPServer(("127.0.0.1", int(sys.argv[1])), H).serve_forever()
