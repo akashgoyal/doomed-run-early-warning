@@ -180,3 +180,10 @@ controlled studies used (0.500 over 67k runs). Across eight datasets the AUROC f
 - Optional: the 55 Terminal-Bench submissions with bespoke logs (Mux, Forge, OpenCode, Droid, ...)
   each need their own parser; not planned.
 - After Experiment 1: Experiment 2 (keep state on restart vs continue).
+
+## 2026-12-18: brief, README and customer tool
+- `docs/BRIEF.md`: project brief (existing approaches, what was done, results with benchmarks, customer usage, paper status, limitations).
+- `README.md`: step-by-step commands for setup, the tool, and every experiment.
+- `drw-waste` / `python -m drw.analyze`: waste reports for generic JSONL, mini-SWE-agent, Harbor ATIF and OpenHands runs. `tests/test_analyze.py` passes; `scripts/check_analyze.py` matches pipeline labels on 160/160 runs.
+- N2b (Terminal-Bench LLM judge) done and written up.
+- Still open: N4 human label audit (needs annotators); N5 live intervention and StopLoss re-scoring (need a GPU).
