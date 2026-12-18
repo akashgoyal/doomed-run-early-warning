@@ -306,6 +306,9 @@ uv run drw-waste path/to/runs/ --out waste_report
 # your own logs in the generic JSONL format (one run per line)
 uv run drw-waste my_runs.jsonl --out waste_report
 
+# one HTML page per run: the input as read, the parsed steps, each finding linked to its evidence step
+uv run drw-waste path/to/run.traj.json --html --out waste_report      # -> waste_report/html/<run>.html
+
 # force a format, keep every step (not only wasted ones) in steps.csv
 uv run drw-waste trajs/ --format mini --all-steps --out waste_report
 
@@ -345,8 +348,9 @@ is 3.5% in resolved runs and 5.6% in unresolved runs.
 - `runs.csv`: one row per run, with `n_steps`, `n_wasted`, `waste_rate`, `wasted_output_share`,
   `wasted_cost_share` (when the log has prompt sizes), `n_<rule>` per rule, `n_rerun_unchanged`
   and `resolved` (when known).
-- `steps.csv`: every wasted step, with its run, index, kind, rule, exit code, output size and
-  command.
+- `steps.csv`: every wasted step, with its run, index, kind, rule, exit code, output size,
+  command, `evidence_steps` (the earlier step that makes it waste) and `why` (a one-line reason).
+- `html/<run>.html` with `--html`: real examples are in `docs/examples/`.
 - `summary.json`: batch totals, counts by rule, the resolved vs unresolved split, and any skipped
   or failed files.
 

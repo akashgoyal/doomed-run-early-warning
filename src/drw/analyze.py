@@ -35,10 +35,11 @@ import argparse
 import csv
 import json
 import os
+import re
 import sys
 from collections import Counter
 
-from drw.waste import WASTE_ORDER_V2, label_run, label_run_v2
+from drw.waste import WASTE_ORDER_V2, _lines, _same_attempt, error_signature, label_run, label_run_v2, norm_cmd, norm_obs
 
 COUNTED = [k for k in WASTE_ORDER_V2 if k != "rerun_unchanged"]  # the "v2_final" rule set
 CHARS_PER_TOKEN = 4.0  # rough conversion for the token estimates in the report
@@ -115,7 +116,51 @@ def to_steps(obj, fmt: str = "auto") -> list[dict]:
 
 
 # ----------------------------------------------------------------------------- analysis
-def analyze_steps(steps: list[dict], run_id: str = "run", resolved: bool | None = None) -> dict:
+RULE_TEXT = {
+    "format_error": "The scaffold rejected the agent's reply (no runnable command or a malformed tool call), so nothing ran.",
+    "exact_repeat": "Same command as an earlier step, with identical output and no effective edit in between.",
+    "repeated_error": "Fails with the same error as an earlier, near-identical command, with no effective change in between.",
+    "redundant_view": "At least 80% of the lines this read shows were already shown since the file was last edited.",
+    "timeout": "Times out again on a command that already timed out, with nothing changed.",
+}
+
+
+def _evidence(steps: list[dict], i: int, rule: str) -> tuple[list[int], str]:
+    """Earlier step(s) that make step i wasted, and a one-line explanation."""
+    s = steps[i]
+    cmd = norm_cmd(s.get("cmd"))
+    if rule == "format_error":
+        msg = " ".join((s.get("obs") or "").split())[:160]
+        return [], "Reply rejected by the scaffold" + (f": \"{msg}\"" if msg else ".")
+    if rule == "exact_repeat":
+        nobs = norm_obs(s["obs"])
+        j = next((j for j in range(i - 1, -1, -1) if norm_cmd(steps[j].get("cmd")) == cmd
+                  and norm_obs(steps[j]["obs"]) == nobs), None)
+        return ([j] if j is not None else []), (f"Identical command and output to step {j}; nothing it depends on changed."
+                                                if j is not None else RULE_TEXT[rule])
+    if rule == "repeated_error":
+        sig = error_signature(s["obs"])
+        j = next((j for j in range(i - 1, -1, -1) if steps[j].get("returncode") not in (None, 0)
+                  and error_signature(steps[j]["obs"]) == sig and _same_attempt(cmd, norm_cmd(steps[j].get("cmd")) or "")), None)
+        return ([j] if j is not None else []), (f"Same error as step {j} (\"{sig[:80]}\"), from a near-identical command."
+                                                if j is not None else RULE_TEXT[rule])
+    if rule == "timeout":
+        j = next((j for j in range(i - 1, -1, -1) if steps[j].get("timeout")
+                  and _same_attempt(cmd, norm_cmd(steps[j].get("cmd")) or "")), None)
+        return ([j] if j is not None else []), (f"Step {j} already timed out on this command." if j is not None else RULE_TEXT[rule])
+    if rule == "redundant_view":
+        L = _lines(s["obs"])
+        cover = sorted(((len(L & _lines(steps[j]["obs"])), j) for j in range(i)), reverse=True)
+        seen = set().union(*(_lines(steps[j]["obs"]) for j in range(i))) if i else set()
+        top = [j for c, j in cover[:2] if c]
+        pct = round(100 * len(L & seen) / len(L)) if L else 0
+        parts = ", ".join(f"step {j} ({round(100 * c / len(L))}%)" for c, j in cover[:2] if c)
+        return top, f"{pct}% of its {len(L)} lines were already on screen, mostly from {parts}; the file was not edited since."
+    return [], RULE_TEXT.get(rule, "")
+
+
+def analyze_steps(steps: list[dict], run_id: str = "run", resolved: bool | None = None,
+                  keep_text: bool = False) -> dict:
     """Label steps (dicts with cmd/obs/returncode/format_error/timeout/too_long, or generic
     cmd/output/exit_code) and return {"summary": {...}, "steps": [...]}."""
     if steps and "obs" not in steps[0] and "output" in steps[0]:
@@ -142,9 +187,16 @@ def analyze_steps(steps: list[dict], run_id: str = "run", resolved: bool | None 
             counts[rule] += 1
             wasted_obs += oc
             wasted_ctx += ctx
-        per_step.append(dict(run_id=run_id, step=i, kind=s["kind"], wasted=bool(rule), rule=rule,
-                             rerun_unchanged=bool(s["w2_rerun_unchanged"]), returncode=s.get("returncode"),
-                             output_chars=oc, cmd=(s.get("cmd") or "")[:300]))
+        ev, why = _evidence(steps, i, rule) if rule else ([], "")
+        row = dict(run_id=run_id, step=i, kind=s["kind"], wasted=bool(rule), rule=rule,
+                   rerun_unchanged=bool(s["w2_rerun_unchanged"]), returncode=s.get("returncode"),
+                   output_chars=oc, cmd=(s.get("cmd") or "")[:300],
+                   evidence_steps=" ".join(map(str, ev)), why=why)
+        if keep_text:
+            row["cmd"] = s.get("cmd") or ""
+            row["output"] = s.get("obs") or ""
+            row["timeout"] = bool(s.get("timeout"))
+        per_step.append(row)
     n = len(steps)
     summary = dict(run_id=run_id, resolved=resolved, n_steps=n, n_wasted=n_wasted,
                    waste_rate=round(n_wasted / n, 4) if n else 0.0,
@@ -207,9 +259,17 @@ def _harbor_outcome(path: str) -> bool | None:
         return None
 
 
-def analyze_file(path: str, fmt: str = "auto") -> list[dict]:
-    """Analyse every run in one file; returns a list of analyze_steps results."""
-    return [analyze_steps(to_steps(obj, fmt), rid, res) for rid, obj, res in _iter_runs(path, fmt)]
+def analyze_file(path: str, fmt: str = "auto", keep_text: bool = False) -> list[dict]:
+    """Analyse every run in one file; returns a list of analyze_steps results.
+    keep_text=True also keeps full commands, outputs and the raw input (needed for --html)."""
+    out = []
+    for rid, obj, res in _iter_runs(path, fmt):
+        f = detect_format(obj) if fmt == "auto" else fmt
+        r = analyze_steps(to_steps(obj, f), rid, res, keep_text=keep_text)
+        if keep_text:
+            r.update(raw=obj, format=f, source=os.path.relpath(path))
+        out.append(r)
+    return out
 
 
 def _files(paths):
@@ -254,13 +314,27 @@ def main(argv=None):
     ap.add_argument("--out", default="waste_report", help="output directory")
     ap.add_argument("--all-steps", action="store_true", help="write every step to steps.csv, not only wasted ones")
     ap.add_argument("--top", type=int, default=5, help="runs to list in the printed report")
+    ap.add_argument("--html", action="store_true", help="also write one HTML page per run to <out>/html/")
+    ap.add_argument("--html-max", type=int, default=200, help="most HTML pages to write")
     a = ap.parse_args(argv)
 
     runs, steps, errors, skipped = [], [], [], []
+    n_html = 0
     explicit = {os.path.normpath(p) for p in a.paths if not os.path.isdir(p)}
     for p in _files(a.paths):
         try:
-            for r in analyze_file(p, a.format):
+            for r in analyze_file(p, a.format, keep_text=a.html and n_html < a.html_max):
+                if "raw" in r:
+                    from drw.report_html import render_run
+                    os.makedirs(os.path.join(a.out, "html"), exist_ok=True)
+                    safe = re.sub(r"[^\w.-]+", "_", str(r["summary"]["run_id"]))
+                    with open(os.path.join(a.out, "html", safe + ".html"), "w") as f:
+                        f.write(render_run(r))
+                    n_html += 1
+                    for st in r["steps"]:
+                        st.pop("output", None)
+                        st.pop("timeout", None)
+                        st["cmd"] = st["cmd"][:300]
                 runs.append(r["summary"])
                 steps.extend(s for s in r["steps"] if a.all_steps or s["wasted"])
         except NotARun as e:  # e.g. evaluation reports or configs found while walking a directory
@@ -298,7 +372,8 @@ def main(argv=None):
         print(f"skipped {len(skipped)} JSON file(s) that are not trajectories (listed in summary.json)")
     if errors:
         print(f"{len(errors)} file(s) could not be read; see summary.json", file=sys.stderr)
-    print(f"written: {a.out}/runs.csv, {a.out}/steps.csv, {a.out}/summary.json")
+    print(f"written: {a.out}/runs.csv, {a.out}/steps.csv, {a.out}/summary.json"
+          + (f", {n_html} page(s) in {a.out}/html/" if n_html else ""))
     return 0
 
 

@@ -46,6 +46,16 @@ def test_detect():
     assert detect_format([{"role": "assistant", "tool_calls": [{"id": "1"}]}]) == "openhands"
 
 
+def test_evidence_and_html():
+    from drw.report_html import render_run
+    r = analyze_steps([{"cmd": "cat a.py", "output": VIEW, "exit_code": 0},
+                       {"cmd": "cat a.py", "output": VIEW, "exit_code": 0}], run_id="t", keep_text=True)
+    st = r["steps"][1]
+    assert st["evidence_steps"] == "0" and "step 0" in st["why"], st
+    page = render_run(r)
+    assert page.startswith("<!DOCTYPE html>") and "exact repeat" in page and "href='#s0'" in page
+
+
 def test_cli():
     with tempfile.TemporaryDirectory() as d:
         subprocess.run([sys.executable, "-m", "drw.analyze", os.path.join(ROOT, "examples", "generic_runs.jsonl"),

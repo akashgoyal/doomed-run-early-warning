@@ -45,6 +45,7 @@ uv run drw-waste path/to/runs/ --out waste_report
 # options
 uv run drw-waste runs/ --format generic|mini|atif|openhands   # force a format
 uv run drw-waste runs/ --all-steps                            # write every step to steps.csv, not only wasted ones
+uv run drw-waste run.traj.json --html                         # also an HTML page per run: input, parsed steps, findings
 uv run python -m drw.analyze runs/                            # same tool without the entry point
 ```
 
@@ -53,6 +54,12 @@ Output in `waste_report/`:
   and counts by rule;
 - `steps.csv`: each wasted step, with its rule and command;
 - `summary.json`: batch totals.
+
+Each wasted step in `steps.csv` also has `evidence_steps` (the earlier step(s) that make it waste) and
+`why` (a one-line explanation). Example HTML reports on real benchmark runs, made with
+`uv run python scripts/render_examples.py`:
+[`docs/examples/swebench_django-13343.html`](docs/examples/swebench_django-13343.html) and
+[`docs/examples/terminalbench_largest-eigenval.html`](docs/examples/terminalbench_largest-eigenval.html).
 
 **Generic format** (one JSON object per line):
 
