@@ -222,7 +222,104 @@ uv run python scripts/check_analyze.py                             # customer to
   `docs/gpu_runbook.md`, `scripts/run_experiment.py`.
 - `scripts/validate_rebench_eval.py` needs Docker.
 
-## 4. Repository map
+## 4. Hosting gpt-oss-20b on office GPUs (12 GPUs, no internet during the run)
+
+The intervention experiment (N5) runs gpt-oss-20b on local GPUs: one model server per GPU group, and
+a runner that sends the 1,100 agent runs to them. Everything is downloaded beforehand. Background
+and design notes: `docs/gpu_runbook.md`.
+
+**What is in place**
+
+| Concern | How it is handled |
+|---|---|
+| Caching | Prefix caching on every server (vLLM `--enable-prefix-caching`; llama.cpp caches per slot). Each task is pinned to one server for all its jobs, so its prompt stays in that server's cache. Answers and test results are never cached: each attempt is a fresh sample in a fresh container. |
+| Concurrency | `--workers` tasks at once, `--jobs-per-task` jobs of a task at once. New tasks go to the least loaded healthy server. |
+| Thread safety | Results are appended under one lock, with flush + fsync. Trajectory files and container names are unique per job. Router and image cache are locked. A lock file (`<out>/.runner.lock`) stops a second runner on the same output folder. |
+| Crash and resume | Rerun the same command. Finished jobs are skipped; jobs in progress rerun with the same seed; a half-written last line is ignored; leftover containers are removed. Every start is recorded in `<out>/run_history.jsonl`. |
+| Server failures | A failed model call is an infrastructure error: logged to `infra_errors.jsonl`, never counted as a run. The server is benched for 10 min (`--bench-s`) and the task moves to another server. After 4 failures on every server the runner stops cleanly. |
+| Stopping | Ctrl-C (or `kill`) once: no new jobs start, running jobs finish and are recorded. Twice: quit at once (those jobs rerun on resume). |
+| Logging | `<out>/runner.log` (timestamped: start, each job, errors, moves), `<out>/router.json` (server load and benching), `runs/servers/server_<port>.log`. |
+| Result backups | `results.jsonl` is copied to `<out>/snapshots/` every 30 min (`--snapshot-min`, last 48 kept). |
+| Monitoring | `monitor_experiment.py` (progress, stuck jobs, integrity, per-server outliers) and `monitor_gpus.py` (idle GPUs, dead or stalled servers, wrong answers; optional automatic restart). |
+
+**Steps**
+
+```bash
+# 1. On a machine WITH internet (Linux x86_64 + Docker, ~350 GB free): build the bundle
+git clone https://github.com/akashgoyal/doomed-run-early-warning && cd doomed-run-early-warning
+REVISION=<gpt-oss-20b HF commit> VLLM_VERSION=<pinned> ENGINE=both \
+  bash scripts/offline_bundle.sh make /big/disk/drw_bundle          # ~85 GB; copy it to the office machine
+
+# 2. On the office machine: probe, verify, load
+bash scripts/probe_machine.sh > probe.txt                           # GPUs, CPU, disk, Docker
+git clone /data/drw_bundle/repo.bundle doomed-run-early-warning && cd doomed-run-early-warning
+bash scripts/offline_bundle.sh verify /data/drw_bundle              # sha256 of every file
+bash scripts/offline_bundle.sh load   /data/drw_bundle              # docker load, .venv, runs/vllm-venv
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 LITELLM_LOCAL_MODEL_COST_MAP=True UV_OFFLINE=1
+export MODEL=/data/drw_bundle/model/gpt-oss-20b VLLM_BIN=$PWD/runs/vllm-venv/bin/vllm
+
+# 3. Start the servers (inside tmux, so they survive a closed terminal).
+#    One server per GPU group: a 24 GB GPU alone, 15 GB GPUs in pairs. Check numbering with nvidia-smi.
+#    Example, 8 x 15 GB (0-7) + 4 x 24 GB (8-11) = 8 servers:
+tmux new -s serve
+bash scripts/serve_replicas.sh start "0,1 2,3 4,5 6,7 8 9 10 11"
+#    T4 / Turing GPUs (no vLLM support): ENGINE=llamacpp GGUF=/data/drw_bundle/model/gguf/<file>.gguf
+bash scripts/serve_replicas.sh check                                # each server must return a tool call
+
+# 4. Check the GPUs and servers once: every server up, 17*23 = 391, a tool call, no alerts
+python3 scripts/monitor_gpus.py
+
+# 5. Gold-patch check of the task images on this machine -> runs/gold_check/tasks_ok.txt
+uv run --offline python scripts/check_gold_offline.py runs/gold_check --workers 8
+
+# 6. Pilot (20 dev tasks x 2 runs x 2 arms; not analysed). Switch rule: control resolve < 15% -> see docs/gpu_runbook.md
+tmux new -s run
+uv run --offline python scripts/run_experiment.py --out runs/pilot --tasks dev --limit-tasks 20 --runs 2 \
+    --offline --api-base $(cat runs/servers/api_bases.txt) --workers 16 --jobs-per-task 2
+
+# 7. Confirmatory run (110 tasks x 5 runs x 2 arms)
+uv run --offline python scripts/run_experiment.py --out runs/exp1 --tasks @runs/gold_check/tasks_ok.txt --runs 5 \
+    --offline --api-base $(cat runs/servers/api_bases.txt) --workers 16 --jobs-per-task 2
+
+# 8. Monitors, each in its own tmux window (exit code 2 = alert)
+uv run --offline python scripts/monitor_experiment.py runs/exp1 --every 900 --recheck 3
+python3 scripts/monitor_gpus.py --run runs/exp1 --every 300 --restart-dead
+tail -f runs/exp1/runner.log
+
+# 9. After a crash, reboot or Ctrl-C: restart servers if needed (step 3), then rerun the step 7 command as is.
+bash scripts/serve_replicas.sh restart 8003                         # one server, with its saved command
+bash scripts/serve_replicas.sh stop                                 # all servers, when done
+
+# 10. Analyse once, after all jobs are in
+uv run --offline python scripts/analyze_experiment.py runs/exp1
+```
+
+**What `monitor_gpus.py` checks** (every `--every` seconds; history in `runs/servers/gpu_monitor.jsonl`,
+latest in `runs/servers/gpu_status.json`):
+
+- `gpu_idle`: a GPU under 5% use for 3 checks in a row while its server has jobs in progress.
+- `server_down`, `process_gone`: `/health` fails, or the server process has exited.
+- `server_stalled`: requests running but no new tokens since the last check (from `/metrics`).
+- `wrong_output`: canary requests at temperature 0 per server: "What is 17*23?" must contain 391,
+  and a bash tool request must return a tool call with a command.
+- `slow_server`: canaries take over 3× the median of the servers.
+- `bad_outcomes`: a server's last-hour jobs are mostly errors, or none resolve while the others do.
+- `gpu_hot`: over 87 °C.
+
+It also prints per GPU: use, memory, power, temperature; per server: requests running and waiting,
+KV cache use, prefix-cache hit rate, tokens per second, jobs in progress and last-hour results.
+With `--restart-dead`, a server that is down or wrong in two checks in a row is restarted.
+
+**Sizing.** With 8 servers, start with `--workers 16 --jobs-per-task 2`. Raise `--workers` while
+KV cache use stays under ~90% and the CPU keeps up (each job runs a Docker container). Expected
+time for 1,180 runs (pilot included): about 10–16 h on vLLM, 16–20 h on llama.cpp.
+
+**Tested here without a GPU**: mock OpenAI-compatible servers and one real task image. Tested:
+the run lock, failover from a dead server, graceful stop and resume, snapshots and logging, and
+each `monitor_gpus.py` alert (fake `nvidia-smi`) including automatic restart. vLLM on the office GPUs
+is not yet tested.
+
+## 5. Repository map
 
 | Path | Contents |
 |---|---|

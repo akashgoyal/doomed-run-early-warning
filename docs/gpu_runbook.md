@@ -94,6 +94,18 @@ uv run --offline python scripts/monitor_experiment.py runs/exp1 --every 900 --re
     CPU allow.
 - **No caching of answers or test results.** Every attempt is an independent sample, and every
   patch is tested in a fresh container.
+- **Failover, stopping, logging, backups.**
+  - A failing server is benched for `--bench-s` (600 s) and the task moves to another server.
+  - The first Ctrl-C / SIGTERM drains (running jobs finish and are recorded); the second quits.
+  - `<out>/runner.log` logs every job and error; `<out>/run_history.jsonl` every start;
+    `<out>/snapshots/` holds a copy of `results.jsonl` every 30 min (last 48).
+  - `<out>/.runner.lock` refuses a second runner on the same output folder.
+  - Model calls time out after `--request-timeout` (900 s); mini-swe-agent retries a call 5 times
+    (`MSWEA_MODEL_RETRY_STOP_AFTER_ATTEMPT`) before the job counts as an infrastructure error.
+- **GPU monitor** (`scripts/monitor_gpus.py --run runs/exp1 --every 300 --restart-dead`): idle GPUs
+  while their server has jobs, dead, stalled or slow servers, wrong canary answers (17*23, a tool
+  call), bad last-hour outcomes per server; restarts a server that is down or wrong twice in a row
+  (`serve_replicas.sh restart <port>`, which reuses the saved `runs/servers/cmd_<port>.sh`).
 - **Restarts.** Rerun the same command.
   - Finished jobs are kept, and jobs that were in progress rerun with the same seed.
   - Model-server and Docker failures are logged to `infra_errors.jsonl` and never counted as runs.
@@ -107,6 +119,9 @@ uv run --offline python scripts/monitor_experiment.py runs/exp1 --every 900 --re
   - Exit code 2 means an alert fired.
 - **Tested here** (no GPU): a one-task bundle built, verified, loaded into a fresh checkout, then an
   offline run on two OpenAI-compatible mock servers with paired arms, routing and monitor.
+  Later, also with mocks and the real tox-3904 image: run lock, failover from a dead server,
+  graceful drain and resume, snapshots, and every GPU-monitor alert with a fake `nvidia-smi`,
+  including automatic restart.
   Not yet tested: vLLM itself on the office GPUs, and the full 110-image bundle.
 
 ## Optional: re-score a published monitor (N3, StopLoss)

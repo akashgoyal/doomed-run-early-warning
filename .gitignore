@@ -9,3 +9,6 @@ data/raw_openhands/
 data/oh_steps.parquet
 data/raw_landscape/
 results/learned_monitor/oof_scores.parquet
+runs/servers/
+runs/*/snapshots/
+runs/*/.runner.lock
