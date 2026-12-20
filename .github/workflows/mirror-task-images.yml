@@ -51,7 +51,7 @@ jobs:
           python3 scripts/release_task_images.py --report > /tmp/STATUS.md
           echo "workflow run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" >> /tmp/STATUS.md
           cat /tmp/STATUS.md >> "$GITHUB_STEP_SUMMARY"
-          mkdir -p /tmp/out && cp /tmp/STATUS.md /tmp/out/ && (cp logs/*/*.log /tmp/out/ 2>/dev/null || true)
+          mkdir -p /tmp/out && cp /tmp/STATUS.md /tmp/out/ && (cp logs/*/*.log /tmp/out/ 2>/dev/null || true) && rm -rf logs
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout --orphan task-images-status
