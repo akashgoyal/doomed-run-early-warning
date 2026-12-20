@@ -226,7 +226,8 @@ uv run python scripts/check_analyze.py                             # customer to
 
 **Shortcut: one command.** `office/` runs all of the steps below in order (setup, checks, servers,
 gold check, pilot, main run with monitors, analysis), resumes after any stop, and is configured in
-`office/config.env`: `bash office/start.sh`. See `office/README.md`. The steps below are what it does.
+`office/config.env`: `bash office/start.sh check`, then `bash office/start.sh`. With internet on the
+machine it sets itself up; without, it loads an offline bundle. See `office/README.md`. The steps below are what it does.
 
 The intervention experiment (N5) runs gpt-oss-20b on local GPUs: one model server per GPU group, and
 a runner that sends the 1,100 agent runs to them. Everything is downloaded beforehand. Background

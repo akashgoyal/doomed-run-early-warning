@@ -12,3 +12,12 @@ results/learned_monitor/oof_scores.parquet
 runs/servers/
 runs/*/snapshots/
 runs/*/.runner.lock
+runs/office/
+runs/llama/
+runs/llama-tmp/
+runs/cuda-build/
+runs/miniforge/
+runs/miniforge.sh
+runs/models/
+runs/convert-venv/
+runs/vllm-venv/

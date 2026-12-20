@@ -1,22 +1,77 @@
 #!/usr/bin/env bash
-# Build llama.cpp's llama-server with CUDA inside Docker, as a self-contained folder that runs on an
-# offline machine with only the NVIDIA driver installed (needed for T4 / Turing GPUs, where vLLM
-# does not run gpt-oss).
+# Build llama.cpp's llama-server with CUDA as a self-contained folder (needed for T4 / Turing GPUs,
+# where vLLM does not run gpt-oss).
 #
-#   bash scripts/build_llamacpp.sh <out dir>        # e.g. /big/disk/drw_bundle/llama
+#   bash scripts/build_llamacpp.sh <out dir>        # e.g. runs/llama, or <bundle>/llama
 #
 # Output: <out>/llama-server (wrapper that sets LD_LIBRARY_PATH), <out>/bin/, <out>/lib/ (CUDA
-# runtime, cuBLAS, NCCL), <out>/convert/ (convert_hf_to_gguf.py + gguf-py), <out>/VERSION. Built on Ubuntu 20.04 (glibc 2.31) so it runs on 20.04 and newer.
-# Needs: Docker and internet (pulls nvidia/cuda devel, ~11 GB unpacked; ~20 min per CUDA architecture on 4 cores). No GPU needed to build.
+# runtime, cuBLAS, NCCL), <out>/convert/ (convert_hf_to_gguf.py + gguf-py), <out>/VERSION.
+# Two ways (BUILD_MODE=auto picks docker if `docker info` works, else native):
+#   docker  inside nvidia/cuda devel on Ubuntu 20.04 (glibc 2.31): runs on most Linux machines with only
+#           the NVIDIA driver. Pulls ~11 GB.
+#   native  on this machine with a CUDA toolkit from conda-forge (uses conda/mamba if present, else
+#           installs Miniforge to runs/miniforge; ~4 GB). For a pod without Docker. Runs on this machine.
+# Both need internet; no GPU is needed to build. ~20 min per CUDA architecture on 4 cores.
 # Settings: LLAMA_TAG=<release tag, e.g. b7000; default: latest, recorded in VERSION>
-#           EXTRA_CA=<CA bundle file, only behind a TLS-inspecting proxy>
-#           CUDA_ARCHS="75;80;86;89" (75 = T4; fewer architectures build faster)   CUDA_IMAGE=nvidia/cuda:12.4.1-devel-ubuntu20.04
+#           CUDA_ARCHS="75;80;86;89" (75 = T4; fewer architectures build faster)
+#           CUDA_IMAGE=nvidia/cuda:12.4.1-devel-ubuntu20.04 (docker)   CUDA_VERSION_NATIVE=12.4 (native)
+#           EXTRA_CA=<CA bundle file, only behind a TLS-inspecting proxy; docker mode>
 set -euo pipefail
+ROOT=$(cd "$(dirname "$0")/.." && pwd)
 OUT=${1:?output dir}; mkdir -p "$OUT"; OUT=$(cd "$OUT" && pwd)
 REPO=https://github.com/ggml-org/llama.cpp
 LLAMA_TAG=${LLAMA_TAG:-$(git ls-remote --tags "$REPO" | sed -n 's|.*refs/tags/\(b[0-9]*\)$|\1|p' | sort -t b -k2 -n | tail -1)}
 CUDA_ARCHS=${CUDA_ARCHS:-75;80;86;89}; CUDA_IMAGE=${CUDA_IMAGE:-nvidia/cuda:12.4.1-devel-ubuntu20.04}
-echo "building llama.cpp $LLAMA_TAG for CUDA architectures $CUDA_ARCHS in $CUDA_IMAGE"
+BUILD_MODE=${BUILD_MODE:-auto}
+if [ "$BUILD_MODE" = auto ]; then if docker info > /dev/null 2>&1; then BUILD_MODE=docker; else BUILD_MODE=native; fi; fi
+echo "building llama.cpp $LLAMA_TAG for CUDA architectures $CUDA_ARCHS ($BUILD_MODE)"
+
+wrapper() {
+  cat > "$OUT/llama-server" <<'EOF'
+#!/usr/bin/env bash
+# needs only the NVIDIA driver (libcuda) on the machine; CUDA runtime and cuBLAS are in ./lib
+D=$(cd "$(dirname "$0")" && pwd)
+export LD_LIBRARY_PATH="$D/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+exec "$D/bin/llama-server" "$@"
+EOF
+  chmod +x "$OUT/llama-server"
+  cat "$OUT/VERSION"; du -sh "$OUT"
+}
+
+if [ "$BUILD_MODE" = native ]; then
+  CONDA=$(command -v mamba || command -v conda || true)
+  if [ -z "$CONDA" ]; then
+    if [ ! -x "$ROOT/runs/miniforge/bin/conda" ]; then
+      echo "no conda/mamba: installing Miniforge to runs/miniforge"
+      curl -fsSL -o "$ROOT/runs/miniforge.sh" https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-Linux-x86_64.sh
+      bash "$ROOT/runs/miniforge.sh" -b -p "$ROOT/runs/miniforge" > /dev/null
+    fi
+    CONDA=$ROOT/runs/miniforge/bin/conda
+  fi
+  ENV=$ROOT/runs/cuda-build; CV=${CUDA_VERSION_NATIVE:-12.4}; TMP=$ROOT/runs/llama-tmp
+  PKGS=("cuda-version=$CV" cuda-nvcc cuda-cudart-dev libcublas-dev cuda-nvml-dev cmake make git "gxx_linux-64=11" "gcc_linux-64=11")
+  echo "CUDA $CV toolkit and compilers from conda-forge -> runs/cuda-build"
+  if [ -x "$ENV/bin/nvcc" ]; then "$CONDA" install -y -q -p "$ENV" -c conda-forge "${PKGS[@]}" > /dev/null
+  else "$CONDA" create -y -q -p "$ENV" -c conda-forge "${PKGS[@]}" > /dev/null; fi
+  [ -d "$TMP/src" ] || git clone -q --depth 1 --branch "$LLAMA_TAG" "$REPO" "$TMP/src"
+  "$CONDA" run -p "$ENV" bash -euc "
+    cmake -S '$TMP/src' -B '$TMP/build' -DGGML_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES='$CUDA_ARCHS' -DBUILD_SHARED_LIBS=OFF \
+      -DGGML_NATIVE=OFF -DLLAMA_CURL=OFF -DLLAMA_BUILD_TESTS=OFF -DCMAKE_BUILD_TYPE=Release \
+      -DCUDAToolkit_ROOT='$ENV' -DCMAKE_CUDA_COMPILER='$ENV/bin/nvcc' -DCMAKE_CUDA_HOST_COMPILER=\"\$CXX\" > '$TMP/cmake.log'
+    cmake --build '$TMP/build' --target llama-server -j \$(nproc) > '$TMP/build.log' 2>&1 || { tail -30 '$TMP/build.log'; exit 1; }"
+  mkdir -p "$OUT/bin" "$OUT/lib" "$OUT/convert"
+  cp "$TMP/build/bin/llama-server" "$OUT/bin/"
+  # CUDA runtime, cuBLAS and the compiler's C++ runtime from the conda environment (driver gives libcuda)
+  LD_LIBRARY_PATH=$ENV/lib ldd "$OUT/bin/llama-server" | awk '/=> \//{print $3}' \
+    | grep -E "$ENV|libcublas|libcudart|libnccl|libgomp" | xargs -r -I{} cp -L {} "$OUT/lib/"
+  cp -r "$TMP/src/convert_hf_to_gguf.py" "$TMP/src/conversion" "$TMP/src/gguf-py" "$TMP/src/requirements" "$OUT/convert/"
+  echo "llama.cpp $LLAMA_TAG" > "$OUT/convert/VERSION"
+  echo "llama.cpp $LLAMA_TAG cuda $CV (conda-forge) archs $CUDA_ARCHS native build $(date -u +%FT%TZ)" > "$OUT/VERSION"
+  wrapper
+  echo "build files left in runs/llama-tmp and runs/cuda-build (safe to delete)"
+  exit 0
+fi
+
 CA_ARGS=(); [ -n "${EXTRA_CA:-}" ] && CA_ARGS=(-v "$EXTRA_CA:/ca.crt:ro" -e PIP_CERT=/ca.crt -e GIT_SSL_CAINFO=/ca.crt)
 docker run --rm "${CA_ARGS[@]}" -v "$OUT:/out" -e TAG="$LLAMA_TAG" -e ARCHS="$CUDA_ARCHS" -e UID_GID="$(id -u):$(id -g)" "$CUDA_IMAGE" bash -euc '
   export DEBIAN_FRONTEND=noninteractive
@@ -35,12 +90,4 @@ docker run --rm "${CA_ARGS[@]}" -v "$OUT:/out" -e TAG="$LLAMA_TAG" -e ARCHS="$CU
   echo "llama.cpp $TAG" > /out/convert/VERSION
   echo "llama.cpp $TAG cuda $CUDA_VERSION archs $ARCHS image ubuntu20.04 built $(date -u +%FT%TZ)" > /out/VERSION
   chown -R "$UID_GID" /out'
-cat > "$OUT/llama-server" <<'EOF'
-#!/usr/bin/env bash
-# needs only the NVIDIA driver (libcuda) on the machine; CUDA runtime and cuBLAS are in ./lib
-D=$(cd "$(dirname "$0")" && pwd)
-export LD_LIBRARY_PATH="$D/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
-exec "$D/bin/llama-server" "$@"
-EOF
-chmod +x "$OUT/llama-server"
-cat "$OUT/VERSION"; du -sh "$OUT"
+wrapper

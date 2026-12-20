@@ -1,10 +1,10 @@
 # Office GPU run: one command
 
-Everything for the intervention experiment on the office machine (8 × T4, no internet) is started by
-one script. The rest of the repository holds the code it calls.
+Everything for the intervention experiment on the office machine (8 × T4) is started by one script. The rest of the repository holds the code it calls.
 
 ```bash
-nano office/config.env          # once: BUNDLE path, MODEL_DIR, GPU groups (defaults fit 8 x T4)
+bash office/start.sh check      # what is ready and what is missing (changes nothing)
+nano office/config.env          # only if needed: weights folder, GPU groups (defaults fit 8 x T4)
 bash office/start.sh            # start; also the command to resume after a crash, reboot or stop
 bash office/start.sh logs       # follow progress
 bash office/start.sh status     # steps done, jobs recorded, server and GPU checks, alerts
@@ -16,7 +16,7 @@ What `start.sh` does, in order. Each step is skipped once done, so rerunning alw
 
 | Step | What | Done when |
 |---|---|---|
-| 1 setup | load the offline bundle: task images into Docker, `.venv`, llama-server, converter | once |
+| 1 setup | machine with internet (`BUNDLE` empty, the default): install the Python packages, build llama-server for this machine's GPUs (Docker if usable, else a CUDA toolkit from conda-forge; ~20–40 min), set up the GGUF converter, pull the task images. Without internet: load the offline bundle instead | once |
 | 2 checks | GPUs (`nvidia-smi`), Docker usable, free disk ≥ `MIN_FREE_GB` | every start |
 | 3 servers | start one gpt-oss-20b server per GPU group (weights from `MODEL_DIR`, converted to GGUF on first start), tool-call test; reused if already healthy | every start |
 | 4 gold | gold patch resolves each task, empty patch does not → `runs/gold_check/tasks_ok.txt` | once |
@@ -38,7 +38,18 @@ Where things are:
 | `runs/exp1/runner.log` | each job, error and server move |
 | `runs/servers/` | server logs, commands, `gpu_status.json` |
 
-Before the first start: the offline bundle must be on the machine (made on an internet machine with
-`ENGINE=llamacpp SKIP=vllm,model bash scripts/offline_bundle.sh make <dir>`, see README section 4),
-and Docker must be usable by your user. To check whether the faster 8-server layout fits:
-`ENGINE=llamacpp LLAMA_BIN=<bundle>/llama/llama-server LLAMA_PARALLEL=1 LLAMA_EXTRA="-fa on -ctk q8_0 -ctv q8_0" bash scripts/serve_replicas.sh fit "0"`.
+Before the first start:
+
+- **Weights**: the default `MODEL_DIR=../basemodels/openai_gpt-oss-20b` is the `basemodels` folder
+  next to the repository. A `.gguf` file there is used as is; safetensors are converted once.
+- **Docker** must be usable by your user (`docker info` works without sudo). Every task runs in its
+  own container. `check` says if it is not. In a Kubernetes or Jupyter pod this usually needs the
+  pod to have access to a Docker daemon; ask your infra team if `check` shows Docker missing.
+- **Disk**: the 110 task images need ~150–250 GB under Docker's folder; the GGUF ~13 GB and the
+  llama.cpp build ~5 GB under the repository.
+- **No internet on the machine**: build an offline bundle elsewhere
+  (`ENGINE=llamacpp SKIP=vllm,model bash scripts/offline_bundle.sh make <dir>`, README section 4)
+  and set `BUNDLE=<dir>` in `office/config.env`.
+
+To check whether the faster 8-server layout fits (after the first start has built llama-server):
+`ENGINE=llamacpp LLAMA_BIN=runs/llama/llama-server LLAMA_PARALLEL=1 LLAMA_EXTRA="-fa on -ctk q8_0 -ctv q8_0" bash scripts/serve_replicas.sh fit "0"`.

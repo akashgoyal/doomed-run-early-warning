@@ -6,9 +6,11 @@
 #   bash office/start.sh stop       # graceful: running jobs finish and are saved; servers keep running
 #   bash office/start.sh stop-all   # also stop the model servers
 #   bash office/start.sh logs       # follow the log
+#   bash office/start.sh check      # what is ready and what is missing (changes nothing)
 #
 # Steps (each is skipped once done; rerunning continues where it stopped):
-#   1 setup     load the offline bundle once (task images, .venv, llama-server, converter)
+#   1 setup     with BUNDLE: load the offline bundle once. Without: install Python packages, build
+#               llama-server for this machine, pull task images (needs internet)
 #   2 checks    GPUs, Docker, disk, task images
 #   3 servers   start gpt-oss-20b servers (weights from MODEL_DIR, converted to GGUF once) and test them
 #   4 gold      gold patch resolves each task, empty patch does not -> task list
@@ -23,13 +25,25 @@ CONFIG=${CONFIG:-$HERE/config.env}
 # shellcheck disable=SC1090
 source "$CONFIG"
 W=runs/office; ST=$W/state; LOG=$W/start.log; mkdir -p "$ST"
-export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 LITELLM_LOCAL_MODEL_COST_MAP=True UV_OFFLINE=1
+# Two modes: BUNDLE set = offline (everything from the bundle, never downloads);
+# BUNDLE empty = online (Python packages, task images and llama-server are fetched or built here).
+export LITELLM_LOCAL_MODEL_COST_MAP=True
+if [ -n "${BUNDLE:-}" ]; then
+  MODE=offline; OFF=(--offline); export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 UV_OFFLINE=1
+else
+  MODE=online; OFF=()
+fi
 export ENGINE MODEL_DIR GPU_GROUPS LLAMA_PARALLEL LLAMA_EXTRA
-[ -z "${LLAMA_BIN:-}" ] && [ -n "${BUNDLE:-}" ] && [ -x "$BUNDLE/llama/llama-server" ] && LLAMA_BIN=$BUNDLE/llama/llama-server
+if [ -z "${LLAMA_BIN:-}" ]; then
+  if [ -n "${BUNDLE:-}" ] && [ -x "$BUNDLE/llama/llama-server" ]; then LLAMA_BIN=$BUNDLE/llama/llama-server
+  elif [ -x runs/llama/llama-server ]; then LLAMA_BIN=$ROOT/runs/llama/llama-server
+  elif command -v llama-server > /dev/null; then LLAMA_BIN=$(command -v llama-server); fi
+fi
 [ -n "${LLAMA_BIN:-}" ] && export LLAMA_BIN
 [ -n "${BUNDLE:-}" ] && [ -d "$BUNDLE/python" ] && export UV_PYTHON_INSTALL_DIR=$BUNDLE/python
+export PATH="$HOME/.local/bin:$PATH"
 UV=$(command -v uv || echo "${BUNDLE:-}/python/uv")
-PY() { "$UV" run --offline python "$@"; }
+PY() { "$UV" run "${OFF[@]}" python "$@"; }
 
 log() { echo "$(date '+%F %T') $*"; }
 done_step() { [ -f "$ST/$1.done" ]; }
@@ -47,7 +61,7 @@ runner_pid() { cat "$1/.runner.lock" 2>/dev/null; }
 
 monitors_start() {
   monitors_stop
-  nohup "$UV" run --offline python scripts/monitor_experiment.py "$OUT" --every 900 --recheck 3 >> "$W/monitor_experiment.log" 2>&1 &
+  nohup "$UV" run "${OFF[@]}" python scripts/monitor_experiment.py "$OUT" --every 900 --recheck 3 >> "$W/monitor_experiment.log" 2>&1 &
   echo $! > "$W/monitor_experiment.pid"
   local gm=(--run "$OUT" --every 300); [ -n "${API_BASES:-}" ] && gm+=(--api-base "$API_BASES") || gm+=(--restart-dead)
   nohup python3 scripts/monitor_gpus.py "${gm[@]}" >> "$W/monitor_gpus.log" 2>&1 &
@@ -60,11 +74,31 @@ run_steps() {
   rm -f "$W/stop_requested"; log "=== start (config $CONFIG) ==="
   # 1 setup
   if ! done_step setup; then
-    if [ -n "${BUNDLE:-}" ]; then
-      [ -d "$BUNDLE" ] || die "BUNDLE=$BUNDLE not found (set it in office/config.env, or empty if already set up)"
+    if [ "$MODE" = offline ]; then
+      [ -d "$BUNDLE" ] || die "BUNDLE=$BUNDLE not found (set it in office/config.env, or leave it empty to set up online)"
       bash scripts/offline_bundle.sh load "$BUNDLE" || die "loading the bundle failed"
+    else
+      log "online setup (BUNDLE is empty)"
+      if [ ! -x "$UV" ]; then
+        log "installing uv (pip --user)"; python3 -m pip install -q --user uv || die "could not install uv"
+        UV=$(command -v uv || echo "$HOME/.local/bin/uv")
+      fi
+      "$UV" sync --frozen -q || die "uv sync failed (Python packages)"
+      if [ "$ENGINE" = llamacpp ] && [ -z "${LLAMA_BIN:-}" ]; then
+        log "building llama-server with CUDA for this machine (~20-40 min, once) -> runs/llama"
+        CUDA_ARCHS=${CUDA_ARCHS:-75} bash scripts/build_llamacpp.sh runs/llama || die "llama.cpp build failed"
+        export LLAMA_BIN=$ROOT/runs/llama/llama-server
+      fi
+      if [ "$ENGINE" = llamacpp ] && [ ! -x runs/convert-venv/bin/python ]; then
+        local req; req=$(dirname "$LLAMA_BIN")/convert/requirements/requirements-convert_hf_to_gguf.txt
+        if [ -f "$req" ]; then
+          log "Python environment for the GGUF converter -> runs/convert-venv"
+          "$UV" venv -q --python 3.12 runs/convert-venv && "$UV" pip install -q --python runs/convert-venv -r "$req" pyyaml tqdm \
+            || die "converter environment failed"
+        fi
+      fi
     fi
-    [ -x .venv/bin/python ] || die "no .venv: set BUNDLE in office/config.env"
+    [ -x .venv/bin/python ] || die "no .venv after setup"
     mark setup
   fi
   # 2 checks (every start)
@@ -84,6 +118,12 @@ run_steps() {
     log "starting servers on GPU groups: $GPU_GROUPS (first start converts the weights to GGUF, ~5-15 min)"
     bash scripts/serve_replicas.sh start "$GPU_GROUPS" || die "a server failed its check; see runs/servers/server_*.log"
   fi
+  # task images (online mode; the bundle loads them offline)
+  if [ "$MODE" = online ] && ! done_step images; then
+    log "pulling task images that are not loaded yet (~5 GB each with shared layers; once)"
+    PY scripts/pull_task_images.py --tasks "$GOLD_TASKS" --workers 4 || die "some task images could not be pulled"
+    mark images
+  fi
   # 4 gold
   if ! done_step gold; then
     log "gold-patch check on this machine..."
@@ -92,7 +132,7 @@ run_steps() {
     log "tasks passing: $(wc -l < "$GOLD_OUT/tasks_ok.txt")"
     mark gold
   fi
-  local common=(--offline --api-base "$(bases)" --workers "$WORKERS" --jobs-per-task "$JOBS_PER_TASK")
+  local common=("${OFF[@]}" --api-base "$(bases)" --workers "$WORKERS" --jobs-per-task "$JOBS_PER_TASK")
   # 5 pilot
   if ! done_step pilot; then
     log "pilot: $PILOT_TASKS, $PILOT_LIMIT tasks x $PILOT_RUNS runs x 2 arms -> $PILOT_OUT"
@@ -143,6 +183,46 @@ status() {
   echo "log: $LOG"
 }
 
+check_all() {  # read-only report of what is ready and what is missing
+  ok() { printf "  %-8s %-14s %s\n" "$1" "$2" "$3"; }
+  echo "mode: $MODE$([ "$MODE" = offline ] && echo " (BUNDLE=$BUNDLE)" || echo " (BUNDLE empty: set up from the internet)")"
+  [ "$MODE" = offline ] && { [ -d "$BUNDLE" ] && ok OK bundle "$BUNDLE" || ok MISSING bundle "$BUNDLE not found"; }
+  local g; g=$(nvidia-smi --query-gpu=index,name,memory.total --format=csv,noheader 2>/dev/null)
+  [ -n "$g" ] && ok OK gpus "$(echo "$g" | wc -l) GPU(s): $(echo "$g" | cut -d, -f2 | sort | uniq -c | tr -s ' ' | tr '\n' ';')" || ok MISSING gpus "nvidia-smi gives nothing"
+  if ! command -v docker > /dev/null; then ok MISSING docker "no docker command: task containers cannot run (see office/README.md)"
+  elif ! docker info > /dev/null 2>&1; then ok MISSING docker "docker installed but not usable by $(whoami): $(docker info 2>&1 | grep -m1 -iE 'error|denied|cannot' | cut -c1-90)"
+  else
+    local root; root=$(docker info -f '{{.DockerRootDir}}')
+    ok OK docker "$(docker info -f '{{.ServerVersion}}'), images in $root"
+    ok INFO disk "$(df -BG --output=avail "$root" 2>/dev/null | tail -1 | tr -d ' ') free under $root (all 110 task images need ~150-250 GB)"
+  fi
+  ok INFO disk "$(df -BG --output=avail "$ROOT" | tail -1 | tr -d ' ') free under $ROOT (GGUF ~13 GB, build ~5 GB)"
+  local md="" c; for c in "$MODEL_DIR" "$ROOT/$MODEL_DIR" "$ROOT/../$MODEL_DIR" "$HOME/$MODEL_DIR"; do [ -d "$c" ] && { md=$(cd "$c" && pwd); break; }; done
+  if [ -z "$md" ]; then ok MISSING weights "MODEL_DIR=$MODEL_DIR not found (looked here, in the repo, next to it, in \$HOME)"
+  else
+    local gg st; gg=$(find "$md" -maxdepth 4 -name "*.gguf" -size +5G 2>/dev/null | head -1); st=$(find "$md" -maxdepth 4 -name "*.safetensors" ! -path "*/original/*" 2>/dev/null | wc -l)
+    if [ -n "$gg" ]; then ok OK weights "$gg (GGUF, used directly)"
+    elif [ "$st" -gt 0 ]; then ok OK weights "$md ($st safetensors file(s), $(du -sh "$md" | cut -f1); converted to GGUF once on first start)"
+    else ok MISSING weights "$md has no .gguf or .safetensors"; fi
+  fi
+  if [ "$ENGINE" = llamacpp ]; then
+    if [ -n "${LLAMA_BIN:-}" ]; then ok OK llama-server "$LLAMA_BIN"
+    else
+      local how="conda-forge CUDA toolkit (no conda found: Miniforge will be installed)"
+      command -v mamba > /dev/null || command -v conda > /dev/null && how="conda-forge CUDA toolkit via $(command -v mamba || command -v conda)"
+      docker info > /dev/null 2>&1 && how="Docker (nvidia/cuda image)"
+      ok TODO llama-server "built on first start with $how, ~20-40 min"
+    fi
+  fi
+  [ -x .venv/bin/python ] && ok OK python ".venv ready" || ok TODO python ".venv created on first start ($([ -x "$UV" ] && echo "uv $("$UV" --version | cut -d' ' -f2)" || echo "uv installed with pip"))"
+  if [ "$MODE" = online ]; then
+    local u code; for u in https://github.com https://pypi.org https://registry-1.docker.io/v2/ https://conda.anaconda.org https://huggingface.co; do
+      code=$(curl -s -o /dev/null -m 10 -w '%{http_code}' "$u"); [ "$code" = 000 ] && ok BLOCKED internet "$u" || ok OK internet "$u ($code)"
+    done
+  fi
+  echo "steps done: $(ls "$ST" 2>/dev/null | sed 's/.done//' | tr '\n' ' ')"
+}
+
 stop_run() {
   local d p; touch "$W/stop_requested"
   for d in "$OUT" "$PILOT_OUT"; do
@@ -163,8 +243,9 @@ case "${1:-start}" in
     echo "started in the background (pid $p). Log: $LOG"
     echo "  bash office/start.sh logs     # follow    |  bash office/start.sh status   |  bash office/start.sh stop" ;;
   status) status ;;
+  check) check_all ;;
   logs) tail -n 50 -f "$LOG" ;;
   stop) stop_run ;;
   stop-all) stop_run; bash scripts/serve_replicas.sh stop ;;
-  *) echo "usage: bash office/start.sh [start|status|logs|stop|stop-all]"; exit 1 ;;
+  *) echo "usage: bash office/start.sh [start|check|status|logs|stop|stop-all]"; exit 1 ;;
 esac
