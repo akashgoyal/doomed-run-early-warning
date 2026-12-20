@@ -174,7 +174,11 @@ def check_manifest(mirror: str, image: str, env_creds: bool = False) -> tuple[in
     if mirror.startswith("github:"):
         from drw.github_images import GitHubImages
         try:
-            return (200, "") if GitHubImages(mirror[len("github:"):]).has_image(image) else (404, "not on GitHub yet")
+            g = GitHubImages(mirror[len("github:"):])
+            if g.has_image(image):
+                return 200, ""
+            return 404, ("not on GitHub yet" if g.token else
+                         "not found, and no GitHub token (private repository): put GITHUB_TOKEN=... in office/secrets.env")
         except urllib.error.HTTPError as e:
             return e.code, "GitHub API refused (private repository needs a token: GITHUB_TOKEN or git's login)"
         except Exception as e:  # noqa: BLE001

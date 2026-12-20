@@ -74,7 +74,28 @@ Before the first start:
   (`ENGINE=llamacpp SKIP=vllm,model bash scripts/offline_bundle.sh make <dir>`, README section 4)
   and set `BUNDLE=<dir>` in `office/config.env`.
 
-## Copying the task images into your company registry (once)
+## Task images when only GitHub is reachable (the office pod)
+
+The pod reaches github.com but no container registry, so the 110 task images are kept as releases
+of this repository. The workflow `.github/workflows/mirror-task-images.yml` copies them from Docker
+Hub on GitHub's own machines (8 in parallel, ~1 minute per image, ~20 minutes in all); it runs when
+`office/github_images.conf` or `office/task_images.txt` changes on `main`, skips finished images,
+and writes its result to the branch `task-images-status` (`STATUS.md`: "N of 110 complete", plus
+one log per job). One release per image (`img-<hash>`, title = image name; layout in
+`src/drw/github_images.py`); every layer is checked against its sha256 when the pod assembles it.
+
+On the pod:
+1. In `office/config.env`: `IMAGE_MIRROR=github:akashgoyal/doomed-run-early-warning`.
+2. No token is needed while the repository is public (downloads use the public release links). If
+   it is made private, put `GITHUB_TOKEN=<token>` in `office/secrets.env` (a fine-grained token with
+   "Contents: read" on this repository), or rely on the login git already uses for `git pull`.
+3. `bash office/start.sh check` ("github release files" must show OK),
+   `bash office/start.sh images` (should say 110 of 110), then `selftest`, then `start`.
+
+The releases take ~150 GB of GitHub storage (no limit for release files); delete them after the
+experiment if you like (they are prereleases named `img-...`).
+
+## Copying the task images into your company registry (alternative)
 
 The pod cannot reach Docker Hub, so the 110 task images (`office/task_images.txt`, ~60–100 GB) are
 copied into your Artifactory once, from a machine that reaches both Docker Hub and Artifactory

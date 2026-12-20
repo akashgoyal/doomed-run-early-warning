@@ -10,8 +10,8 @@ Every blob is checked against its sha256 when the image is assembled (drw.regist
 
 Uploading runs in GitHub Actions (.github/workflows/mirror-task-images.yml, scripts/release_task_images.py).
 Downloading: IMAGE_MIRROR=github:<owner>/<repo> on the pod. A private repository needs a token with
-read access: GITHUB_TOKEN / GH_TOKEN, else the github.com login git already uses on this machine
-(`git credential fill`); it is sent only to api.github.com, and asset downloads follow GitHub's
+read access: GITHUB_TOKEN / GH_TOKEN, else a token in this clone's remote URL, `gh auth token`, or the
+github.com login git already uses on this machine (`git credential fill`); it is sent only to api.github.com, and asset downloads follow GitHub's
 redirect to its storage host without it. A public repository needs no token.
 """
 from __future__ import annotations
@@ -19,6 +19,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 import subprocess
 import urllib.error
 import urllib.request
@@ -43,6 +44,21 @@ def github_token() -> str | None:
     for k in ("DRW_GITHUB_TOKEN", "GITHUB_TOKEN", "GH_TOKEN"):
         if os.environ.get(k):
             return os.environ[k]
+    try:  # a token inside this clone's remote URL (https://<token>@github.com/... or user:<token>@)
+        url = subprocess.run(["git", "-C", os.path.dirname(os.path.abspath(__file__)), "config", "--get",
+                              "remote.origin.url"], capture_output=True, text=True, timeout=10).stdout.strip()
+        m = re.match(r"https://([^@/]+)@github\.com/", url)
+        if m:
+            user, _, pw = m.group(1).partition(":")
+            return pw or user
+    except Exception:  # noqa: BLE001
+        pass
+    try:  # the gh CLI's login
+        r = subprocess.run(["gh", "auth", "token"], capture_output=True, text=True, timeout=10)
+        if r.returncode == 0 and r.stdout.strip():
+            return r.stdout.strip()
+    except Exception:  # noqa: BLE001
+        pass
     try:  # the login git already uses for github.com on this machine
         r = subprocess.run(["git", "credential", "fill"], input="protocol=https\nhost=github.com\n\n",
                            capture_output=True, text=True, timeout=15,
