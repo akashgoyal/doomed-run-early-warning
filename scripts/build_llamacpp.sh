@@ -80,10 +80,13 @@ if [ "$BUILD_MODE" = native ]; then
   else conda_quiet create -y -q -p "$ENV" --override-channels -c "$CH" "${PKGS[@]}" > /dev/null; fi
   [ -d "$TMP/src" ] || git -c advice.detachedHead=false clone -q --depth 1 --branch "$LLAMA_TAG" "$REPO" "$TMP/src"
   echo "compiling llama-server with $JOBS parallel jobs (~20-60 min; progress: tail -f runs/llama-tmp/build.log)"
-  # a progress line every 5 min (percent, compile processes, free memory), so a stall shows in the log
+  echo "  (its [NN%] restarts from 0 when a build resumes; files already compiled are kept)"
+  # a progress line every 5 min (CUDA files compiled, compile processes, free memory), so a stall shows in the log
   ( while sleep 300; do
-      pct=$(grep -o '^\[ *[0-9]*%\]' "$TMP/build.log" 2>/dev/null | tail -1 | tr -d '[] ')
-      echo "  build ${pct:-0%}, $(pgrep -c -x 'cicc|ptxas|nvcc|cudafe\+\+|cc1plus'; true) compile processes, $(awk '/MemAvailable/{printf "%.0f", $2/1048576}' /proc/meminfo) GB free"
+      cu="$TMP/build/ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir"   # the slow part; percent restarts on a resumed build
+      done_n=$(find "$cu" -name '*.o' 2>/dev/null | wc -l)
+      total_n=$(grep -hoE '^[^ #]+\.o:' "$cu/build.make" 2>/dev/null | sort -u | wc -l)
+      echo "  build: CUDA files $done_n of $total_n compiled, $(pgrep -c -x 'cicc|ptxas|nvcc|cudafe\+\+|cc1plus'; true) compile processes, $(awk '/MemAvailable/{printf "%.0f", $2/1048576}' /proc/meminfo) GB free"
     done ) &
   PROG=$!
   trap 'kill $PROG 2>/dev/null' EXIT
