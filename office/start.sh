@@ -293,12 +293,27 @@ check_all() {  # read-only report of what is ready and what is missing
   echo "steps done: $(ls "$ST" 2>/dev/null | sed 's/.done//' | tr '\n' ' ')"
 }
 
+kill_tree() {  # a process and all its descendants (children first listed, then signalled together)
+  local p=$1 all=$1 kids
+  while [ -n "$p" ]; do kids=$(pgrep -P "$(echo $p | tr ' ' ',')" | tr '\n' ' '); all="$all $kids"; p=$kids; done
+  kill -TERM $all 2>/dev/null; sleep 3; kill -KILL $all 2>/dev/null; true
+}
+
 stop_run() {
   local d p; touch "$W/stop_requested"
   for d in "$OUT" "$PILOT_OUT"; do
     p=$(runner_pid "$d"); [ -n "$p" ] && kill -0 "$p" 2>/dev/null && { kill -TERM "$p"; log "asked runner $p ($d) to finish its running jobs and stop"; }
   done
-  p=$(cat "$W/start.pid" 2>/dev/null); [ -n "$p" ] && kill -0 "$p" 2>/dev/null && log "start.sh (pid $p) exits when the runner has stopped"
+  p=$(cat "$W/start.pid" 2>/dev/null)
+  if [ -n "$p" ] && kill -0 "$p" 2>/dev/null; then
+    local r1 r2; r1=$(runner_pid "$OUT"); r2=$(runner_pid "$PILOT_OUT")
+    if { [ -n "$r1" ] && kill -0 "$r1" 2>/dev/null; } || { [ -n "$r2" ] && kill -0 "$r2" 2>/dev/null; }; then
+      log "start.sh (pid $p) exits when the runner has stopped"
+    else  # still in setup (e.g. compiling llama-server): end it and everything it started; a rerun resumes
+      kill_tree "$p"
+      log "stopped setup (pid $p and its processes); 'bash office/start.sh start' resumes it"
+    fi
+  fi
   monitors_stop
 }
 
@@ -307,7 +322,7 @@ case "${1:-start}" in
     p=$(cat "$W/start.pid" 2>/dev/null)
     if [ -n "$p" ] && kill -0 "$p" 2>/dev/null; then echo "already running (pid $p). bash office/start.sh status | logs | stop"; exit 0; fi
     if [ "${2:-}" = "--foreground" ]; then echo $$ > "$W/start.pid"; run_steps 2>&1 | tee -a "$LOG"; exit "${PIPESTATUS[0]}"; fi
-    nohup bash "$0" start --foreground > /dev/null 2>&1 < /dev/null &
+    setsid nohup bash "$0" start --foreground > /dev/null 2>&1 < /dev/null &  # own process group: `stop` can end setup
     sleep 3; p=$(cat "$W/start.pid" 2>/dev/null)
     if [ -z "$p" ] || ! kill -0 "$p" 2>/dev/null; then echo "stopped right away:"; tail -4 "$LOG"; exit 1; fi
     echo "started in the background (pid $p). Log: $LOG"

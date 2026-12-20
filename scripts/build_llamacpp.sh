@@ -38,6 +38,26 @@ EOF
   cat "$OUT/VERSION"; du -sh "$OUT"
 }
 
+# Parallel compile jobs: what this container may really use, not the machine's CPU count. A pod often
+# sees all host CPUs (nproc) but has a CPU quota and memory limit (cgroup); one CUDA compile job needs
+# ~2-4 GB, so -j(nproc) can thrash the pod. BUILD_JOBS=<n> overrides.
+build_jobs() {
+  local cpus mem_kb lim q per jobs
+  cpus=$(nproc)
+  if [ -r /sys/fs/cgroup/cpu.max ]; then read -r q per < /sys/fs/cgroup/cpu.max
+  elif [ -r /sys/fs/cgroup/cpu/cpu.cfs_quota_us ]; then q=$(cat /sys/fs/cgroup/cpu/cpu.cfs_quota_us); per=$(cat /sys/fs/cgroup/cpu/cpu.cfs_period_us); fi
+  if [ -n "${q:-}" ] && [ "$q" != max ] && [ "$q" -gt 0 ] 2>/dev/null; then cpus=$(( (q + per - 1) / per )); fi
+  mem_kb=$(awk '/MemAvailable/{print $2}' /proc/meminfo)
+  for f in /sys/fs/cgroup/memory.max /sys/fs/cgroup/memory/memory.limit_in_bytes; do
+    if [ -r "$f" ]; then lim=$(cat "$f"); [ "$lim" != max ] && [ "$lim" -lt $((mem_kb * 1024)) ] 2>/dev/null && mem_kb=$((lim / 1024)); break; fi
+  done
+  jobs=$(( mem_kb / (4 * 1024 * 1024) ))
+  [ "$jobs" -gt "$cpus" ] && jobs=$cpus
+  [ "$jobs" -lt 1 ] && jobs=1
+  echo "${BUILD_JOBS:-$jobs}"
+}
+JOBS=$(build_jobs)
+
 if [ "$BUILD_MODE" = native ]; then
   CONDA=$(command -v mamba || command -v conda || true)
   if [ -z "$CONDA" ]; then
@@ -59,12 +79,20 @@ if [ "$BUILD_MODE" = native ]; then
   if [ -x "$ENV/bin/nvcc" ]; then conda_quiet install -y -q -p "$ENV" --override-channels -c "$CH" "${PKGS[@]}" > /dev/null
   else conda_quiet create -y -q -p "$ENV" --override-channels -c "$CH" "${PKGS[@]}" > /dev/null; fi
   [ -d "$TMP/src" ] || git -c advice.detachedHead=false clone -q --depth 1 --branch "$LLAMA_TAG" "$REPO" "$TMP/src"
-  echo "compiling llama-server (~20-40 min; progress: tail -f runs/llama-tmp/build.log)"
+  echo "compiling llama-server with $JOBS parallel jobs (~20-60 min; progress: tail -f runs/llama-tmp/build.log)"
+  # a progress line every 5 min (percent, compile processes, free memory), so a stall shows in the log
+  ( while sleep 300; do
+      pct=$(grep -o '^\[ *[0-9]*%\]' "$TMP/build.log" 2>/dev/null | tail -1 | tr -d '[] ')
+      echo "  build ${pct:-0%}, $(pgrep -c -x 'cicc|ptxas|nvcc|cudafe\+\+|cc1plus'; true) compile processes, $(awk '/MemAvailable/{printf "%.0f", $2/1048576}' /proc/meminfo) GB free"
+    done ) &
+  PROG=$!
+  trap 'kill $PROG 2>/dev/null' EXIT
   conda_quiet run -p "$ENV" bash -euc "
     cmake -S '$TMP/src' -B '$TMP/build' -DGGML_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES='$CUDA_ARCHS' -DBUILD_SHARED_LIBS=OFF \
       -DGGML_NATIVE=OFF -DLLAMA_CURL=OFF -DLLAMA_BUILD_TESTS=OFF -DCMAKE_BUILD_TYPE=Release \
       -DCUDAToolkit_ROOT='$ENV' -DCMAKE_CUDA_COMPILER='$ENV/bin/nvcc' -DCMAKE_CUDA_HOST_COMPILER=\"\$CXX\" > '$TMP/cmake.log'
-    cmake --build '$TMP/build' --target llama-server -j \$(nproc) > '$TMP/build.log' 2>&1 || { tail -30 '$TMP/build.log'; exit 1; }"
+    cmake --build '$TMP/build' --target llama-server -j $JOBS > '$TMP/build.log' 2>&1 || { tail -30 '$TMP/build.log'; exit 1; }"
+  kill $PROG 2>/dev/null
   echo "compiled; packing runs/llama"
   mkdir -p "$OUT/bin" "$OUT/lib" "$OUT/convert"
   cp "$TMP/build/bin/llama-server" "$OUT/bin/"
@@ -87,7 +115,7 @@ docker run --rm "${CA_ARGS[@]}" -v "$OUT:/out" -e TAG="$LLAMA_TAG" -e ARCHS="$CU
   git clone -q --depth 1 --branch "$TAG" https://github.com/ggml-org/llama.cpp /src
   cmake -S /src -B /b -DGGML_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES="$ARCHS" -DBUILD_SHARED_LIBS=OFF \
     -DGGML_NATIVE=OFF -DLLAMA_CURL=OFF -DLLAMA_BUILD_TESTS=OFF -DCMAKE_BUILD_TYPE=Release > /dev/null
-  cmake --build /b --target llama-server -j "$(nproc)" 2>&1 | grep -E "error|Built target llama-server" || true
+  cmake --build /b --target llama-server -j '"$JOBS"' 2>&1 | grep -E "error|Built target llama-server" || true
   mkdir -p /out/bin /out/lib
   cp /b/bin/llama-server /out/bin/
   # every CUDA / NCCL / OpenMP library it links to (the driver provides only libcuda.so.1)
