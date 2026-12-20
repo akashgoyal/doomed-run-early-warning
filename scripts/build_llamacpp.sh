@@ -89,13 +89,14 @@ if [ "$BUILD_MODE" = native ]; then
       echo "  build: CUDA files $done_n of $total_n compiled, $(pgrep -c -x 'cicc|ptxas|nvcc|cudafe\+\+|cc1plus'; true) compile processes, $(awk '/MemAvailable/{printf "%.0f", $2/1048576}' /proc/meminfo) GB free"
     done ) &
   PROG=$!
-  trap 'kill $PROG 2>/dev/null' EXIT
+  stop_progress() { pkill -P "$PROG" 2>/dev/null || true; kill "$PROG" 2>/dev/null || true; }  # never fails (set -e)
+  trap stop_progress EXIT
   conda_quiet run -p "$ENV" bash -euc "
     cmake -S '$TMP/src' -B '$TMP/build' -DGGML_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES='$CUDA_ARCHS' -DBUILD_SHARED_LIBS=OFF \
       -DGGML_NATIVE=OFF -DLLAMA_CURL=OFF -DLLAMA_BUILD_TESTS=OFF -DCMAKE_BUILD_TYPE=Release \
       -DCUDAToolkit_ROOT='$ENV' -DCMAKE_CUDA_COMPILER='$ENV/bin/nvcc' -DCMAKE_CUDA_HOST_COMPILER=\"\$CXX\" > '$TMP/cmake.log'
     cmake --build '$TMP/build' --target llama-server -j $JOBS > '$TMP/build.log' 2>&1 || { tail -30 '$TMP/build.log'; exit 1; }"
-  kill $PROG 2>/dev/null
+  stop_progress
   echo "compiled; packing runs/llama"
   mkdir -p "$OUT/bin" "$OUT/lib" "$OUT/convert"
   cp "$TMP/build/bin/llama-server" "$OUT/bin/"

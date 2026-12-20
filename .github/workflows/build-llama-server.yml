@@ -2,6 +2,7 @@
 # release (llama-<tag>-sm75), so office pods download it instead of compiling for an hour or more.
 # Same recipe as on a pod (scripts/build_llamacpp.sh, native: CUDA 12.4 + GCC 11 from conda-forge;
 # the folder carries its CUDA libraries and needs only the NVIDIA driver). Runs when this file changes.
+# ~30 min on a 4-CPU GitHub machine.
 name: build llama-server
 on:
   push:
