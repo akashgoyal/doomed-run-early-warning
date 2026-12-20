@@ -224,7 +224,9 @@ def main():
             continue
         code, note = check_manifest(mirror, image)
         detail = f"{mirror}: task image manifest -> {code or 'no connection'}"
-        if code != 200:
+        if code != 200 and mirror.startswith("github:"):
+            detail += f" [{note[:80]}]"
+        elif code != 200:
             host = urlparse(mirror if "//" in mirror else "https://" + mirror).hostname
             c, b, h = get(f"https://{host}/v2/")
             cc = curl_code(f"https://{host}/v2/")
@@ -261,6 +263,8 @@ def main():
     reach("https://files.pythonhosted.org/", "files.pythonhosted.org", ok=lambda c: c and c < 500 and c != 403)
     reach("https://github.com/ggml-org/llama.cpp", "github.com")
     reach("https://objects.githubusercontent.com/", "github downloads", ok=lambda c: c and c < 500 and c != 403)
+    reach("https://release-assets.githubusercontent.com/", "github release files", ok=lambda c: c and c < 500 and c != 403)
+    reach("https://api.github.com/rate_limit", "api.github.com")
     reach("https://conda.anaconda.org/conda-forge/channeldata.json", "conda-forge")
 
     if "registry-1.docker.io" in working:

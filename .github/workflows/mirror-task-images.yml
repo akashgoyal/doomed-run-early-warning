@@ -1,0 +1,60 @@
+# Copies the task images (office/task_images.txt) from Docker Hub into this repository's releases,
+# for an office pod that can reach github.com but no container registry. Layout and download:
+# src/drw/github_images.py; on the pod: IMAGE_MIRROR=github:<owner>/<repo>. Status of the last run:
+# branch task-images-status (STATUS.md and one log per shard). Safe to rerun: finished images are skipped.
+name: mirror task images
+on:
+  push:
+    branches: [main]
+    paths: [office/github_images.conf, office/task_images.txt, .github/workflows/mirror-task-images.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: mirror-task-images
+  cancel-in-progress: false
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+      - name: copy this shard's images
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p status
+          python3 scripts/release_task_images.py --shard ${{ matrix.shard }} --of 8 --log status/shard-${{ matrix.shard }}.log
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shard-${{ matrix.shard }}
+          path: status/
+          if-no-files-found: ignore
+  report:
+    needs: copy
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: logs
+      - name: write status branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/release_task_images.py --report > /tmp/STATUS.md
+          echo "workflow run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" >> /tmp/STATUS.md
+          cat /tmp/STATUS.md >> "$GITHUB_STEP_SUMMARY"
+          mkdir -p /tmp/out && cp /tmp/STATUS.md /tmp/out/ && (cp logs/*/*.log /tmp/out/ 2>/dev/null || true)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan task-images-status
+          git rm -rf -q .
+          cp /tmp/out/* .
+          git add -A && git commit -q -m "task images status" && git push -f origin task-images-status

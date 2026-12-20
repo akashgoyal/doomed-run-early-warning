@@ -171,6 +171,14 @@ class Registry:
 
 def check_manifest(mirror: str, image: str, env_creds: bool = False) -> tuple[int, str]:
     """(HTTP status, note) of the image manifest at a registry, after the login dance. 200 = pull works."""
+    if mirror.startswith("github:"):
+        from drw.github_images import GitHubImages
+        try:
+            return (200, "") if GitHubImages(mirror[len("github:"):]).has_image(image) else (404, "not on GitHub yet")
+        except urllib.error.HTTPError as e:
+            return e.code, "GitHub API refused (private repository needs a token: GITHUB_TOKEN or git's login)"
+        except Exception as e:  # noqa: BLE001
+            return 0, str(e)[:100]
     name, _, tag = image.partition(":")
     reg = Registry(mirror, env_creds)
     repo = reg.repo(name)
@@ -188,6 +196,12 @@ def check_manifest(mirror: str, image: str, env_creds: bool = False) -> tuple[in
 def pull_to_tar(mirror: str, image: str, out_tar: str, log=print) -> None:
     name, _, tag = image.partition(":")
     tag = tag or "latest"
+    if mirror.startswith("github:"):  # task images kept as GitHub release assets (drw.github_images)
+        from drw.github_images import GitHubImages
+        src = GitHubImages(mirror[len("github:"):])
+        man = json.loads(src.manifest(image)[0])
+        save_tar(name, tag, man, lambda d: src.open_blob(image, d), out_tar, log)
+        return
     reg = Registry(mirror)
     repo = reg.repo(name)
     with reg.get(f"{repo}/manifests/{tag}", repo, ACCEPT) as r:
@@ -199,11 +213,17 @@ def pull_to_tar(mirror: str, image: str, out_tar: str, log=print) -> None:
             raise RuntimeError(f"{image}: no linux/amd64 image in the index")
         with reg.get(f"{repo}/manifests/{pick[0]['digest']}", repo, ACCEPT) as r:
             man = json.loads(r.read())
+    save_tar(name, tag, man, lambda d: reg.get(f"{repo}/blobs/{d}", repo, timeout=600), out_tar, log)
+
+
+def save_tar(name: str, tag: str, man: dict, open_blob, out_tar: str, log=print) -> None:
+    """Write a `docker save`-style tar from an image manifest; open_blob(digest) returns a readable stream."""
+    image = f"{name}:{tag}"
     tmp = tempfile.mkdtemp(prefix="drw-pull-", dir=os.path.dirname(os.path.abspath(out_tar)))
     try:
         def blob(digest: str, dest: str):
             h = hashlib.sha256()
-            with reg.get(f"{repo}/blobs/{digest}", repo, timeout=600) as r, open(dest, "wb") as f:
+            with open_blob(digest) as r, open(dest, "wb") as f:
                 while chunk := r.read(1 << 20):
                     h.update(chunk)
                     f.write(chunk)
@@ -227,7 +247,7 @@ def pull_to_tar(mirror: str, image: str, out_tar: str, log=print) -> None:
             layers.append(f"{lid}/layer.tar")
             parent = lid
         with open(os.path.join(tmp, "manifest.json"), "w") as f:
-            json.dump([{"Config": cfg_name, "RepoTags": [f"{name}:{tag}"], "Layers": layers}], f)
+            json.dump([{"Config": cfg_name, "RepoTags": [image], "Layers": layers}], f)
         with open(os.path.join(tmp, "repositories"), "w") as f:
             json.dump({name: {tag: parent}}, f)
         with tarfile.open(out_tar, "w") as t:
@@ -236,7 +256,6 @@ def pull_to_tar(mirror: str, image: str, out_tar: str, log=print) -> None:
     finally:
         import shutil
         shutil.rmtree(tmp, ignore_errors=True)
-
 
 if __name__ == "__main__":
     pull_to_tar(sys.argv[1], sys.argv[2], sys.argv[3])
