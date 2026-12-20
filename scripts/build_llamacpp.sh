@@ -50,16 +50,22 @@ if [ "$BUILD_MODE" = native ]; then
   fi
   ENV=$ROOT/runs/cuda-build; CV=${CUDA_VERSION_NATIVE:-12.4}; TMP=$ROOT/runs/llama-tmp
   PKGS=("cuda-version=$CV" cuda-nvcc cuda-cudart-dev libcublas-dev cuda-nvml-dev cmake make git "gxx_linux-64=11" "gcc_linux-64=11")
+  # the pod's conda has Anaconda add-ons that print "Error while loading conda entry point" on every call
+  # (harmless); keep them out of the log
+  conda_quiet() { "$CONDA" "$@" 2> >(grep -v -e "Error while loading conda entry point" -e conda_pypi -e "Did you know" \
+    -e "PyPI packages with conda" -e "using conda-pypi" -e "bit.ly" >&2); }
   CH=${CONDA_CHANNEL:-conda-forge}   # a company mirror of conda-forge, if conda-forge itself is blocked
   echo "CUDA $CV toolkit and compilers from $CH -> runs/cuda-build"
-  if [ -x "$ENV/bin/nvcc" ]; then "$CONDA" install -y -q -p "$ENV" --override-channels -c "$CH" "${PKGS[@]}" > /dev/null
-  else "$CONDA" create -y -q -p "$ENV" --override-channels -c "$CH" "${PKGS[@]}" > /dev/null; fi
-  [ -d "$TMP/src" ] || git clone -q --depth 1 --branch "$LLAMA_TAG" "$REPO" "$TMP/src"
-  "$CONDA" run -p "$ENV" bash -euc "
+  if [ -x "$ENV/bin/nvcc" ]; then conda_quiet install -y -q -p "$ENV" --override-channels -c "$CH" "${PKGS[@]}" > /dev/null
+  else conda_quiet create -y -q -p "$ENV" --override-channels -c "$CH" "${PKGS[@]}" > /dev/null; fi
+  [ -d "$TMP/src" ] || git -c advice.detachedHead=false clone -q --depth 1 --branch "$LLAMA_TAG" "$REPO" "$TMP/src"
+  echo "compiling llama-server (~20-40 min; progress: tail -f runs/llama-tmp/build.log)"
+  conda_quiet run -p "$ENV" bash -euc "
     cmake -S '$TMP/src' -B '$TMP/build' -DGGML_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES='$CUDA_ARCHS' -DBUILD_SHARED_LIBS=OFF \
       -DGGML_NATIVE=OFF -DLLAMA_CURL=OFF -DLLAMA_BUILD_TESTS=OFF -DCMAKE_BUILD_TYPE=Release \
       -DCUDAToolkit_ROOT='$ENV' -DCMAKE_CUDA_COMPILER='$ENV/bin/nvcc' -DCMAKE_CUDA_HOST_COMPILER=\"\$CXX\" > '$TMP/cmake.log'
     cmake --build '$TMP/build' --target llama-server -j \$(nproc) > '$TMP/build.log' 2>&1 || { tail -30 '$TMP/build.log'; exit 1; }"
+  echo "compiled; packing runs/llama"
   mkdir -p "$OUT/bin" "$OUT/lib" "$OUT/convert"
   cp "$TMP/build/bin/llama-server" "$OUT/bin/"
   # CUDA runtime, cuBLAS and the compiler's C++ runtime from the conda environment (driver gives libcuda)
