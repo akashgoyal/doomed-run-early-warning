@@ -21,3 +21,4 @@ runs/miniforge.sh
 runs/models/
 runs/convert-venv/
 runs/vllm-venv/
+office/secrets.env

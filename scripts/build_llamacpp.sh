@@ -50,9 +50,10 @@ if [ "$BUILD_MODE" = native ]; then
   fi
   ENV=$ROOT/runs/cuda-build; CV=${CUDA_VERSION_NATIVE:-12.4}; TMP=$ROOT/runs/llama-tmp
   PKGS=("cuda-version=$CV" cuda-nvcc cuda-cudart-dev libcublas-dev cuda-nvml-dev cmake make git "gxx_linux-64=11" "gcc_linux-64=11")
-  echo "CUDA $CV toolkit and compilers from conda-forge -> runs/cuda-build"
-  if [ -x "$ENV/bin/nvcc" ]; then "$CONDA" install -y -q -p "$ENV" -c conda-forge "${PKGS[@]}" > /dev/null
-  else "$CONDA" create -y -q -p "$ENV" -c conda-forge "${PKGS[@]}" > /dev/null; fi
+  CH=${CONDA_CHANNEL:-conda-forge}   # a company mirror of conda-forge, if conda-forge itself is blocked
+  echo "CUDA $CV toolkit and compilers from $CH -> runs/cuda-build"
+  if [ -x "$ENV/bin/nvcc" ]; then "$CONDA" install -y -q -p "$ENV" --override-channels -c "$CH" "${PKGS[@]}" > /dev/null
+  else "$CONDA" create -y -q -p "$ENV" --override-channels -c "$CH" "${PKGS[@]}" > /dev/null; fi
   [ -d "$TMP/src" ] || git clone -q --depth 1 --branch "$LLAMA_TAG" "$REPO" "$TMP/src"
   "$CONDA" run -p "$ENV" bash -euc "
     cmake -S '$TMP/src' -B '$TMP/build' -DGGML_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES='$CUDA_ARCHS' -DBUILD_SHARED_LIBS=OFF \

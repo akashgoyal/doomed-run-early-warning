@@ -1,15 +1,25 @@
 """Download an image from any Docker registry (Docker Hub, mirror.gcr.io, a company mirror) into a
 `docker save`-style tar that `udocker load` and `docker load` accept. Standard library only.
 
-    python -m drw.registry_pull <registry host[/path]> <image:tag> <out.tar>
+    python -m drw.registry_pull <mirror> <image:tag> <out.tar>
+
+<mirror> is host[/prefix] (https://host/v2/<prefix>/<image>, e.g. mirror.gcr.io or
+artifactory.example.com/dockerhub) or a full base URL (<base>/v2/<image>, e.g.
+https://artifactory.example.com/artifactory/api/docker/dockerhub).
 
 Used by drw.sandbox when DRW_IMAGE_MIRROR is set: <mirror>/<image> is fetched and saved under the
 original name, so the runner and the task metadata keep the Docker Hub names. Handles token
 authentication, multi-platform indexes (picks linux/amd64), and blob redirects to storage hosts
 (the Authorization header is not forwarded there). Layers are verified against their sha256.
+
+A registry that needs a login (e.g. a company Artifactory): set DRW_REGISTRY_USER and
+DRW_REGISTRY_PASSWORD (an API key works as the password), or log in once with any tool that writes
+~/.docker/config.json ("auths" entries are read). Credentials are only sent to the registry host and
+its token service, never logged.
 """
 from __future__ import annotations
 
+import base64
 import hashlib
 import json
 import os
@@ -33,12 +43,53 @@ class _NoRedirect(urllib.request.HTTPRedirectHandler):
 
 
 _opener = urllib.request.build_opener(_NoRedirect)
+UA = "drw-registry-pull/1.0"
+
+
+def _mirror_host(m: str) -> str:
+    m = m.strip()
+    return (urlparse(m).hostname if "//" in m else m.partition("/")[0]) or ""
+
+
+def credentials(host: str, env_ok: bool = False) -> tuple[str, str] | None:
+    """(user, password) for a registry host. DRW_REGISTRY_USER/PASSWORD go only to the IMAGE_MIRROR
+    host (or DRW_REGISTRY_HOST), or where the caller says so (env_ok); else ~/.docker/config.json."""
+    u, p = os.environ.get("DRW_REGISTRY_USER"), os.environ.get("DRW_REGISTRY_PASSWORD")
+    allowed = {_mirror_host(os.environ.get("DRW_IMAGE_MIRROR", "")), os.environ.get("DRW_REGISTRY_HOST", "")} - {""}
+    if u and p and (env_ok or host in allowed):
+        return u, p
+    path = os.path.join(os.environ.get("DOCKER_CONFIG", os.path.expanduser("~/.docker")), "config.json")
+    try:
+        auths = json.load(open(path)).get("auths", {})
+    except Exception:  # noqa: BLE001
+        return None
+    for key, v in auths.items():
+        if urlparse(key if "//" in key else "https://" + key).hostname == host and v.get("auth"):
+            user, _, pw = base64.b64decode(v["auth"]).decode().partition(":")
+            return user, pw
+    return None
+
+
+def _site(host: str) -> str:
+    return ".".join(host.split(".")[-2:])
+
+
+def _basic(c: tuple[str, str]) -> str:
+    return "Basic " + base64.b64encode(f"{c[0]}:{c[1]}".encode()).decode()
 
 
 class Registry:
-    def __init__(self, mirror: str):
-        host, _, prefix = mirror.strip().rstrip("/").partition("/")
-        self.host, self.prefix, self.token = host, prefix.strip("/"), None
+    def __init__(self, mirror: str, env_creds: bool = False):
+        self.env_creds = env_creds
+        mirror = mirror.strip().rstrip("/")
+        if mirror.startswith(("https://", "http://")):  # full base URL: <base>/v2/<image>
+            self.base, self.prefix = mirror, ""
+            self.host = urlparse(mirror).hostname or ""
+        else:  # host[/repository prefix]: https://host/v2/<prefix>/<image>
+            host, _, prefix = mirror.partition("/")
+            self.base, self.host, self.prefix = f"https://{host}", host, prefix.strip("/")
+        self.token = None
+        self.auth_header: str | None = None
 
     def repo(self, name: str) -> str:
         if "/" not in name:
@@ -46,39 +97,70 @@ class Registry:
         return f"{self.prefix}/{name}" if self.prefix else name
 
     def _req(self, url: str, accept: str | None = None, auth: bool = True, timeout: float = 60):
-        h = {}
+        h = {"User-Agent": UA}
         if accept:
             h["Accept"] = accept
-        if auth and self.token:
-            h["Authorization"] = f"Bearer {self.token}"
+        if auth and self.auth_header:
+            h["Authorization"] = self.auth_header
         return _opener.open(urllib.request.Request(url, headers=h), timeout=timeout)
 
     def get(self, path: str, repo: str, accept: str | None = None, timeout: float = 60):
-        """GET https://<host>/v2/<path>, with the token dance and manual redirects (no auth to other hosts)."""
-        url = f"https://{self.host}/v2/{path}"
+        """GET <base>/v2/<path>, with the login dance and manual redirects (no auth to other hosts)."""
+        url = f"{self.base}/v2/{path}"
         for _ in range(2):
             try:
                 return self._req(url, accept, timeout=timeout)
             except urllib.error.HTTPError as e:
-                if e.code == 401 and self.token is None:
+                if e.code == 401 and self.auth_header is None:
                     self._login({k.lower(): v for k, v in e.headers.items()}.get("www-authenticate", ""), repo)
                     continue
                 if e.code in (301, 302, 303, 307, 308):
                     loc = e.headers["Location"]
                     same = urlparse(loc).hostname in (None, self.host)
-                    return self._req(loc if urlparse(loc).hostname else f"https://{self.host}{loc}", accept,
+                    return self._req(loc if urlparse(loc).hostname else "{0.scheme}://{0.netloc}".format(urlparse(self.base)) + loc, accept,
                                      auth=same, timeout=timeout)
                 raise
         raise RuntimeError(f"unauthorized at {url}")
 
     def _login(self, www: str, repo: str):
+        cred = credentials(self.host, self.env_creds)
+        if www.lower().startswith("basic"):
+            if not cred:
+                raise RuntimeError(f"registry {self.host} needs a login: set DRW_REGISTRY_USER and DRW_REGISTRY_PASSWORD")
+            self.auth_header = _basic(cred)
+            return
         m = dict(re.findall(r'(\w+)="([^"]*)"', www))
         if "realm" not in m:
             raise RuntimeError(f"registry {self.host} asks for authentication without a token realm")
         q = f"?scope=repository:{repo}:pull" + (f"&service={m['service']}" if m.get("service") else "")
-        with urllib.request.urlopen(m["realm"] + q, timeout=60) as r:
-            d = json.loads(r.read())
+        h = {"User-Agent": UA}
+        realm_host = urlparse(m["realm"]).hostname or ""
+        if cred and _site(realm_host) == _site(self.host):  # the registry's own token service only
+            h["Authorization"] = _basic(cred)
+        try:
+            with urllib.request.urlopen(urllib.request.Request(m["realm"] + q, headers=h), timeout=60) as r:
+                d = json.loads(r.read())
+        except urllib.error.HTTPError as e:
+            hint = "" if cred else " (set DRW_REGISTRY_USER and DRW_REGISTRY_PASSWORD if it needs a login)"
+            raise RuntimeError(f"token request to {urlparse(m['realm']).hostname} refused: {e.code}{hint}") from None
         self.token = d.get("token") or d.get("access_token") or ""
+        self.auth_header = f"Bearer {self.token}"
+
+
+def check_manifest(mirror: str, image: str, env_creds: bool = False) -> tuple[int, str]:
+    """(HTTP status, note) of the image manifest at a registry, after the login dance. 200 = pull works."""
+    name, _, tag = image.partition(":")
+    reg = Registry(mirror, env_creds)
+    repo = reg.repo(name)
+    try:
+        with reg.get(f"{repo}/manifests/{tag or 'latest'}", repo, ACCEPT, timeout=20):
+            return 200, ""
+    except urllib.error.HTTPError as e:
+        return e.code, e.read(300).decode("utf-8", "replace").replace("\n", " ")[:100]
+    except RuntimeError as e:
+        return 401, str(e)
+    except Exception as e:  # noqa: BLE001
+        return 0, str(e)[:100]
 
 
 def pull_to_tar(mirror: str, image: str, out_tar: str, log=print) -> None:

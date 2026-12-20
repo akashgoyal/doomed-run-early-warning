@@ -51,14 +51,20 @@ Before the first start:
   unpacks its own copy (~40 s, ~5 GB while it runs, deleted after). Commands run somewhat slower
   under PRoot than in Docker; both arms run the same way, and the pilot shows whether the 60 s
   command limit is hit more often.
-- **Docker Hub blocked?** `bash office/start.sh check` makes the real requests a download makes
-  (Docker Hub task-image manifest, mirror.gcr.io, pypi, GitHub, conda-forge) and ends with one
-  advice line. If Docker Hub is blocked but `mirror.gcr.io` answers, set
-  `IMAGE_MIRROR=mirror.gcr.io` in `office/config.env` (or your company's registry mirror, e.g.
-  `registry.company.com/dockerhub`). Images are then fetched by the repository's own client
-  (`src/drw/registry_pull.py`, layers checked by sha256) and loaded into udocker. If nothing
-  answers, ask infra to allow `registry-1.docker.io`, `auth.docker.io` and
-  `production.cloudflare.docker.com`, or for a registry mirror.
+- **Company network (proxy, blocked sites)?** Run `bash office/start.sh check`. It makes the real
+  requests a download makes and shows who refused each one, re-tried with curl. It also looks through
+  this machine's uv/pip/conda/npm/docker settings for company mirrors (Artifactory, Nexus) and tests
+  each for the task images. When one works, it prints the exact `IMAGE_MIRROR=...` line. Then fill
+  in the mirror section of `office/config.env`:
+  `PIP_INDEX_URL` (Python packages; uv uses it too), `CONDA_CHANNEL` (conda-forge mirror for the
+  CUDA build), `IMAGE_MIRROR` (Docker Hub proxy for the task images), `CA_BUNDLE` (company root CA,
+  if downloads fail with certificate errors). Logins go in `office/secrets.env`
+  (`cp office/secrets.env.example office/secrets.env`; git ignores it): `DRW_REGISTRY_USER` and
+  `DRW_REGISTRY_PASSWORD` (an API key) for the registry, or index URLs with a token. The login is
+  only sent to the `IMAGE_MIRROR` host. With a Python mirror, the pinned versions and their sha256
+  hashes from `uv.lock` are installed from it, so the mirror must serve the same files.
+  If no mirror is found, ask infra for an Artifactory/Nexus remote repository of Docker Hub, or for
+  access to `registry-1.docker.io`, `auth.docker.io` and `production.cloudflare.docker.com`.
 - **Disk**: the 110 task images need ~60–100 GB as udocker layers (~150–250 GB in Docker), plus
   ~5 GB per running job; the GGUF ~13 GB and the llama.cpp build ~5 GB under the repository.
 - **No internet on the machine**: build an offline bundle elsewhere

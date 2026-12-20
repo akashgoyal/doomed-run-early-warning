@@ -43,6 +43,17 @@ UDOCKER_DIR=${UDOCKER_DIR:-runs/udocker}; case "$UDOCKER_DIR" in /*) ;; *) UDOCK
 export UDOCKER_DIR UDOCKER_DEFAULT_EXECUTION_MODE=${UDOCKER_EXECMODE:-P1}
 # a registry that proxies Docker Hub, when Docker Hub itself is blocked (e.g. mirror.gcr.io)
 [ -n "${IMAGE_MIRROR:-}" ] && export DRW_IMAGE_MIRROR=$IMAGE_MIRROR
+# logins and URLs with tokens: office/secrets.env (not in git; template office/secrets.env.example)
+if [ -f "$ROOT/office/secrets.env" ]; then set -a; . "$ROOT/office/secrets.env"; set +a; fi
+# company mirrors from office/config.env (only the ones filled in are exported)
+[ -n "${PIP_INDEX_URL:-}" ] && export PIP_INDEX_URL && export UV_DEFAULT_INDEX=${UV_DEFAULT_INDEX:-$PIP_INDEX_URL}
+[ -n "${UV_DEFAULT_INDEX:-}" ] && export UV_DEFAULT_INDEX
+[ -n "${CONDA_CHANNEL:-}" ] && export CONDA_CHANNEL
+[ -n "${DRW_REGISTRY_HOST:-}" ] && export DRW_REGISTRY_HOST
+if [ -n "${CA_BUNDLE:-}" ]; then
+  export SSL_CERT_FILE=$CA_BUNDLE REQUESTS_CA_BUNDLE=$CA_BUNDLE CURL_CA_BUNDLE=$CA_BUNDLE PIP_CERT=$CA_BUNDLE \
+    CONDA_SSL_VERIFY=$CA_BUNDLE GIT_SSL_CAINFO=$CA_BUNDLE UV_NATIVE_TLS=1
+fi
 export PATH="$ROOT/.venv/bin:$PATH"
 if [ -z "${LLAMA_BIN:-}" ]; then
   if [ -n "${BUNDLE:-}" ] && [ -x "$BUNDLE/llama/llama-server" ]; then LLAMA_BIN=$BUNDLE/llama/llama-server
@@ -54,6 +65,17 @@ fi
 export PATH="$HOME/.local/bin:$PATH"
 UV=$(command -v uv || echo "${BUNDLE:-}/python/uv")
 PY() { "$UV" run "${OFF[@]}" python "$@"; }
+# .venv with the pinned packages. uv.lock names pypi.org, so with a company index the pinned list
+# (same versions and hashes) is exported and installed from that index instead.
+make_venv() {
+  if [ -z "${UV_DEFAULT_INDEX:-}" ]; then "$UV" sync --frozen -q; return; fi
+  local req=runs/office/requirements.lock.txt
+  mkdir -p runs/office
+  "$UV" export --frozen -q --format requirements-txt --no-emit-project -o "$req" > /dev/null &&
+    "$UV" venv -q --allow-existing .venv &&
+    "$UV" pip install -q --python .venv -r "$req" &&
+    "$UV" pip install -q --python .venv --no-deps -e .
+}
 
 log() { echo "$(date '+%F %T') $*"; }
 done_step() { [ -f "$ST/$1.done" ]; }
@@ -93,7 +115,7 @@ run_steps() {
         log "installing uv (pip --user)"; python3 -m pip install -q --user uv || die "could not install uv"
         UV=$(command -v uv || echo "$HOME/.local/bin/uv")
       fi
-      "$UV" sync --frozen -q || die "uv sync failed (Python packages)"
+      make_venv || die "installing Python packages failed${UV_DEFAULT_INDEX:+ (index $UV_DEFAULT_INDEX)}"
       if [ "$ENGINE" = llamacpp ] && [ -z "${LLAMA_BIN:-}" ] && [ -z "${API_BASES:-}" ]; then
         log "building llama-server with CUDA for this machine (~20-40 min, once) -> runs/llama"
         CUDA_ARCHS=${CUDA_ARCHS:-75} bash scripts/build_llamacpp.sh runs/llama || die "llama.cpp build failed"
@@ -292,7 +314,7 @@ case "${1:-start}" in
   status) status ;;
   check) check_all ;;
   selftest)
-    [ -x .venv/bin/python ] || { echo "creating .venv (uv sync)..."; "$UV" sync --frozen -q || exit 1; }
+    [ -x .venv/bin/python ] || { echo "creating .venv..."; make_venv || exit 1; }
     if [ "$SANDBOX" = udocker ] && [ ! -x .venv/bin/udocker ]; then
       echo "installing udocker..."; "$UV" pip install -q --python .venv udocker || exit 1
     fi
