@@ -224,6 +224,10 @@ uv run python scripts/check_analyze.py                             # customer to
 
 ## 4. Hosting gpt-oss-20b on office GPUs (12 GPUs, no internet during the run)
 
+**Shortcut: one command.** `office/` runs all of the steps below in order (setup, checks, servers,
+gold check, pilot, main run with monitors, analysis), resumes after any stop, and is configured in
+`office/config.env`: `bash office/start.sh`. See `office/README.md`. The steps below are what it does.
+
 The intervention experiment (N5) runs gpt-oss-20b on local GPUs: one model server per GPU group, and
 a runner that sends the 1,100 agent runs to them. Everything is downloaded beforehand. Background
 and design notes: `docs/gpu_runbook.md`.
