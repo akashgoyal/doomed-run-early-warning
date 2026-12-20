@@ -51,6 +51,14 @@ Before the first start:
   unpacks its own copy (~40 s, ~5 GB while it runs, deleted after). Commands run somewhat slower
   under PRoot than in Docker; both arms run the same way, and the pilot shows whether the 60 s
   command limit is hit more often.
+- **Docker Hub blocked?** `bash office/start.sh check` makes the real requests a download makes
+  (Docker Hub task-image manifest, mirror.gcr.io, pypi, GitHub, conda-forge) and ends with one
+  advice line. If Docker Hub is blocked but `mirror.gcr.io` answers, set
+  `IMAGE_MIRROR=mirror.gcr.io` in `office/config.env` (or your company's registry mirror, e.g.
+  `registry.company.com/dockerhub`). Images are then fetched by the repository's own client
+  (`src/drw/registry_pull.py`, layers checked by sha256) and loaded into udocker. If nothing
+  answers, ask infra to allow `registry-1.docker.io`, `auth.docker.io` and
+  `production.cloudflare.docker.com`, or for a registry mirror.
 - **Disk**: the 110 task images need ~60–100 GB as udocker layers (~150–250 GB in Docker), plus
   ~5 GB per running job; the GGUF ~13 GB and the llama.cpp build ~5 GB under the repository.
 - **No internet on the machine**: build an offline bundle elsewhere

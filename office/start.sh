@@ -41,6 +41,8 @@ if [ "$SANDBOX" = auto ]; then if docker info > /dev/null 2>&1; then SANDBOX=doc
 export DRW_SANDBOX=$SANDBOX
 UDOCKER_DIR=${UDOCKER_DIR:-runs/udocker}; case "$UDOCKER_DIR" in /*) ;; *) UDOCKER_DIR=$ROOT/$UDOCKER_DIR ;; esac
 export UDOCKER_DIR UDOCKER_DEFAULT_EXECUTION_MODE=${UDOCKER_EXECMODE:-P1}
+# a registry that proxies Docker Hub, when Docker Hub itself is blocked (e.g. mirror.gcr.io)
+[ -n "${IMAGE_MIRROR:-}" ] && export DRW_IMAGE_MIRROR=$IMAGE_MIRROR
 export PATH="$ROOT/.venv/bin:$PATH"
 if [ -z "${LLAMA_BIN:-}" ]; then
   if [ -n "${BUNDLE:-}" ] && [ -x "$BUNDLE/llama/llama-server" ]; then LLAMA_BIN=$BUNDLE/llama/llama-server
@@ -263,11 +265,8 @@ check_all() {  # read-only report of what is ready and what is missing
     fi
   fi
   [ -x .venv/bin/python ] && ok OK python ".venv ready" || ok TODO python ".venv created on first start ($([ -x "$UV" ] && echo "uv $("$UV" --version | cut -d' ' -f2)" || echo "uv installed with pip"))"
-  if [ "$MODE" = online ]; then
-    local u code; for u in https://github.com https://pypi.org https://registry-1.docker.io/v2/ https://conda.anaconda.org https://huggingface.co; do
-      code=$(curl -s -o /dev/null -m 10 -w '%{http_code}' "$u"); [ "$code" = 000 ] && ok BLOCKED internet "$u" || ok OK internet "$u ($code)"
-    done
-  fi
+  echo "network (the real requests a download makes):"
+  python3 scripts/probe_registries.py "$(selftest_image)" 2>&1 | tail -n +2
   echo "steps done: $(ls "$ST" 2>/dev/null | sed 's/.done//' | tr '\n' ' ')"
 }
 
@@ -293,7 +292,11 @@ case "${1:-start}" in
   status) status ;;
   check) check_all ;;
   selftest)
-    [ "$SANDBOX" = udocker ] && ! command -v udocker > /dev/null && { "$UV" pip install -q --python .venv udocker && udocker install > /dev/null 2>&1; }
+    [ -x .venv/bin/python ] || { echo "creating .venv (uv sync)..."; "$UV" sync --frozen -q || exit 1; }
+    if [ "$SANDBOX" = udocker ] && [ ! -x .venv/bin/udocker ]; then
+      echo "installing udocker..."; "$UV" pip install -q --python .venv udocker || exit 1
+    fi
+    [ "$SANDBOX" = udocker ] && { mkdir -p "$UDOCKER_DIR"; udocker install > /dev/null 2>&1 || { echo "udocker install failed"; exit 1; }; }
     img=${2:-$(selftest_image)}
     echo "sandbox $SANDBOX, image $img (pulls it if needed, ~5 GB)"; PY -m drw.sandbox "$img" ;;
   logs) tail -n 50 -f "$LOG" ;;

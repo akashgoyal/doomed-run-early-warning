@@ -63,9 +63,28 @@ def have_image(image: str) -> bool:
 
 
 def pull_image(image: str) -> tuple[bool, str]:
-    cmd = ["docker", "pull", "-q", image] if backend() == "docker" else [*_udocker(), "pull", image]
-    r = subprocess.run(cmd, capture_output=True, text=True)
-    return r.returncode == 0 and have_image(image), (r.stderr or r.stdout)[-300:]
+    """Pull `image`. With DRW_IMAGE_MIRROR=<host[/path]> (a registry that proxies Docker Hub, e.g.
+    mirror.gcr.io or a company Artifactory), pull <mirror>/<image> and tag it as `image`."""
+    mirror = os.environ.get("DRW_IMAGE_MIRROR", "").strip().rstrip("/")
+    tool = ["docker"] if backend() == "docker" else _udocker()
+    if not mirror:
+        r = subprocess.run([*tool, "pull", *(["-q"] if backend() == "docker" else []), image], capture_output=True, text=True)
+        return r.returncode == 0 and have_image(image), (r.stderr or r.stdout)[-300:]
+    # our own registry client (udocker's cannot log in to every mirror), then load under the original name
+    from drw.registry_pull import pull_to_tar
+    where = os.environ.get("UDOCKER_DIR") if backend() == "udocker" else None
+    where = where or os.environ.get("TMPDIR") or "/tmp"
+    os.makedirs(where, exist_ok=True)
+    tar = os.path.join(where, f"drw-pull-{uuid.uuid4().hex[:8]}.tar")
+    try:
+        pull_to_tar(mirror, image, tar, log=lambda *a: None)
+        r = subprocess.run([*tool, "load", "-i", tar], capture_output=True, text=True)
+        return r.returncode == 0 and have_image(image), (r.stderr or r.stdout)[-300:]
+    except Exception as e:  # noqa: BLE001
+        return False, f"pull from {mirror} failed: {e}"[-300:]
+    finally:
+        if os.path.exists(tar):
+            os.remove(tar)
 
 
 def remove_image(image: str):
