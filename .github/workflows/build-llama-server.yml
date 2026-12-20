@@ -1,0 +1,37 @@
+# Builds llama-server with CUDA for T4 GPUs (sm_75) once, on GitHub's machines, and publishes it as a
+# release (llama-<tag>-sm75), so office pods download it instead of compiling for an hour or more.
+# Same recipe as on a pod (scripts/build_llamacpp.sh, native: CUDA 12.4 + GCC 11 from conda-forge;
+# the folder carries its CUDA libraries and needs only the NVIDIA driver). Runs when this file changes.
+name: build llama-server
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/build-llama-server.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+env:
+  LLAMA_TAG: b13546
+  CUDA_ARCHS: "75"
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - name: build
+        run: |
+          echo "$(nproc) CPUs, $(free -g | awk '/Mem/{print $2}') GB RAM, $(df -h / | awk 'NR==2{print $4}') disk free"
+          BUILD_MODE=native bash scripts/build_llamacpp.sh out/llama
+      - name: package and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          rel="llama-${LLAMA_TAG}-sm75"; f="llama-server-${LLAMA_TAG}-sm75-linux-x64.tar.gz"
+          (out/llama/llama-server --version 2>&1 || true) | tail -3   # no GPU here: may only say it lacks the driver
+          tar -C out -czf "$f" llama
+          sha256sum "$f" > "$f.sha256"; ls -l "$f"; cat "$f.sha256"
+          gh release delete "$rel" --cleanup-tag -y 2>/dev/null || true
+          gh release create "$rel" --title "llama-server $LLAMA_TAG (CUDA, sm_75 / T4)" --prerelease --latest=false \
+            --notes "Built by .github/workflows/build-llama-server.yml with scripts/build_llamacpp.sh (native). $(cat out/llama/VERSION)" \
+            "$f" "$f.sha256"

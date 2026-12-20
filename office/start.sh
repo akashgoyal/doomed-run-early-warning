@@ -118,8 +118,13 @@ run_steps() {
       fi
       make_venv || die "installing Python packages failed${UV_DEFAULT_INDEX:+ (index $UV_DEFAULT_INDEX)}"
       if [ "$ENGINE" = llamacpp ] && [ -z "${LLAMA_BIN:-}" ] && [ -z "${API_BASES:-}" ]; then
-        log "building llama-server with CUDA for this machine (~20-40 min, once) -> runs/llama"
-        CUDA_ARCHS=${CUDA_ARCHS:-75} bash scripts/build_llamacpp.sh runs/llama || die "llama.cpp build failed"
+        pre=${LLAMA_PREBUILT:-}; pre=${pre#github:}
+        if [ -n "$pre" ] && bash scripts/fetch_llama_prebuilt.sh "${pre%/*}" "${pre##*/}" runs/llama; then
+          log "using the prebuilt llama-server ($pre)"
+        else
+          log "building llama-server with CUDA for this machine (~30-90 min, once) -> runs/llama"
+          CUDA_ARCHS=${CUDA_ARCHS:-75} bash scripts/build_llamacpp.sh runs/llama || die "llama.cpp build failed"
+        fi
         export LLAMA_BIN=$ROOT/runs/llama/llama-server
       fi
       if [ "$ENGINE" = llamacpp ] && [ -n "${LLAMA_BIN:-}" ] && [ ! -x runs/convert-venv/bin/python ]; then
