@@ -63,7 +63,7 @@ sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import minisweagent  # noqa: E402
-from minisweagent.environments.docker import DockerEnvironment  # noqa: E402
+from drw import sandbox  # noqa: E402  Docker, or udocker where there is no Docker daemon
 from minisweagent.models import get_model  # noqa: E402
 
 from drw.interventions import WasteAwareAgent  # noqa: E402
@@ -160,7 +160,7 @@ class ImageCache:
 
 
 def have_image(image: str) -> bool:
-    return subprocess.run(["docker", "image", "inspect", image], capture_output=True).returncode == 0
+    return sandbox.have_image(image)
 
 
 def server_fingerprint(base: str) -> dict:
@@ -181,13 +181,14 @@ def pull(image: str, tries: int = 6):
         return
     if OFFLINE:
         raise RuntimeError(f"docker pull failed for {image}: not loaded and --offline is set (load the image bundle first)")
+    err = ""
     for k in range(tries):
-        r = subprocess.run(["docker", "pull", "-q", image], capture_output=True, text=True)
-        if r.returncode == 0:
+        ok, err = sandbox.pull_image(image)
+        if ok:
             return
-        wait = 60 * (k + 1) if "429" in r.stderr or "Too Many Requests" in r.stderr else 10 * (k + 1)
+        wait = 60 * (k + 1) if "429" in err or "Too Many Requests" in err else 10 * (k + 1)
         time.sleep(wait)
-    raise RuntimeError(f"docker pull failed for {image}: {r.stderr[-300:]}")
+    raise RuntimeError(f"docker pull failed for {image}: {err}")
 
 
 def smoke_model(task: dict):
@@ -209,7 +210,7 @@ def smoke_model(task: dict):
 # same draw). A context-window overflow is an agent outcome and is recorded as usual.
 INFRA_ERRORS = ("APIConnectionError", "ServiceUnavailableError", "InternalServerError", "BadGatewayError",
                 "RateLimitError", "Timeout", "ConnectionError", "ConnectionRefused", "Cannot connect to the Docker daemon",
-                "docker pull failed", "No such container", "Connection reset", "Server disconnected")
+                "docker pull failed", "No such container", "sandbox start failed", "Connection reset", "Server disconnected")
 STOP = threading.Event()
 
 
@@ -219,13 +220,10 @@ def is_infra_error(row: dict) -> bool:
 
 
 def cleanup_stale_containers():
-    """Remove containers left behind by a run that was killed (agent sandboxes and evaluation containers)."""
-    out = subprocess.run(["docker", "ps", "-a", "--format", "{{.ID}} {{.Names}} {{.Image}}"], capture_output=True, text=True).stdout
-    stale = [l.split()[0] for l in out.splitlines()
-             if l.split()[1].startswith(("minisweagent-", "drw-eval-")) or l.split()[2].startswith("swerebench/sweb.eval")]
-    if stale:
-        subprocess.run(["docker", "rm", "-f", *stale], capture_output=True)
-        print(f"removed {len(stale)} container(s) left by an earlier, interrupted run", flush=True)
+    """Remove sandboxes left behind by a run that was killed (agent sandboxes and evaluation sandboxes)."""
+    n = sandbox.cleanup_stale()
+    if n:
+        print(f"removed {n} sandbox(es) left by an earlier, interrupted run", flush=True)
 
 
 def read_done(res_path: Path) -> set:
@@ -249,7 +247,7 @@ def run_job(task_id: str, task: dict, arm: str, run: int, args, config: dict, ap
     traj = out / "trajs" / task_id / f"{arm}-{run}.traj.json"
     agent_cfg = {**config["agent"], "arm": arm, "output_path": traj, "cost_limit": 0}
     env_cfg = {k: v for k, v in config["environment"].items() if k != "environment_class"}
-    env = DockerEnvironment(image=task["docker_image"], **env_cfg)
+    env = sandbox.make_agent_env(task["docker_image"], **env_cfg)
     if args.smoke:
         model = smoke_model(task)
     else:
@@ -372,7 +370,9 @@ def main():
     running = out / "running"
     shutil.rmtree(running, ignore_errors=True)  # markers of jobs killed by an earlier crash: those jobs rerun
     running.mkdir()
-    images = ImageCache(workers=min(args.prefetch, 2) if args.prefetch else 1)
+    # udocker pulls one image at a time (shared layers); Docker may pull two
+    images = ImageCache(workers=min(args.prefetch, 2) if args.prefetch and sandbox.backend() == "docker" else 1)
+    log(f"sandbox: {sandbox.backend()}")
     pos = {tid: k for k, tid in enumerate(todo)}
     (out / "snapshots").mkdir(exist_ok=True)
 
@@ -458,7 +458,7 @@ def main():
         finally:
             router.release(slot["base"])
         if args.prune_images and not STOP.is_set():
-            subprocess.run(["docker", "rmi", "-f", task["docker_image"]], capture_output=True)
+            sandbox.remove_image(task["docker_image"])
             images.forget(task["docker_image"])
 
     with cf.ThreadPoolExecutor(args.workers) as ex:

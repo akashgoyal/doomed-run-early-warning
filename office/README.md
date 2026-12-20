@@ -17,7 +17,7 @@ What `start.sh` does, in order. Each step is skipped once done, so rerunning alw
 | Step | What | Done when |
 |---|---|---|
 | 1 setup | machine with internet (`BUNDLE` empty, the default): install the Python packages, build llama-server for this machine's GPUs (Docker if usable, else a CUDA toolkit from conda-forge; ~20–40 min), set up the GGUF converter, pull the task images. Without internet: load the offline bundle instead | once |
-| 2 checks | GPUs (`nvidia-smi`), Docker usable, free disk ≥ `MIN_FREE_GB` | every start |
+| 2 checks | GPUs (`nvidia-smi`), sandbox (Docker, else udocker), free disk ≥ `MIN_FREE_GB`; once: sandbox self-test on a real task image | every start |
 | 3 servers | start one gpt-oss-20b server per GPU group (weights from `MODEL_DIR`, converted to GGUF on first start), tool-call test; reused if already healthy | every start |
 | 4 gold | gold patch resolves each task, empty patch does not → `runs/gold_check/tasks_ok.txt` | once |
 | 5 pilot | 20 dev tasks × 2 runs × 2 arms. Stops if control resolves under 15% (pre-registered switch rule; your decision) | once |
@@ -42,11 +42,17 @@ Before the first start:
 
 - **Weights**: the default `MODEL_DIR=../basemodels/openai_gpt-oss-20b` is the `basemodels` folder
   next to the repository. A `.gguf` file there is used as is; safetensors are converted once.
-- **Docker** must be usable by your user (`docker info` works without sudo). Every task runs in its
-  own container. `check` says if it is not. In a Kubernetes or Jupyter pod this usually needs the
-  pod to have access to a Docker daemon; ask your infra team if `check` shows Docker missing.
-- **Disk**: the 110 task images need ~150–250 GB under Docker's folder; the GGUF ~13 GB and the
-  llama.cpp build ~5 GB under the repository.
+- **No Docker needed.** If Docker is not usable (the usual case in a pod), tasks run with
+  [udocker](https://github.com/indigo-dc/udocker): it pulls the same task images, unpacks each job's
+  copy into a folder and runs commands through PRoot. No daemon, no root, nothing for infra to
+  approve. It is installed with pip on the first start, and a self-test runs one real task image
+  before anything else (`bash office/start.sh selftest` runs it on its own). Run as a normal user,
+  not root. Put `UDOCKER_DIR` in `office/config.env` on the large disk. Each job and each patch test
+  unpacks its own copy (~40 s, ~5 GB while it runs, deleted after). Commands run somewhat slower
+  under PRoot than in Docker; both arms run the same way, and the pilot shows whether the 60 s
+  command limit is hit more often.
+- **Disk**: the 110 task images need ~60–100 GB as udocker layers (~150–250 GB in Docker), plus
+  ~5 GB per running job; the GGUF ~13 GB and the llama.cpp build ~5 GB under the repository.
 - **No internet on the machine**: build an offline bundle elsewhere
   (`ENGINE=llamacpp SKIP=vllm,model bash scripts/offline_bundle.sh make <dir>`, README section 4)
   and set `BUNDLE=<dir>` in `office/config.env`.

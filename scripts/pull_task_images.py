@@ -6,7 +6,6 @@ Exit code 1 if any image could not be pulled.
 """
 import argparse
 import concurrent.futures as cf
-import subprocess
 import sys
 from pathlib import Path
 
@@ -14,6 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(ROOT / "src"))
 from run_experiment import load_tasks, have_image  # noqa: E402
+from drw import sandbox  # noqa: E402
 
 
 def main():
@@ -35,12 +35,13 @@ def main():
 
     def pull(img):
         for _ in range(3):
-            if subprocess.run(["docker", "pull", "-q", img], capture_output=True).returncode == 0:
+            if sandbox.pull_image(img)[0]:
                 return img, True
         return img, False
 
     failed = []
-    with cf.ThreadPoolExecutor(a.workers) as ex:
+    # udocker: one pull at a time (images share layers, and two pulls writing one layer can collide)
+    with cf.ThreadPoolExecutor(a.workers if sandbox.backend() == "docker" else 1) as ex:
         for k, (img, ok) in enumerate(ex.map(pull, missing), 1):
             print(f"[{k}/{len(missing)}] {'ok' if ok else 'FAILED'} {img}", flush=True)
             if not ok:

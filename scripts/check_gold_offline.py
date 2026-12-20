@@ -48,8 +48,8 @@ def main():
                 done[r["task"]] = r
             except json.JSONDecodeError:
                 pass
-    missing = [i for i in ids if subprocess.run(["docker", "image", "inspect", tasks.loc[i, "docker_image"]],
-                                                capture_output=True).returncode != 0]
+    from drw.sandbox import have_image
+    missing = [i for i in ids if not have_image(tasks.loc[i, "docker_image"])]
     if missing:
         sys.exit(f"{len(missing)} task image(s) not loaded, e.g. {tasks.loc[missing[0], 'docker_image']}")
 

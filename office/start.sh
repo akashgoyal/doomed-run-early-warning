@@ -7,6 +7,7 @@
 #   bash office/start.sh stop-all   # also stop the model servers
 #   bash office/start.sh logs       # follow the log
 #   bash office/start.sh check      # what is ready and what is missing (changes nothing)
+#   bash office/start.sh selftest   # run one task image in the sandbox (Docker or udocker) now
 #
 # Steps (each is skipped once done; rerunning continues where it stopped):
 #   1 setup     with BUNDLE: load the offline bundle once. Without: install Python packages, build
@@ -34,6 +35,13 @@ else
   MODE=online; OFF=()
 fi
 export ENGINE MODEL_DIR GPU_GROUPS LLAMA_PARALLEL LLAMA_EXTRA
+# Task sandbox: Docker if usable, else udocker (no daemon, no root; runs the same images through PRoot)
+SANDBOX=${SANDBOX:-auto}
+if [ "$SANDBOX" = auto ]; then if docker info > /dev/null 2>&1; then SANDBOX=docker; else SANDBOX=udocker; fi; fi
+export DRW_SANDBOX=$SANDBOX
+UDOCKER_DIR=${UDOCKER_DIR:-runs/udocker}; case "$UDOCKER_DIR" in /*) ;; *) UDOCKER_DIR=$ROOT/$UDOCKER_DIR ;; esac
+export UDOCKER_DIR UDOCKER_DEFAULT_EXECUTION_MODE=${UDOCKER_EXECMODE:-P1}
+export PATH="$ROOT/.venv/bin:$PATH"
 if [ -z "${LLAMA_BIN:-}" ]; then
   if [ -n "${BUNDLE:-}" ] && [ -x "$BUNDLE/llama/llama-server" ]; then LLAMA_BIN=$BUNDLE/llama/llama-server
   elif [ -x runs/llama/llama-server ]; then LLAMA_BIN=$ROOT/runs/llama/llama-server
@@ -84,12 +92,12 @@ run_steps() {
         UV=$(command -v uv || echo "$HOME/.local/bin/uv")
       fi
       "$UV" sync --frozen -q || die "uv sync failed (Python packages)"
-      if [ "$ENGINE" = llamacpp ] && [ -z "${LLAMA_BIN:-}" ]; then
+      if [ "$ENGINE" = llamacpp ] && [ -z "${LLAMA_BIN:-}" ] && [ -z "${API_BASES:-}" ]; then
         log "building llama-server with CUDA for this machine (~20-40 min, once) -> runs/llama"
         CUDA_ARCHS=${CUDA_ARCHS:-75} bash scripts/build_llamacpp.sh runs/llama || die "llama.cpp build failed"
         export LLAMA_BIN=$ROOT/runs/llama/llama-server
       fi
-      if [ "$ENGINE" = llamacpp ] && [ ! -x runs/convert-venv/bin/python ]; then
+      if [ "$ENGINE" = llamacpp ] && [ -n "${LLAMA_BIN:-}" ] && [ ! -x runs/convert-venv/bin/python ]; then
         local req; req=$(dirname "$LLAMA_BIN")/convert/requirements/requirements-convert_hf_to_gguf.txt
         if [ -f "$req" ]; then
           log "Python environment for the GGUF converter -> runs/convert-venv"
@@ -99,16 +107,40 @@ run_steps() {
       fi
     fi
     [ -x .venv/bin/python ] || die "no .venv after setup"
+    if [ "$SANDBOX" = udocker ]; then
+      [ "$(id -u)" != 0 ] || die "udocker refuses to run as root: start as a normal user"
+      if [ ! -x .venv/bin/udocker ]; then
+        [ "$MODE" = online ] || die "udocker is not in .venv and BUNDLE mode cannot download it"
+        log "installing udocker (tasks run without Docker) -> .venv, tools in $UDOCKER_DIR"
+        "$UV" pip install -q --python .venv udocker || die "could not install udocker"
+      fi
+      mkdir -p "$UDOCKER_DIR"; udocker install > /dev/null 2>&1 || die "udocker install (PRoot tools) failed"
+    fi
     mark setup
   fi
   # 2 checks (every start)
   if [ -z "${API_BASES:-}" ]; then
     nvidia-smi --query-gpu=index,name,memory.total,memory.used --format=csv,noheader || die "nvidia-smi failed: no GPU driver?"
   fi
-  docker info > /dev/null 2>&1 || die "Docker is not running or not usable by this user"
-  local root free; root=$(docker info -f '{{.DockerRootDir}}'); free=$(df -BG --output=avail "$root" | tail -1 | tr -dc 0-9)
-  log "Docker folder $root: ${free} GB free"
+  local root free
+  if [ "$SANDBOX" = docker ]; then
+    docker info > /dev/null 2>&1 || die "Docker is not running or not usable by this user"
+    root=$(docker info -f '{{.DockerRootDir}}')
+  else
+    command -v udocker > /dev/null || die "udocker not found (setup step installs it; delete $ST/setup.done to redo)"
+    root=$UDOCKER_DIR
+  fi
+  free=$(df -BG --output=avail "$root" | tail -1 | tr -dc 0-9)
+  log "sandbox $SANDBOX; images and sandboxes in $root: ${free} GB free"
   [ "$free" -ge "${MIN_FREE_GB:-30}" ] || die "under ${MIN_FREE_GB:-30} GB free under $root"
+  # sandbox self-test once: a real task image must start and run commands
+  if ! done_step sandbox; then
+    local img; img=$(selftest_image)
+    log "sandbox self-test with $img (pulls it if needed)..."
+    PY -m drw.sandbox "$img" | tee "$W/sandbox_selftest.json"
+    grep -q '"ok": true' "$W/sandbox_selftest.json" || die "the $SANDBOX sandbox could not run a task image; see $W/sandbox_selftest.json (udocker: try UDOCKER_EXECMODE=P2 in office/config.env)"
+    mark sandbox
+  fi
   # 3 servers (every start: reuse if healthy)
   if [ -n "${API_BASES:-}" ]; then
     log "using servers from API_BASES: $API_BASES"
@@ -183,18 +215,34 @@ status() {
   echo "log: $LOG"
 }
 
+selftest_image() {  # image of the first task of GOLD_TASKS (a task list), else of the first experiment task
+  PY -c "
+import sys; sys.path.insert(0, 'scripts')
+from run_experiment import load_tasks
+t = load_tasks('data'); g = '$GOLD_TASKS'
+tid = g.split(',')[0] if '__' in g else t.index[0]
+print(t.loc[tid, 'docker_image'])" 2>/dev/null | tail -1
+}
+
 check_all() {  # read-only report of what is ready and what is missing
   ok() { printf "  %-8s %-14s %s\n" "$1" "$2" "$3"; }
   echo "mode: $MODE$([ "$MODE" = offline ] && echo " (BUNDLE=$BUNDLE)" || echo " (BUNDLE empty: set up from the internet)")"
   [ "$MODE" = offline ] && { [ -d "$BUNDLE" ] && ok OK bundle "$BUNDLE" || ok MISSING bundle "$BUNDLE not found"; }
   local g; g=$(nvidia-smi --query-gpu=index,name,memory.total --format=csv,noheader 2>/dev/null)
   [ -n "$g" ] && ok OK gpus "$(echo "$g" | wc -l) GPU(s): $(echo "$g" | cut -d, -f2 | sort | uniq -c | tr -s ' ' | tr '\n' ';')" || ok MISSING gpus "nvidia-smi gives nothing"
-  if ! command -v docker > /dev/null; then ok MISSING docker "no docker command: task containers cannot run (see office/README.md)"
-  elif ! docker info > /dev/null 2>&1; then ok MISSING docker "docker installed but not usable by $(whoami): $(docker info 2>&1 | grep -m1 -iE 'error|denied|cannot' | cut -c1-90)"
+  if docker info > /dev/null 2>&1; then
+    local droot; droot=$(docker info -f '{{.DockerRootDir}}')
+    ok OK sandbox "Docker $(docker info -f '{{.ServerVersion}}'), images in $droot ($(df -BG --output=avail "$droot" | tail -1 | tr -d ' ') free)"
   else
-    local root; root=$(docker info -f '{{.DockerRootDir}}')
-    ok OK docker "$(docker info -f '{{.ServerVersion}}'), images in $root"
-    ok INFO disk "$(df -BG --output=avail "$root" 2>/dev/null | tail -1 | tr -d ' ') free under $root (all 110 task images need ~150-250 GB)"
+    ok INFO docker "not usable here: tasks will run with udocker (no daemon, no root needed)"
+    [ "$(id -u)" = 0 ] && ok MISSING user "running as root: udocker needs a normal user"
+    if command -v udocker > /dev/null; then ok OK udocker "$(command -v udocker); data in $UDOCKER_DIR"
+    else ok TODO udocker "installed on first start (pip) into .venv"; fi
+    mkdir -p "$UDOCKER_DIR" 2>/dev/null
+    ok INFO disk "$(df -BG --output=avail "$UDOCKER_DIR" 2>/dev/null | tail -1 | tr -d ' ') free under $UDOCKER_DIR (task images ~60-100 GB as layers, plus ~5 GB per running job)"
+    local pt; pt=$(cat /proc/sys/kernel/yama/ptrace_scope 2>/dev/null || echo "?")
+    ok INFO ptrace "yama ptrace_scope=$pt (PRoot needs ptrace of its own children; 0 or 1 is fine)"
+    [ -f "$ST/sandbox.done" ] && ok OK selftest "passed ($(grep -o '"exec_s": [0-9.]*' "$W/sandbox_selftest.json" 2>/dev/null))" || ok TODO selftest "runs on first start: bash office/start.sh selftest to try now"
   fi
   ok INFO disk "$(df -BG --output=avail "$ROOT" | tail -1 | tr -d ' ') free under $ROOT (GGUF ~13 GB, build ~5 GB)"
   local md="" c; for c in "$MODEL_DIR" "$ROOT/$MODEL_DIR" "$ROOT/../$MODEL_DIR" "$HOME/$MODEL_DIR"; do [ -d "$c" ] && { md=$(cd "$c" && pwd); break; }; done
@@ -210,7 +258,7 @@ check_all() {  # read-only report of what is ready and what is missing
     else
       local how="conda-forge CUDA toolkit (no conda found: Miniforge will be installed)"
       command -v mamba > /dev/null || command -v conda > /dev/null && how="conda-forge CUDA toolkit via $(command -v mamba || command -v conda)"
-      docker info > /dev/null 2>&1 && how="Docker (nvidia/cuda image)"
+      docker info > /dev/null 2>&1 && how="Docker (nvidia/cuda image)"; true
       ok TODO llama-server "built on first start with $how, ~20-40 min"
     fi
   fi
@@ -244,8 +292,12 @@ case "${1:-start}" in
     echo "  bash office/start.sh logs     # follow    |  bash office/start.sh status   |  bash office/start.sh stop" ;;
   status) status ;;
   check) check_all ;;
+  selftest)
+    [ "$SANDBOX" = udocker ] && ! command -v udocker > /dev/null && { "$UV" pip install -q --python .venv udocker && udocker install > /dev/null 2>&1; }
+    img=${2:-$(selftest_image)}
+    echo "sandbox $SANDBOX, image $img (pulls it if needed, ~5 GB)"; PY -m drw.sandbox "$img" ;;
   logs) tail -n 50 -f "$LOG" ;;
   stop) stop_run ;;
   stop-all) stop_run; bash scripts/serve_replicas.sh stop ;;
-  *) echo "usage: bash office/start.sh [start|check|status|logs|stop|stop-all]"; exit 1 ;;
+  *) echo "usage: bash office/start.sh [start|check|selftest|status|logs|stop|stop-all]"; exit 1 ;;
 esac
