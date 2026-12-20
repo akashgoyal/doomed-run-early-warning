@@ -10,6 +10,9 @@
 #   images.tar.zst     the 110 task images, one `docker save` so shared layers are stored once (~60 GB)
 #   model/             gpt-oss-20b weights from Hugging Face (~13 GB; ENGINE=llamacpp adds the GGUF)
 #   wheels/            Python wheels for this repository (uv.lock), for Python 3.12 on manylinux x86_64
+#   llama/             llama-server built with CUDA (ENGINE=llamacpp|both; for T4 / Turing GPUs), ~0.6 GB,
+#                      and llama.cpp's convert_hf_to_gguf.py (llama/convert)
+#   wheels-convert/    Python wheels for the converter (CPU torch), ~1 GB
 #   wheels-vllm/       vLLM and its dependencies (torch, CUDA libraries; ~6-8 GB), pinned
 #   python/            a standalone Python 3.12 and the uv binary
 #   repo.bundle        this git repository (code, task metadata, pre-registration)
@@ -18,7 +21,11 @@
 # Settings (environment variables), for `make`:
 #   MODEL=openai/gpt-oss-20b  REVISION=<HF commit; pin it>  VLLM_VERSION=<pin, e.g. 0.x.y>
 #   ENGINE=vllm|llamacpp|both  GGUF=ggml-org/gpt-oss-20b-GGUF
-#   TASKS=all | comma list of instance ids   SKIP=images,model,vllm  (for partial bundles and tests)
+#   TASKS=all | comma list of instance ids   SKIP=images,model,vllm,llama  (for partial bundles and tests)
+#   LLAMA_TAG=<llama.cpp release, e.g. b7000>  CUDA_ARCHS="75;80;86;89"  (see scripts/build_llamacpp.sh)
+#   T4 machine: ENGINE=llamacpp SKIP=vllm (vLLM does not run gpt-oss on T4)
+#   Weights already on the office machine (e.g. basemodels/openai_gpt-oss-20b): add SKIP=model;
+#   serve_replicas.sh finds them (MODEL_DIR) and converts them to GGUF once if needed.
 # Disk on the internet machine: the images are pulled into Docker first (~150-250 GB) plus the bundle (~85 GB).
 set -euo pipefail
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
@@ -64,6 +71,15 @@ make_bundle() {
     fi
   fi
 
+  if [[ $ENGINE == llamacpp || $ENGINE == both ]] && ! skip llama; then
+    bash "$ROOT/scripts/build_llamacpp.sh" "$B/llama"
+    echo "llama.cpp $(cat "$B/llama/VERSION")" >> "$B/MANIFEST.txt"
+    echo "wheels for the GGUF converter (to convert weights already on the office machine)..."
+    uvx pip download -q -r "$B/llama/convert/requirements/requirements-convert_hf_to_gguf.txt" pyyaml tqdm \
+      -d "$B/wheels-convert" --only-binary=:all: --platform manylinux2014_x86_64 --platform manylinux_2_28_x86_64 \
+      --implementation cp --python-version 3.12
+  fi
+
   echo "python wheels for the repository..."
   (cd "$ROOT" && uv export --frozen --no-dev --no-hashes --no-emit-project -o "$B/requirements.txt" > /dev/null)
   uvx pip download -q -r "$B/requirements.txt" -d "$B/wheels" --only-binary=:all: \
@@ -102,10 +118,18 @@ load_bundle() {
     (cd "$ROOT" && "$UV" venv -q --python 3.12 runs/vllm-venv && "$UV" pip install -q --python runs/vllm-venv --no-index \
        --find-links "$B/wheels-vllm" vllm)
   fi
+  if [ -d "$B/wheels-convert" ]; then
+    echo "GGUF converter environment (runs/convert-venv, offline)..."
+    (cd "$ROOT" && "$UV" venv -q --python 3.12 runs/convert-venv && "$UV" pip install -q --python runs/convert-venv --no-index \
+       --find-links "$B/wheels-convert" -r "$B/llama/convert/requirements/requirements-convert_hf_to_gguf.txt" pyyaml tqdm)
+  fi
   cat <<EOF
 loaded. Before serving and running, in every shell:
   export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 LITELLM_LOCAL_MODEL_COST_MAP=True UV_OFFLINE=1
   export MODEL=$B/model/$(basename "$MODEL") VLLM_BIN=$ROOT/runs/vllm-venv/bin/vllm
+For llama.cpp (T4 GPUs) instead:
+  export ENGINE=llamacpp LLAMA_BIN=$B/llama/llama-server
+  (weights: MODEL_DIR=basemodels/openai_gpt-oss-20b is found and converted once; or GGUF=<file.gguf>)
 Then: bash scripts/serve_replicas.sh start "<gpu groups>"   (see docs/gpu_runbook.md)
 EOF
 }

@@ -294,6 +294,51 @@ bash scripts/serve_replicas.sh stop                                 # all server
 uv run --offline python scripts/analyze_experiment.py runs/exp1
 ```
 
+**Your machine: 96 CPUs, 377 GB RAM, 8 × T4 (15 GB).** CPU and RAM are more than enough. The GPUs set
+the plan:
+
+- vLLM does not run gpt-oss on T4 (Turing), so the engine is llama.cpp with the same MXFP4 weights
+  (GGUF, ~12 GB). Build the bundle with `ENGINE=llamacpp SKIP=vllm`: it then includes a llama-server
+  built for CUDA (`scripts/build_llamacpp.sh`), which needs only the NVIDIA driver (≥ 535) on the machine.
+- One T4 holds the weights but not a 131k-token context. Default: **4 servers on GPU pairs, 3
+  conversations each** (12 at a time, full context, no change to the pre-registered setup).
+- Faster option, if it fits: 8 single-GPU servers with an 8-bit KV cache. Same model weights, slightly
+  different attention numerics (same in both arms). Check with `fit` before choosing it.
+
+**Weights already on the machine** (`basemodels/openai_gpt-oss-20b`). `serve_replicas.sh` looks
+for that folder as given, then under the repository, its parent folder and `$HOME`; another place is
+set with `MODEL_DIR=<path>`. vLLM loads the folder directly. For llama.cpp:
+
+- a `.gguf` file in the folder is used as is;
+- otherwise the safetensors are converted to GGUF once (`scripts/prepare_gguf.sh`, offline, ~5–15 min,
+  ~13 GB) into `runs/models/gpt-oss-20b.gguf`. Expert weights stay MXFP4; a `.info` file records the
+  sha256 of the source and the result. Later starts reuse the file.
+
+The bundle then does not carry the weights (`SKIP=model`). It carries llama-server and the
+converter with its Python wheels.
+
+```bash
+# bundle (internet machine): no weights, no vLLM; includes llama-server (CUDA, T4) + GGUF converter
+ENGINE=llamacpp SKIP=vllm,model bash scripts/offline_bundle.sh make /big/disk/drw_bundle
+# office machine, after verify + load (step 2 above; load also creates runs/convert-venv)
+export ENGINE=llamacpp LLAMA_BIN=/data/drw_bundle/llama/llama-server   # weights: basemodels/openai_gpt-oss-20b
+LLAMA_PARALLEL=3 bash scripts/serve_replicas.sh fit "0,1"     # default plan; first run converts the weights
+LLAMA_PARALLEL=1 LLAMA_EXTRA="-fa on -ctk q8_0 -ctv q8_0" bash scripts/serve_replicas.sh fit "0"   # faster plan
+# default plan: 4 servers x 3 conversations; runner sends exactly 12 jobs at a time (one task per server)
+LLAMA_PARALLEL=3 bash scripts/serve_replicas.sh start "0,1 2,3 4,5 6,7"
+uv run --offline python scripts/run_experiment.py --out runs/exp1 --tasks @runs/gold_check/tasks_ok.txt --runs 5 \
+    --offline --api-base $(cat runs/servers/api_bases.txt) --workers 4 --jobs-per-task 3
+# faster plan, only if its fit passed: 8 servers x 1 conversation
+#   LLAMA_PARALLEL=1 LLAMA_EXTRA="-fa on -ctk q8_0 -ctv q8_0" bash scripts/serve_replicas.sh start "0 1 2 3 4 5 6 7"
+#   ... --workers 8 --jobs-per-task 1
+```
+
+Keep the number of jobs in flight equal to the number of llama.cpp conversation slots: an extra
+conversation evicts another's cached prompt, which then has to be recomputed. Expected time for
+1,180 runs on 8 T4s: roughly 1.5–2.5 days on the default plan, perhaps a third less on the faster plan
+(output tokens per run for gpt-oss-20b are not known yet; the pilot measures them and
+`monitor_experiment.py` prints the ETA). Disk: check `df -h` on Docker's folder; 500 GB free is enough.
+
 **What `monitor_gpus.py` checks** (every `--every` seconds; history in `runs/servers/gpu_monitor.jsonl`,
 latest in `runs/servers/gpu_status.json`):
 

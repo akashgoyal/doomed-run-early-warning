@@ -72,7 +72,8 @@ export MODEL=/data/drw_bundle/model/gpt-oss-20b VLLM_BIN=$PWD/runs/vllm-venv/bin
 # C. One gpt-oss-20b server per GPU group: a 24 GB GPU alone, 15 GB GPUs in pairs (tensor parallel)
 bash scripts/serve_replicas.sh start "6 7 0,1 2,3 4,5"          # example: two 24 GB + four 15 GB pairs
 bash scripts/serve_replicas.sh check                            # model id + a tool-call test per server
-# T4 / Turing GPUs: ENGINE=llamacpp GGUF=/data/drw_bundle/model/gguf/<file>.gguf (needs llama-server built)
+# T4 / Turing GPUs: ENGINE=llamacpp LLAMA_BIN=/data/drw_bundle/llama/llama-server (weights from basemodels/openai_gpt-oss-20b,
+#   converted to GGUF once; see README section 4, "Your machine")
 
 # D. Gold-patch check on this machine, pilot, then the confirmatory run
 uv run --offline python scripts/check_gold_offline.py runs/gold_check --workers 8   # gold passes, empty fails -> tasks_ok.txt
