@@ -63,6 +63,10 @@ Before the first start:
   `DRW_REGISTRY_PASSWORD` (an API key) for the registry, or index URLs with a token. The login is
   only sent to the `IMAGE_MIRROR` host. With a Python mirror, the pinned versions and their sha256
   hashes from `uv.lock` are installed from it, so the mirror must serve the same files.
+  A company registry that holds pre-built images works if it has these exact images: the list is
+  `office/task_images.txt` (110 public SWE-rebench images, ~60–100 GB). `bash office/start.sh images`
+  asks the registry (IMAGE_MIRROR) for each one and lists what is missing. A Docker Hub remote/proxy
+  repository fetches them on first use; a curated registry needs them imported once from that list.
   If no mirror is found, ask infra for an Artifactory/Nexus remote repository of Docker Hub, or for
   access to `registry-1.docker.io`, `auth.docker.io` and `production.cloudflare.docker.com`.
 - **Disk**: the 110 task images need ~60–100 GB as udocker layers (~150–250 GB in Docker), plus

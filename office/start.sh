@@ -8,6 +8,7 @@
 #   bash office/start.sh logs       # follow the log
 #   bash office/start.sh check      # what is ready and what is missing (changes nothing)
 #   bash office/start.sh selftest   # run one task image in the sandbox (Docker or udocker) now
+#   bash office/start.sh images     # does the registry (IMAGE_MIRROR or Docker Hub) have all task images?
 #
 # Steps (each is skipped once done; rerunning continues where it stopped):
 #   1 setup     with BUNDLE: load the offline bundle once. Without: install Python packages, build
@@ -313,6 +314,9 @@ case "${1:-start}" in
     echo "  bash office/start.sh logs     # follow    |  bash office/start.sh status   |  bash office/start.sh stop" ;;
   status) status ;;
   check) check_all ;;
+  images) [ -x .venv/bin/python ] || { echo "creating .venv..."; make_venv || exit 1; }
+    echo "which task images does ${DRW_IMAGE_MIRROR:-Docker Hub} serve? (list: office/task_images.txt)"
+    PY scripts/pull_task_images.py --check ;;
   selftest)
     [ -x .venv/bin/python ] || { echo "creating .venv..."; make_venv || exit 1; }
     if [ "$SANDBOX" = udocker ] && [ ! -x .venv/bin/udocker ]; then
@@ -324,5 +328,5 @@ case "${1:-start}" in
   logs) tail -n 50 -f "$LOG" ;;
   stop) stop_run ;;
   stop-all) stop_run; bash scripts/serve_replicas.sh stop ;;
-  *) echo "usage: bash office/start.sh [start|check|selftest|status|logs|stop|stop-all]"; exit 1 ;;
+  *) echo "usage: bash office/start.sh [start|check|images|selftest|status|logs|stop|stop-all]"; exit 1 ;;
 esac

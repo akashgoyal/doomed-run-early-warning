@@ -1,8 +1,10 @@
 """Pull the experiment's task images that are not loaded yet (online machines; offline ones use the bundle).
 
     uv run python scripts/pull_task_images.py [--tasks all|dev|test|a,b] [--workers 4]
+    uv run python scripts/pull_task_images.py --check    # only ask the registry which images it has
 
-Exit code 1 if any image could not be pulled.
+The registry is IMAGE_MIRROR (DRW_IMAGE_MIRROR) if set, else Docker Hub.
+Exit code 1 if any image could not be pulled (or, with --check, is missing).
 """
 import argparse
 import concurrent.futures as cf
@@ -20,6 +22,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--tasks", default="all")
     ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--check", action="store_true", help="only check that the registry serves every image")
     a = ap.parse_args()
     t = load_tasks(str(ROOT / "data"))
     if a.tasks in ("dev", "test"):
@@ -30,6 +33,17 @@ def main():
     else:
         ids = a.tasks.split(",")
     imgs = sorted({t.loc[i, "docker_image"] for i in ids})
+    if a.check:
+        import os
+        from drw.registry_pull import check_manifest
+        reg = os.environ.get("DRW_IMAGE_MIRROR", "").strip() or "registry-1.docker.io"
+        with cf.ThreadPoolExecutor(8) as ex:
+            res = list(ex.map(lambda i: (i, *check_manifest(reg, i)), imgs))
+        bad = [(i, c, n) for i, c, n in res if c != 200]
+        print(f"{reg}: {len(imgs) - len(bad)} of {len(imgs)} task images available")
+        for i, c, n in bad:
+            print(f"  missing {i} -> {c or 'no connection'} {n[:60]}")
+        sys.exit(1 if bad else 0)
     missing = [i for i in imgs if not have_image(i)]
     print(f"{len(imgs)} task images, {len(imgs) - len(missing)} already loaded, pulling {len(missing)}", flush=True)
 
