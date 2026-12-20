@@ -54,6 +54,8 @@ def _mirror_host(m: str) -> str:
 def credentials(host: str, env_ok: bool = False) -> tuple[str, str] | None:
     """(user, password) for a registry host. DRW_REGISTRY_USER/PASSWORD go only to the IMAGE_MIRROR
     host (or DRW_REGISTRY_HOST), or where the caller says so (env_ok); else ~/.docker/config.json."""
+    if host.endswith("docker.io") and os.environ.get("DOCKERHUB_USER") and os.environ.get("DOCKERHUB_TOKEN"):
+        return os.environ["DOCKERHUB_USER"], os.environ["DOCKERHUB_TOKEN"]
     u, p = os.environ.get("DRW_REGISTRY_USER"), os.environ.get("DRW_REGISTRY_PASSWORD")
     allowed = {_mirror_host(os.environ.get("DRW_IMAGE_MIRROR", "")), os.environ.get("DRW_REGISTRY_HOST", "")} - {""}
     if u and p and (env_ok or host in allowed):
@@ -90,6 +92,7 @@ class Registry:
             self.base, self.host, self.prefix = f"https://{host}", host, prefix.strip("/")
         self.token = None
         self.auth_header: str | None = None
+        self.scope = "pull"
 
     def repo(self, name: str) -> str:
         if "/" not in name:
@@ -122,6 +125,25 @@ class Registry:
                 raise
         raise RuntimeError(f"unauthorized at {url}")
 
+    def call(self, method: str, url: str, repo: str, data=None, headers: dict | None = None, timeout: float = 600):
+        """Any request (url absolute or relative to <base>/v2/). A 401 renews the login once when there is
+        no body to resend; callers that stream a body make a body-less request first (HEAD/POST)."""
+        if not url.startswith(("https://", "http://")):
+            url = f"{self.base}/v2/{url}"
+        for attempt in range(2):
+            h = {"User-Agent": UA, **(headers or {})}
+            if self.auth_header:
+                h["Authorization"] = self.auth_header
+            try:
+                return _opener.open(urllib.request.Request(url, data=data, headers=h, method=method), timeout=timeout)
+            except urllib.error.HTTPError as e:
+                if e.code == 401 and attempt == 0 and data is None:
+                    self.auth_header = None
+                    self._login({k.lower(): v for k, v in e.headers.items()}.get("www-authenticate", ""), repo)
+                    continue
+                raise
+        raise RuntimeError(f"unauthorized at {url}")
+
     def _login(self, www: str, repo: str):
         cred = credentials(self.host, self.env_creds)
         if www.lower().startswith("basic"):
@@ -132,7 +154,7 @@ class Registry:
         m = dict(re.findall(r'(\w+)="([^"]*)"', www))
         if "realm" not in m:
             raise RuntimeError(f"registry {self.host} asks for authentication without a token realm")
-        q = f"?scope=repository:{repo}:pull" + (f"&service={m['service']}" if m.get("service") else "")
+        q = f"?scope=repository:{repo}:{self.scope}" + (f"&service={m['service']}" if m.get("service") else "")
         h = {"User-Agent": UA}
         realm_host = urlparse(m["realm"]).hostname or ""
         if cred and _site(realm_host) == _site(self.host):  # the registry's own token service only

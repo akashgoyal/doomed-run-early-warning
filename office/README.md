@@ -63,10 +63,9 @@ Before the first start:
   `DRW_REGISTRY_PASSWORD` (an API key) for the registry, or index URLs with a token. The login is
   only sent to the `IMAGE_MIRROR` host. With a Python mirror, the pinned versions and their sha256
   hashes from `uv.lock` are installed from it, so the mirror must serve the same files.
-  A company registry that holds pre-built images works if it has these exact images: the list is
-  `office/task_images.txt` (110 public SWE-rebench images, ~60–100 GB). `bash office/start.sh images`
-  asks the registry (IMAGE_MIRROR) for each one and lists what is missing. A Docker Hub remote/proxy
-  repository fetches them on first use; a curated registry needs them imported once from that list.
+  The task images are public SWE-rebench images on Docker Hub; a company registry will not have
+  them until they are copied in once (next section). `bash office/start.sh images` lists which ones
+  the registry (IMAGE_MIRROR) has.
   If no mirror is found, ask infra for an Artifactory/Nexus remote repository of Docker Hub, or for
   access to `registry-1.docker.io`, `auth.docker.io` and `production.cloudflare.docker.com`.
 - **Disk**: the 110 task images need ~60–100 GB as udocker layers (~150–250 GB in Docker), plus
@@ -74,6 +73,37 @@ Before the first start:
 - **No internet on the machine**: build an offline bundle elsewhere
   (`ENGINE=llamacpp SKIP=vllm,model bash scripts/offline_bundle.sh make <dir>`, README section 4)
   and set `BUNDLE=<dir>` in `office/config.env`.
+
+## Copying the task images into your company registry (once)
+
+The pod cannot reach Docker Hub, so the 110 task images (`office/task_images.txt`, ~60–100 GB) are
+copied into your Artifactory once, from a machine that reaches both Docker Hub and Artifactory
+(usually a laptop on the company VPN). It needs only `python3`: no Docker, no packages.
+
+1. **Get a place to push to.** Ask the Artifactory admins for a *local Docker repository* you can
+   deploy to (e.g. `docker-local`; ~100 GB), and create an API key / identity token in your
+   Artifactory profile. Note the registry address, e.g. `artifactory.company.com/docker-local`
+   (some setups use the URL form `https://artifactory.company.com/artifactory/api/docker/docker-local`).
+2. **On that machine:** clone the repository (or copy `office/` and `src/drw/`), then
+   `cp office/secrets.env.example office/secrets.env` and fill in `DRW_REGISTRY_USER` and
+   `DRW_REGISTRY_PASSWORD` (the API key). Optional: a free Docker Hub account in `DOCKERHUB_USER` /
+   `DOCKERHUB_TOKEN` (anonymous downloads are limited to about 100 images per 6 hours; without a
+   login the copy waits out the limit by itself, so it just takes longer).
+3. **Copy:** `bash office/copy_images.sh artifactory.company.com/docker-local`.
+   Each image is streamed from Docker Hub into Artifactory (nothing stored locally), keeps its name
+   (`.../docker-local/swerebench/sweb.eval...:latest`), and layers already there are skipped. Stop it
+   any time and run the same command again: finished images are skipped and failed ones retried.
+   Roughly 1 GB a minute on a good connection (one task image of 1.4 GB took 55 s in a test).
+   - *No machine reaches both?* Two steps with a disk in between:
+     `bash office/copy_images.sh dir:/big/disk/drw-images` where Docker Hub works, then
+     `FROM=dir:/big/disk/drw-images bash office/copy_images.sh artifactory.company.com/docker-local`
+     where Artifactory works. Shared layers are stored once in the folder.
+   - *Prefer Docker or skopeo?* Same result:
+     `while read -r i; do case $i in \#*|"") continue;; esac; docker pull "$i" && docker tag "$i" REG/"$i" && docker push REG/"$i" && docker rmi "$i" REG/"$i"; done < office/task_images.txt`
+     (after `docker login REG`), or `skopeo copy docker://docker.io/$i docker://REG/$i` per image.
+4. **On the pod:** set `IMAGE_MIRROR=artifactory.company.com/docker-local` in `office/config.env`, put
+   the same login in `office/secrets.env`, then `bash office/start.sh images` (should say 110 of 110),
+   `bash office/start.sh selftest`, and `bash office/start.sh start`.
 
 To check whether the faster 8-server layout fits (after the first start has built llama-server):
 `ENGINE=llamacpp LLAMA_BIN=runs/llama/llama-server LLAMA_PARALLEL=1 LLAMA_EXTRA="-fa on -ctk q8_0 -ctv q8_0" bash scripts/serve_replicas.sh fit "0"`.
