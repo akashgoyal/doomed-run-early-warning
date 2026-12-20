@@ -79,6 +79,9 @@ if [ "$BUILD_MODE" = native ]; then
   if [ -x "$ENV/bin/nvcc" ]; then conda_quiet install -y -q -p "$ENV" --override-channels -c "$CH" "${PKGS[@]}" > /dev/null
   else conda_quiet create -y -q -p "$ENV" --override-channels -c "$CH" "${PKGS[@]}" > /dev/null; fi
   [ -d "$TMP/src" ] || git -c advice.detachedHead=false clone -q --depth 1 --branch "$LLAMA_TAG" "$REPO" "$TMP/src"
+  # library archives are cheap to repack but an interrupted build can leave a broken one ("archive has
+  # no index") that make then treats as up to date; compiled objects are kept
+  [ -d "$TMP/build" ] && find "$TMP/build" -name '*.a' -delete
   echo "compiling llama-server with $JOBS parallel jobs (~20-60 min; progress: tail -f runs/llama-tmp/build.log)"
   echo "  (its [NN%] restarts from 0 when a build resumes; files already compiled are kept)"
   # a progress line every 5 min (CUDA files compiled, compile processes, free memory), so a stall shows in the log
