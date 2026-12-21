@@ -258,6 +258,9 @@ def run_job(task_id: str, task: dict, arm: str, run: int, args, config: dict, ap
                   timeout=args.request_timeout)
         mk.pop("parallel_tool_calls", None) if args.no_parallel_tools else None
         mcfg["model_kwargs"] = mk
+        # llama.cpp's "reply does not fit the tool-call format" error is a format error in the run,
+        # not a server failure (docs/decisions.md 2026-12-21)
+        mcfg.setdefault("model_class", "drw.parse_tolerant_model.ParseTolerantModel")
         model = get_model(config=mcfg)
     t0 = time.time()
     agent, info, err = None, {}, ""
@@ -281,6 +284,8 @@ def run_job(task_id: str, task: dict, arm: str, run: int, args, config: dict, ap
                 n_calls=agent.n_calls if agent else 0, n_steps=len(drw),
                 n_wasted=sum(bool(d["flags"]) and d["flags"] != ["redundant_view_pf"] for d in drw),
                 n_intervened=sum(bool(d.get("intervention")) for d in drw),
+                n_server_parse_errors=sum(bool(m.get("extra", {}).get("server_parse_error")) for m in msgs),
+                parse_policy=getattr(model, "policy", "resample_then_drop"),
                 prompt_tokens=sum(u.get("prompt_tokens") or 0 for u in usage),
                 completion_tokens=sum(u.get("completion_tokens") or 0 for u in usage),
                 true_obs_chars=sum(d.get("true_chars", 0) for d in drw),

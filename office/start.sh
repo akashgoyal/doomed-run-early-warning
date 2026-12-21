@@ -218,6 +218,8 @@ print(sum(bool(x.get('resolved')) for x in c)/max(len(c),1))" 2>/dev/null || ech
   if ! done_step main; then
     monitors_start
     log "confirmatory run: tasks from $GOLD_OUT/tasks_ok.txt x $MAIN_RUNS runs x 2 arms -> $OUT"
+    # tasks part-done under the old parse-error rule rerun whole under the new one (docs/decisions.md 2026-12-21)
+    [ -f "$OUT/run_config.json" ] && PY scripts/requeue_mixed_tasks.py --out "$OUT" --apply
     PY scripts/run_experiment.py --out "$OUT" --tasks "@$GOLD_OUT/tasks_ok.txt" --runs "$MAIN_RUNS" "${common[@]}"
     local rc=$?
     local n want; n=$(PY -c "import sys;sys.path.insert(0,'scripts');from run_experiment import read_done;from pathlib import Path;print(len(read_done(Path('$OUT/results.jsonl'))))" 2>/dev/null | tail -1)
