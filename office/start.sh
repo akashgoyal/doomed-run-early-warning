@@ -340,6 +340,43 @@ stop_run() {
   monitors_stop
 }
 
+# N3 (docs/n3_stoploss_plan.md): re-score the published StopLoss monitor on our SWE-rebench runs.
+# Downloads release n3-stoploss-v1, stops the gpt-oss servers, starts one StopLoss server per GPU,
+# scores every window (resumable), checks the adapter on a sample, and writes results/n3/summary.md.
+N3_DIR=${N3_DIR:-runs/n3}; N3_TAG=${N3_TAG:-n3-stoploss-v1}; N3_PORT=${N3_PORT:-8100}
+N3_GPUS=${N3_GPUS:-$(nvidia-smi --query-gpu=index --format=csv,noheader 2>/dev/null | tr '\n' ' ')}
+n3_up() { [ -f "$1/api_bases.txt" ] || return 1; local b; for b in $(tr , ' ' < "$1/api_bases.txt"); do curl -sf -m 5 "${b%/v1}/health" > /dev/null || return 1; done; }
+n3_steps() {
+  rm -f "$W/stop_requested"; log "=== N3 start ==="
+  [ -x .venv/bin/python ] || make_venv || die "no .venv"
+  local repo=${LLAMA_PREBUILT#github:}; repo=${repo%/*}
+  log "downloading $repo release $N3_TAG -> $N3_DIR/model (~8.5 GB, once; resumes)"
+  bash scripts/n3_fetch.sh "$repo" "$N3_TAG" "$N3_DIR/model" || die "N3 download failed"
+  local d="$N3_DIR/servers" bases
+  if n3_up "$d"; then
+    log "StopLoss servers already up"
+  else
+    log "stopping the gpt-oss servers and starting StopLoss servers on GPUs: $N3_GPUS"
+    bash scripts/serve_replicas.sh stop > /dev/null 2>&1 || true
+    DIR=runs/servers bash scripts/serve_replicas.sh stop > /dev/null 2>&1 || true
+    sleep 10
+    ENGINE=llamacpp GGUF="$ROOT/$N3_DIR/model/base-q8_0.gguf" DIR="$d" BASE_PORT=$N3_PORT MAX_LEN=2048 LLAMA_PARALLEL=2 \
+      SERVED_NAME=stoploss LLAMA_EXTRA="--lora $ROOT/$N3_DIR/model/stoploss-lora-f16.gguf" \
+      bash scripts/serve_replicas.sh start "$N3_GPUS" 2>&1 | grep -E "^up:|NOT UP|exited" || true
+  fi
+  bases=$(sed 's|/v1||g' "$d/api_bases.txt")
+  for b in $(tr , ' ' <<< "$bases"); do curl -sf -m 5 "$b/health" > /dev/null || die "StopLoss server $b is not up (see $d/server_*.log)"; done
+  log "scoring windows on $(tr , ' ' <<< "$bases" | wc -w) server(s) -> $N3_DIR/scores.jsonl"
+  PY scripts/n3_score.py --windows "$N3_DIR/model/windows.jsonl.gz" --meta "$N3_DIR/model/windows.meta.json" \
+     --servers "$bases" --out "$N3_DIR/scores.jsonl" || die "scoring failed"
+  log "adapter check: 500 windows with the LoRA off"
+  PY scripts/n3_score.py --windows "$N3_DIR/model/windows.jsonl.gz" --meta "$N3_DIR/model/windows.meta.json" \
+     --servers "$bases" --out "$N3_DIR/scores_lora_off.jsonl" --limit 500 --lora-scale 0 || die "adapter check failed"
+  PY scripts/n3_eval.py "$N3_DIR/model/windows.jsonl.gz" "$N3_DIR/scores.jsonl" results/n3 \
+     --base-scores "$N3_DIR/scores_lora_off.jsonl" || die "N3 evaluation failed"
+  log "=== N3 done: results/n3/summary.md (StopLoss servers still up; 'DIR=$d bash scripts/serve_replicas.sh stop' frees the GPUs) ==="
+}
+
 case "${1:-start}" in
   start)
     p=$(cat "$W/start.pid" 2>/dev/null)
@@ -365,6 +402,20 @@ case "${1:-start}" in
     echo "sandbox $SANDBOX, image $img (pulls it if needed, ~5 GB)"; PY -m drw.sandbox "$img" ;;
   logs) tail -n 50 -f "$LOG" ;;
   stop) stop_run ;;
-  stop-all) stop_run; bash scripts/serve_replicas.sh stop ;;
-  *) echo "usage: bash office/start.sh [start|check|images|selftest|status|logs|stop|stop-all]"; exit 1 ;;
+  stop-all) stop_run; bash scripts/serve_replicas.sh stop; DIR="$N3_DIR/servers" bash scripts/serve_replicas.sh stop 2>/dev/null; true ;;
+  n3)
+    p=$(cat "$W/n3.pid" 2>/dev/null)
+    if [ -n "$p" ] && kill -0 "$p" 2>/dev/null; then echo "N3 already running (pid $p). bash office/start.sh n3-status"; exit 0; fi
+    p=$(cat "$W/start.pid" 2>/dev/null)
+    if [ -n "$p" ] && kill -0 "$p" 2>/dev/null; then echo "the experiment (start.sh, pid $p) is still running: wait for it or stop it first"; exit 1; fi
+    if [ "${2:-}" = "--foreground" ]; then echo $$ > "$W/n3.pid"; n3_steps 2>&1 | tee -a "$W/n3.log"; exit "${PIPESTATUS[0]}"; fi
+    setsid nohup bash "$0" n3 --foreground > /dev/null 2>&1 < /dev/null &
+    sleep 3; echo "N3 started in the background. Log: $W/n3.log   Progress: bash office/start.sh n3-status" ;;
+  n3-status)
+    p=$(cat "$W/n3.pid" 2>/dev/null); { [ -n "$p" ] && kill -0 "$p" 2>/dev/null && echo "N3 running (pid $p)"; } || echo "N3 not running"
+    w=$(python3 -c "import json;print(json.load(open('$N3_DIR/model/windows.meta.json'))['windows'])" 2>/dev/null || echo "?")
+    echo "scored: $(cat "$N3_DIR/scores.jsonl" 2>/dev/null | wc -l) of $w windows"
+    nvidia-smi --query-gpu=index,utilization.gpu,memory.used --format=csv,noheader 2>/dev/null
+    tail -n 5 "$W/n3.log" 2>/dev/null ;;
+  *) echo "usage: bash office/start.sh [start|check|images|selftest|status|logs|stop|stop-all|n3|n3-status]"; exit 1 ;;
 esac

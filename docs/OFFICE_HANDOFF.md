@@ -103,8 +103,18 @@ infra_errors.jsonl has the same fields but its rows are discarded attempts, not 
 runs/exp1_sens (260 jobs) and then `scripts/analyze_sensitivity.py`, which writes
 results/exp1_sens/summary.md: give that to the user verbatim, as for Experiment 1.
 
+## N3: StopLoss re-score (after Experiment 1; docs/n3_stoploss_plan.md)
+
+`bash office/start.sh n3` (background; progress: `bash office/start.sh n3-status`, log
+runs/office/n3.log). It downloads release n3-stoploss-v1 (~8.5 GB) into runs/n3/model, stops the
+gpt-oss servers, starts 8 StopLoss servers (ports 8100-8107, one per GPU), scores every window into
+runs/n3/scores.jsonl (resumable: rerun the same command after any interruption), checks the adapter
+on 500 windows, and writes results/n3/summary.md. Give that file to the user verbatim. Sanity
+checks in its first line: missing 0, token_count_mismatch 0, readout_outside_top near 0, p3 close
+to 1, and the LoRA check mean_abs_diff clearly above 0.
+
 ## What comes next (planned in the main session, not to be started here without the user)
 
 1. Main session analyses Experiment 1 from the pasted summary / zip.
-2. N3: re-score the published StopLoss 7B monitor within (agent, task) (docs/gpu_runbook.md).
+2. N3 (above).
 3. Experiment 2: restart with kept state vs continue (docs/methods_plan.md), design fixed first.

@@ -1,0 +1,60 @@
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+416 runs, 1670 windows
+832 runs, 3254 windows
+1248 runs, 4928 windows
+1664 runs, 6594 windows
+2080 runs, 8174 windows
+2496 runs, 9777 windows
+2912 runs, 11461 windows
+3328 runs, 13165 windows
+3744 runs, 14970 windows
+4160 runs, 16450 windows
+4576 runs, 18207 windows
+4992 runs, 19628 windows
+5408 runs, 21181 windows
+5824 runs, 22923 windows
+6240 runs, 24726 windows
+6656 runs, 26458 windows
+7072 runs, 28200 windows
+7488 runs, 29765 windows
+7904 runs, 31573 windows
+8320 runs, 33269 windows
+8736 runs, 35166 windows
+9152 runs, 36899 windows
+9568 runs, 38713 windows
+9984 runs, 40388 windows
+10400 runs, 41853 windows
+10816 runs, 43451 windows
+11232 runs, 45207 windows
+11648 runs, 46905 windows
+12064 runs, 48762 windows
+12480 runs, 50403 windows
+12896 runs, 52336 windows
+13312 runs, 54006 windows
+13728 runs, 55891 windows
+14144 runs, 57572 windows
+14560 runs, 59115 windows
+14976 runs, 60736 windows
+15388 runs, 62412 windows
+{
+ "windows": 62412,
+ "runs": 15388,
+ "digest": "19bdc1a6ea2a8db744c4515523c82c4eb32c16ec3510a857d5f2aa7a8d2341aa",
+ "ks": [
+  5,
+  11,
+  20,
+  32,
+  50
+ ],
+ "readout_token_ids": {
+  "CONTINUE": 23312,
+  "DELIVER": 38332,
+  "ABORT": 1867
+ },
+ "stoploss_commit": "c131d69",
+ "base_model": "Qwen/Qwen2.5-7B-Instruct@a09a35458c702b33eeacc393d103063234e8bc28",
+ "adapter": "TIGER-Lab/StopLoss-Qwen2.5-7B-Instruct@acceabf1d1ab6fc95b4d3058eeb6e9ac8d03b446",
+ "max_len": 1600
+}
+exit 0

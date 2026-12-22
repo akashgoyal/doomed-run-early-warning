@@ -1,0 +1,161 @@
+# N3 (docs/n3_stoploss_plan.md): builds everything the office pod needs to re-score the published
+# StopLoss monitor on our SWE-rebench runs, and publishes it as release n3-stoploss-v1:
+#   windows.jsonl.gz / windows.meta.json  monitor inputs built with StopLoss's own window code
+#   base-q8_0.gguf.part-NN                Qwen2.5-7B-Instruct (Apache-2.0) as GGUF Q8_0, split under 2 GB
+#   stoploss-lora-f16.gguf                TIGER-Lab/StopLoss-Qwen2.5-7B-Instruct adapter (MIT) as GGUF
+#   validation.json                       Q8_0 vs F16 scores on a sample, LoRA on vs off, on a CPU llama-server
+#   SHA256SUMS
+# All sources are pinned (revisions below). The pod downloads with scripts/n3_fetch.sh.
+name: n3 stoploss
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/n3-stoploss.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: n3-stoploss
+  cancel-in-progress: false
+env:
+  TAG: n3-stoploss-v1
+  LLAMA_TAG: b13546
+  QWEN: Qwen/Qwen2.5-7B-Instruct
+  QWEN_REV: a09a35458c702b33eeacc393d103063234e8bc28
+  ADAPTER: TIGER-Lab/StopLoss-Qwen2.5-7B-Instruct
+  ADAPTER_REV: acceabf1d1ab6fc95b4d3058eeb6e9ac8d03b446
+  STOPLOSS_REV: c131d69d410d9f89d840981bc09bb1e6e9216cc8
+  TRAIN_DATA_REV: 7a4a6e2d3d91fc1ac579d8aeeafa2a0fde025f36
+jobs:
+  windows:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: inputs
+        run: |
+          set -euo pipefail
+          pip install -q pandas pyarrow "transformers==5.27.1"
+          bash scripts/download_rebench.sh /tmp/raw
+          git clone -q https://github.com/TIGER-AI-Lab/StopLoss /tmp/stoploss && git -C /tmp/stoploss checkout -q "$STOPLOSS_REV"
+          mkdir -p /tmp/tok
+          for f in tokenizer.json tokenizer_config.json vocab.json merges.txt config.json generation_config.json; do
+            curl -sfL --retry 4 -o /tmp/tok/$f "https://huggingface.co/$QWEN/resolve/$QWEN_REV/$f"
+          done
+          curl -sfL --retry 4 -o /tmp/train.jsonl "https://huggingface.co/datasets/TIGER-Lab/StopLoss-Training-Data/resolve/$TRAIN_DATA_REV/train.jsonl"
+          python -c "import json;open('/tmp/train_tasks.txt','w').write('\n'.join(sorted({json.loads(l)['task'] for l in open('/tmp/train.jsonl')})))"
+          wc -l /tmp/train_tasks.txt
+      - name: build windows
+        run: |
+          python scripts/n3_build_windows.py --stoploss /tmp/stoploss --tokenizer /tmp/tok --train-tasks /tmp/train_tasks.txt \
+            --raw /tmp/raw --out out/windows.jsonl.gz --workers 4
+          ls -l out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: out/
+  model:
+    needs: windows
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows
+          path: out/
+      - name: free disk, pick the larger disk
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost || true
+          df -h / /mnt
+          r=$(df --output=avail -BG / | tail -1 | tr -dc 0-9); m=$(df --output=avail -BG /mnt | tail -1 | tr -dc 0-9)
+          if [ "$m" -gt "$r" ]; then sudo mkdir -p /mnt/w && sudo chown "$USER" /mnt/w && echo "W=/mnt/w" >> "$GITHUB_ENV"; else mkdir -p "$HOME/w" && echo "W=$HOME/w" >> "$GITHUB_ENV"; fi
+      - name: download weights
+        run: |
+          set -euo pipefail
+          mkdir -p "$W/hf" "$W/lora"
+          for f in config.json generation_config.json tokenizer.json tokenizer_config.json vocab.json merges.txt model.safetensors.index.json \
+                   model-00001-of-00004.safetensors model-00002-of-00004.safetensors model-00003-of-00004.safetensors model-00004-of-00004.safetensors; do
+            curl -sfL --retry 4 -o "$W/hf/$f" "https://huggingface.co/$QWEN/resolve/$QWEN_REV/$f"
+          done
+          for f in adapter_config.json adapter_model.safetensors; do
+            curl -sfL --retry 4 -o "$W/lora/$f" "https://huggingface.co/$ADAPTER/resolve/$ADAPTER_REV/$f"
+          done
+          du -sh "$W"/*; df -h "$W"
+      - name: llama.cpp (converter + CPU server for validation)
+        run: |
+          set -euo pipefail
+          git clone -q --depth 1 --branch "$LLAMA_TAG" https://github.com/ggml-org/llama.cpp /tmp/llama
+          pip install -q -r /tmp/llama/requirements/requirements-convert_lora_to_gguf.txt
+          cmake -S /tmp/llama -B /tmp/llama/build -DGGML_CUDA=OFF -DLLAMA_OPENSSL=OFF -DCMAKE_BUILD_TYPE=Release > /dev/null
+          cmake --build /tmp/llama/build --target llama-server llama-quantize -j 4 > /dev/null
+          /tmp/llama/build/bin/llama-server --version
+      - name: convert
+        run: |
+          set -euo pipefail
+          cd "$W"
+          python /tmp/llama/convert_hf_to_gguf.py hf --outtype f16 --outfile base-f16.gguf
+          python /tmp/llama/convert_lora_to_gguf.py lora --base hf --outtype f16 --outfile stoploss-lora-f16.gguf
+          rm -f hf/*.safetensors
+          /tmp/llama/build/bin/llama-quantize base-f16.gguf base-q8_0.gguf Q8_0 > /dev/null
+          ls -l "$W"; df -h "$W"
+      - name: validate on a sample (CPU)
+        run: |
+          set -euo pipefail
+          python - <<'EOF'
+          import gzip, json
+          ids = [json.loads(l)["id"] for i, l in enumerate(gzip.open("out/windows.jsonl.gz", "rt")) if i % 2500 == 0]
+          open("/tmp/sample.txt", "w").write("\n".join(ids[:24]))
+          print(len(ids[:24]), "sample windows")
+          EOF
+          serve() {  # model, port
+            /tmp/llama/build/bin/llama-server -m "$W/$1" --lora "$W/stoploss-lora-f16.gguf" -c 2048 -np 1 -t 4 --port "$2" > "/tmp/server_$2.log" 2>&1 &
+            echo $! > "/tmp/server_$2.pid"
+            for i in $(seq 1 120); do curl -sf "localhost:$2/health" > /dev/null && return 0; sleep 5; done; tail -20 "/tmp/server_$2.log"; return 1
+          }
+          score() { python scripts/n3_score.py --windows out/windows.jsonl.gz --meta out/windows.meta.json --ids /tmp/sample.txt --per-server 1 --timeout 3600 "$@"; }
+          serve base-f16.gguf 8201
+          score --servers http://localhost:8201 --out /tmp/val_f16.jsonl
+          kill "$(cat /tmp/server_8201.pid)"; sleep 5
+          serve base-q8_0.gguf 8202
+          score --servers http://localhost:8202 --out /tmp/val_q8.jsonl
+          score --servers http://localhost:8202 --out /tmp/val_q8_nolora.jsonl --lora-scale 0
+          kill "$(cat /tmp/server_8202.pid)"
+          python - <<'EOF'
+          import json, os
+          r = lambda p: {x["id"]: x for x in map(json.loads, open(p))}
+          f, q, b = r("/tmp/val_f16.jsonl"), r("/tmp/val_q8.jsonl"), r("/tmp/val_q8_nolora.jsonl")
+          ids = sorted(set(f) & set(q) & set(b))
+          d = [abs(f[i]["p_abort"] - q[i]["p_abort"]) for i in ids]
+          lo = [abs(q[i]["p_abort"] - b[i]["p_abort"]) for i in ids]
+          v = dict(windows=len(ids), q8_vs_f16_max_abs_diff=max(d), q8_vs_f16_mean_abs_diff=sum(d) / len(d),
+                   lora_on_vs_off_mean_abs_diff=sum(lo) / len(lo),
+                   token_count_mismatches=sum(q[i]["tokens_evaluated"] != q[i]["n_tokens"] for i in ids),
+                   readout_outside_top=sum(q[i]["n_missing"] > 0 for i in ids), p3_min=min(q[i]["p3"] for i in ids),
+                   f16=[f[i] for i in ids], q8=[q[i] for i in ids], q8_nolora=[b[i] for i in ids])
+          json.dump(v, open(os.environ["W"] + "/validation.json", "w"), indent=1)
+          print(json.dumps({k: v[k] for k in list(v)[:7]}, indent=1))
+          EOF
+          head -12 "$W/validation.json" >> "$GITHUB_STEP_SUMMARY"
+      - name: publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$W"
+          rm -f base-f16.gguf
+          split -b 1900M -d -a 2 base-q8_0.gguf base-q8_0.gguf.part-
+          sha256sum base-q8_0.gguf > base-q8_0.gguf.sha256; rm base-q8_0.gguf
+          cp "$GITHUB_WORKSPACE"/out/windows.jsonl.gz "$GITHUB_WORKSPACE"/out/windows.meta.json .
+          sha256sum base-q8_0.gguf.part-* stoploss-lora-f16.gguf windows.jsonl.gz windows.meta.json validation.json base-q8_0.gguf.sha256 > SHA256SUMS
+          cat SHA256SUMS
+          gh release delete "$TAG" -R "$GITHUB_REPOSITORY" --yes --cleanup-tag 2>/dev/null || true
+          gh release create "$TAG" -R "$GITHUB_REPOSITORY" --prerelease --latest=false --title "N3: StopLoss monitor + windows for the office pod" \
+            --notes "Built by .github/workflows/n3-stoploss.yml. Base $QWEN@$QWEN_REV (Apache-2.0) as GGUF Q8_0 (llama.cpp $LLAMA_TAG), adapter $ADAPTER@$ADAPTER_REV (MIT) as GGUF F16, windows from SWE-rebench leaderboard trajectories with StopLoss@$STOPLOSS_REV. Download: scripts/n3_fetch.sh." \
+            base-q8_0.gguf.part-* base-q8_0.gguf.sha256 stoploss-lora-f16.gguf windows.jsonl.gz windows.meta.json validation.json SHA256SUMS
