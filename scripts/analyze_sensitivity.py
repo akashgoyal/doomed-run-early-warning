@@ -77,7 +77,10 @@ def main(main_dir, sens_dir, out_dir=None):
         line("Primary (as recorded)", res["primary"]), line("A: dropped pairs replaced", res["A_pairs_replaced"]),
         line("B: old-rule tasks replaced", res["B_old_tasks_replaced"]), line("C: rerun alone (old-rule tasks)", res["C_rerun_alone"]),
         line("C: old rows, same tasks", res["C_old_rows_same_tasks"]), "",
-        f"Conclusions unchanged in A and B: {rob}", f"Rerun parse errors: {res['rerun_parse_errors']}", ""])
+        "Verdicts (cost saving claimed / non-inferior): " + "; ".join(
+            f"{n} {res[k]['cost_saving_claimed']} / {res[k]['non_inferior']}" for n, k in
+            (("primary", "primary"), ("A", "A_pairs_replaced"), ("B", "B_old_tasks_replaced")) if res[k]),
+        f"Same verdict as the primary in both A and B: {rob}", f"Rerun parse errors: {res['rerun_parse_errors']}", ""])
     print(md)
     if out_dir:
         out = Path(out_dir)
