@@ -192,3 +192,9 @@ controlled studies used (0.500 over 67k runs). Across eight datasets the AUROC f
 ## 2026-12-21: main run (runs/exp1) restarted with the parse-error fix
 - At the stop: 265 of 990 jobs recorded; 27 attempts dropped by llama.cpp's "does not match the expected format" error, which the runner counted as server failures (and benched healthy servers, leaving 2 GPUs idle).
 - Now that error is a format error inside the run (src/drw/parse_tolerant_model.py; rows carry parse_policy and n_server_parse_errors). Tasks part-done under the old rule are requeued whole on `start` (scripts/requeue_mixed_tasks.py, nothing deleted). Runner 8 tasks x 2 jobs. Design note: docs/decisions.md 2026-12-21.
+
+## 2026-12-22: Experiment 1 finished (990/990)
+- Pre-registered primaries: **no token saving** (intervene/control 1.027 [0.938, 1.125]); **non-inferiority not shown** (resolve 11.1% vs 11.9%, -0.8 pts [-4.0, +2.2]; margin -4). Full summary: results/exp1/summary.md.
+- Mechanism: the interventions **increased** flagged waste (+4.2 steps/run). Withholding output (exact-repeat pointer, redundant-view trimming) made the same waste follow more often (0.24 vs 0.14; 0.67 vs 0.32); the additive repeated-error nudge reduced it (0.11 vs 0.16). Exploratory: costs rise on low-waste tasks (x1.32) and fall on high-waste tasks (x0.87).
+- Fits the paper's claim: waste is an agent trait that run-level output editing does not remove; editing what the agent sees backfires unless it only adds information.
+- Running next on the pod: pre-specified sensitivity rerun of the 26 old-rule tasks (runs/exp1_sens, `bash office/start.sh start`). Then N3 (StopLoss re-score) and Experiment 2 (design to be fixed first; Experiment 1 argues for additive messages only).

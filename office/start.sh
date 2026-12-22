@@ -230,16 +230,32 @@ print(sum(bool(x.get('resolved')) for x in c)/max(len(c),1))" 2>/dev/null || ech
   fi
   # 7 analysis
   if ! done_step analysis; then
-    PY scripts/analyze_experiment.py "$OUT" "$OUT/analysis.json" || die "analysis failed"
+    PY scripts/analyze_experiment.py "$OUT" results/exp1 || die "analysis failed"
     mark analysis
   fi
-  log "=== all steps done. Results: $OUT/results.jsonl, analysis: $OUT/analysis.json ==="
+  # 8 pre-specified sensitivity rerun (docs/decisions.md 2026-12-21/22): every task recorded under the
+  # old parse-error rule, all runs and both arms, again under the new rule, into a separate folder
+  if [ "${SENS_RUN:-1}" = 1 ] && ! done_step sens; then
+    mkdir -p "$SENS_OUT"
+    python3 -c "import json;r=[json.loads(l) for l in open('$OUT/results.jsonl') if l.strip()];print('\n'.join(sorted({x['task'] for x in r if 'parse_policy' not in x})))" > "$SENS_OUT/tasks.txt"
+    if [ -s "$SENS_OUT/tasks.txt" ]; then
+      monitors_start
+      log "sensitivity rerun: $(wc -l < "$SENS_OUT/tasks.txt") old-rule tasks x $MAIN_RUNS runs x 2 arms -> $SENS_OUT"
+      PY scripts/run_experiment.py --out "$SENS_OUT" --tasks "@$SENS_OUT/tasks.txt" --runs "$MAIN_RUNS" "${common[@]}"
+      local rc2=$? n2 want2; monitors_stop
+      n2=$(grep -c . "$SENS_OUT/results.jsonl" 2>/dev/null); want2=$(( $(wc -l < "$SENS_OUT/tasks.txt") * MAIN_RUNS * 2 ))
+      [ "$rc2" = 0 ] && [ "${n2:-0}" -ge "$want2" ] || die "sensitivity run has $n2 of $want2 jobs (runner exit $rc2); rerun to continue"
+      PY scripts/analyze_sensitivity.py "$OUT" "$SENS_OUT" results/exp1_sens || die "sensitivity analysis failed"
+    fi
+    mark sens
+  fi
+  log "=== all steps done. Results: $OUT/results.jsonl; summaries: results/exp1/summary.md, results/exp1_sens/summary.md ==="
 }
 
 status() {
   echo "steps done: $(ls "$ST" 2>/dev/null | sed 's/.done//' | tr '\n' ' ')"
   local p; p=$(cat "$W/start.pid" 2>/dev/null); if [ -n "$p" ] && kill -0 "$p" 2>/dev/null; then echo "start.sh running (pid $p)"; else echo "start.sh not running"; fi
-  for d in "$PILOT_OUT" "$OUT"; do
+  for d in "$PILOT_OUT" "$OUT" "$SENS_OUT"; do
     [ -f "$d/results.jsonl" ] && echo "$d: $(grep -c . "$d/results.jsonl") jobs recorded; last: $(tail -1 "$d/runner.log" 2>/dev/null)"
   done
   [ -f "$OUT/results.jsonl" ] && PY scripts/monitor_experiment.py "$OUT" 2>/dev/null | grep -v UV_
@@ -308,13 +324,13 @@ kill_tree() {  # a process and all its descendants (children first listed, then 
 
 stop_run() {
   local d p; touch "$W/stop_requested"
-  for d in "$OUT" "$PILOT_OUT"; do
+  for d in "$OUT" "$PILOT_OUT" "$SENS_OUT"; do
     p=$(runner_pid "$d"); [ -n "$p" ] && kill -0 "$p" 2>/dev/null && { kill -TERM "$p"; log "asked runner $p ($d) to finish its running jobs and stop"; }
   done
   p=$(cat "$W/start.pid" 2>/dev/null)
   if [ -n "$p" ] && kill -0 "$p" 2>/dev/null; then
-    local r1 r2; r1=$(runner_pid "$OUT"); r2=$(runner_pid "$PILOT_OUT")
-    if { [ -n "$r1" ] && kill -0 "$r1" 2>/dev/null; } || { [ -n "$r2" ] && kill -0 "$r2" 2>/dev/null; }; then
+    local r1 r2 r3; r1=$(runner_pid "$OUT"); r2=$(runner_pid "$PILOT_OUT"); r3=$(runner_pid "$SENS_OUT")
+    if { [ -n "$r1" ] && kill -0 "$r1" 2>/dev/null; } || { [ -n "$r2" ] && kill -0 "$r2" 2>/dev/null; } || { [ -n "$r3" ] && kill -0 "$r3" 2>/dev/null; }; then
       log "start.sh (pid $p) exits when the runner has stopped"
     else  # still in setup (e.g. compiling llama-server): end it and everything it started; a rerun resumes
       kill_tree "$p"

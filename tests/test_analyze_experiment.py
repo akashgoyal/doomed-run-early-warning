@@ -59,3 +59,20 @@ def test_analysis_end_to_end(tmp_path):
     assert at["trajectories_missing"] == 0 and at["exact_repeat"]["intervene"]["events"] > 0 and at["exact_repeat"]["control"]["events"] > 0
     assert set(res["heterogeneity"]) == {"low", "mid", "high"}
     assert "Token ratio (primary cost)" in md and "Per parse-error rule" in md
+
+
+def test_sensitivity(tmp_path):
+    import analyze_sensitivity as asens
+    make_run(tmp_path / "main")
+    make_run(tmp_path / "sens")
+    res_f = tmp_path / "sens" / "results.jsonl"
+    rows = [json.loads(ln) for ln in res_f.read_text().splitlines() if ln.startswith("{") and ln.endswith("}")]
+    keep = [dict(r, parse_policy="in_run_format_error", n_server_parse_errors=0) for r in rows if int(r["task"].split("-")[-1]) < 5]
+    res_f.write_text("".join(json.dumps(r) + "\n" for r in keep[:-1]))  # last job missing: a part-finished rerun
+    (tmp_path / "sens" / "infra_errors.jsonl").unlink()
+    asens.main(tmp_path / "main", tmp_path / "sens", tmp_path / "out")
+    res = json.loads((tmp_path / "out" / "analysis.json").read_text())
+    assert res["old_rule_tasks"] == 5 and res["dropped_pairs"] == 1 and res["dropped_pairs_missing_in_rerun"] == []
+    assert res["B_old_tasks_replaced"]["tasks"] == 12 and res["C_rerun_alone"]["tasks"] == 5
+    assert set(res["conclusions_unchanged"]) == {"cost_saving_claimed", "non_inferior"}
+    assert "A: dropped pairs replaced" in (tmp_path / "out" / "summary.md").read_text()

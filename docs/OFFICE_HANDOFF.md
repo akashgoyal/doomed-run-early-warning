@@ -97,6 +97,12 @@ prompt_tokens, completion_tokens, true_obs_chars / shown_obs_chars (output size 
 saw), wall_s, api_base, finished_at, parse_policy and n_server_parse_errors (new rows only).
 infra_errors.jsonl has the same fields but its rows are discarded attempts, not results.
 
+## Sensitivity rerun (step 8 of start.sh, after Experiment 1)
+
+`bash office/start.sh start` runs the pre-specified rerun of the 26 old-rule tasks into
+runs/exp1_sens (260 jobs) and then `scripts/analyze_sensitivity.py`, which writes
+results/exp1_sens/summary.md: give that to the user verbatim, as for Experiment 1.
+
 ## What comes next (planned in the main session, not to be started here without the user)
 
 1. Main session analyses Experiment 1 from the pasted summary / zip.
