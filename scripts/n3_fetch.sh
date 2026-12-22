@@ -5,7 +5,7 @@
 # Usage: bash scripts/n3_fetch.sh <owner/repo> <tag> <out_dir>
 set -euo pipefail
 REPO=$1; TAG=$2; OUT=$3
-URL="https://github.com/$REPO/releases/download/$TAG"
+URL=${N3_URL:-"https://github.com/$REPO/releases/download/$TAG"}
 mkdir -p "$OUT"; cd "$OUT"
 get() { curl -fL --retry 6 --retry-delay 10 --retry-all-errors -sS -C - -o "$1.part" "$URL/$1" && mv "$1.part" "$1"; }
 get SHA256SUMS

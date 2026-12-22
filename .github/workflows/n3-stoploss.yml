@@ -38,7 +38,7 @@ jobs:
       - name: inputs
         run: |
           set -euo pipefail
-          pip install -q pandas pyarrow "transformers==5.27.1"
+          pip install -q "pandas==3.1.2" "pyarrow==26.0.1" "transformers==5.27.1" "tokenizers==0.23.3" "jinja2==3.1.6"
           bash scripts/download_rebench.sh /tmp/raw
           git clone -q https://github.com/TIGER-AI-Lab/StopLoss /tmp/stoploss && git -C /tmp/stoploss checkout -q "$STOPLOSS_REV"
           mkdir -p /tmp/tok
