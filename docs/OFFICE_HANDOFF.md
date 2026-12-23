@@ -113,6 +113,23 @@ on 500 windows, and writes results/n3/summary.md. Give that file to the user ver
 checks in its first line: missing 0, token_count_mismatch 0, readout_outside_top near 0, p3 close
 to 1, and the LoRA check mean_abs_diff clearly above 0.
 
+## Campaigns after N3 (docs/novelty_plan.md)
+
+Each is one command, runs in the background, resumes with the same command, and stops the other
+model servers first (one model on the GPUs at a time):
+
+| Order | Command | What | Results |
+|---|---|---|---|
+| 1 | `bash office/start.sh start exp1b` | Experiment 1 with gpt-oss-120b (pilot, then 99 tasks x 5 x 2) | results/exp1b/summary.md |
+| 2 | (E3 branching: command added when its code is ready) | | |
+| 3 | `bash office/start.sh start e4_20b_low`, then `e4_20b_high` | gpt-oss-20b at low / high effort, control only | runs/e4_20b_*/results.jsonl |
+| 4 | `bash office/start.sh start e4_gemma` | Gemma, control only, after a pilot gate | runs/e4_gemma/results.jsonl |
+
+`bash office/start.sh status` (shows the running campaign), `logs`, `stop` work as before. If a
+pilot gate stops a campaign, report the line in runs/office/state/<name>/pilot_gate.txt; do not
+change the gate. If the 120b server does not fit, set LLAMA_PARALLEL=4 in
+office/campaigns/exp1b.env and rerun (a serving setting, not part of the design).
+
 ## What comes next (planned in the main session, not to be started here without the user)
 
 1. Main session analyses Experiment 1 from the pasted summary / zip.

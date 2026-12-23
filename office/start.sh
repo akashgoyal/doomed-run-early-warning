@@ -9,6 +9,8 @@
 #   bash office/start.sh check      # what is ready and what is missing (changes nothing)
 #   bash office/start.sh selftest   # run one task image in the sandbox (Docker or udocker) now
 #   bash office/start.sh images     # does the registry (IMAGE_MIRROR or Docker Hub) have all task images?
+#   bash office/start.sh start exp1b    # a campaign: same steps with office/campaigns/exp1b.env on top
+#   bash office/start.sh status exp1b   # (other model, folders and arms; docs/novelty_plan.md)
 #
 # Steps (each is skipped once done; rerunning continues where it stopped):
 #   1 setup     with BUNDLE: load the offline bundle once. Without: install Python packages, build
@@ -26,7 +28,30 @@ HERE=$(cd "$(dirname "$0")" && pwd); ROOT=$(cd "$HERE/.." && pwd); cd "$ROOT"
 CONFIG=${CONFIG:-$HERE/config.env}
 # shellcheck disable=SC1090
 source "$CONFIG"
-W=runs/office; ST=$W/state; LOG=$W/start.log; mkdir -p "$ST"
+# campaign: second argument (e.g. `start exp1b`), or CAMPAIGN in the environment (the background re-run)
+case "${2:-}" in ""|--foreground) ;; *) CAMPAIGN=$2 ;; esac
+CAMPAIGN=${CAMPAIGN:-}
+# status / stop / logs without a name act on the campaign that is running
+if [ -z "$CAMPAIGN" ] && [ -z "${2:-}" ] && [ "${1:-start}" != start ]; then
+  _p=$(cat "$ROOT/runs/office/start.pid" 2>/dev/null)
+  [ -n "$_p" ] && kill -0 "$_p" 2>/dev/null && CAMPAIGN=$(cat "$ROOT/runs/office/start.campaign" 2>/dev/null)
+fi
+if [ -n "$CAMPAIGN" ]; then
+  [ -f "$HERE/campaigns/$CAMPAIGN.env" ] || { echo "no campaign office/campaigns/$CAMPAIGN.env"; exit 1; }
+  # shellcheck disable=SC1090
+  source "$HERE/campaigns/$CAMPAIGN.env"
+fi
+export CAMPAIGN
+SRV=${SRV_DIR:-runs/servers}; RESULTS=${RESULTS:-results/exp1}; RUN_MODEL=${RUN_MODEL:-hosted_vllm/openai/gpt-oss-20b}
+ARMS=${ARMS:-control,intervene}; NARMS=$(echo "$ARMS" | tr , '\n' | grep -c .); SKIP_PILOT=${SKIP_PILOT:-0}
+# weights: MODEL_DIR, else the first folder next to the repository matching MODEL_GLOB (campaigns)
+if [ -n "${MODEL_GLOB:-}" ] && [ ! -d "$MODEL_DIR" ] && [ ! -d "$ROOT/$MODEL_DIR" ]; then
+  for _g in $MODEL_GLOB; do  # patterns in order of preference
+    for c in "$ROOT"/../basemodels/$_g "$ROOT"/../$_g; do [ -d "$c" ] && { MODEL_DIR=$c; break 2; }; done
+  done
+fi
+for v in GGUF_OUT SERVED_NAME BASE_PORT CONVERT_OUTTYPE MAX_LEN; do [ -n "${!v:-}" ] && export "${v?}"; done
+W=runs/office; ST=$W/state; CST=$ST${CAMPAIGN:+/$CAMPAIGN}; LOG=$W/start.log; mkdir -p "$ST" "$CST"
 # Two modes: BUNDLE set = offline (everything from the bundle, never downloads);
 # BUNDLE empty = online (Python packages, task images and llama-server are fetched or built here).
 export LITELLM_LOCAL_MODEL_COST_MAP=True
@@ -81,22 +106,30 @@ make_venv() {
 log() { echo "$(date '+%F %T') $*"; }
 done_step() { [ -f "$ST/$1.done" ]; }
 mark() { date '+%F %T' > "$ST/$1.done"; log "step $1 done"; }
+# pilot, main, analysis and sens belong to the campaign (setup, sandbox, images, gold are shared)
+done_c() { [ -f "$CST/$1.done" ]; }
+mark_c() { date '+%F %T' > "$CST/$1.done"; log "step $1${CAMPAIGN:+ ($CAMPAIGN)} done"; }
 die() {
   if [ -f "$W/stop_requested" ]; then rm -f "$W/stop_requested"; log "stopped on request ($*). Resume: bash office/start.sh"; exit 1; fi
   log "STOPPED: $*"; log "fix it, then run: bash office/start.sh   (finished steps are kept)"; exit 1
 }
 servers_up() {
-  local b; [ -f runs/servers/api_bases.txt ] || return 1
-  for b in $(tr , ' ' < runs/servers/api_bases.txt); do curl -sf -m 5 "${b%/v1}/health" > /dev/null || return 1; done
+  local b; [ -f "$SRV/api_bases.txt" ] || return 1
+  for b in $(tr , ' ' < "$SRV/api_bases.txt"); do curl -sf -m 5 "${b%/v1}/health" > /dev/null || return 1; done
 }
-bases() { if [ -n "${API_BASES:-}" ]; then echo "$API_BASES"; else cat runs/servers/api_bases.txt; fi; }
+bases() { if [ -n "${API_BASES:-}" ]; then echo "$API_BASES"; else cat "$SRV/api_bases.txt"; fi; }
+other_servers_stop() {  # one model on the GPUs at a time: stop servers of other campaigns and of N3
+  local d; for d in runs/servers runs/servers_* "${N3_DIR:-runs/n3}/servers"; do
+    [ "$d" != "$SRV" ] && [ -s "$d/pids" ] && { log "stopping servers in $d (GPUs needed for $SRV)"; DIR=$d bash scripts/serve_replicas.sh stop > /dev/null 2>&1 || true; }
+  done; true
+}
 runner_pid() { cat "$1/.runner.lock" 2>/dev/null; }
 
 monitors_start() {
   monitors_stop
   nohup "$UV" run "${OFF[@]}" python scripts/monitor_experiment.py "$OUT" --every 900 --recheck 3 >> "$W/monitor_experiment.log" 2>&1 &
   echo $! > "$W/monitor_experiment.pid"
-  local gm=(--run "$OUT" --every 300); [ -n "${API_BASES:-}" ] && gm+=(--api-base "$API_BASES") || gm+=(--restart-dead)
+  local gm=(--run "$OUT" --every 300 --servers-dir "$SRV"); [ -n "${API_BASES:-}" ] && gm+=(--api-base "$API_BASES") || gm+=(--restart-dead)
   nohup python3 scripts/monitor_gpus.py "${gm[@]}" >> "$W/monitor_gpus.log" 2>&1 &
   echo $! > "$W/monitor_gpus.pid"
   log "monitors running: $W/monitor_experiment.log, $W/monitor_gpus.log"
@@ -104,7 +137,9 @@ monitors_start() {
 monitors_stop() { local f; for f in "$W"/monitor_*.pid; do [ -f "$f" ] && kill "$(cat "$f")" 2>/dev/null; rm -f "$f"; done; }
 
 run_steps() {
-  rm -f "$W/stop_requested"; log "=== start (config $CONFIG) ==="
+  rm -f "$W/stop_requested"; log "=== start (config $CONFIG${CAMPAIGN:+, campaign $CAMPAIGN: model $RUN_MODEL, arms $ARMS, out $OUT}) ==="
+  [ -d "$MODEL_DIR" ] || [ -d "$ROOT/$MODEL_DIR" ] || [ -d "$ROOT/../$MODEL_DIR" ] || [ -n "${API_BASES:-}" ] || [ -n "${GGUF:-}" ] \
+    || die "weights not found: MODEL_DIR=$MODEL_DIR${MODEL_GLOB:+ (or ../basemodels/$MODEL_GLOB)}. Folders next to the repo: $(ls "$ROOT/../basemodels" 2>/dev/null | tr '\n' ' ')"
   # 1 setup
   if ! done_step setup; then
     if [ "$MODE" = offline ]; then
@@ -175,10 +210,16 @@ run_steps() {
   if [ -n "${API_BASES:-}" ]; then
     log "using servers from API_BASES: $API_BASES"
   elif servers_up; then
-    log "servers already up: $(cat runs/servers/api_bases.txt)"
+    log "servers already up: $(cat "$SRV/api_bases.txt")"
   else
-    log "starting servers on GPU groups: $GPU_GROUPS (first start converts the weights to GGUF, ~5-15 min)"
-    bash scripts/serve_replicas.sh start "$GPU_GROUPS" || die "a server failed its check; see runs/servers/server_*.log"
+    if [ -n "${GGUF_OUT:-}" ] && [ ! -s "$GGUF_OUT" ] && [ -d "$MODEL_DIR" ]; then  # conversion needs about the weights' size
+      local need have; need=$(find "$MODEL_DIR" -maxdepth 4 -name "*.safetensors" ! -path "*/original/*" -print0 | du -cBG --files0-from=- 2>/dev/null | tail -1 | cut -f1 | tr -dc 0-9); mkdir -p "$(dirname "$GGUF_OUT")"
+      have=$(df -BG --output=avail "$(dirname "$GGUF_OUT")" | tail -1 | tr -dc 0-9)
+      [ "${have:-0}" -gt "$(( ${need:-0} + 10 ))" ] || die "converting $MODEL_DIR needs ~${need} GB under $(dirname "$GGUF_OUT"); ${have} GB free"
+    fi
+    other_servers_stop; sleep 5
+    log "starting servers on GPU groups: $GPU_GROUPS from $MODEL_DIR -> $SRV (first start converts the weights to GGUF, ~5-60 min)"
+    DIR=$SRV bash scripts/serve_replicas.sh start "$GPU_GROUPS" || die "a server failed its check; see $SRV/server_*.log"
   fi
   # task images (online mode; the bundle loads them offline)
   if [ "$MODE" = online ] && ! done_step images; then
@@ -194,48 +235,66 @@ run_steps() {
     log "tasks passing: $(wc -l < "$GOLD_OUT/tasks_ok.txt")"
     mark gold
   fi
-  local common=("${OFF[@]}" --api-base "$(bases)" --workers "$WORKERS" --jobs-per-task "$JOBS_PER_TASK")
+  local common=("${OFF[@]}" --api-base "$(bases)" --workers "$WORKERS" --jobs-per-task "$JOBS_PER_TASK" --model "$RUN_MODEL" --arms "$ARMS")
   # 5 pilot
-  if ! done_step pilot; then
-    log "pilot: $PILOT_TASKS, $PILOT_LIMIT tasks x $PILOT_RUNS runs x 2 arms -> $PILOT_OUT"
+  [ "$SKIP_PILOT" = 1 ] && ! done_c pilot && { log "pilot skipped for this campaign"; mark_c pilot; }
+  if ! done_c pilot; then
+    log "pilot: $PILOT_TASKS, $PILOT_LIMIT tasks x $PILOT_RUNS runs x arms $ARMS -> $PILOT_OUT"
     PY scripts/run_experiment.py --out "$PILOT_OUT" --tasks "$PILOT_TASKS" --limit-tasks "$PILOT_LIMIT" \
        --runs "$PILOT_RUNS" "${common[@]}" || die "pilot runner exited with an error"
     local n; n=$(PY -c "import sys;sys.path.insert(0,'scripts');from run_experiment import read_done;from pathlib import Path;print(len(read_done(Path('$PILOT_OUT/results.jsonl'))))" 2>/dev/null | tail -1)
-    local want=$((PILOT_LIMIT * PILOT_RUNS * 2))
+    local want=$((PILOT_LIMIT * PILOT_RUNS * NARMS))
     [ "${n:-0}" -ge "$want" ] || die "pilot has $n of $want jobs (stopped early); rerun to continue"
     local rate; rate=$(python3 -c "
 import json
 r=[json.loads(l) for l in open('$PILOT_OUT/results.jsonl') if l.strip()]
 c=[x for x in r if x.get('arm')=='control']
 print(sum(bool(x.get('resolved')) for x in c)/max(len(c),1))" 2>/dev/null || echo 0)
-    log "pilot control resolve rate: $rate (threshold $PILOT_MIN_RESOLVE)"
-    if python3 -c "import sys;sys.exit(0 if $rate < $PILOT_MIN_RESOLVE else 1)"; then
-      die "switch rule triggered: control resolves under $PILOT_MIN_RESOLVE with gpt-oss-20b. The pre-registered plan is to switch to Qwen3.6-35B-A3B (docs/decisions.md). Decide; after changing the model, set a new PILOT_OUT in office/config.env and rerun."
+    local fmt; fmt=$(python3 -c "
+import json
+c=[json.loads(l) for l in open('$PILOT_OUT/results.jsonl') if l.strip()]; c=[x for x in c if x.get('arm')=='control']
+print(sum(x.get('exit_status')=='RepeatedFormatError' for x in c)/max(len(c),1))" 2>/dev/null || echo 1)
+    log "pilot control resolve rate: $rate (threshold $PILOT_MIN_RESOLVE); repeated-format exits: $fmt (limit ${PILOT_MAX_FORMAT_EXIT:-1})" | tee "$CST/pilot_gate.txt"
+    if python3 -c "import sys;sys.exit(0 if $rate < $PILOT_MIN_RESOLVE or $fmt > ${PILOT_MAX_FORMAT_EXIT:-1} else 1)"; then
+      die "pilot gate not met for $RUN_MODEL (docs/novelty_plan.md, docs/methods_plan.md): record it and report; the main run of this campaign is not started"
     fi
-    mark pilot
+    # outcome-blind run-time rule (docs/novelty_plan.md): fewer attempts if the main run would take too long
+    if [ -n "${MAX_MAIN_DAYS:-}" ]; then
+      local ntask; ntask=$(wc -l < "$GOLD_OUT/tasks_ok.txt")
+      MAIN_RUNS=$(python3 -c "
+import json
+r=[json.loads(l) for l in open('$PILOT_OUT/results.jsonl') if l.strip()]
+per=sum(x.get('wall_s',0) for x in r)/max(len(r),1); days=$ntask*$MAIN_RUNS*$NARMS*per/$WORKERS/86400
+print($MAIN_RUNS if days <= $MAX_MAIN_DAYS else ${MAIN_RUNS_REDUCED:-3})" 2>/dev/null || echo "$MAIN_RUNS")
+      log "projected from pilot wall time: MAIN_RUNS=$MAIN_RUNS (limit $MAX_MAIN_DAYS days)"
+    fi
+    echo "$MAIN_RUNS" > "$CST/main_runs"
+    mark_c pilot
   fi
   # 6 main
-  if ! done_step main; then
+  [ -s "$CST/main_runs" ] && MAIN_RUNS=$(cat "$CST/main_runs")
+  if ! done_c main; then
     monitors_start
-    log "confirmatory run: tasks from $GOLD_OUT/tasks_ok.txt x $MAIN_RUNS runs x 2 arms -> $OUT"
+    log "confirmatory run: tasks from $GOLD_OUT/tasks_ok.txt x $MAIN_RUNS runs x arms $ARMS -> $OUT"
     # tasks part-done under the old parse-error rule rerun whole under the new one (docs/decisions.md 2026-12-21)
     [ -f "$OUT/run_config.json" ] && PY scripts/requeue_mixed_tasks.py --out "$OUT" --apply
     PY scripts/run_experiment.py --out "$OUT" --tasks "@$GOLD_OUT/tasks_ok.txt" --runs "$MAIN_RUNS" "${common[@]}"
     local rc=$?
     local n want; n=$(PY -c "import sys;sys.path.insert(0,'scripts');from run_experiment import read_done;from pathlib import Path;print(len(read_done(Path('$OUT/results.jsonl'))))" 2>/dev/null | tail -1)
-    want=$(( $(wc -l < "$GOLD_OUT/tasks_ok.txt") * MAIN_RUNS * 2 ))
+    want=$(( $(wc -l < "$GOLD_OUT/tasks_ok.txt") * MAIN_RUNS * NARMS ))
     monitors_stop
     [ "$rc" = 0 ] && [ "${n:-0}" -ge "$want" ] || die "main run has $n of $want jobs (runner exit $rc); rerun to continue"
-    mark main
+    mark_c main
   fi
   # 7 analysis
-  if ! done_step analysis; then
-    PY scripts/analyze_experiment.py "$OUT" results/exp1 || die "analysis failed"
-    mark analysis
+  if ! done_c analysis; then
+    if [ "$NARMS" = 2 ]; then PY scripts/analyze_experiment.py "$OUT" "$RESULTS" || die "analysis failed"
+    else log "one arm: no arm comparison (analysed with the other agents, docs/novelty_plan.md E4)"; fi
+    mark_c analysis
   fi
   # 8 pre-specified sensitivity rerun (docs/decisions.md 2026-12-21/22): every task recorded under the
   # old parse-error rule, all runs and both arms, again under the new rule, into a separate folder
-  if [ "${SENS_RUN:-1}" = 1 ] && ! done_step sens; then
+  if [ "${SENS_RUN:-1}" = 1 ] && ! done_c sens; then
     mkdir -p "$SENS_OUT"
     python3 -c "import json;r=[json.loads(l) for l in open('$OUT/results.jsonl') if l.strip()];print('\n'.join(sorted({x['task'] for x in r if 'parse_policy' not in x})))" > "$SENS_OUT/tasks.txt"
     if [ -s "$SENS_OUT/tasks.txt" ]; then
@@ -247,13 +306,14 @@ print(sum(bool(x.get('resolved')) for x in c)/max(len(c),1))" 2>/dev/null || ech
       [ "$rc2" = 0 ] && [ "${n2:-0}" -ge "$want2" ] || die "sensitivity run has $n2 of $want2 jobs (runner exit $rc2); rerun to continue"
       PY scripts/analyze_sensitivity.py "$OUT" "$SENS_OUT" results/exp1_sens || die "sensitivity analysis failed"
     fi
-    mark sens
+    mark_c sens
   fi
-  log "=== all steps done. Results: $OUT/results.jsonl; summaries: results/exp1/summary.md, results/exp1_sens/summary.md ==="
+  log "=== all steps done${CAMPAIGN:+ ($CAMPAIGN)}. Results: $OUT/results.jsonl; summary: $RESULTS/summary.md ==="
 }
 
 status() {
-  echo "steps done: $(ls "$ST" 2>/dev/null | sed 's/.done//' | tr '\n' ' ')"
+  echo "steps done: $(ls "$ST" 2>/dev/null | grep '\.done$' | sed 's/.done//' | tr '\n' ' ')${CAMPAIGN:+; campaign $CAMPAIGN: $(ls "$CST" 2>/dev/null | grep '\.done$' | sed 's/.done//' | tr '\n' ' ')}"
+  [ -n "$CAMPAIGN" ] && [ -f "$CST/pilot_gate.txt" ] && cat "$CST/pilot_gate.txt"
   local p; p=$(cat "$W/start.pid" 2>/dev/null); if [ -n "$p" ] && kill -0 "$p" 2>/dev/null; then echo "start.sh running (pid $p)"; else echo "start.sh not running"; fi
   for d in "$PILOT_OUT" "$OUT" "$SENS_OUT"; do
     [ -f "$d/results.jsonl" ] && echo "$d: $(grep -c . "$d/results.jsonl") jobs recorded; last: $(tail -1 "$d/runner.log" 2>/dev/null)"
@@ -358,7 +418,7 @@ n3_steps() {
   else
     log "stopping the gpt-oss servers and starting StopLoss servers on GPUs: $N3_GPUS"
     bash scripts/serve_replicas.sh stop > /dev/null 2>&1 || true
-    DIR=runs/servers bash scripts/serve_replicas.sh stop > /dev/null 2>&1 || true
+    SRV=$d other_servers_stop
     sleep 10
     ENGINE=llamacpp GGUF="$ROOT/$N3_DIR/model/base-q8_0.gguf" DIR="$d" BASE_PORT=$N3_PORT MAX_LEN=2048 LLAMA_PARALLEL=2 \
       SERVED_NAME=stoploss LLAMA_EXTRA="--lora $ROOT/$N3_DIR/model/stoploss-lora-f16.gguf" \
@@ -381,12 +441,15 @@ case "${1:-start}" in
   start)
     p=$(cat "$W/start.pid" 2>/dev/null)
     if [ -n "$p" ] && kill -0 "$p" 2>/dev/null; then echo "already running (pid $p). bash office/start.sh status | logs | stop"; exit 0; fi
-    if [ "${2:-}" = "--foreground" ]; then echo $$ > "$W/start.pid"; run_steps 2>&1 | tee -a "$LOG"; exit "${PIPESTATUS[0]}"; fi
-    setsid nohup bash "$0" start --foreground > /dev/null 2>&1 < /dev/null &  # own process group: `stop` can end setup
+    p=$(cat "$W/n3.pid" 2>/dev/null)
+    if [ -n "$p" ] && kill -0 "$p" 2>/dev/null; then echo "N3 is still running (pid $p): wait for it (bash office/start.sh n3-status)"; exit 1; fi
+    if [ "${2:-}" = "--foreground" ]; then echo $$ > "$W/start.pid"; echo "$CAMPAIGN" > "$W/start.campaign"; run_steps 2>&1 | tee -a "$LOG"; exit "${PIPESTATUS[0]}"; fi
+    CAMPAIGN=$CAMPAIGN setsid nohup bash "$0" start --foreground > /dev/null 2>&1 < /dev/null &  # own process group: `stop` can end setup
     sleep 3; p=$(cat "$W/start.pid" 2>/dev/null)
     if [ -z "$p" ] || ! kill -0 "$p" 2>/dev/null; then echo "stopped right away:"; tail -4 "$LOG"; exit 1; fi
     echo "started in the background (pid $p). Log: $LOG"
-    echo "  bash office/start.sh logs     # follow    |  bash office/start.sh status   |  bash office/start.sh stop" ;;
+    echo "  bash office/start.sh logs     # follow    |  bash office/start.sh status   |  bash office/start.sh stop"
+    [ -n "$CAMPAIGN" ] && echo "  campaign $CAMPAIGN: commands without a name act on it while it runs" ;;
   status) status ;;
   check) check_all ;;
   images) [ -x .venv/bin/python ] || { echo "creating .venv..."; make_venv || exit 1; }
@@ -402,7 +465,7 @@ case "${1:-start}" in
     echo "sandbox $SANDBOX, image $img (pulls it if needed, ~5 GB)"; PY -m drw.sandbox "$img" ;;
   logs) tail -n 50 -f "$LOG" ;;
   stop) stop_run ;;
-  stop-all) stop_run; bash scripts/serve_replicas.sh stop; DIR="$N3_DIR/servers" bash scripts/serve_replicas.sh stop 2>/dev/null; true ;;
+  stop-all) stop_run; for d in runs/servers runs/servers_* "$N3_DIR/servers"; do [ -s "$d/pids" ] && DIR=$d bash scripts/serve_replicas.sh stop 2>/dev/null; done; true ;;
   n3)
     p=$(cat "$W/n3.pid" 2>/dev/null)
     if [ -n "$p" ] && kill -0 "$p" 2>/dev/null; then echo "N3 already running (pid $p). bash office/start.sh n3-status"; exit 0; fi
@@ -417,5 +480,5 @@ case "${1:-start}" in
     echo "scored: $(cat "$N3_DIR/scores.jsonl" 2>/dev/null | wc -l) of $w windows"
     nvidia-smi --query-gpu=index,utilization.gpu,memory.used --format=csv,noheader 2>/dev/null
     tail -n 5 "$W/n3.log" 2>/dev/null ;;
-  *) echo "usage: bash office/start.sh [start|check|images|selftest|status|logs|stop|stop-all|n3|n3-status]"; exit 1 ;;
+  *) echo "usage: bash office/start.sh [start|check|images|selftest|status|logs|stop|stop-all|n3|n3-status] [campaign]"; exit 1 ;;
 esac

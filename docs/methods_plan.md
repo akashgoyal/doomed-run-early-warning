@@ -96,6 +96,8 @@ of about 0.015–0.03. A 5% token saving is therefore detectable.
 
 ## Experiment 2 (after Experiment 1): keep state on restart vs continue
 
+**Dropped 2026-12-23** (docs/decisions.md, docs/novelty_plan.md): 2610.35971 already answers it; the branching experiment E3 replaces it.
+
 This answers 2610.35971, where continuing a run beat cold restarts. The policy:
 - When the online tracker sees a run of consecutive wasted steps (threshold fixed on dev tasks
   from control runs of Experiment 1), restart the attempt.

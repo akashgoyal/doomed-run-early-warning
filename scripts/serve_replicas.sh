@@ -51,7 +51,7 @@ mkdir -p "$DIR"
 
 resolve_gguf() {  # llama.cpp weights: GGUF if set; else convert the local safetensors once; else download
   [ -n "$GGUF" ] && return
-  if [ -n "$LOCAL_HF" ]; then GGUF=$(bash "$ROOT/scripts/prepare_gguf.sh" "$LOCAL_HF"); else GGUF=ggml-org/gpt-oss-20b-GGUF; fi
+  if [ -n "$LOCAL_HF" ]; then GGUF=$(bash "$ROOT/scripts/prepare_gguf.sh" "$LOCAL_HF" ${GGUF_OUT:+"$GGUF_OUT"}); else GGUF=ggml-org/gpt-oss-20b-GGUF; fi
 }
 
 start() {
