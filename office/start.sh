@@ -315,12 +315,18 @@ status() {
   echo "steps done: $(ls "$ST" 2>/dev/null | grep '\.done$' | sed 's/.done//' | tr '\n' ' ')${CAMPAIGN:+; campaign $CAMPAIGN: $(ls "$CST" 2>/dev/null | grep '\.done$' | sed 's/.done//' | tr '\n' ' ')}"
   [ -n "$CAMPAIGN" ] && [ -f "$CST/pilot_gate.txt" ] && cat "$CST/pilot_gate.txt"
   local p; p=$(cat "$W/start.pid" 2>/dev/null); if [ -n "$p" ] && kill -0 "$p" 2>/dev/null; then echo "start.sh running (pid $p)"; else echo "start.sh not running"; fi
-  for d in "$PILOT_OUT" "$OUT" "$SENS_OUT"; do
+  local dirs=("$PILOT_OUT" "$OUT"); [ "${SENS_RUN:-1}" = 1 ] && dirs+=("$SENS_OUT")
+  for d in "${dirs[@]}"; do
     [ -f "$d/results.jsonl" ] && echo "$d: $(grep -c . "$d/results.jsonl") jobs recorded; last: $(tail -1 "$d/runner.log" 2>/dev/null)"
   done
   [ -f "$OUT/results.jsonl" ] && PY scripts/monitor_experiment.py "$OUT" 2>/dev/null | grep -v UV_
-  python3 scripts/monitor_gpus.py ${API_BASES:+--api-base "$API_BASES"} ${OUT:+--run "$OUT"} 2>/dev/null | tail -25
-  echo "log: $LOG"
+  if [ -n "${API_BASES:-}" ] || [ -s "$SRV/pids" ]; then
+    python3 scripts/monitor_gpus.py --servers-dir "$SRV" ${API_BASES:+--api-base "$API_BASES"} ${OUT:+--run "$OUT"} 2>/dev/null | tail -25
+  else
+    echo "servers ($SRV): not started yet (weights may still be converting; see the log lines below)"
+    nvidia-smi --query-gpu=index,utilization.gpu,memory.used --format=csv,noheader 2>/dev/null
+  fi
+  echo "--- last lines of $LOG"; tail -n 6 "$LOG" 2>/dev/null
 }
 
 selftest_image() {  # image of the first task of GOLD_TASKS (a task list), else of the first experiment task
