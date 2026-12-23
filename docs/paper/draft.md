@@ -336,7 +336,9 @@ bootstrap. Prefix rows use runs still running at that step.*
   including 0.5. By our pre-registered rule this is a failure to transfer (StopLoss was trained on
   Terminus-2 runs), so its within-(agent, task) values (0.50-0.51) say nothing about our claim.
   Without the 35 repositories in its training data, pooled AUROC is 0.57-0.59 and within (agent,
-  task) 0.51-0.53. [Positive control on its own training windows pending.]
+  task) 0.51-0.53. Our scoring is not the cause: on a sample of StopLoss's own training windows the
+  same pipeline gives AUROC 0.87. Trained monitors can be specific to the scaffold they were
+  trained on.
 - **The same holds on Terminal-Bench, where pooled scores are highest.** A pre-specified
   replication on Terminal-Bench 2 (Terminus-2 and 11 other harnesses, first 10 steps, 120 pairs,
   360 runs, canonical task wording so no scaffold preamble identifies the agent): the judge scores
