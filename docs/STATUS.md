@@ -171,11 +171,11 @@ controlled studies used (0.500 over 67k runs). Across eight datasets the AUROC f
 
 ## Open / next
 - Target: ICML main track (docs/venue_assessment.md). Evidence first, no formatting yet.
-  Remaining: N4 human labels (needs annotators); N5 intervention and N3 StopLoss re-score
+  Remaining: N4 human labels (needs annotators). N5 done (Experiment 1, negative); N3 StopLoss re-score running on the pod
   (need a GPU); N7 dollars deprioritised; public release of `release/` is the user's call.
 - Human spot-check of both Claude label sets; if confirmed, adopt per-file redundancy and drop
   overflow in the main definition (conclusions unchanged either way).
-- **Blocked on a GPU:** the pilot and then the confirmatory intervention run (`docs/gpu_runbook.md`).
+- Experiment 1 (pilot + confirmatory intervention run) done on the office pod: results/exp1, results/exp1_sens; paper Section 4.6.
   Needs one ≥40 GB GPU with Docker and a Docker Hub login.
 - Optional: the 55 Terminal-Bench submissions with bespoke logs (Mux, Forge, OpenCode, Droid, ...)
   each need their own parser; not planned.
@@ -186,7 +186,7 @@ controlled studies used (0.500 over 67k runs). Across eight datasets the AUROC f
 - `README.md`: step-by-step commands for setup, the tool, and every experiment.
 - `drw-waste` / `python -m drw.analyze`: waste reports for generic JSONL, mini-SWE-agent, Harbor ATIF and OpenHands runs. `tests/test_analyze.py` passes; `scripts/check_analyze.py` matches pipeline labels on 160/160 runs.
 - N2b (Terminal-Bench LLM judge) done and written up.
-- Still open: N4 human label audit (needs annotators); N5 live intervention and StopLoss re-scoring (need a GPU).
+- Still open: N4 human label audit (needs annotators). N5 done; N3 running on the pod (2026-12-23).
 - GPU experiment (N5) ready for an offline multi-GPU machine: `scripts/offline_bundle.sh` (make/verify/load), `scripts/serve_replicas.sh` (one server per GPU group), multi-server runner with `--offline`, `scripts/monitor_experiment.py`. Runbook: docs/gpu_runbook.md, office section. Hardened for 12 GPUs (2026-12-19): run lock, server failover with benching, graceful drain on Ctrl-C, `runner.log`, result snapshots, request timeout; `scripts/monitor_gpus.py` (idle GPUs, dead/stalled/slow servers, canary answers, per-server outcomes, optional restart); `serve_replicas.sh restart <port>`. Steps: README section 4. Office machine known (2026-12-20): 8 x T4, 96 CPUs, 377 GB; plan is llama.cpp, 4 GPU-pair servers x 3 slots, weights from basemodels/openai_gpt-oss-20b converted once to GGUF (`scripts/prepare_gguf.sh`), llama-server built by `scripts/build_llamacpp.sh`. No Docker on the pod: tasks run through udocker (src/drw/sandbox.py), self-tested on start; Docker Hub may be blocked there (403), so `check` probes real downloads and finds company mirrors; mirror settings (PIP_INDEX_URL, CONDA_CHANNEL, IMAGE_MIRROR, CA_BUNDLE) are in office/config.env, logins in office/secrets.env. Task images are mirrored to GitHub releases by a workflow (pod default IMAGE_MIRROR=github:...); on the pod: `git pull`, `start.sh check`, `images` (110 of 110), `selftest`, `start`. Next: `bash office/start.sh check` and `selftest` on the pod, build the bundle with ENGINE=llamacpp SKIP=vllm,model, run `fit`, then the pilot.
 
 ## 2026-12-21: main run (runs/exp1) restarted with the parse-error fix

@@ -1,6 +1,6 @@
 # Position: Agent Failure Monitors Are Watching the Wrong Unit — Wasted Effort Belongs to the Agent, Not the Run
 
-*Draft v2, 2026-12-17. Numbers are from `docs/positioning.md` and `docs/REPORT.md`; every number
+*Draft v3, 2026-12-23 (adds the live intervention, Section 4.6). Draft v2, 2026-12-17. Numbers are from `docs/positioning.md` and `docs/REPORT.md`; every number
 has a script and a results file listed there.*
 
 ## Abstract
@@ -21,6 +21,9 @@ and about 125,000 runs, most with repeated attempts per task. We find:
 - Changing the agent moves its waste, while independent reruns of the same agent do not.
 - What remains per run does not predict failure: pooled over seven datasets with agent and task
   held fixed, AUROC is 0.505 [0.494, 0.514].
+- Acting on the run does not help either. In a pre-registered live experiment (990 runs), notices
+  triggered by our detectors did not cut tokens (ratio 1.03 [0.94, 1.13]) and raised flagged waste
+  by 4.2 steps per run.
 
 A landscape analysis of 31 papers that evaluate run-level failure signals finds that 21 evaluate
 pooled across tasks and agents. Pooled evaluation mostly measures which agent produced the run.
@@ -73,7 +76,9 @@ task.
    same task, and only after the run has ended (Section 4.5).
 4. A landscape analysis of 31 papers showing how the field evaluates run-level signals
    (Section 5).
-5. Recommendations R1–R5 to named actors (Section 7).
+5. A pre-registered live test of detector-triggered interventions, which do not cut cost
+   (Section 4.6).
+6. Recommendations R1–R5 to named actors (Section 7).
 
 ## 2. Related work: what "waste" means, and whether it signals failure
 
@@ -348,6 +353,39 @@ Leave-one-out scores have a null below 0.5.
 So run-level signal requires solved runs of the same task and the finished trajectory. A monitor
 on a new task, mid-run, has neither.
 
+### 4.6 Acting on run-level waste does not cut cost: a live experiment
+
+If waste is noise at the run level, reacting to it inside a run should not pay off. We tested this
+directly, with a design fixed before any run (`docs/methods_plan.md`).
+
+- **Setup.** mini-SWE-agent 2.4.6 (stock SWE-bench configuration, step limit 250) with gpt-oss-20b
+  (llama.cpp), on the SWE-rebench Python tasks whose gold patch passes in our sandbox (99 of 110).
+  Two arms, 5 attempts each, paired by (task, attempt) with the same seed: 990 runs.
+- **Intervention.** When a detector fires, the model sees a shorter or annotated observation
+  (commands still run): an exact repeat becomes a one-line pointer to the earlier step; a
+  re-read shows only lines not seen since the file last changed; a repeated error gets a one-line
+  "same error as step k" note.
+- **Cost, primary:** token ratio 1.027 [0.938, 1.125]; no saving.
+- **Safety, primary:** resolve 11.1% vs 11.9%, difference −0.8 points [−4.0, +2.2]; the lower
+  bound sits on the pre-registered −4-point margin, so non-inferiority is not shown.
+- **Behaviour:** flagged waste rose by 4.18 steps per run [3.36, 5.10]. After a notice the same
+  waste followed within three steps more often than in control: 0.24 vs 0.14 for exact repeats,
+  0.67 vs 0.32 for re-reads. Only the repeated-error note lowered recurrence (0.11 vs 0.16).
+  Shortened observations appear to send the model back for the full output.
+- **Heterogeneity (exploratory):** tasks in the top third of control waste used fewer tokens
+  (0.87 [0.76, 1.01]); the bottom third used more (1.32 [1.13, 1.57]).
+- **Robustness.** llama.cpp sometimes rejects gpt-oss replies as unparseable. Part-way through,
+  the handling changed from retrying the attempt to counting it as an in-run format error, as
+  logged in advance. Rerunning all 26 affected tasks under the new rule (260 runs) gives token
+  ratios of 1.03 [0.94, 1.13] and 1.05 [0.96, 1.15], and waste increases of +4.1 and +4.4, in the
+  two pre-specified replacement datasets. Non-inferiority holds in both (lower bounds −3.6 and
+  −2.6) but not in the primary, so by our pre-specified rule it is not claimed.
+
+The intervention is a scaffold change, and like the scaffold swaps in Section 4.3 it moved waste
+substantially, here upward. So waste does respond to changing the agent. But a cheap, detector-
+triggered fix applied run by run did not make the agent cheaper, and made it loop more. This is
+one model with a low resolve rate; Section 8 lists it as a limitation.
+
 ## 5. How the field evaluates run-level failure signals
 
 Following the landscape method of recent position papers:
@@ -430,7 +468,9 @@ single-attempt data. We add:
   run-level part can be separated from agent and task.
 - **R4 (agent developers).** Treat waste as an agent defect to engineer out, through model,
   scaffold and provider choice; effort settings move it by under a point. It moves by up to tens
-  of points across agents, and barely with the task.
+  of points across agents, and barely with the task. Test such changes live with repeated
+  attempts: our detector-triggered notices, which looked like a 5% context saving offline,
+  increased waste live (Section 4.6).
 - **R5 (practitioners seeking compute savings).** Prefer pre-execution triage of (agent, task)
   pairs over run-level stop rules. On our data it saves 2–13× more compute at matched loss.
 
@@ -442,8 +482,9 @@ single-attempt data. We add:
 - Agent-change pairs share configs, so their correlations are descriptive.
 - The effort evidence rests on two model families, and its significance depends on the detector
   definition.
-- We do not test interventions that reduce waste, so the causal claim rests on observational
-  agent changes.
+- The live intervention (Section 4.6) uses one open model with a low resolve rate (12%) and one
+  scaffold; it shows that one cheap fix fails, not that every run-level intervention does. The
+  causal claim that agent changes move waste still rests mainly on observational agent changes.
 
 ## 9. Conclusion
 

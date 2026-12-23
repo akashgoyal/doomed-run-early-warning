@@ -426,8 +426,8 @@ and engineering effort against waste belongs in the agent.
 **Venue status** (`docs/venue_assessment.md`). We chose the main-track empirical framing (not a
 position paper), and the main-track evidence is complete. Still open:
 - **N4:** a human audit of the labels. It needs annotators.
-- **N5:** a live intervention experiment (`docs/gpu_runbook.md`). It needs a GPU.
-- Re-scoring with the released StopLoss 7B monitors. It also needs a GPU.
+- **N5:** done (2026-12-22), negative: detector-triggered notices did not cut tokens (ratio 1.03 [0.94, 1.13]) and raised flagged waste by 4.2 steps/run (results/exp1, results/exp1_sens).
+- Re-scoring with the released StopLoss 7B monitor (N3): running on the office pod (docs/n3_stoploss_plan.md).
 
 The industry-track version would lead with Section 5 (the tool) and Section 4.1 (cost).
 
@@ -445,8 +445,8 @@ The industry-track version would lead with Section 5 (the tool) and Section 4.1 
   analyses rely on the other datasets.
 - **Cost:** costs are character-based except on Terminal-Bench, and caching is ignored in the
   direct shares.
-- **No live intervention:** all evidence is observational on frozen logs. A live intervention
-  needs a GPU.
+- **One live intervention, one model:** Experiment 1 (gpt-oss-20b, 12% resolve) is the only live
+  test; the rest of the evidence is observational on frozen logs.
 
 ---
 
