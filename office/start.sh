@@ -129,7 +129,7 @@ monitors_start() {
   monitors_stop
   nohup "$UV" run "${OFF[@]}" python scripts/monitor_experiment.py "$OUT" --every 900 --recheck 3 --stuck-min "${STUCK_MIN:-120}" >> "$W/monitor_experiment.log" 2>&1 &
   echo $! > "$W/monitor_experiment.pid"
-  local gm=(--run "$OUT" --every 300 --servers-dir "$SRV"); [ -n "${API_BASES:-}" ] && gm+=(--api-base "$API_BASES") || gm+=(--restart-dead)
+  local gm=(--run "$OUT" --every 300 --servers-dir "$SRV"); [ -n "${API_BASES:-}" ] && gm+=(--api-base "$API_BASES") || { [ "${MONITOR_RESTART:-1}" = 1 ] && gm+=(--restart-dead); }
   nohup python3 scripts/monitor_gpus.py "${gm[@]}" >> "$W/monitor_gpus.log" 2>&1 &
   echo $! > "$W/monitor_gpus.pid"
   log "monitors running: $W/monitor_experiment.log, $W/monitor_gpus.log"
@@ -240,6 +240,7 @@ run_steps() {
   [ "$SKIP_PILOT" = 1 ] && ! done_c pilot && { log "pilot skipped for this campaign"; mark_c pilot; }
   if ! done_c pilot; then
     log "pilot: $PILOT_TASKS, $PILOT_LIMIT tasks x $PILOT_RUNS runs x arms $ARMS -> $PILOT_OUT"
+    date +%s > "$CST/pilot_since"  # run-time projection: jobs finished under the current settings
     PY scripts/run_experiment.py --out "$PILOT_OUT" --tasks "$PILOT_TASKS" --limit-tasks "$PILOT_LIMIT" \
        --runs "$PILOT_RUNS" "${common[@]}" || die "pilot runner exited with an error"
     local n; n=$(PY -c "import sys;sys.path.insert(0,'scripts');from run_experiment import read_done;from pathlib import Path;print(len(read_done(Path('$PILOT_OUT/results.jsonl'))))" 2>/dev/null | tail -1)
@@ -264,6 +265,8 @@ print(sum(x.get('exit_status')=='RepeatedFormatError' for x in c)/max(len(c),1))
       MAIN_RUNS=$(python3 -c "
 import json
 r=[json.loads(l) for l in open('$PILOT_OUT/results.jsonl') if l.strip()]
+since=float(open('$CST/pilot_since').read()) if __import__('os').path.exists('$CST/pilot_since') else 0
+new=[x for x in r if x.get('finished_at',0)>=since]; r=new if len(new)>=8 else r
 per=sum(x.get('wall_s',0) for x in r)/max(len(r),1); days=$ntask*$MAIN_RUNS*$NARMS*per/($WORKERS*$JOBS_PER_TASK)/86400
 print($MAIN_RUNS if days <= $MAX_MAIN_DAYS else ${MAIN_RUNS_REDUCED:-3})" 2>/dev/null || echo "$MAIN_RUNS")
       log "projected from pilot wall time: MAIN_RUNS=$MAIN_RUNS (limit $MAX_MAIN_DAYS days)"
@@ -322,14 +325,19 @@ status() {
   local act="$OUT"; [ -f "$OUT/run_config.json" ] || act="$PILOT_OUT"   # the run in progress: main, else pilot
   [ -f "$act/run_config.json" ] && PY scripts/monitor_experiment.py "$act" --stuck-min "${STUCK_MIN:-120}" 2>/dev/null | grep -v UV_
   if [ "$act" = "$PILOT_OUT" ] && [ -f "$PILOT_OUT/results.jsonl" ] && [ -s "$GOLD_OUT/tasks_ok.txt" ]; then
-    python3 - "$PILOT_OUT/results.jsonl" "$(wc -l < "$GOLD_OUT/tasks_ok.txt")" "$MAIN_RUNS" "$NARMS" "$((WORKERS * JOBS_PER_TASK))" "${MAX_MAIN_DAYS:-}" <<'PYEOF'
+    python3 - "$PILOT_OUT/results.jsonl" "$CST/pilot_since" "$(wc -l < "$GOLD_OUT/tasks_ok.txt")" "$MAIN_RUNS" "$NARMS" "$((WORKERS * JOBS_PER_TASK))" "${MAX_MAIN_DAYS:-}" <<'PYEOF'
 import json, sys
+import os
 r = [json.loads(l) for l in open(sys.argv[1]) if l.strip()]
-nt, runs, arms, workers, lim = int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4]), int(sys.argv[5]), sys.argv[6]
+since = float(open(sys.argv[2]).read()) if os.path.exists(sys.argv[2]) else 0
+new = [x for x in r if x.get("finished_at", 0) >= since]
+note = f" (the {len(new)} finished since the pilot (re)started)" if len(new) >= 8 else " (all; fewer than 8 since the last (re)start)"
+r = new if len(new) >= 8 else r
+nt, runs, arms, workers, lim = int(sys.argv[3]), int(sys.argv[4]), int(sys.argv[5]), int(sys.argv[6]), sys.argv[7]
 if r:
     per = sum(x.get("wall_s", 0) for x in r) / len(r)
     days = nt * runs * arms * per / workers / 86400
-    print(f"pilot so far: {len(r)} jobs, mean {per/60:.0f} min per job -> main run ({nt} tasks x {runs} x {arms} arms, "
+    print(f"pilot jobs used{note}: {len(r)}, mean {per/60:.0f} min per job -> main run ({nt} tasks x {runs} x {arms} arms, "
           f"{workers} jobs at a time) ~{days:.1f} days" + (f" (limit {lim} days; above it the main run uses fewer attempts)" if lim else ""))
 PYEOF
   fi
