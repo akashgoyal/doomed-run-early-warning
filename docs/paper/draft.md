@@ -330,6 +330,13 @@ bootstrap. Prefix rows use runs still running at that step.*
   waste rate: 0.490 and 0.497. The judge sees difficulty and agent style, as the feature monitors
   do, and not which attempt fails. This is a 450-run sample; the within-pair interval rules out
   more than about 0.59.
+- **A published trained monitor does not transfer to these runs.** We scored the released StopLoss
+  monitor (2610.25525; Qwen2.5-7B with its LoRA, seed 0) on 62,412 windows of our 15,388 SWE-rebench
+  runs at checks k = 5-50, with its own window code. Pooled AUROC is 0.52-0.54 with every interval
+  including 0.5. By our pre-registered rule this is a failure to transfer (StopLoss was trained on
+  Terminus-2 runs), so its within-(agent, task) values (0.50-0.51) say nothing about our claim.
+  Without the 35 repositories in its training data, pooled AUROC is 0.57-0.59 and within (agent,
+  task) 0.51-0.53. [Positive control on its own training windows pending.]
 - **The same holds on Terminal-Bench, where pooled scores are highest.** A pre-specified
   replication on Terminal-Bench 2 (Terminus-2 and 11 other harnesses, first 10 steps, 120 pairs,
   360 runs, canonical task wording so no scaffold preamble identifies the agent): the judge scores

@@ -113,6 +113,11 @@ on 500 windows, and writes results/n3/summary.md. Give that file to the user ver
 checks in its first line: missing 0, token_count_mismatch 0, readout_outside_top near 0, p3 close
 to 1, and the LoRA check mean_abs_diff clearly above 0.
 
+## N3 positive control (run right after N3, while its servers are up)
+
+`bash office/start.sh n3-control` (a few minutes; foreground) scores 4,157 of StopLoss's own
+training windows and writes results/n3_control/summary.md. Give that file to the user verbatim.
+
 ## Campaigns after N3 (docs/novelty_plan.md)
 
 Each is one command, runs in the background, resumes with the same command, and stops the other

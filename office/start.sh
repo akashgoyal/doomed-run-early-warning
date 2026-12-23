@@ -474,11 +474,17 @@ case "${1:-start}" in
     if [ "${2:-}" = "--foreground" ]; then echo $$ > "$W/n3.pid"; n3_steps 2>&1 | tee -a "$W/n3.log"; exit "${PIPESTATUS[0]}"; fi
     setsid nohup bash "$0" n3 --foreground > /dev/null 2>&1 < /dev/null &
     sleep 3; echo "N3 started in the background. Log: $W/n3.log   Progress: bash office/start.sh n3-status" ;;
+  n3-control)  # diagnostic after N3: score a sample of StopLoss's own training windows (scripts/n3_control.py)
+    n3_up "$N3_DIR/servers" || { echo "StopLoss servers are not up: run 'bash office/start.sh n3' first (scoring is kept; it restarts the servers)"; exit 1; }
+    bs=$(sed 's|/v1||g' "$N3_DIR/servers/api_bases.txt")
+    PY scripts/n3_score.py --windows data/n3_control_windows.jsonl.gz --meta "$N3_DIR/model/windows.meta.json" \
+       --servers "$bs" --out "$N3_DIR/control_scores.jsonl" && \
+    PY scripts/n3_control.py eval data/n3_control_windows.jsonl.gz "$N3_DIR/control_scores.jsonl" results/n3_control ;;
   n3-status)
     p=$(cat "$W/n3.pid" 2>/dev/null); { [ -n "$p" ] && kill -0 "$p" 2>/dev/null && echo "N3 running (pid $p)"; } || echo "N3 not running"
     w=$(python3 -c "import json;print(json.load(open('$N3_DIR/model/windows.meta.json'))['windows'])" 2>/dev/null || echo "?")
     echo "scored: $(cat "$N3_DIR/scores.jsonl" 2>/dev/null | wc -l) of $w windows"
     nvidia-smi --query-gpu=index,utilization.gpu,memory.used --format=csv,noheader 2>/dev/null
     tail -n 5 "$W/n3.log" 2>/dev/null ;;
-  *) echo "usage: bash office/start.sh [start|check|images|selftest|status|logs|stop|stop-all|n3|n3-status] [campaign]"; exit 1 ;;
+  *) echo "usage: bash office/start.sh [start|check|images|selftest|status|logs|stop|stop-all|n3|n3-status|n3-control] [campaign]"; exit 1 ;;
 esac
