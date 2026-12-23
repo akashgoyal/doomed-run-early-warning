@@ -319,7 +319,20 @@ status() {
   for d in "${dirs[@]}"; do
     [ -f "$d/results.jsonl" ] && echo "$d: $(grep -c . "$d/results.jsonl") jobs recorded; last: $(tail -1 "$d/runner.log" 2>/dev/null)"
   done
-  [ -f "$OUT/results.jsonl" ] && PY scripts/monitor_experiment.py "$OUT" 2>/dev/null | grep -v UV_
+  local act="$OUT"; [ -f "$OUT/run_config.json" ] || act="$PILOT_OUT"   # the run in progress: main, else pilot
+  [ -f "$act/run_config.json" ] && PY scripts/monitor_experiment.py "$act" 2>/dev/null | grep -v UV_
+  if [ "$act" = "$PILOT_OUT" ] && [ -f "$PILOT_OUT/results.jsonl" ] && [ -s "$GOLD_OUT/tasks_ok.txt" ]; then
+    python3 - "$PILOT_OUT/results.jsonl" "$(wc -l < "$GOLD_OUT/tasks_ok.txt")" "$MAIN_RUNS" "$NARMS" "$WORKERS" "${MAX_MAIN_DAYS:-}" <<'PYEOF'
+import json, sys
+r = [json.loads(l) for l in open(sys.argv[1]) if l.strip()]
+nt, runs, arms, workers, lim = int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4]), int(sys.argv[5]), sys.argv[6]
+if r:
+    per = sum(x.get("wall_s", 0) for x in r) / len(r)
+    days = nt * runs * arms * per / workers / 86400
+    print(f"pilot so far: {len(r)} jobs, mean {per/60:.0f} min per job -> main run ({nt} tasks x {runs} x {arms} arms, "
+          f"{workers} at a time) ~{days:.1f} days" + (f" (limit {lim} days; above it the main run uses fewer attempts)" if lim else ""))
+PYEOF
+  fi
   if [ -n "${API_BASES:-}" ] || [ -s "$SRV/pids" ]; then
     python3 scripts/monitor_gpus.py --servers-dir "$SRV" ${API_BASES:+--api-base "$API_BASES"} ${OUT:+--run "$OUT"} 2>/dev/null | tail -25
   else
