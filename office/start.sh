@@ -351,7 +351,7 @@ n3_steps() {
   [ -x .venv/bin/python ] || make_venv || die "no .venv"
   local repo=${LLAMA_PREBUILT#github:}; repo=${repo%/*}
   log "downloading $repo release $N3_TAG -> $N3_DIR/model (~8.5 GB, once; resumes)"
-  bash scripts/n3_fetch.sh "$repo" "$N3_TAG" "$N3_DIR/model" || die "N3 download failed"
+  PYTHON="$ROOT/.venv/bin/python" bash scripts/n3_fetch.sh "$repo" "$N3_TAG" "$N3_DIR/model" || die "N3 download failed"
   local d="$N3_DIR/servers" bases
   if n3_up "$d"; then
     log "StopLoss servers already up"

@@ -109,7 +109,7 @@ results/exp1_sens/summary.md: give that to the user verbatim, as for Experiment 
 runs/office/n3.log). It downloads release n3-stoploss-v1 (~8.5 GB) into runs/n3/model, stops the
 gpt-oss servers, starts 8 StopLoss servers (ports 8100-8107, one per GPU), scores every window into
 runs/n3/scores.jsonl (resumable: rerun the same command after any interruption), checks the adapter
-on 500 windows, and writes results/n3/summary.md. Give that file to the user verbatim. Sanity
+on 500 windows, and writes results/n3/summary.md. Give that file to the user verbatim. The repository is private: the download uses the login git uses for `git pull` (or GITHUB_TOKEN in office/secrets.env); "N3 download failed" with a 404 means no token with read access was found. Sanity
 checks in its first line: missing 0, token_count_mismatch 0, readout_outside_top near 0, p3 close
 to 1, and the LoRA check mean_abs_diff clearly above 0.
 
