@@ -85,3 +85,7 @@ recommendation, since the one scaffold fix we tried live did not work.
 N3 update (2026-12-23): no transfer. The "published monitor collapses within (agent, task)" result
 is not available from StopLoss; the branching experiment E3 (docs/novelty_plan.md) carries the
 "better monitor" argument instead.
+
+## 7. Update 2026-12-24: application-driven track
+
+Target changed from the position framing to the application-driven track (docs/application_track_plan.md). Reason: the contribution is empirical and its design follows the operator's cost-control problem (unit of the lever, online prefix-only monitors, savings at matched resolve loss, live A/B). The case depends on E3 (ceiling for any monitor) and at least one E4 effort cell (agent lever on fixed infrastructure); without them the paper reads as a negative result.
