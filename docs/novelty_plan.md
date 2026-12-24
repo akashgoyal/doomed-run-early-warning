@@ -102,6 +102,19 @@ The concurrent papers show particular monitors fail. E3 measures what *any* moni
 - Code: scripts/e3_plan.py, scripts/run_branches.py, scripts/analyze_e3.py; campaigns e3_20b,
   e3_120b. Tests: tests/test_branching.py, tests/test_analyze_e3.py.
 
+**Post-hoc addition 2026-12-24 (after the first e3_20b status, before any branch outcome was read):**
+about half the replays were strictly unfaithful, all with the same return codes and nearly all in
+`grep -R ... | head` or `find`, whose output order depends on the disk (source runs recorded on
+pod 1, branches on pod 2). A prefix is faithful in all its branches or in none. Added:
+- a third row set, **state-faithful (post hoc)**: a prefix also counts if every replay mismatch is
+  in a read-only command (drw.branching.read_only: grep, find, ls, cat, `sed -n`, ...; any redirect
+  to a file, tee, `-i`, heredoc, pytest or python counts as a write);
+- every mismatch is recorded (mismatch_list), and scripts/e3_replay_check.py replays prefixes left
+  unknown by older rows once without a model (plus an agreement check on known prefixes);
+- scripts/e3_fidelity.py for the diagnostics.
+The main analysis and its fixed reading stay on the strict rows; analyze_e3 reports strict,
+state-faithful and all prefixes side by side.
+
 ## E4: agents assigned on identical infrastructure
 
 Leaderboard agents differ in submission date, provider, hardware and harness version. E4 holds

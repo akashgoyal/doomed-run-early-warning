@@ -122,12 +122,12 @@ it as a check.
 | Experiment | State | Role in the application paper |
 |---|---|---|
 | Experiment 1 (gpt-oss-20b, 990 runs) | Done | The obvious cheap run-level fix, tested live: no token saving, more waste |
-| E1b (gpt-oss-120b, same design) | Main run going (131/990 on 2026-12-24) | Whether that answer depends on the agent; 120b's own format-exit rate (34%, all model-side) |
+| E1b (gpt-oss-120b, same design) | Main run going (267/990 on 2026-12-24; resolve 0.079, format exits 35%) | Whether that answer depends on the agent; 120b's own format-exit rate (34%, all model-side) |
 | N3 (StopLoss transfer) + positive control | Done | An operator cannot take a published trained monitor to another scaffold: AUROC 0.52-0.54 vs 0.87 on its own data |
-| E3 (branching at k = 5/20/40) | Code next | The ceiling for any monitor: how much of the outcome is decided by step k |
-| E4 (20b low/high effort, Gemma) | Configs ready | The agent lever measured with everything else fixed, on the operator's own infrastructure |
+| E3 (branching at k = 5/20/40) | e3_20b running on pod 2 (1,544 jobs, 28 tasks); e3_120b after E1b on pod 1 | The ceiling for any monitor: how much of the outcome is decided by step k |
+| E4 (20b low/high effort, Gemma) | Configs ready; on pod 2 after e3_20b | The agent lever measured with everything else fixed, on the operator's own infrastructure |
 
-Order on the pod stays as in docs/novelty_plan.md: E1b, E3 (120b, then 20b), E4. If time runs out,
+Order (two pods since 2026-12-24): pod 1 E1b then e3_120b; pod 2 e3_20b then the E4 cells. If time runs out,
 E4's 20b-high and Gemma cells are cut first; E3 is not cut. The application case needs E3 and at
 least one E4 effort cell.
 
@@ -222,8 +222,8 @@ Agent, Not the Run"** (alternatives: "Run-Level Monitors Cannot Pay for Themselv
 ## 9. Order of work (no GPU, alongside the pod)
 
 1. A6 on the pod (exp1, exp1_sens) now; A1 and A2 on existing data (scripts, tests, results/app); A3 token tables.
-2. E3 code (replay with fidelity check, continuation, analysis) and the `e3` campaign: needed on
-   the pod right after E1b.
+2. ~~E3 code and the `e3` campaign~~ done 2026-12-24 (running on pod 2; fidelity diagnostics and
+   the post-hoc state-faithful row set in docs/novelty_plan.md).
 3. E1b-vs-E1 comparison and E4 analysis scripts, before those results arrive.
 4. `docs/paper/draft_app.md` from the outline, filling sections from the inventory; E3/E4 sections
    marked pending until their results arrive.

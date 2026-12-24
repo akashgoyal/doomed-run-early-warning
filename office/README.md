@@ -8,6 +8,8 @@ nano office/config.env          # only if needed: weights folder, GPU groups (de
 bash office/start.sh            # start; also the command to resume after a crash, reboot or stop
 bash office/start.sh logs       # follow progress
 bash office/start.sh status     # steps done, jobs recorded, server and GPU checks, alerts
+bash office/start.sh pull       # download all task images now (start does it too); resumable
+bash office/start.sh start e3_20b   # a campaign (office/campaigns/*.env): exp1b, e3_20b, e3_120b, e4_*
 bash office/start.sh stop       # graceful: running jobs finish and are saved (servers keep running)
 bash office/start.sh stop-all   # also stop the model servers
 ```

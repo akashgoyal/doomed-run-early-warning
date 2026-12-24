@@ -150,6 +150,9 @@ ls ../basemodels                                      # openai_gpt-oss-20b (and 
 git clone https://github.com/akashgoyal/doomed-run-early-warning && cd doomed-run-early-warning
 #    if pod 1 has local edits to office/config.env (pod 1: git diff office/config.env), make the same here;
 #    if pod 1 has office/secrets.env, copy it (it is not in git)
+#    office/secrets.env needs both logins: DRW_REGISTRY_USER / DRW_REGISTRY_PASSWORD (image mirror) and
+#    PIP_INDEX_URL=https://<user>:<API key>@<company package mirror>/simple  (the same index the pod's
+#    /etc/pip.conf names). Without PIP_INDEX_URL, uv downloads from files.pythonhosted.org and gets 403.
 # 2. uv (the Python package manager the scripts use)
 python3 -m pip install --user uv && export PATH="$HOME/.local/bin:$PATH" && uv --version
 # 3. readiness check (changes nothing); "github release files" must be OK
@@ -188,6 +191,23 @@ md5sum runs/e3_20b/plan.jsonl          # on both pods: must match
 ```
 Then the E4 cells as above. Photograph `bash office/start.sh status` now and then, and
 results/e3_20b/summary.md at the end.
+
+**E3 replay fidelity** (see docs/novelty_plan.md, post-hoc addition): status shows "faithful
+replays n/m"; about half are expected to be strictly unfaithful on pod 2 because `grep -R | head`
+lists files in disk order. Diagnostics, safe while it runs:
+```bash
+.venv/bin/python scripts/e3_fidelity.py runs/e3_20b     # by k and task, first mismatches, read-only verdicts
+```
+Stopping E3 gracefully: `kill -TERM $(pgrep -f scripts/run_branches.py)` (runners started before
+commit c790a1e do not write their pid, so `start.sh stop` cannot reach them); wait for
+"jobs in progress: 0", then `bash office/start.sh start e3_20b` resumes.
+**When e3_20b is done** (the running start.sh predates the replay check):
+```bash
+git pull
+rm runs/office/state/e3_20b/analysis.done
+bash office/start.sh start e3_20b      # model-free replay check of unknown prefixes, then the analysis
+```
+Photograph the "agreement check" line (should be 5 of 5) and results/e3_20b/summary.md.
 
 After each E4 cell: `.venv/bin/python scripts/app_live_extras.py runs/<cell> results/app_live/<cell>` and
 photograph both outputs (live_extras.md and the post-hoc section, which for E4 is stated in

@@ -1,4 +1,4 @@
-# Status (2026-12-17)
+# Status (updated 2026-12-24)
 
 ## Done
 - Data: 36 mini-SWE-agent submissions on SWE-bench Verified, 17,965 labelled runs, 767k actions
@@ -207,3 +207,7 @@ controlled studies used (0.500 over 67k runs). Across eight datasets the AUROC f
 - 2026-12-24: A6 on Experiment 1 (results/app_live/): live waste 11.7% of tokens; interventions +95k wasted tokens/run; token-count gap (format-error calls, 4.7% of tokens) does not change the primary (1.025 vs 1.027). Live within-task AUROC 0.61/0.63 on 28 tasks, against the leaderboard null: post-hoc check (submitted runs only, no format errors) queued on the pod.
 - 2026-12-24: post-hoc check: the live excess is format errors (format-flag rate 0.70); other waste on submitted runs 0.500. Paper will state format errors as the exception to the run-level null.
 - 2026-12-24: E3 code done and tested (src/drw/branching.py, scripts/e3_plan.py, run_branches.py, analyze_e3.py; campaigns e3_20b, e3_120b; 21 tests pass; real-sandbox smoke test of replay + continuation; start.sh harness test incl. the copy-to-pod-2 bundle). Next on the pods: e3_20b on pod 2 (bundle from pod 1), then E4; e3_120b on pod 1 after exp1b.
+- 2026-12-24: pod 2 (same hardware, 8 x T4) set up: Python packages need `PIP_INDEX_URL` (the company package mirror, with login) in office/secrets.env; task images from this repo's releases; new `bash office/start.sh pull` downloads all task images.
+- 2026-12-24: E1b at 267/990 (22 jobs/h, ETA ~33 h): resolve 0.079, format exits 35% (model-side, both arms alike). Continues unchanged (decisions.md).
+- 2026-12-24: e3_20b running on pod 2: plan 28 mixed groups, 1,544 branch jobs (projected 1.4 days), ~60 jobs/h. Replay fidelity: at 399 jobs strict faithful 215; all mismatches are output-only (same return codes), mostly `grep -R ... | head` / `find` listing in disk order (source runs recorded on pod 1). Added (labelled post hoc, before any outcome was looked at): a 'state-faithful' row set (mismatches only in read-only commands; 114 of 184 unfaithful so far, 8 not, 62 old rows unknown), full mismatch logging (runner restarted at 180 jobs), and scripts/e3_replay_check.py (model-free replay of unknown prefixes, with an agreement check), run by start.sh before the analysis. The strict set stays the main analysis. scripts/e3_fidelity.py prints the diagnostics.
+- Next: e3_20b finishes (~2026-12-25): `git pull; rm runs/office/state/e3_20b/analysis.done; bash office/start.sh start e3_20b` (replay check + analysis), then E4 cells on pod 2; E1b finishes on pod 1, then e3_120b there. No GPU: A1, A2, E1b-vs-E1 and E4 analysis scripts, docs/paper/draft_app.md.
