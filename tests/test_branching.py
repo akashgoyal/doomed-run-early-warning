@@ -95,6 +95,7 @@ def test_unfaithful_detected(tmp_path):
     b = agent(BranchAgent, [submit()], work, recorded=rec, k=1)
     b.run("task text")
     assert not b.faithful and b.fidelity["first_mismatch"]["call"] == 1
+    fm = b.fidelity["first_mismatch"]; assert fm["rec"] != fm["new"] and fm["diff_line"] is not None
 
 
 def test_mask():

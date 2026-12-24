@@ -38,6 +38,16 @@ def mask(text: str) -> str:
     return text
 
 
+def _first_diff(recorded: str, new: str, width: int = 160) -> dict:
+    """The first line that differs after masking (diagnostics only; not used by any analysis)."""
+    r, n = mask(recorded).splitlines(), mask(new).splitlines()
+    for i in range(max(len(r), len(n))):
+        a, b = (r[i] if i < len(r) else "<end>"), (n[i] if i < len(n) else "<end>")
+        if a != b:
+            return dict(diff_line=i, lines_rec_new=[len(r), len(n)], rec=a[:width], new=b[:width])
+    return dict(diff_line=None, lines_rec_new=[len(r), len(n)])
+
+
 def call_units(messages: list[dict]) -> list[dict]:
     """[{kind: 'assistant'|'format_error', message, observations}] in call order (after system and task)."""
     units = []
@@ -112,7 +122,8 @@ class BranchAgent(WasteAwareAgent):
                 self.fidelity["mismatches"] += 1
                 if self.fidelity["first_mismatch"] is None:
                     self.fidelity["first_mismatch"] = dict(call=self.replayed, command=j,
-                                                           returncode=[re_.get("returncode"), ne.get("returncode")])
+                                                           returncode=[re_.get("returncode"), ne.get("returncode")],
+                                                           **_first_diff(re_.get("raw_output"), ne.get("raw_output")))
         if len(new) != len(rec):
             self.fidelity["mismatches"] += 1
             self.fidelity["first_mismatch"] = self.fidelity["first_mismatch"] or dict(call=self.replayed, count=[len(rec), len(new)])
