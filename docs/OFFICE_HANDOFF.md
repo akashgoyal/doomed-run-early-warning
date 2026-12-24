@@ -126,7 +126,7 @@ model servers first (one model on the GPUs at a time):
 | Order | Command | What | Results |
 |---|---|---|---|
 | 1 | `bash office/start.sh start exp1b` | Experiment 1 with gpt-oss-120b (pilot, then 99 tasks x 5 x 2) | results/exp1b/summary.md |
-| 2 | (E3 branching: command added when its code is ready) | | |
+| 2 | `bash office/start.sh start e3_120b` (pod 1, after exp1b) / `start e3_20b` (pod 2, see below) | E3: continue recorded control runs from k = 5/20/40, 4 branches each | results/e3_*/summary.md |
 | 3 | `bash office/start.sh start e4_20b_low`, then `e4_20b_high` | gpt-oss-20b at low / high effort, control only | runs/e4_20b_*/results.jsonl |
 | 4 | `bash office/start.sh start e4_gemma` | Gemma, control only, after a pilot gate | runs/e4_gemma/results.jsonl |
 
@@ -158,7 +158,21 @@ bash office/start.sh start e4_20b_low      # ~495 runs; then
 bash office/start.sh start e4_20b_high     # then
 bash office/start.sh start e4_gemma        # pilot gate first (resolve >= 5%, format exits <= 30%)
 ```
-After each: `.venv/bin/python scripts/app_live_extras.py runs/<cell> results/app_live/<cell>` and
+**E3 on gpt-oss-20b goes first on pod 2** (E3 is not cut if time runs short; E4 cells are). Its
+source runs (Experiment 1) are on pod 1, so:
+```bash
+# pod 1 (safe while exp1b runs: CPU only, a few minutes)
+git pull
+.venv/bin/python scripts/e3_plan.py runs/exp1 runs/e3_20b --max-days 3 --concurrency 12 --bundle
+# copy the folder runs/e3_20b/ (plan.jsonl, plan_meta.json, source_trajs.tar.gz) to pod 2, same path
+# pod 2
+bash office/start.sh start e3_20b      # unpacks the bundle into runs/exp1, rebuilds the same plan, runs, analyses
+md5sum runs/e3_20b/plan.jsonl          # on both pods: must match
+```
+Then the E4 cells as above. Photograph `bash office/start.sh status` now and then, and
+results/e3_20b/summary.md at the end.
+
+After each E4 cell: `.venv/bin/python scripts/app_live_extras.py runs/<cell> results/app_live/<cell>` and
 photograph both outputs (live_extras.md and the post-hoc section, which for E4 is stated in
 advance). The cross-cell E4 analysis needs Experiment 1's control rows from pod 1
 (runs/exp1/results.jsonl, a few MB): copy it to pod 2 as runs/exp1/results.jsonl, or the E4

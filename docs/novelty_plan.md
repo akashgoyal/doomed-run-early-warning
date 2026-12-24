@@ -86,6 +86,22 @@ The concurrent papers show particular monitors fail. E3 measures what *any* moni
   miss it. This reverses our reading toward "monitors could work"; it is reported prominently.
 - In between, the gap between A*_k and the monitors is the room left for a better monitor.
 
+**Implementation details fixed 2026-12-24, before any branch runs** (docs/decisions.md):
+- k counts model calls as mini-SWE-agent does (a call that ended in a format error is a call).
+  A recorded format-error call is replayed as the same format error, so the consecutive-error
+  counter carries over (three in a row still ends the run).
+- Replay: each recorded command runs in the fresh sandbox; the history the model sees holds the
+  recorded observations verbatim; fidelity compares return code and masked raw output per command
+  (src/drw/branching.py). A prefix is faithful if all its branches' replays are.
+- Run-time rule (outcome-blind): groups are taken in a random order (seed 0) while the projected
+  time fits MAX_DAYS (20b: 3 days at 12 jobs at a time; 120b: 4 days at 6), projected from the
+  source runs' seconds per call x calls after k. The cap of 1,600 jobs still applies.
+- Monitors on the same prefixes: the waste rate now; M1 once its feature extractor is ported to
+  live trajectories (reported when done, not a condition for the rest); StopLoss is not run (N3:
+  no transfer, so the plan's condition is not met).
+- Code: scripts/e3_plan.py, scripts/run_branches.py, scripts/analyze_e3.py; campaigns e3_20b,
+  e3_120b. Tests: tests/test_branching.py, tests/test_analyze_e3.py.
+
 ## E4: agents assigned on identical infrastructure
 
 Leaderboard agents differ in submission date, provider, hardware and harness version. E4 holds

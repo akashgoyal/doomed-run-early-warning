@@ -227,6 +227,8 @@ run_steps() {
     PY scripts/pull_task_images.py --tasks "$GOLD_TASKS" --workers 4 || die "some task images could not be pulled"
     mark images
   fi
+  # E3 campaigns (KIND=e3): branch recorded control runs; no gold check, pilot or arms
+  if [ "${KIND:-}" = e3 ]; then e3_steps; return; fi
   # 4 gold
   if ! done_step gold; then
     log "gold-patch check on this machine..."
@@ -314,7 +316,55 @@ print($MAIN_RUNS if days <= $MAX_MAIN_DAYS else ${MAIN_RUNS_REDUCED:-3})" 2>/dev
   log "=== all steps done${CAMPAIGN:+ ($CAMPAIGN)}. Results: $OUT/results.jsonl; summary: $RESULTS/summary.md ==="
 }
 
+e3_steps() {  # docs/novelty_plan.md E3: plan -> branches -> analysis
+  if [ ! -s "$SOURCE/results.jsonl" ] && [ -s "$OUT/source_trajs.tar.gz" ]; then  # copied from another pod
+    log "unpacking $OUT/source_trajs.tar.gz -> $SOURCE"
+    mkdir -p "$SOURCE" && python3 -c "import tarfile,sys;tarfile.open(sys.argv[1]).extractall(sys.argv[2],filter='data')" "$OUT/source_trajs.tar.gz" "$SOURCE" || die "unpack failed"
+  fi
+  [ -s "$SOURCE/results.jsonl" ] || die "no source runs in $SOURCE (E3 branches the control runs recorded there)"
+  if ! done_c plan; then
+    log "E3 plan from $SOURCE -> $OUT (budget 1600, max ${MAX_DAYS:-0} days at $((WORKERS * JOBS_PER_TASK)) jobs at a time)"
+    PY scripts/e3_plan.py "$SOURCE" "$OUT" --max-days "${MAX_DAYS:-0}" --concurrency "$((WORKERS * JOBS_PER_TASK))" | grep -v UV_ | tee -a "$LOG" || die "E3 plan failed"
+    mark_c plan
+  fi
+  if ! done_c main; then
+    log "E3 branches: $(grep -c . "$OUT/plan.jsonl") jobs, $RUN_MODEL on $(bases)"
+    PY scripts/run_branches.py --out "$OUT" --source "$SOURCE" --model "$RUN_MODEL" --api-base "$(bases)" \
+       --workers "$WORKERS" --jobs-per-task "$JOBS_PER_TASK" "${OFF[@]}"
+    local rc=$? n want; n=$(grep -c . "$OUT/results.jsonl" 2>/dev/null); want=$(grep -c . "$OUT/plan.jsonl")
+    [ "$rc" = 0 ] && [ "${n:-0}" -ge "$want" ] || die "E3 has $n of $want branch jobs (runner exit $rc); rerun to continue"
+    mark_c main
+  fi
+  if ! done_c analysis; then
+    PY scripts/analyze_e3.py "$OUT" "$RESULTS" | grep -v UV_ || die "E3 analysis failed"
+    mark_c analysis
+  fi
+  log "=== E3 ($CAMPAIGN) done: $RESULTS/summary.md ==="
+}
+
+e3_status() {
+  local n want f; want=$(grep -c . "$OUT/plan.jsonl" 2>/dev/null || echo 0); n=$(grep -c . "$OUT/results.jsonl" 2>/dev/null || echo 0)
+  echo "$OUT: $n of $want branch jobs; last: $(tail -1 "$OUT/runner.log" 2>/dev/null)"
+  [ -s "$OUT/plan_meta.json" ] && python3 -c "import json;m=json.load(open('$OUT/plan_meta.json'));print('plan:', {k: m[k] for k in ('mixed_groups','groups_planned','jobs','projected_days','jobs_by_k')})"
+  [ -s "$OUT/results.jsonl" ] && python3 - "$OUT/results.jsonl" <<'PYEOF'
+import json, sys, time
+r = [json.loads(l) for l in open(sys.argv[1]) if l.strip()]
+now = time.time(); last = [x for x in r if now - x.get("finished_at", 0) < 3600]
+print(f"faithful replays {sum(x['faithful'] for x in r)}/{len(r)}; runner errors {sum(x['exit_status'] == 'Error' for x in r)}; "
+      f"last hour {len(last)} jobs; mean {sum(x['wall_s'] for x in r) / len(r) / 60:.0f} min per job")
+PYEOF
+  ls "$OUT/running" 2>/dev/null | wc -l | sed 's/^/jobs in progress: /'
+}
+
 status() {
+  if [ "${KIND:-}" = e3 ]; then
+    echo "campaign $CAMPAIGN (E3): steps done $(ls "$CST" 2>/dev/null | grep '\.done$' | sed 's/.done//' | tr '\n' ' ')"
+    local p; p=$(cat "$W/start.pid" 2>/dev/null); if [ -n "$p" ] && kill -0 "$p" 2>/dev/null; then echo "start.sh running (pid $p)"; else echo "start.sh not running"; fi
+    e3_status
+    [ -s "$SRV/pids" ] && python3 scripts/monitor_gpus.py --servers-dir "$SRV" 2>/dev/null | tail -25
+    echo "--- last lines of $LOG"; tail -n 6 "$LOG" 2>/dev/null
+    return
+  fi
   echo "steps done: $(ls "$ST" 2>/dev/null | grep '\.done$' | sed 's/.done//' | tr '\n' ' ')${CAMPAIGN:+; campaign $CAMPAIGN: $(ls "$CST" 2>/dev/null | grep '\.done$' | sed 's/.done//' | tr '\n' ' ')}"
   [ -n "$CAMPAIGN" ] && [ -f "$CST/pilot_gate.txt" ] && cat "$CST/pilot_gate.txt"
   local p; p=$(cat "$W/start.pid" 2>/dev/null); if [ -n "$p" ] && kill -0 "$p" 2>/dev/null; then echo "start.sh running (pid $p)"; else echo "start.sh not running"; fi
