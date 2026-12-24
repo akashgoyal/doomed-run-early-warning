@@ -169,7 +169,7 @@ Section numbers refer to the outline in Section 7. "A" = appendix.
 | Masking wasted outputs vs ACON (extras/peak_context_per_config.csv) | peak context -1 to -12% (oracle 2-16%) vs 26-54% | 5.5, A |
 | Experiment 1 primaries, behaviour, heterogeneity (results/exp1/summary.md) | ratio 1.027 [0.938, 1.125]; resolve -0.8 [-4.0, +2.2]; waste +4.18; recurrence 0.24/0.14, 0.67/0.32, 0.11/0.16; terciles 1.32 / 0.87 | 5.5 |
 | Experiment 1 sensitivity (results/exp1_sens/summary.md) | 1.030 / 1.050; NI met in A and B, not claimed | 5.5 |
-| Experiment 1 live extras (A6, results/app_live/) | wasted 11.7% of tokens (control), 15.4% (intervene), +95k/run; all-calls token ratio 1.025 [0.937, 1.121]; live within-task AUROC 0.606 [0.493, 0.704] / token share 0.627 [0.521, 0.727] on 28 tasks (counter-observation; post-hoc check pending) | 4.1, 5.1 (reported as is, with the post-hoc check), 5.5 |
+| Experiment 1 live extras (A6, results/app_live/) | wasted 11.7% of tokens (control), 15.4% (intervene), +95k/run; all-calls token ratio 1.025 [0.937, 1.121]; live within-task AUROC 0.606 [0.493, 0.704] / token share 0.627 [0.521, 0.727] on 28 tasks; post hoc: format-flag rate 0.704, waste without format errors on submitted runs 0.500 (format errors are the explicit exception) | 4.1, 5.1 (reported as is, with the post-hoc check), 5.5 |
 | Experiment 1 parse-error handling change (decisions 2026-12-21) | 27 attempts; 26 tasks rerun | 5.5, A |
 | E1b pilot and serving notes (decisions 2026-12-23/24) | pilot resolve 5%; format exits 30-34%, 0 server parse errors | 5.5 (when E1b ends), A |
 | Landscape, 849 -> 203 -> 31 (results/landscape) | 21 pooled; 5 within; none per agent | 2 and 6 (evaluation practice an operator meets) |

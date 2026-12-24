@@ -26,3 +26,17 @@ Reading (2026-12-24):
   reported as such.
 - exp1_sens (26 rerun tasks) has 5 mixed tasks: its AUROCs are uninformative.
 - Task vs run share (control, one agent): waste 0.14 task / 0.86 run; pass/fail 0.32 / 0.68.
+
+Post-hoc check (2026-12-24, exploratory, `exp1/live_extras_posthoc.md`):
+- **The live excess is format errors.** Format-flag rate alone: 0.704 [0.592, 0.809]. Waste
+  without format errors: 0.549 [0.44, 0.658] on all runs, and exactly 0.500 [0.384, 0.61] on runs
+  that ended with a submission. Run length on submitted runs: 0.476.
+- 27% of failures are RepeatedFormatError exits, which the harness itself triggers after three
+  format errors in a row; the rest of the format signal (submitted runs: 0.547 with format errors
+  vs 0.500 without) is format errors that did not reach the exit rule.
+- Reading: on our own live runs, the waste families an operator would build a monitor on (repeats,
+  re-reads, repeated errors, timeouts) carry no within-task signal, as on the leaderboards. Format
+  errors are the exception, as already noted for the leaderboard data ("only format errors carry
+  some within-model signal", docs/STATUS.md). For this agent they are a real run-level signal,
+  mostly the one the harness already acts on. The paper states this exception explicitly instead
+  of folding format errors into "waste is at chance".
