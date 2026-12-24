@@ -135,6 +135,35 @@ pilot gate stops a campaign, report the line in runs/office/state/<name>/pilot_g
 change the gate. If the 120b server does not fit, set LLAMA_PARALLEL=4 in
 office/campaigns/exp1b.env and rerun (a serving setting, not part of the design).
 
+## Second pod (added 2026-12-24): E4 in parallel with E1b
+
+Pod 1 keeps E1b (then E3 on gpt-oss-120b). A second pod with the same hardware (8 x T4) runs the
+E4 cells, which do not depend on E1b. Nothing in the design changes; each cell records the pod it
+ran on (note it in runs/<cell>/POD.txt by hand: pod name and `nvidia-smi -L | head -1`).
+
+Set-up on pod 2, as on pod 1 (same repo commit, same llama.cpp release b13546, same office/config.env):
+```bash
+git clone https://github.com/akashgoyal/doomed-run-early-warning && cd doomed-run-early-warning
+cp <your office/secrets.env from pod 1> office/secrets.env     # if pod 1 needed one
+bash office/start.sh check && bash office/start.sh images && bash office/start.sh selftest
+```
+**Same 99 tasks.** The gold check reruns on pod 2. Before any E4 job, compare on both pods:
+```bash
+wc -l runs/gold_check/tasks_ok.txt && sha256sum runs/gold_check/tasks_ok.txt
+```
+If the hashes differ, stop and copy pod 1's file to pod 2 (`runs/gold_check/tasks_ok.txt`); the
+E4 cells must use exactly Experiment 1's task list. Then, one after the other:
+```bash
+bash office/start.sh start e4_20b_low      # ~495 runs; then
+bash office/start.sh start e4_20b_high     # then
+bash office/start.sh start e4_gemma        # pilot gate first (resolve >= 5%, format exits <= 30%)
+```
+After each: `.venv/bin/python scripts/app_live_extras.py runs/<cell> results/app_live/<cell>` and
+photograph both outputs (live_extras.md and the post-hoc section, which for E4 is stated in
+advance). The cross-cell E4 analysis needs Experiment 1's control rows from pod 1
+(runs/exp1/results.jsonl, a few MB): copy it to pod 2 as runs/exp1/results.jsonl, or the E4
+analysis runs on pod 1 with pod 2's results.jsonl files copied there.
+
 ## What comes next (planned in the main session, not to be started here without the user)
 
 1. Main session analyses Experiment 1 from the pasted summary / zip.
