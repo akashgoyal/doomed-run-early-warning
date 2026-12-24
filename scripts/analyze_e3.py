@@ -87,6 +87,11 @@ def state_faithful_prefixes(d: Path, r: pd.DataFrame, plan: pd.DataFrame):
             except (OSError, KeyError):
                 return None
         verdicts.setdefault((row.task, row.run, row.k), []).append(state_faithful(cache[key], row.fidelity))
+    rc = d / "replay_check.jsonl"  # scripts/e3_replay_check.py: one fresh replay of prefixes left unknown
+    if rc.exists():
+        for x in map(json.loads, filter(None, rc.read_text().splitlines())):
+            if not x.get("was_known"):
+                verdicts.setdefault((x["task"], x["run"], x["k"]), []).append(x["state_faithful"])
     return {p: any(v is True for v in vs) and not any(v is False for v in vs) for p, vs in verdicts.items()}
 
 

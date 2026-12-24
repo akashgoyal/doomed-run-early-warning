@@ -335,6 +335,10 @@ e3_steps() {  # docs/novelty_plan.md E3: plan -> branches -> analysis
     [ "$rc" = 0 ] && [ "${n:-0}" -ge "$want" ] || die "E3 has $n of $want branch jobs (runner exit $rc); rerun to continue"
     mark_c main
   fi
+  if ! done_c replay_check; then  # post-hoc diagnostics: full mismatch lists for prefixes left unknown (no model calls)
+    PY scripts/e3_replay_check.py "$OUT" --workers "$WORKERS" "${OFF[@]}" | grep -v UV_ || die "E3 replay check failed"
+    mark_c replay_check
+  fi
   if ! done_c analysis; then
     PY scripts/analyze_e3.py "$OUT" "$RESULTS" | grep -v UV_ || die "E3 analysis failed"
     mark_c analysis
