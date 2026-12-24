@@ -10,7 +10,7 @@ import argparse, collections, json, sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from drw.branching import call_units  # noqa: E402
+from drw.branching import call_units, state_faithful  # noqa: E402
 
 
 def command_of(source: Path, plan: dict, row: dict) -> str:
@@ -51,6 +51,14 @@ def main():
     bt = collections.defaultdict(lambda: [0, 0])
     for r in rows: bt[r["task"]][0] += r["faithful"]; bt[r["task"]][1] += 1
     print("faithful by task:", " ".join(f"{t.split('__')[-1][:22]}={f}/{n}" for t, (f, n) in sorted(bt.items(), key=lambda x: x[1][0] / x[1][1])))
+    verdict = collections.Counter()
+    for r in bad:
+        try:
+            verdict[state_faithful(json.loads((source / plan[(r["task"], r["run"])]).read_text())["messages"], r["fidelity"])] += 1
+        except Exception:  # noqa: BLE001
+            verdict["source missing"] += 1
+    print("unfaithful replays whose mismatches are all in read-only commands (post hoc 'state-faithful'):",
+          {"yes": verdict[True], "no": verdict[False], "unknown (old row, several mismatches)": verdict[None]})
     cmds = collections.Counter(command_of(source, plan, r).split(" ")[0] for r in bad)
     print("first word of the command at the first mismatch:", cmds.most_common(12))
     seen = set()

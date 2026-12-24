@@ -34,6 +34,9 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+from drw.branching import state_faithful  # noqa: E402
+
 N_BOOT, N_BOOT_OR, SEED = 1000, 200, 0
 
 
@@ -57,7 +60,34 @@ def load(d: Path) -> tuple[pd.DataFrame, dict]:
     pre["waste_rate"] = pre.prefix_wasted / pre.prefix_steps.clip(lower=1)
     checks["prefixes"] = len(pre)
     checks["faithful_share_by_k"] = {int(k): round(float(g.faithful.mean()), 3) for k, g in pre.groupby("k")}
+    sf = state_faithful_prefixes(d, r, plan)
+    if sf is not None:
+        pre["state_faithful"] = [bool(f or sf.get((t, u, k), False)) for t, u, k, f in zip(pre.task, pre.run, pre.k, pre.faithful)]
+        checks["state_faithful_share_by_k (post hoc)"] = {int(k): round(float(g.state_faithful.mean()), 3) for k, g in pre.groupby("k")}
     return r, pre, checks
+
+
+def state_faithful_prefixes(d: Path, r: pd.DataFrame, plan: pd.DataFrame):
+    """Post hoc (docs/decisions.md 2026-12-24): a prefix whose replay mismatches lie only in read-only
+    commands (e.g. grep -R | head walking directories in another order) starts from the same files.
+    A prefix counts if some branch's full mismatch list is known and every known list is read-only."""
+    try:
+        src = Path(json.loads((d / "plan_meta.json").read_text())["source_dir"])
+        paths = {(t, u): p for t, u, p in plan[["task", "run", "src_traj"]].drop_duplicates(["task", "run"]).itertuples(index=False)}
+    except (OSError, KeyError):
+        return None
+    cache, verdicts = {}, {}
+    for row in r.itertuples(index=False):
+        if row.faithful or not isinstance(row.fidelity, dict):
+            continue
+        key = (row.task, row.run)
+        if key not in cache:
+            try:
+                cache[key] = json.loads((src / paths[key]).read_text())["messages"]
+            except (OSError, KeyError):
+                return None
+        verdicts.setdefault((row.task, row.run, row.k), []).append(state_faithful(cache[key], row.fidelity))
+    return {p: any(v is True for v in vs) and not any(v is False for v in vs) for p, vs in verdicts.items()}
 
 
 def fate_parts(pre: pd.DataFrame) -> pd.DataFrame:
@@ -173,7 +203,11 @@ def main(d, out_dir=None):
     r, pre, checks = load(d)
     rng = np.random.default_rng(SEED)
     res = dict(run_dir=str(d), checks=checks, main={}, all_prefixes={})
-    for lab, keep in (("main", pre.faithful), ("all_prefixes", pd.Series(True, index=pre.index))):
+    sets = [("main", pre.faithful), ("all_prefixes", pd.Series(True, index=pre.index))]
+    if "state_faithful" in pre:
+        res["state_faithful_post_hoc"] = {}
+        sets.append(("state_faithful_post_hoc", pre.state_faithful))
+    for lab, keep in sets:
         for k, g in pre[keep].groupby("k"):
             rk = r[(r.k == k) & r.set_index(["task", "run"]).index.isin(g.set_index(["task", "run"]).index)]
             res[lab][int(k)] = per_k(rk, g, rng)
@@ -181,12 +215,17 @@ def main(d, out_dir=None):
     L = [f"# E3 analysis ({d})", "", f"Checks: {json.dumps(checks)}", "",
          "| k | prefixes | F_k [95% CI] | A*_k [95% CI] | A*_k implied | waste-rate AUROC [95% CI] | waste OR/step [95% CI] | branch success |",
          "|---|---|---|---|---|---|---|---|"]
-    for lab in ("main", "all_prefixes"):
+    tag = {"main": "", "all_prefixes": " (all)", "state_faithful_post_hoc": " (state-faithful, post hoc)"}
+    for lab, _ in sets:
         for k, v in res[lab].items():
-            L.append(f"| {k}{'' if lab == 'main' else ' (all)'} | {v['prefixes']} | {v['F']} {v['F_ci95']} | {v['A_star']} {v['A_star_ci95']} | "
+            L.append(f"| {k}{tag[lab]} | {v['prefixes']} | {v['F']} {v['F_ci95']} | {v['A_star']} {v['A_star_ci95']} | "
                      f"{v['A_star_implied']} | {v['waste_rate_auc']} {v['waste_rate_auc_ci95']} | {v['waste_odds_ratio_per_step']} "
                      f"{v['waste_odds_ratio_ci95']} | {v['mean_branch_success']} |")
     L += ["", f"Reading (fixed in advance): {res['reading']}"]
+    if "state_faithful_post_hoc" in res:
+        L += ["", "Post hoc (added after the first status showed half the replays unfaithful, before any outcome "
+              "was looked at): 'state-faithful' also keeps prefixes whose replay differed only in the output of "
+              "read-only commands (drw.branching.read_only). The fixed reading applies to the main rows only."]
     md = "\n".join(L) + "\n"
     print(md)
     if out_dir:

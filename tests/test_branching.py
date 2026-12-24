@@ -108,3 +108,20 @@ def test_too_short_source(tmp_path):
     b = agent(BranchAgent, [submit()], tmp_path, recorded=rec, k=10)
     with pytest.raises(ValueError):
         b.run("task text")
+
+
+def test_read_only_and_state_faithful():
+    from drw.branching import read_only, state_faithful
+    assert read_only('grep -R "page_size" -n .. | head') and read_only("nl -ba a.py | sed -n '1,9p'")
+    assert not read_only("sed -i 's/a/b/' a.py") and not read_only("echo x > a.py") and not read_only("pytest -q")
+    rec = [{"role": "system", "content": "s"}, {"role": "user", "content": "t"},
+           {"role": "assistant", "content": "", "extra": {"actions": [{"command": "grep -R x . | head"}]}},
+           {"role": "user", "content": "o", "extra": {"raw_output": "a"}},
+           {"role": "assistant", "content": "", "extra": {"actions": [{"command": "python fix.py"}]}},
+           {"role": "user", "content": "o", "extra": {"raw_output": "b"}}]
+    f = dict(k=2, calls_replayed=2, header_matches=True, mismatches=1, mismatch_list=[dict(call=1, command=0)])
+    assert state_faithful(rec, f) is True
+    assert state_faithful(rec, {**f, "mismatches": 2, "mismatch_list": [dict(call=1, command=0), dict(call=2, command=0)]}) is False
+    old = {k: v for k, v in f.items() if k != "mismatch_list"}
+    assert state_faithful(rec, {**old, "first_mismatch": dict(call=1, command=0)}) is True     # one mismatch: fully known
+    assert state_faithful(rec, {**old, "mismatches": 2, "first_mismatch": dict(call=1, command=0)}) is None

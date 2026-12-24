@@ -48,6 +48,39 @@ def _first_diff(recorded: str, new: str, width: int = 160) -> dict:
     return dict(diff_line=None, lines_rec_new=[len(r), len(n)])
 
 
+# Commands that only read the sandbox (post-hoc "state-faithful" sensitivity, docs/decisions.md 2026-12-24):
+# a mismatch in their output (e.g. the order grep -R walks directories) cannot change the files later
+# commands see. Anything else, any redirect to a file, tee, in-place edit or -exec counts as a write.
+_READ_ONLY = {"grep", "egrep", "fgrep", "rg", "find", "ls", "cat", "head", "tail", "sed", "awk", "wc", "nl", "sort",
+              "uniq", "cut", "tr", "pwd", "which", "echo", "printf", "true", "file", "stat", "tree", "less", "more",
+              "diff", "realpath", "dirname", "basename", "cd", "xargs"}
+_GIT_READ = {"log", "show", "diff", "status", "grep", "ls-files", "blame", "rev-parse", "branch"}
+_SEG = re.compile(r"\|\||&&|[|;\n]")
+_WRITE_REDIRECT = re.compile(r"(?<![0-9&])>{1,2}\s*(?!\s*/dev/null|&)")
+
+
+def read_only(command: str) -> bool:
+    c = re.sub(r"[0-9]?>\s*/dev/null|2>&1|>&2", " ", command or "")
+    if _WRITE_REDIRECT.search(c) or "<<" in c or re.search(r"\btee\b|(?<!\S)(-exec|-execdir|-delete|-fprint)(?!\S)", c) \
+            or re.search(r"\b(sed|perl)\b[^|;&]*(?<!\S)(-i\S*|--in-place\S*)(?!\S)", c):
+        return False
+    for seg in _SEG.split(c):
+        w = seg.split()
+        if not w:
+            continue
+        if w[0] == "xargs":
+            w = w[1:] or ["true"]
+            while w and w[0].startswith("-"):
+                w = w[1:]
+            w = w or ["true"]
+        if w[0] == "git":
+            if len(w) < 2 or w[1] not in _GIT_READ:
+                return False
+        elif w[0] not in _READ_ONLY:
+            return False
+    return True
+
+
 def call_units(messages: list[dict]) -> list[dict]:
     """[{kind: 'assistant'|'format_error', message, observations}] in call order (after system and task)."""
     units = []
@@ -86,7 +119,7 @@ class BranchAgent(WasteAwareAgent):
         self.k = k
         self.replayed = 0
         self.fidelity = dict(k=k, calls_replayed=0, commands=0, mismatches=0, first_mismatch=None,
-                             header_matches=None)
+                             header_matches=None, mismatch_list=[])
 
     def run(self, task: str = "", **kwargs) -> dict:
         if len(self.units) < self.k:
@@ -120,12 +153,14 @@ class BranchAgent(WasteAwareAgent):
             same = ne.get("returncode") == re_.get("returncode") and mask(ne.get("raw_output")) == mask(re_.get("raw_output"))
             if not same:
                 self.fidelity["mismatches"] += 1
+                self.fidelity["mismatch_list"].append(dict(call=self.replayed, command=j))
                 if self.fidelity["first_mismatch"] is None:
                     self.fidelity["first_mismatch"] = dict(call=self.replayed, command=j,
                                                            returncode=[re_.get("returncode"), ne.get("returncode")],
                                                            **_first_diff(re_.get("raw_output"), ne.get("raw_output")))
         if len(new) != len(rec):
             self.fidelity["mismatches"] += 1
+            self.fidelity["mismatch_list"].append(dict(call=self.replayed, count=[len(rec), len(new)]))
             self.fidelity["first_mismatch"] = self.fidelity["first_mismatch"] or dict(call=self.replayed, count=[len(rec), len(new)])
         # the model sees the recorded observations verbatim (flags from the replay are kept for the tracker)
         if new:
@@ -141,3 +176,33 @@ class BranchAgent(WasteAwareAgent):
     @property
     def faithful(self) -> bool:
         return self.fidelity["mismatches"] == 0 and self.fidelity["calls_replayed"] == self.k and self.fidelity["header_matches"] is not False
+
+
+def mismatch_commands(recorded: list[dict], fidelity: dict) -> list[str | None] | None:
+    """Recorded command text of every mismatch of one replay (None for an observation-count mismatch);
+    None when unknown (rows written before mismatch_list existed, with more than one mismatch)."""
+    lst = fidelity.get("mismatch_list")
+    if lst is None:
+        if fidelity.get("mismatches", 0) == 0:
+            return []
+        if fidelity.get("mismatches") != 1 or not fidelity.get("first_mismatch"):
+            return None
+        lst = [fidelity["first_mismatch"]]
+    units, out = call_units(recorded), []
+    for m in lst:
+        if "count" in m or "command" not in m:
+            out.append(None)
+            continue
+        acts = (units[m["call"] - 1]["message"].get("extra") or {}).get("actions") or []
+        out.append(str(acts[m["command"]].get("command", "")) if m["command"] < len(acts) else None)
+    return out
+
+
+def state_faithful(recorded: list[dict], fidelity: dict) -> bool | None:
+    """Post hoc: every mismatch is in a read-only command (True), some is not (False), unknown (None)."""
+    if fidelity.get("header_matches") is False or fidelity.get("calls_replayed") != fidelity.get("k"):
+        return False
+    cmds = mismatch_commands(recorded, fidelity)
+    if cmds is None:
+        return None
+    return all(c is not None and read_only(c) for c in cmds)
