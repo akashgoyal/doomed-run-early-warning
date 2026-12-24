@@ -140,6 +140,8 @@ def main():
         fcntl.flock(lock_f, fcntl.LOCK_EX | fcntl.LOCK_NB)
     except BlockingIOError:
         sys.exit(f"another runner is already using {out}")
+    lock_f.write(str(os.getpid()))  # office/start.sh stop reads it to ask this runner to finish its jobs
+    lock_f.flush()
     done = set()
     if res_path.exists():
         for ln in res_path.read_text().splitlines():
