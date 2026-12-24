@@ -540,6 +540,13 @@ case "${1:-start}" in
     [ "$SANDBOX" = udocker ] && { mkdir -p "$UDOCKER_DIR"; udocker install > /dev/null 2>&1 || { echo "udocker install failed"; exit 1; }; }
     img=${2:-$(selftest_image)}
     echo "sandbox $SANDBOX, image $img (pulls it if needed, ~5 GB)"; PY -m drw.sandbox "$img" ;;
+  pull)  # download every task image now (start does this too, once); resumable
+    [ -x .venv/bin/python ] || { echo "creating .venv..."; make_venv || exit 1; }
+    if [ "$SANDBOX" = udocker ] && [ ! -x .venv/bin/udocker ]; then
+      echo "installing udocker..."; "$UV" pip install -q --python .venv udocker || exit 1
+    fi
+    [ "$SANDBOX" = udocker ] && { mkdir -p "$UDOCKER_DIR"; udocker install > /dev/null 2>&1 || { echo "udocker install failed"; exit 1; }; }
+    PY scripts/pull_task_images.py --tasks "$GOLD_TASKS" --workers 4 && mark images ;;
   logs) tail -n 50 -f "$LOG" ;;
   stop) stop_run ;;
   stop-all) stop_run; for d in runs/servers runs/servers_* "$N3_DIR/servers"; do [ -s "$d/pids" ] && DIR=$d bash scripts/serve_replicas.sh stop 2>/dev/null; done; true ;;

@@ -141,12 +141,29 @@ Pod 1 keeps E1b (then E3 on gpt-oss-120b). A second pod with the same hardware (
 E4 cells, which do not depend on E1b. Nothing in the design changes; each cell records the pod it
 ran on (note it in runs/<cell>/POD.txt by hand: pod name and `nvidia-smi -L | head -1`).
 
-Set-up on pod 2, as on pod 1 (same repo commit, same llama.cpp release b13546, same office/config.env):
+Set-up on pod 2, step by step (same repo commit, same llama.cpp release b13546, same office/config.env;
+run as a normal user, not root, because udocker refuses root):
 ```bash
+# 0. the weights folder must sit next to the repository, as on pod 1
+ls ../basemodels                                      # openai_gpt-oss-20b (and gemma-... for E4)
+# 1. code
 git clone https://github.com/akashgoyal/doomed-run-early-warning && cd doomed-run-early-warning
-cp <your office/secrets.env from pod 1> office/secrets.env     # if pod 1 needed one
-bash office/start.sh check && bash office/start.sh images && bash office/start.sh selftest
+#    if pod 1 has local edits to office/config.env (pod 1: git diff office/config.env), make the same here;
+#    if pod 1 has office/secrets.env, copy it (it is not in git)
+# 2. uv (the Python package manager the scripts use)
+python3 -m pip install --user uv && export PATH="$HOME/.local/bin:$PATH" && uv --version
+# 3. readiness check (changes nothing); "github release files" must be OK
+bash office/start.sh check
+# 4. Python environment (.venv, pinned versions from uv.lock) + check the image mirror: should say 110 of 110
+bash office/start.sh images
+# 5. sandbox self-test: installs udocker, pulls one task image, runs commands in it; must end "ok": true
+bash office/start.sh selftest
+# 6. download all 110 task images (~60-100 GB, ~1-2 h; resumable: rerun if it stops)
+bash office/start.sh pull
+df -h runs/udocker                                     # free space after the pull: keep >= 30 GB
 ```
+`start` (next steps) then fetches the prebuilt llama-server, converts the weights to GGUF once
+(~5-10 min for 20b) and starts the servers.
 **Same 99 tasks.** The gold check reruns on pod 2. Before any E4 job, compare on both pods:
 ```bash
 wc -l runs/gold_check/tasks_ok.txt && sha256sum runs/gold_check/tasks_ok.txt
