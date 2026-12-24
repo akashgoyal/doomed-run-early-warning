@@ -91,11 +91,12 @@ recommendation is the smallest budget (tasks x attempts) with median Spearman >=
 ordering >= 0.95 on every dataset. Same for resolve rate, for comparison (we expect it to need
 more runs, since its task share is large).
 
-**A3. Waste in money.** `results/wasted_tokens*` already give the wasted share of cost per config
-under a fixed price ratio (input 1, cached input 0.1, output 5). A3 adds, per config, dollars
-wasted per 1,000 tasks at the provider's list price on a stated date, where a price can be found
-for that model; configs without a public price are left out of the dollar column, not guessed.
-Labelled as an estimate. No other number in the paper depends on A3.
+**A3. Waste in tokens (not dollars; changed 2026-12-24 at the user's request).** Every cost number
+in the paper is in tokens: wasted tokens per run and per 1,000 tasks, and the wasted share of all
+tokens, per config, from `results/wasted_tokens*` (exact counts on Terminal-Bench, the validated
+estimator elsewhere) and from A6 for the live runs. Token counts do not depend on prices that
+change and differ by provider. The existing price-weighted "cost share" (input 1, cached 0.1,
+output 5) stays in the appendix as a sensitivity, without dollar figures.
 
 **A4. Concurrent papers' quantities on our data** (from docs/novelty_plan.md, still planned):
 the difficulty oracle's pooled vs within-task AUROC (2610.05572), and the within/between split of
@@ -104,6 +105,17 @@ restart gains (2610.35971), per dataset.
 **A5. The operator's checklist and tool.** No new measurement: `drw-waste` (README, tests),
 `release/` (labels for 124,691 runs, splits, `eval_within.py` that reproduces the pooled vs
 within-(agent, task) gap) become the paper's artifact. Public release stays the user's call.
+
+**A6. Live-run extras on the pod** (`scripts/app_live_extras.py`, tests in
+`tests/test_app_live_extras.py`). For runs/exp1, runs/exp1_sens, and later runs/exp1b and the E4
+cells: exact wasted tokens per arm and per detector (from per-call usage in the trajectories); the
+intervene-minus-control difference in wasted tokens; for the control arm (one agent on fixed
+infrastructure) the within-task AUROC of waste for failure and the task vs run share of waste and
+of pass/fail. It also recounts tokens including calls that ended in a model-format error: their
+usage is stored on the feedback message, and the runner's totals (results.jsonl) sum assistant
+messages only, so those calls are missing from Experiment 1's token totals in both arms. The
+pre-registered token ratio stays the primary as computed; the all-calls ratio is reported next to
+it as a check.
 
 ## 5. GPU experiments (unchanged; their role in the new paper)
 
@@ -129,10 +141,11 @@ Section numbers refer to the outline in Section 7. "A" = appendix.
 | Waste definition, 6 causal detectors, comparison with other definitions (draft 2) | Definitions table | 2, 3 |
 | Label audits: first pass 240 steps, CLI 173, recheck kappa 0.79, v2 held-out 314 (results/labelling*) | precision >=0.94 FE/ER; v2 0.87-0.91; recall ~0.3 | 3, A |
 | Per-file redundancy variant (waste_sensitivity.json) | 93% of extra flags waste; AUROC moves <= 0.01 | A |
-| Waste in tokens (wasted_tokens*) | 7.8% of 156B tokens; 7-11% common scaffolds, 2-4% CLIs, 3-11% TB2; estimator Spearman 0.99 | 1, 4.1 (with A3) |
+| Waste in tokens (wasted_tokens*) | 7.8% of 156B tokens; 7-11% common scaffolds, 2-4% CLIs, 3-11% TB2; estimator Spearman 0.99; price-weighted cost share | 1, 4.1 (A3: tokens; cost share in A) |
 | Variance components v1/v2, pass/fail mirror (agent_level/variance_components.json, latent_passfail.json) | agent 0.18-0.75, task 0.01-0.06; pass/fail task 0.24-0.62 (logit 0.50-0.81) | 4.2 |
 | Robustness: run length, outliers, overflow dropped, benchmark factor (agent_level/*) | agent 0.43 vs 0.05; 0.25 vs 0.04; model 0.45 vs benchmark 0.002 | 4.2, A |
 | Split-half reliability of agent waste | 0.98-0.99 | 4.2 and 6 (audit recipe, with A2) |
+| Small-budget ranking: waste on few tasks vs held-out resolve (agent_level.json, small_budget) | as in agent_level.json | 6, next to A2 |
 | Difficulty invariance, v1 and v2 (difficulty_v2.json) | 7.7% vs 7.6%; hard-task excess <= 0.3 SD | 4.2 |
 | Within-config task share (within_config_task_share.json) | 0.25-0.45 | 4.2 |
 | 43 agent-change pairs, placebo, provider (agent_changes*) | 31/43 (29 v2); upgrade -42 pts; placebo 0.1; provider 1.1 | 4.3 (the agent lever) and A1 |
@@ -156,6 +169,7 @@ Section numbers refer to the outline in Section 7. "A" = appendix.
 | Masking wasted outputs vs ACON (extras/peak_context_per_config.csv) | peak context -1 to -12% (oracle 2-16%) vs 26-54% | 5.5, A |
 | Experiment 1 primaries, behaviour, heterogeneity (results/exp1/summary.md) | ratio 1.027 [0.938, 1.125]; resolve -0.8 [-4.0, +2.2]; waste +4.18; recurrence 0.24/0.14, 0.67/0.32, 0.11/0.16; terciles 1.32 / 0.87 | 5.5 |
 | Experiment 1 sensitivity (results/exp1_sens/summary.md) | 1.030 / 1.050; NI met in A and B, not claimed | 5.5 |
+| Experiment 1 live extras (A6, pending on the pod) | wasted tokens per arm, live within-task AUROC, all-calls token ratio | 4.1, 5.1, 5.5 |
 | Experiment 1 parse-error handling change (decisions 2026-12-21) | 27 attempts; 26 tasks rerun | 5.5, A |
 | E1b pilot and serving notes (decisions 2026-12-23/24) | pilot resolve 5%; format exits 30-34%, 0 server parse errors | 5.5 (when E1b ends), A |
 | Landscape, 849 -> 203 -> 31 (results/landscape) | 21 pooled; 5 within; none per agent | 2 and 6 (evaluation practice an operator meets) |
@@ -181,7 +195,7 @@ Agent, Not the Run"** (alternatives: "Run-Level Monitors Cannot Pay for Themselv
    definitions of waste; the two camps and the concurrent nulls, compared point by point (A4).
 3. **Setting, data and measurement.** Datasets, detectors, audits, variance components, the live
    setup.
-4. **Where the cost lives.** 4.1 how much is wasted (tokens, A3 dollars); 4.2 waste is set by the
+4. **Where the cost lives.** 4.1 how much is wasted (tokens: A3, A6); 4.2 waste is set by the
    agent; 4.3 the agent lever (agent changes, placebo, provider, effort, E4).
 5. **What run-level monitoring can and cannot buy.** 5.1 the within-(agent, task) null; 5.2 better
    monitors (learned, LLM judge, StopLoss transfer); 5.3 where run-level signal exists; 5.4 stop
@@ -203,11 +217,11 @@ Agent, Not the Run"** (alternatives: "Run-Level Monitors Cannot Pay for Themselv
 | "Benchmarks are not a real deployment" | Leaderboard agents are real products and scaffolds run as deployed; the live runs are on a stock scaffold; production data is named as a limitation |
 | "The concurrent papers already found the null" | They test particular monitors; we bound any monitor (E3), explain why (waste is an agent trait), test a fix live on two agents, and give the decision |
 | "Effects are model-specific" | 71 configs, 8 datasets, three task families; live tests on two models (E1, E1b) |
-| "Dollar numbers are fragile" | No claim depends on A3; shares use a fixed price ratio and are reported with exact-count checks |
+| "Cost numbers are fragile" | Cost is in tokens, counted exactly where logs allow and checked against exact counts elsewhere; no dollar figures |
 
 ## 9. Order of work (no GPU, alongside the pod)
 
-1. A1 and A2 on existing data (scripts, tests, results/app). A3 prices table.
+1. A6 on the pod (exp1, exp1_sens) now; A1 and A2 on existing data (scripts, tests, results/app); A3 token tables.
 2. E3 code (replay with fidelity check, continuation, analysis) and the `e3` campaign: needed on
    the pod right after E1b.
 3. E1b-vs-E1 comparison and E4 analysis scripts, before those results arrive.
