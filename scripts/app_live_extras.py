@@ -39,10 +39,13 @@ def run_tokens(path: Path) -> dict | None:
     except Exception:  # noqa: BLE001
         return None
     total, total_asst, n_fe_calls, wasted, by_det = 0, 0, 0, 0, defaultdict(int)
+    wasted_nofe, n_waste_nofe = 0, 0
     cur, cur_flags = 0, set()
 
     def close():
-        nonlocal wasted
+        nonlocal wasted, wasted_nofe
+        if cur and cur_flags - {"format_error"}:
+            wasted_nofe += cur
         if cur and cur_flags:
             wasted += cur
             for d in cur_flags:
@@ -66,8 +69,10 @@ def run_tokens(path: Path) -> dict | None:
         d = (m.get("extra") or {}).get("drw")
         if d and is_waste(d.get("flags")):
             cur_flags |= {f for f in d["flags"] if f in DETECTORS}
+            n_waste_nofe += bool({f for f in d["flags"] if f in DETECTORS} - {"format_error"})
     close()
-    return dict(tok_total=total, tok_assistant_only=total_asst, n_format_error_calls=n_fe_calls, tok_wasted=wasted, **{f"tok_{k}": by_det[k] for k in DETECTORS})
+    return dict(tok_total=total, tok_assistant_only=total_asst, n_format_error_calls=n_fe_calls, tok_wasted=wasted,
+                tok_wasted_nofe=wasted_nofe, n_waste_nofe=n_waste_nofe, **{f"tok_{k}": by_det[k] for k in DETECTORS})
 
 
 def within_auc(df: pd.DataFrame, col: str, rng) -> dict:
@@ -106,6 +111,23 @@ def boot_diff(df: pd.DataFrame, col: str, rng) -> dict:
     idx = rng.integers(0, len(d), (N_BOOT, len(d)))
     bs = d[idx].mean(1)
     return dict(estimate=round(float(d.mean()), 1), ci95=[round(float(np.quantile(bs, q)), 1) for q in (0.025, 0.975)])
+
+
+def posthoc(c: pd.DataFrame, rng) -> dict:
+    c = c.copy()
+    c["waste_rate_nofe"] = c.n_waste_nofe / c.n_steps.clip(lower=1)
+    c["tok_share_nofe"] = c.tok_wasted_nofe / c.tok_total.replace(0, np.nan)
+    c["format_flag_rate"] = (c.n_wasted - c.n_waste_nofe).clip(lower=0) / c.n_steps.clip(lower=1)
+    sub = c[c.exit_status == "Submitted"]
+    out = dict(format_exit_share_of_failures=round(float((c[c.failed == 1].exit_status == "RepeatedFormatError").mean()), 3),
+               all_runs_waste_without_format_errors=within_auc(c, "waste_rate_nofe", rng),
+               all_runs_wasted_token_share_without_format_errors=within_auc(c, "tok_share_nofe", rng),
+               all_runs_format_flag_rate=within_auc(c, "format_flag_rate", rng),
+               submitted_runs_waste_rate=within_auc(sub, "waste_rate", rng),
+               submitted_runs_wasted_token_share=within_auc(sub, "tok_share", rng),
+               submitted_runs_waste_without_format_errors=within_auc(sub, "waste_rate_nofe", rng),
+               submitted_runs_log_steps=within_auc(sub.assign(ls=np.log1p(sub.n_steps)), "ls", rng))
+    return out
 
 
 def ratio(df: pd.DataFrame, col: str, rng) -> dict:
@@ -153,6 +175,7 @@ def main(run_dir, out_dir=None):
     res["control_within_task_auroc"] = dict(waste_rate=within_auc(c, "waste_rate", rng),
                                             wasted_token_share=within_auc(c, "tok_share", rng),
                                             log_steps=within_auc(c.assign(ls=np.log1p(c.n_steps)), "ls", rng))
+    res["posthoc"] = posthoc(c, rng)
     res["control_task_vs_run"] = dict(waste_rate_rank=task_share(c, "waste_rank"), resolved=task_share(c.assign(r=c.resolved.astype(float)), "r"))
     j = lambda x: json.dumps(x, default=float)  # noqa: E731
     L = [f"# Live extras ({run_dir}): {len(df)} runs, trajectories missing {missing}", ""]
@@ -165,12 +188,18 @@ def main(run_dir, out_dir=None):
           f"- control, within-task AUROC for failure: {j(res['control_within_task_auroc'])}",
           f"- control, task vs run share: {j(res['control_task_vs_run'])}"]
     md = "\n".join(L) + "\n"
+    ph = (f"# Post hoc (added 2026-12-24 after seeing the A6 output; exploratory): {run_dir}\n\n"
+          f"Control arm, within-task AUROC for failure. Runs ending in RepeatedFormatError are failures by\n"
+          f"construction (no submission) and carry many format-error flags.\n\n"
+          + "\n".join(f"- {k}: {j(v)}" for k, v in res["posthoc"].items()) + "\n")
+    print(ph)
     print(md)
     if out_dir:
         out = Path(out_dir)
         out.mkdir(parents=True, exist_ok=True)
         (out / "live_extras.json").write_text(json.dumps(res, indent=1, default=str))
         (out / "live_extras.md").write_text(md)
+        (out / "live_extras_posthoc.md").write_text(ph)
 
 
 if __name__ == "__main__":

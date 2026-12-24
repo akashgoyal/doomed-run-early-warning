@@ -51,7 +51,8 @@ def test_main(tmp_path):
                 d.mkdir(parents=True, exist_ok=True)
                 (d / f"{arm}-{r}.traj.json").write_text(json.dumps({"messages": traj(not res)}))
                 rows.append(dict(task=f"task{t}", arm=arm, run=r, resolved=res, n_steps=4, n_wasted=1 if res else 2,
-                                 prompt_tokens=700, completion_tokens=70, error=""))
+                                 prompt_tokens=700, completion_tokens=70, error="",
+                                 exit_status="Submitted" if res or r == 1 else "RepeatedFormatError"))
     (tmp_path / "results.jsonl").write_text("\n".join(json.dumps(x) for x in rows))
     ax.main(str(tmp_path), str(tmp_path / "out"))
     res = json.loads((tmp_path / "out" / "live_extras.json").read_text())
@@ -59,3 +60,6 @@ def test_main(tmp_path):
     assert a["mixed_tasks"] == 4 and a["auroc"] == 1.0
     assert res["token_check"]["runner_total_equals_assistant_only"] == 1.0
     assert res["token_check"]["token_ratio_all_calls"]["estimate"] == 1.0
+    ph = res["posthoc"]
+    assert ph["format_exit_share_of_failures"] == round(2 / 3, 3)
+    assert ph["submitted_runs_waste_rate"]["mixed_tasks"] == 4  # run 0 resolved, run 1 failed but submitted
