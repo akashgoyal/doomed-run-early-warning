@@ -32,5 +32,7 @@ What this changes in the paper:
 - M1 on the same prefixes (pre-registered, feature port pending) is now the important comparison.
 
 Caveats: 26-75 strict prefixes per k; strict faithfulness is low on pod 2 (disk-order output of
-read-only commands; docs/decisions.md); 1 runner error excluded; the replay-check agreement line
-(should be 5 of 5) has not been reported back yet.
+read-only commands; docs/decisions.md); 1 runner error excluded. Replay check (model-free, for the
+post-hoc set): 233 unfaithful prefixes, 14 with unknown mismatch lists replayed plus 5 known ones;
+15 of the 19 state-faithful, 4 not; strictly faithful on the replay 0 (as expected); **agreement
+check 5 of 5** (a fresh replay gives the same verdict as the branches). The summary above includes it.
