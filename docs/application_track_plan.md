@@ -124,7 +124,7 @@ it as a check.
 | Experiment 1 (gpt-oss-20b, 990 runs) | Done | The obvious cheap run-level fix, tested live: no token saving, more waste |
 | E1b (gpt-oss-120b, same design) | Main run going (267/990 on 2026-12-24; resolve 0.079, format exits 35%) | Whether that answer depends on the agent; 120b's own format-exit rate (34%, all model-side) |
 | N3 (StopLoss transfer) + positive control | Done | An operator cannot take a published trained monitor to another scaffold: AUROC 0.52-0.54 vs 0.87 on its own data |
-| E3 (branching at k = 5/20/40) | e3_20b running on pod 2 (1,544 jobs, 28 tasks); e3_120b after E1b on pod 1 | The ceiling for any monitor: how much of the outcome is decided by step k |
+| E3 (branching at k = 5/20/40) | e3_20b done 2026-12-26: reversal case (A*_20 0.71-0.74, waste monitor ~0.5; results/e3_20b/README.md); e3_120b after E1b on pod 1 | The ceiling for any monitor: how much of the outcome is decided by step k |
 | E4 (20b low/high effort, Gemma) | Configs ready; on pod 2 after e3_20b | The agent lever measured with everything else fixed, on the operator's own infrastructure |
 
 Order (two pods since 2026-12-24): pod 1 E1b then e3_120b; pod 2 e3_20b then the E4 cells. If time runs out,

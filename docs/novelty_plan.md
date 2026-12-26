@@ -102,6 +102,9 @@ The concurrent papers show particular monitors fail. E3 measures what *any* moni
 - Code: scripts/e3_plan.py, scripts/run_branches.py, scripts/analyze_e3.py; campaigns e3_20b,
   e3_120b. Tests: tests/test_branching.py, tests/test_analyze_e3.py.
 
+**Result e3_20b (2026-12-26):** reversal case under the fixed reading (strict A*_20 = 0.741, waste
+monitor 0.50); see results/e3_20b/README.md.
+
 **Post-hoc addition 2026-12-24 (after the first e3_20b status, before any branch outcome was read):**
 about half the replays were strictly unfaithful, all with the same return codes and nearly all in
 `grep -R ... | head` or `find`, whose output order depends on the disk (source runs recorded on
