@@ -167,12 +167,13 @@ df -h runs/udocker                                     # free space after the pu
 ```
 `start` (next steps) then fetches the prebuilt llama-server, converts the weights to GGUF once
 (~5-10 min for 20b) and starts the servers.
-**Same 99 tasks.** The gold check reruns on pod 2. Before any E4 job, compare on both pods:
+**Same 99 tasks: copy the task list, do not rerun the gold check.** E3 skips the gold step, so pod 2
+has no runs/gold_check. Copy pod 1's `runs/gold_check/tasks_ok.txt` to the same path on pod 2, then:
 ```bash
-wc -l runs/gold_check/tasks_ok.txt && sha256sum runs/gold_check/tasks_ok.txt
+wc -l runs/gold_check/tasks_ok.txt && sha256sum runs/gold_check/tasks_ok.txt   # 99 lines; same hash as pod 1
+date '+%F %T' > runs/office/state/gold.done     # gold step done: start uses this list
 ```
-If the hashes differ, stop and copy pod 1's file to pod 2 (`runs/gold_check/tasks_ok.txt`); the
-E4 cells must use exactly Experiment 1's task list. Then, one after the other:
+The E4 cells must use exactly Experiment 1's task list (a rerun on pod 2 could pass a different set). Then, one after the other:
 ```bash
 bash office/start.sh start e4_20b_low      # ~495 runs; then
 bash office/start.sh start e4_20b_high     # then
