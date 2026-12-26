@@ -210,7 +210,13 @@ bash office/start.sh start e3_20b      # model-free replay check of unknown pref
 ```
 Photograph the "agreement check" line (should be 5 of 5) and results/e3_20b/summary.md.
 
-After each E4 cell: `.venv/bin/python scripts/app_live_extras.py runs/<cell> results/app_live/<cell>` and
+E4 cells have one arm, so they get no per-cell summary.md; after each cell, compare the cells done so
+far (Experiment 1's control arm is in pod 2's runs/exp1 from the E3 bundle):
+```bash
+.venv/bin/python scripts/analyze_e4.py results/e4 20b_medium=runs/exp1 20b_low=runs/e4_20b_low   # add 20b_high=runs/e4_20b_high, gemma=runs/e4_gemma when done
+cat results/e4/summary.md
+```
+After each E4 cell also: `.venv/bin/python scripts/app_live_extras.py runs/<cell> results/app_live/<cell>` and
 photograph both outputs (live_extras.md and the post-hoc section, which for E4 is stated in
 advance). The cross-cell E4 analysis needs Experiment 1's control rows from pod 1
 (runs/exp1/results.jsonl, a few MB): copy it to pod 2 as runs/exp1/results.jsonl, or the E4

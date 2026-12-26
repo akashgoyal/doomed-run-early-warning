@@ -313,7 +313,8 @@ print($MAIN_RUNS if days <= $MAX_MAIN_DAYS else ${MAIN_RUNS_REDUCED:-3})" 2>/dev
     fi
     mark_c sens
   fi
-  log "=== all steps done${CAMPAIGN:+ ($CAMPAIGN)}. Results: $OUT/results.jsonl; summary: $RESULTS/summary.md ==="
+  if [ "$NARMS" = 2 ]; then log "=== all steps done${CAMPAIGN:+ ($CAMPAIGN)}. Results: $OUT/results.jsonl; summary: $RESULTS/summary.md ==="
+  else log "=== all steps done${CAMPAIGN:+ ($CAMPAIGN)}. Results: $OUT/results.jsonl (one arm: compare cells with scripts/analyze_e4.py, docs/OFFICE_HANDOFF.md) ==="; fi
 }
 
 e3_steps() {  # docs/novelty_plan.md E3: plan -> branches -> analysis
